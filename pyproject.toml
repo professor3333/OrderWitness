@@ -44,10 +44,24 @@ select = [
     "N",   # naming
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"] # assert is the point of a test
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src"]
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+markers = [
+    "live: calls a real model; never runs in CI",
+    "vm: needs VM-level isolation; never runs in CI",
+    "slow: release-only tests",
+]
 
 [dependency-groups]
 dev = [
