@@ -1,0 +1,54 @@
+# ADR 0001: The in-guest recorder is a dependency-free pytest plugin
+
+- **Status:** Accepted
+- **Date:** 2026-12-01
+
+## Context
+
+OrderWitness needs to know what pytest *actually* ran: the node order, the outcome of every phase and a normalized
+signature of each failure. CI summaries, JUnit files and retry logs lose or reorder this information.
+
+The code that records it has to run **inside the project under test**, using that project's interpreter and its
+pinned pytest. The repositories in the evaluation corpus are historical snapshots, so that interpreter can be much
+older than the controller's Python 3.12, with pytest releases going back several major versions. The controller, by
+contrast, uses Pydantic v2 and modern typing throughout.
+
+Anything placed on the guest's `PYTHONPATH` can also shadow the project's own modules. Raw values observed during a
+test run must not leave the execution boundary either.
+
+## Decision
+
+The recorder is a single module, `ow_recorder.py`, that:
+
+- imports only the standard library and pytest, never `orderwitness`;
+- keeps Python 3.6-compatible syntax and relies only on pytest hooks available since 4.6, with a version-tolerant
+  shim where an attribute changed (`rootpath` versus `rootdir`);
+- lives alone in its own directory, which is the only path added to the guest's `PYTHONPATH`;
+- is inert unless `--ow-events=PATH` is given, and writes plain JSON lines with contiguous sequence numbers;
+- emits only a SHA-256 of each failure message, never the message itself.
+
+The controller parses the stream into its strict schemas. Contract tests enforce the import and grammar rules.
+Integration tests validate the emitted failure signatures against the controller's `FailureSignature` model, so the
+two sides cannot drift apart unnoticed.
+
+Options are always passed as single tokens (`--ow-events=PATH`, `--ow-order=PATH`) together with an explicit
+`--rootdir`. pytest determines its root directory before `-p` plugins register their options, so a separate path
+argument is mistaken for a test path and shifts every node ID. An early test run hit exactly this.
+
+## Consequences
+
+- One recorder serves every supported project interpreter without installing anything into the guest.
+- The recorder can't reuse the controller's validation code. Event shapes are duplicated across the boundary and
+  kept honest by tests rather than by shared types.
+- Old-style typing and string annotations in this one file, exempted from the modernizing lint rules.
+- Compatibility with old interpreters is asserted by grammar checks today. A CI job that runs the recorder tests
+  under an old Python and pytest is still needed for full confidence.
+
+## Alternatives considered
+
+- **Install the full `orderwitness` package in the guest.** Rejected: it would pull Pydantic and Python 3.12
+  requirements into historical environments, and widen what test code can import.
+- **Parse JUnit XML or pytest's terminal output.** Rejected: neither reliably records per-phase outcomes, the exact
+  executed order, or the innermost project frame of a failure.
+- **Pass node IDs as positional arguments and trust pytest's order.** Rejected: other plugins can reorder items,
+  and missing IDs would not be reported as drift.
