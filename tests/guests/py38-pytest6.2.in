@@ -1,0 +1,2 @@
+# Guest environment for compatibility tests: Python 3.8 with pytest 6.2.5.
+pytest==6.2.5
