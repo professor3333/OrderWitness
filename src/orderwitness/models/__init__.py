@@ -2,7 +2,7 @@
 
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import Outcome, Phase, ProbeResult, Verdict
-from orderwitness.models.incident import IncidentManifest, RunnerConfig
+from orderwitness.models.incident import IncidentManifest, Provenance, RunnerConfig
 from orderwitness.models.signature import FailureSignature
 
 __all__ = [
@@ -11,6 +11,7 @@ __all__ = [
     "Outcome",
     "Phase",
     "ProbeResult",
+    "Provenance",
     "RunnerConfig",
     "StrictModel",
     "Verdict",

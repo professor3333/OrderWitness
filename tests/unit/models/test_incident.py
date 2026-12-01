@@ -107,3 +107,10 @@ def test_digest_changes_with_the_order() -> None:
     changed = copy.deepcopy(data)
     changed["order"] = [P, UNRELATED, V]
     assert parse(data).digest() != parse(changed).digest()
+
+
+def test_provenance_is_optional_and_validated() -> None:
+    assert parse(manifest_data()).provenance is None
+    assert parse(manifest_data() | {"provenance": "reconstructed"}).provenance == "reconstructed"
+    with pytest.raises(ValidationError):
+        parse(manifest_data() | {"provenance": "guessed"})

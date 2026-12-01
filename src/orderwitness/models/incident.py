@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from enum import StrEnum
 from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, Field, model_validator
@@ -54,6 +55,15 @@ RepositoryUrl = Annotated[str, _pattern(_REPOSITORY, "an https URL like https://
 HashSeed = Annotated[str, AfterValidator(_check_hash_seed)]
 
 
+class Provenance(StrEnum):
+    """Where an incident's order came from."""
+
+    CAPTURED = "captured"
+    """Recorded from a real failing run."""
+    RECONSTRUCTED = "reconstructed"
+    """Built by a curator around a known pair; it still has to fail in a clean replay."""
+
+
 class RunnerConfig(StrictModel):
     """How the captured run executed. Replays must reproduce it exactly."""
 
@@ -68,7 +78,9 @@ class IncidentManifest(StrictModel):
 
     ``order`` is the actual node order the run executed, truncated at the
     victim: tests after the victim cannot have influenced it. It therefore ends
-    with ``victim`` and holds at least one predecessor.
+    with ``victim`` and holds at least one predecessor. ``provenance`` says
+    whether that order was captured from a real run or reconstructed; ``None``
+    means it was not recorded.
     """
 
     schema_version: Literal[1]
@@ -79,6 +91,7 @@ class IncidentManifest(StrictModel):
     order: tuple[NodeId, ...] = Field(min_length=2)
     victim: NodeId
     signature: FailureSignature
+    provenance: Provenance | None = None
 
     @model_validator(mode="after")
     def _check_order(self) -> Self:
