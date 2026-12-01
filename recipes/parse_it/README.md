@@ -33,6 +33,13 @@ docker build -f images/guest/Containerfile \
 `requirements.in` is the project's own `requirements.txt` at this revision plus `pytest==6.2.5`.
 `requirements.txt` is its hash-locked resolution for Python 3.8 on Linux.
 
+## Test environment
+
+The project's tests read fixture files through `TEST_FILES_LOCATION`, relative to the working directory. Its CI
+(`.travis.yml` at this revision) set `TEST_FILES_LOCATION=test/test_files` and ran from the repository root.
+Incidents for this recipe declare that variable in `runner.environment`. The encrypted deploy secrets in the same
+file are not carried over.
+
 ## Deviations from the project's environment
 
 - `codecov==2.1.8` is excluded. It is no longer available from PyPI, and it only uploads coverage reports;

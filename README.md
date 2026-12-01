@@ -51,9 +51,22 @@ explanations, decides which claims the evidence supports. No source code is ever
   its known gaps.
 - **Local runner.** Runs the same exact order in a fresh local pytest process with a fixed environment, for trusted
   projects. It cleans up every process the run started, caps captured output, and returns a typed receipt.
-- **Order-witness check.** `ow witness` runs the victim alone and after a suspected polluter, three fresh trials each
-  in a seeded order. It reports whether the polluter reproducibly turns a passing victim into the incident's
-  failure.
+- **Incident checks.**
+  - `ow confirm` replays the victim alone and the incident's full captured order, three fresh trials each in a
+    seeded order. It reports whether the incident reproduces.
+  - `ow witness` does the same for a suspected polluter and the victim. It reports whether the polluter reproducibly
+    turns a passing victim into the incident's failure.
+  - `ow collect` lists a project's tests in pytest's natural order without running them.
+  - Incidents can declare the non-secret environment variables a project's CI set. Credential-like and reserved
+    names are rejected.
+
+## First result
+
+[ACTUAL RESULT] The order-dependent pair that iPFlakies records in `naorlivne/parse_it` was replayed in its full
+repository, inside isolated containers. The victim passed alone 3/3. A reconstructed 14-test failing order failed
+with the target signature 3/3. Polluter-then-victim failed with it 3/3, while an unrelated predecessor was not a
+witness. The mechanism arms are not implemented yet. See the [case study](docs/case-studies/parse_it.md) for the
+environment, the two environment-fidelity findings, and how to reproduce it.
 
 > `ow witness` makes you choose how replays run: `--container IMAGE` for isolation, or `--unsandboxed-local` to run
 > tests with your own user, files and network (trusted projects only). It refuses to start without one.
@@ -96,7 +109,7 @@ comes from the synthetic fixture project in `tests/fixtures/projects/env_pollute
 
 | Milestone | Goal | Status |
 |---|---|---|
-| 0 · Validate | Reproduce real order-dependent pairs in full-repository environments | In progress |
+| 0 · Validate | Reproduce real order-dependent pairs in full-repository environments | In progress: parse_it reproduced (1 of 2 repositories) |
 | 1 · Vertical slice | Record actual order, replay a pair, verify one environment-variable mechanism end to end | In progress: recorder, runner and order witness done |
 | 2 · Runtime and retrieval | Durable job ledger, budgets, crash recovery, code index | Planned |
 | 3 · Diagnostic intelligence | Ranked search baseline, hypothesis-driven probes | Planned |
