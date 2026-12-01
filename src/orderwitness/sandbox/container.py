@@ -23,6 +23,7 @@ import secrets
 import shutil
 import subprocess
 import tempfile
+import time
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -41,6 +42,8 @@ OUTPUT_DIR = "/ow/out"
 GUEST_TMP = "/tmp"  # noqa: S108 - a private, size-limited tmpfs inside the container
 _DOCKER_RUN_FAILED = 125
 _CLIENT_TIMEOUT_S = 60.0
+_REMOVAL_TIMEOUT_S = 30.0
+_REMOVAL_POLL_S = 0.1
 
 
 class ContainerRunnerError(RuntimeError):
@@ -94,7 +97,7 @@ class ContainerRunner:
                     on_timeout=lambda: self._kill(name),
                 )
             finally:
-                self._client("rm", "--force", name)
+                self._remove(name)
             events, stream_error = read_events(outputs / "events.jsonl")
 
         if result.exit_code == _DOCKER_RUN_FAILED and not events:
@@ -172,6 +175,25 @@ class ContainerRunner:
             "PYTHONNOUSERSITE": "1",
             "PYTHONPATH": f"{INPUT_DIR}/plugin",
         }
+
+    def _remove(self, name: str) -> None:
+        """Remove the container and return only once the engine no longer knows it.
+
+        After a timeout the client is killed before it can wait for ``--rm``, so
+        the engine's own removal may still be in progress when ``rm --force``
+        returns. Poll until the container is gone, retrying removal meanwhile.
+        """
+        deadline = time.monotonic() + _REMOVAL_TIMEOUT_S
+        while True:
+            self._client("rm", "--force", name)
+            if not self._exists(name):
+                return
+            if time.monotonic() >= deadline:
+                raise ContainerRunnerError(f"container {name} was not removed")
+            time.sleep(_REMOVAL_POLL_S)
+
+    def _exists(self, name: str) -> bool:
+        return self._client("container", "inspect", "--format", "{{.Id}}", name).returncode == 0
 
     def _kill(self, name: str) -> None:
         """Stop every process in the container; killing the client alone would not."""
