@@ -59,6 +59,7 @@ select = [
 python_version = "3.12"
 strict = true
 files = ["src", "tests"]
+exclude = ["^tests/fixtures/"]
 plugins = ["pydantic.mypy"]
 
 [tool.pydantic-mypy]
