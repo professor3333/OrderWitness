@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/naorlivne/parse_it",
+  "revision": "886d7de0e74e67edc136411a5220e35c1149e743",
+  "license": "LGPL-3.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/naorlivne/parse_it/tar.gz/886d7de0e74e67edc136411a5220e35c1149e743",
+    "sha256": "9d20edbc25a9d289b8b7ec67fba2cb0c4c1d0c3f775d989aa395ca8097d637a6"
+  },
+  "tree": {
+    "files": 43,
+    "sha256": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "files": {
+    "test/test_prase_it.py": "ed24654d7f33f0df503773ed14bfd0b39a3ad1c35430ac2ab3f811c419e23936",
+    "parse_it/envvars/envvars.py": "01586ad6d94bc5ee242950c708a2fc36e6ec82e376482761c805aef2b81ffb82"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0"
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/parse_it/requirements.txt",
+    "tag": "orderwitness-guest:parse_it-886d7de"
+  },
+  "excluded_requirements": [
+    {
+      "requirement": "codecov==2.1.8",
+      "reason": "No longer available from PyPI. It only uploads coverage reports; parse_it and its tests never import it."
+    }
+  ]
+}

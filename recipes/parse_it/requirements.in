@@ -1,0 +1,20 @@
+# parse_it at 886d7de0e74e67edc136411a5220e35c1149e743: its own pinned requirements
+# (copied from requirements.txt at that revision) plus a contemporary pytest.
+certifi==2020.6.20
+chardet==3.0.4
+# codecov==2.1.8 is excluded: it is no longer available from PyPI, and it only uploads
+# coverage reports; neither parse_it nor its tests import it.
+configobj==5.0.6
+coverage==5.2.1
+dpath==2.0.1
+idna==2.10
+ply==3.11
+pyhcl==0.4.4
+python-dotenv==0.14.0
+PyYAML==5.3.1
+requests==2.24.0
+six==1.15.0
+toml==0.10.1
+urllib3==1.25.10
+xmltodict==0.12.0
+pytest==6.2.5
