@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from orderwitness.sandbox import LocalRunner
-from orderwitness.sandbox.local import MAX_OUTPUT_BYTES
+from orderwitness.sandbox.process import MAX_OUTPUT_BYTES
 from tests.conftest import GuestInterpreter
 
 
