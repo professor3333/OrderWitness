@@ -5,32 +5,44 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from pydantic import ValidationError
 
 from orderwitness import __version__
+from orderwitness.models.enums import ProbeResult
 from orderwitness.models.incident import IncidentManifest
+from orderwitness.models.signature import FailureSignature
+from orderwitness.probe.confirm import ConfirmationReport, confirm_incident
 from orderwitness.probe.witness import (
     TRIALS_PER_ARM,
     Recipe,
-    Runner,
+    Trial,
     WitnessReport,
     check_order_witness,
 )
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRunner
 
-EXIT_ESTABLISHED = 0
-EXIT_NOT_ESTABLISHED = 1
+EXIT_OK = 0
+EXIT_NEGATIVE = 1
 EXIT_USAGE = 2
 EXIT_INFRASTRUCTURE = 3
 
+_EXIT_HELP = (
+    "Exit status 2 means the input was rejected and 3 means the replay infrastructure failed."
+)
 _CHOOSE_ISOLATION = (
-    "ow witness: choose how replays run. --container IMAGE runs each replay in an isolated "
+    "choose how replays run. --container IMAGE runs each replay in an isolated "
     "container built from IMAGE. --unsandboxed-local runs them on this machine with your user, "
     "files and network, for trusted projects only."
 )
+
+AnyRunner = ContainerRunner | LocalRunner
+
+
+class InputError(Exception):
+    """The command line or its inputs were rejected; the message says why."""
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -43,35 +55,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command", metavar="COMMAND")
+    _add_collect_parser(commands)
+    _add_confirm_parser(commands)
     _add_witness_parser(commands)
     return parser
 
 
-def _add_witness_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
-    witness = commands.add_parser(
-        "witness",
-        help="check whether a polluter reproducibly breaks the incident's victim",
-        description=(
-            "Run the victim alone and after the polluter, in fresh processes, "
-            f"{TRIALS_PER_ARM} trials each in a seeded order. Exit status 0 means the order "
-            "witness is established, 1 means it is not, 2 means the input was rejected and 3 "
-            "means the replay infrastructure failed."
-        ),
-    )
-    witness.add_argument("--project", type=Path, required=True, help="project root to replay")
-    witness.add_argument("--incident", type=Path, required=True, help="incident manifest (JSON)")
-    witness.add_argument("--polluter", required=True, help="node ID of the suspected polluter")
-    witness.add_argument(
+def _add_isolation_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--project", type=Path, required=True, help="project root to replay")
+    parser.add_argument(
         "--python",
         help=(
             "the project's interpreter, with pytest: a host path with --unsandboxed-local, "
             "or a command inside the image with --container (default: python)"
         ),
     )
-    witness.add_argument("--seed", type=int, default=301, help="schedule seed (default: 301)")
-    witness.add_argument("--trials", type=int, default=TRIALS_PER_ARM, help=argparse.SUPPRESS)
-    witness.add_argument("--json", type=Path, help="also write the full report to this file")
-    isolation = witness.add_mutually_exclusive_group()
+    isolation = parser.add_mutually_exclusive_group()
     isolation.add_argument(
         "--container", metavar="IMAGE", help="run each replay in an isolated container"
     )
@@ -82,96 +81,217 @@ def _add_witness_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
     )
 
 
+def _add_trial_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--incident", type=Path, required=True, help="incident manifest (JSON)")
+    parser.add_argument("--seed", type=int, default=301, help="schedule seed (default: 301)")
+    parser.add_argument("--trials", type=int, default=TRIALS_PER_ARM, help=argparse.SUPPRESS)
+    parser.add_argument("--json", type=Path, help="also write the full report to this file")
+
+
+def _add_collect_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    collect = commands.add_parser(
+        "collect",
+        help="list a project's node IDs in pytest's natural order without running tests",
+        description=(
+            "Collect node IDs inside the chosen runner and print one per line. Exit status 0 "
+            "means collection was complete and 1 means it had errors or found no tests. "
+            + _EXIT_HELP
+        ),
+    )
+    _add_isolation_args(collect)
+    collect.add_argument("paths", nargs="*", help="project-relative paths to collect")
+
+
+def _add_confirm_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    confirm = commands.add_parser(
+        "confirm",
+        help="check that the victim passes alone and the captured order fails",
+        description=(
+            f"Replay the victim alone and the incident's full captured order, {TRIALS_PER_ARM} "
+            "fresh trials each in a seeded order. Exit status 0 means the incident is "
+            "confirmed and 1 means it is not. " + _EXIT_HELP
+        ),
+    )
+    _add_isolation_args(confirm)
+    _add_trial_args(confirm)
+
+
+def _add_witness_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    witness = commands.add_parser(
+        "witness",
+        help="check whether a polluter reproducibly breaks the incident's victim",
+        description=(
+            "Run the victim alone and after the polluter, in fresh processes, "
+            f"{TRIALS_PER_ARM} trials each in a seeded order. Exit status 0 means the order "
+            "witness is established and 1 means it is not. " + _EXIT_HELP
+        ),
+    )
+    _add_isolation_args(witness)
+    _add_trial_args(witness)
+    witness.add_argument("--polluter", required=True, help="node ID of the suspected polluter")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.command == "witness":
-        return _run_witness(args)
-    parser.print_help()
-    return 0
+    handlers: dict[str, Callable[[argparse.Namespace], int]] = {
+        "collect": _run_collect,
+        "confirm": _run_confirm,
+        "witness": _run_witness,
+    }
+    handler = handlers.get(args.command)
+    if handler is None:
+        parser.print_help()
+        return EXIT_OK
+    try:
+        return handler(args)
+    except InputError as error:
+        print(f"ow {args.command}: {error}", file=sys.stderr)
+        return EXIT_USAGE
+    except ContainerRunnerError as error:
+        print(f"ow {args.command}: replay infrastructure failed: {error}", file=sys.stderr)
+        return EXIT_INFRASTRUCTURE
+
+
+def _run_collect(args: argparse.Namespace) -> int:
+    runner = _runner(args, hash_seed="0", disabled_plugins=())
+    try:
+        result = runner.collect(args.project, args.paths)
+    except ValueError as error:
+        raise InputError(str(error)) from error
+    for nodeid in result.nodeids:
+        print(nodeid)
+    for nodeid in result.collect_errors:
+        print(f"ow collect: collection error in {nodeid}", file=sys.stderr)
+    if not result.complete:
+        print(f"ow collect: collection incomplete:\n{result.output_tail}", file=sys.stderr)
+        return EXIT_NEGATIVE
+    return EXIT_OK
+
+
+def _run_confirm(args: argparse.Namespace) -> int:
+    manifest = _load_incident(args.incident)
+    runner = _runner(
+        args,
+        hash_seed=manifest.runner.hash_seed or "0",
+        disabled_plugins=manifest.runner.disabled_plugins,
+    )
+    report = confirm_incident(
+        runner, args.project, manifest, seed=args.seed, trials_per_arm=args.trials
+    )
+    _write_report(args.json, report)
+    print(_confirm_summary(report))
+    return EXIT_OK if report.confirmed else EXIT_NEGATIVE
 
 
 def _run_witness(args: argparse.Namespace) -> int:
-    if not args.unsandboxed_local and args.container is None:
-        print(_CHOOSE_ISOLATION, file=sys.stderr)
-        return EXIT_USAGE
-    try:
-        manifest = IncidentManifest.model_validate_json(args.incident.read_bytes())
-    except OSError as error:
-        print(f"ow witness: cannot read incident: {error}", file=sys.stderr)
-        return EXIT_USAGE
-    except ValidationError as error:
-        print(f"ow witness: invalid incident manifest:\n{error}", file=sys.stderr)
-        return EXIT_USAGE
+    manifest = _load_incident(args.incident)
     if args.polluter not in manifest.predecessors:
-        print("ow witness: --polluter must be a predecessor of the victim", file=sys.stderr)
-        return EXIT_USAGE
-    if not args.project.is_dir():
-        print(f"ow witness: project directory not found: {args.project}", file=sys.stderr)
-        return EXIT_USAGE
-    runner = _runner(args, manifest)
-    if runner is None:
-        return EXIT_USAGE
+        raise InputError("--polluter must be a predecessor of the victim")
+    runner = _runner(
+        args,
+        hash_seed=manifest.runner.hash_seed or "0",
+        disabled_plugins=manifest.runner.disabled_plugins,
+    )
+    report = check_order_witness(
+        runner,
+        args.project,
+        args.polluter,
+        manifest.victim,
+        manifest.signature,
+        seed=args.seed,
+        trials_per_arm=args.trials,
+    )
+    _write_report(args.json, report)
+    print(_witness_summary(report))
+    return EXIT_OK if report.established else EXIT_NEGATIVE
+
+
+def _load_incident(path: Path) -> IncidentManifest:
     try:
-        report = check_order_witness(
-            runner,
-            args.project,
-            args.polluter,
-            manifest.victim,
-            manifest.signature,
-            seed=args.seed,
-            trials_per_arm=args.trials,
-        )
-    except ContainerRunnerError as error:
-        print(f"ow witness: replay infrastructure failed: {error}", file=sys.stderr)
-        return EXIT_INFRASTRUCTURE
-    if args.json is not None:
-        args.json.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
-    print(_summary(report))
-    return EXIT_ESTABLISHED if report.established else EXIT_NOT_ESTABLISHED
+        return IncidentManifest.model_validate_json(path.read_bytes())
+    except OSError as error:
+        raise InputError(f"cannot read incident: {error}") from error
+    except ValidationError as error:
+        raise InputError(f"invalid incident manifest:\n{error}") from error
 
 
-def _runner(args: argparse.Namespace, manifest: IncidentManifest) -> Runner | None:
-    hash_seed = manifest.runner.hash_seed or "0"
-    plugins = manifest.runner.disabled_plugins
+def _runner(
+    args: argparse.Namespace, *, hash_seed: str, disabled_plugins: tuple[str, ...]
+) -> AnyRunner:
+    if not args.unsandboxed_local and args.container is None:
+        raise InputError(_CHOOSE_ISOLATION)
+    if not args.project.is_dir():
+        raise InputError(f"project directory not found: {args.project}")
     if args.container is not None:
-        python = args.python or "python"
         return ContainerRunner(
-            image=args.container, hash_seed=hash_seed, disabled_plugins=plugins, python=python
+            image=args.container,
+            hash_seed=hash_seed,
+            disabled_plugins=disabled_plugins,
+            python=args.python or "python",
         )
     if args.python is None:
-        print("ow witness: --unsandboxed-local needs --python", file=sys.stderr)
-        return None
+        raise InputError("--unsandboxed-local needs --python")
     python = Path(args.python)
     if not (python.is_file() and os.access(python, os.X_OK)):
-        print(f"ow witness: interpreter not found or not executable: {python}", file=sys.stderr)
-        return None
-    return LocalRunner(python=python, hash_seed=hash_seed, disabled_plugins=plugins)
+        raise InputError(f"interpreter not found or not executable: {python}")
+    return LocalRunner(python=python, hash_seed=hash_seed, disabled_plugins=disabled_plugins)
 
 
-def _summary(report: WitnessReport) -> str:
+def _write_report(path: Path | None, report: WitnessReport | ConfirmationReport) -> None:
+    if path is not None:
+        path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
+
+
+def _witness_summary(report: WitnessReport) -> str:
     verdict = "ESTABLISHED" if report.established else "NOT ESTABLISHED"
-    alone = " ".join(r.value for r in report.results(Recipe.ALONE))
-    pair = " ".join(r.value for r in report.results(Recipe.PAIR))
-    reasons = sorted({t.observation.reason.value for t in report.trials if t.observation.reason})
-    lines = [
-        f"order witness: {verdict}",
-        f"  polluter: {report.polluter}",
-        f"  victim:   {report.victim}",
-        f"  target:   {report.target.phase.value} {report.target.exception_type} "
-        f"at {report.target.location}",
-        f"  victim alone:      {alone}",
-        f"  polluter, victim:  {pair}",
-        f"  seed: {report.seed}",
-        f"  runner: {_runner_label(report)}",
-    ]
-    if reasons:
-        lines.append(f"  invalid trials:    {', '.join(reasons)}")
-    return "\n".join(lines)
+    return "\n".join(
+        [
+            f"order witness: {verdict}",
+            f"  polluter: {report.polluter}",
+            f"  victim:   {report.victim}",
+            _target_line(report.target),
+            f"  victim alone:      {_results(report.results(Recipe.ALONE))}",
+            f"  polluter, victim:  {_results(report.results(Recipe.PAIR))}",
+            f"  seed: {report.seed}",
+            f"  runner: {_runner_label(report.trials)}",
+            *_invalid_line(report.trials),
+        ]
+    )
 
 
-def _runner_label(report: WitnessReport) -> str:
-    images = {t.image for t in report.trials}
+def _confirm_summary(report: ConfirmationReport) -> str:
+    verdict = "CONFIRMED" if report.confirmed else "NOT CONFIRMED"
+    return "\n".join(
+        [
+            f"incident: {verdict}",
+            f"  victim:   {report.victim}",
+            f"  captured order: {len(report.order)} tests",
+            _target_line(report.target),
+            f"  victim alone:      {_results(report.results(Recipe.ALONE))}",
+            f"  captured order:    {_results(report.results(Recipe.PREFIX))}",
+            f"  seed: {report.seed}",
+            f"  runner: {_runner_label(report.trials)}",
+            *_invalid_line(report.trials),
+        ]
+    )
+
+
+def _target_line(target: FailureSignature) -> str:
+    return f"  target:   {target.phase.value} {target.exception_type} at {target.location}"
+
+
+def _results(results: Sequence[ProbeResult]) -> str:
+    return " ".join(result.value for result in results)
+
+
+def _invalid_line(trials: Sequence[Trial]) -> list[str]:
+    reasons = sorted({t.observation.reason.value for t in trials if t.observation.reason})
+    return [f"  invalid trials:    {', '.join(reasons)}"] if reasons else []
+
+
+def _runner_label(trials: Sequence[Trial]) -> str:
+    images = {t.image for t in trials}
     if images == {None}:
         return "unsandboxed local"
     return "container " + ", ".join(sorted(i for i in images if i is not None))
