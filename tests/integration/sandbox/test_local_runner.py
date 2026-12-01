@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from orderwitness.models import Outcome
 from orderwitness.sandbox import LocalRunner
-from tests.integration.sandbox.conftest import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
+from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
 
 
 def tree_digest(root: Path) -> str:

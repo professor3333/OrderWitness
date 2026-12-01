@@ -9,13 +9,7 @@ from pathlib import Path
 import pytest
 
 from orderwitness.sandbox import LocalRunner
-
-FIXTURE_PROJECTS = Path(__file__).resolve().parents[2] / "fixtures" / "projects"
-
-POLLUTER = "test_settings.py::test_enables_feature_flag"
-UNRELATED = "test_settings.py::test_unrelated_arithmetic"
-VICTIM = "test_settings.py::test_feature_flag_defaults_off"
-VICTIM_LOCATION = "test_settings.py:16"
+from tests.integration.projects import FIXTURE_PROJECTS
 
 
 def _set_writable(root: Path, writable: bool) -> None:
