@@ -114,3 +114,44 @@ def test_provenance_is_optional_and_validated() -> None:
     assert parse(manifest_data() | {"provenance": "reconstructed"}).provenance == "reconstructed"
     with pytest.raises(ValidationError):
         parse(manifest_data() | {"provenance": "guessed"})
+
+
+def test_project_environment_is_declared_on_the_runner() -> None:
+    data = manifest_data()
+    data["runner"]["environment"] = {"TEST_FILES_LOCATION": "test/test_files"}
+    assert parse(data).runner.environment == {"TEST_FILES_LOCATION": "test/test_files"}
+    assert parse(manifest_data()).runner.environment == {}
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "message"),
+    [
+        ("GH_TOKEN", "x", "credential"),
+        ("AWS_SECRET_ACCESS_KEY", "x", "credential"),
+        ("DB_PASSWORD", "x", "credential"),
+        ("PYTEST_ADDOPTS", "-p evil", "reserved"),
+        ("PYTHONPATH", "/opt/evil", "reserved"),
+        ("LD_PRELOAD", "/opt/evil.so", "reserved"),
+        ("OW_ANYTHING", "x", "reserved"),
+        ("LC_ALL", "C", "reserved"),
+        ("PATH", "/bin", "reserved"),
+        ("lowercase", "x", "uppercase identifier"),
+        ("WITH-DASH", "x", "uppercase identifier"),
+        ("MULTI", "line\nvalue", "single line"),
+        ("LONG", "x" * 1025, "too long"),
+    ],
+)
+def test_project_environment_rejects_secret_reserved_and_malformed_entries(
+    name: str, value: str, message: str
+) -> None:
+    data = manifest_data()
+    data["runner"]["environment"] = {name: value}
+    with pytest.raises(ValidationError, match=message):
+        parse(data)
+
+
+def test_project_environment_size_is_capped() -> None:
+    data = manifest_data()
+    data["runner"]["environment"] = {f"VAR_{i}": "x" for i in range(33)}
+    with pytest.raises(ValidationError, match="at most 32"):
+        parse(data)

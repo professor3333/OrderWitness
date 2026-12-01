@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Mapping
 from enum import StrEnum
 from typing import Annotated, Literal, Self
 
@@ -19,6 +20,28 @@ _VERSION = re.compile(r"\d+\.\d+(\.\d+)?")
 _PLUGIN_NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.\-]*")
 _REPOSITORY = re.compile(r"https://[A-Za-z0-9.\-]+/[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+")
 _MAX_NODE_ID_LENGTH = 1024
+_ENV_NAME = re.compile(r"[A-Z_][A-Z0-9_]{0,63}")
+_MAX_ENV_VARS = 32
+_MAX_ENV_VALUE = 1024
+# Names that look like credentials are denied by default; a project's test
+# configuration should never need them.
+_CREDENTIAL_HINTS = (
+    "TOKEN",
+    "SECRET",
+    "PASSWORD",
+    "PASSWD",
+    "KEY",
+    "CREDENTIAL",
+    "AUTH",
+    "COOKIE",
+    "SESSION",
+    "PRIVATE",
+    "CERT",
+)
+# Names that change how the interpreter, pytest or the loader behave, or that the
+# runner itself sets, cannot be declared by a project.
+_RESERVED_PREFIXES = ("PYTHON", "PYTEST_", "LD_", "DYLD_", "OW_", "LC_")
+_RESERVED_NAMES = frozenset({"PATH", "HOME", "LANG", "LANGUAGE", "TMPDIR", "SHELL", "USER"})
 
 
 def _pattern(regex: re.Pattern[str], description: str) -> AfterValidator:
@@ -46,6 +69,22 @@ def _check_hash_seed(value: str) -> str:
     return value
 
 
+def check_environment(environment: Mapping[str, str]) -> dict[str, str]:
+    """Validate a project's declared test environment: plain, non-secret, non-reserved names."""
+    if len(environment) > _MAX_ENV_VARS:
+        raise ValueError(f"at most {_MAX_ENV_VARS} environment variables may be declared")
+    for name, value in environment.items():
+        if not _ENV_NAME.fullmatch(name):
+            raise ValueError(f"environment name must be an uppercase identifier: {name!r}")
+        if any(hint in name for hint in _CREDENTIAL_HINTS):
+            raise ValueError(f"environment name looks like a credential: {name!r}")
+        if name in _RESERVED_NAMES or name.startswith(_RESERVED_PREFIXES):
+            raise ValueError(f"environment name is reserved: {name!r}")
+        if len(value) > _MAX_ENV_VALUE or any(ch in value for ch in "\x00\n\r"):
+            raise ValueError(f"environment value for {name} is too long or not a single line")
+    return dict(environment)
+
+
 NodeId = Annotated[str, AfterValidator(_check_node_id)]
 GitSha = Annotated[str, _pattern(_GIT_SHA, "a full 40-character lowercase git SHA")]
 ImageDigest = Annotated[str, _pattern(_IMAGE_DIGEST, "an OCI digest 'sha256:<64 hex>'")]
@@ -53,6 +92,7 @@ Version = Annotated[str, _pattern(_VERSION, "a version such as 3.8 or 6.2.5")]
 PluginName = Annotated[str, _pattern(_PLUGIN_NAME, "a pytest plugin name")]
 RepositoryUrl = Annotated[str, _pattern(_REPOSITORY, "an https URL like https://host/owner/repo")]
 HashSeed = Annotated[str, AfterValidator(_check_hash_seed)]
+ProjectEnvironment = Annotated[dict[str, str], AfterValidator(check_environment)]
 
 
 class Provenance(StrEnum):
@@ -71,6 +111,8 @@ class RunnerConfig(StrictModel):
     pytest_version: Version
     disabled_plugins: tuple[PluginName, ...] = ()
     hash_seed: HashSeed | None = None
+    environment: ProjectEnvironment = Field(default_factory=dict)
+    """Non-secret variables the project's tests need, as its own CI set them."""
 
 
 class IncidentManifest(StrictModel):
