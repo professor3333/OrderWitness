@@ -16,7 +16,7 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,6 +39,9 @@ jobs:
         run: uv run mypy
 
       - name: Test
+        env:
+          # Container tests build the guest image and must fail, not skip, without an engine.
+          OW_REQUIRE_CONTAINER: "1"
         run: uv run pytest -m "not live and not vm and not slow"
 
       # The recorder runs under each project's own interpreter. Re-run the suites that
@@ -54,9 +57,9 @@ jobs:
       - name: Test with a Python 3.8 / pytest 6.2 guest
         env:
           OW_GUEST_PYTHON: ${{ runner.temp }}/py38-pytest6.2/bin/python
-        run: uv run pytest tests/integration -m "not live and not vm and not slow"
+        run: uv run pytest tests/integration -m "not live and not vm and not slow and not container"
 
       - name: Test with a Python 3.8 / pytest 4.6 guest
         env:
           OW_GUEST_PYTHON: ${{ runner.temp }}/py38-pytest4.6/bin/python
-        run: uv run pytest tests/integration -m "not live and not vm and not slow"
+        run: uv run pytest tests/integration -m "not live and not vm and not slow and not container"
