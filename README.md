@@ -40,15 +40,48 @@ explanations, decides which claims the evidence supports. No source code is ever
 
 ## Works today
 
-- Package skeleton and the `ow` command (`ow --version`).
-- Continuous integration: lint, format, type-check and tests on every push and pull request.
+- **Recorder.** A dependency-free pytest plugin that runs inside the project under test. It records the order pytest
+  actually ran, every phase outcome and a normalized signature for each failure: phase, exception type and the
+  innermost failing line inside the project. It can also enforce an exact order and refuses to run anything else.
+- **Fresh-process runner.** Runs an exact node order in a new pytest process with a fixed environment. It cleans up
+  every process the run started, caps captured output, and returns a typed receipt.
+- **Order-witness check.** `ow witness` runs the victim alone and after a suspected polluter, three fresh trials each
+  in a seeded order. It reports whether the polluter reproducibly turns a passing victim into the incident's
+  failure.
+
+> The runner gives process freshness, **not isolation**: tests run with your user, files and network. Use it only on
+> projects you trust. `ow witness` refuses to start without `--unsandboxed-local`. An isolated runner is on the
+> roadmap.
+
+### Example
+
+An incident manifest names the repository, revision, captured order, victim and the failure to explain:
+
+```bash
+ow witness --project path/to/project --incident incident.json \
+  --polluter test_settings.py::test_enables_feature_flag \
+  --python path/to/project/.venv/bin/python --unsandboxed-local --json report.json
+```
+
+```text
+order witness: ESTABLISHED
+  polluter: test_settings.py::test_enables_feature_flag
+  victim:   test_settings.py::test_feature_flag_defaults_off
+  target:   call builtins.AssertionError at test_settings.py:16
+  victim alone:      pass pass pass
+  polluter, victim:  target_fail target_fail target_fail
+  seed: 301
+```
+
+Exit status is `0` when the witness is established, `1` when it is not and `2` when the input is rejected. This output
+comes from the synthetic fixture project in `tests/fixtures/projects/env_polluter`.
 
 ## Roadmap
 
 | Milestone | Goal | Status |
 |---|---|---|
 | 0 · Validate | Reproduce real order-dependent pairs in full-repository environments | In progress |
-| 1 · Vertical slice | Record actual order, replay a pair, verify one environment-variable mechanism end to end | Planned |
+| 1 · Vertical slice | Record actual order, replay a pair, verify one environment-variable mechanism end to end | In progress: recorder, runner and order witness done |
 | 2 · Runtime and retrieval | Durable job ledger, budgets, crash recovery, code index | Planned |
 | 3 · Diagnostic intelligence | Ranked search baseline, hypothesis-driven probes | Planned |
 | 4 · Reliability and security | Isolation, offline execution, redaction, signed manifests | Planned |
@@ -68,7 +101,8 @@ uv run ruff format      # format
 uv run mypy             # type-check (strict)
 ```
 
-Tests need no network access, no API keys and no model weights.
+Tests need no network access, no API keys and no model weights. Design decisions are recorded in
+[`docs/decisions/`](docs/decisions/).
 
 ## License
 
