@@ -1,0 +1,168 @@
+{
+  "incident_digest": "2798cf176e63346abf7cb9090983a137775c46e1ce21e0c5887c55a33c3686ba",
+  "victim": "test/test_prase_it.py::BaseTests::test_envvar_defined_false",
+  "order": [
+    "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+    "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_single_file",
+    "test/test_prase_it.py::BaseTests::test_parser_read_multiple_configuration_variables_works_multiple_list",
+    "test/test_prase_it.py::BaseTests::test_type_estimate_string_complex",
+    "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_empty_required_given",
+    "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_raise_required_error",
+    "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_check_order",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_in_types_list",
+    "test/test_prase_it.py::BaseTests::test_file_reader_read_file",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_types_None",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_recurse_false",
+    "test/test_prase_it.py::BaseTests::test_file_reader_strip_trailing_slash",
+    "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/test_prase_it.py:766",
+    "message_fingerprint": null
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 753,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 460,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 479,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_prase_it.py:766",
+          "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+        }
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_single_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_multiple_configuration_variables_works_multiple_list",
+        "test/test_prase_it.py::BaseTests::test_type_estimate_string_complex",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_empty_required_given",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_raise_required_error",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_check_order",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_in_types_list",
+        "test/test_prase_it.py::BaseTests::test_file_reader_read_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_types_None",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_recurse_false",
+        "test/test_prase_it.py::BaseTests::test_file_reader_strip_trailing_slash",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 698,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_prase_it.py:766",
+          "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+        }
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_single_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_multiple_configuration_variables_works_multiple_list",
+        "test/test_prase_it.py::BaseTests::test_type_estimate_string_complex",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_empty_required_given",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_raise_required_error",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_check_order",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_in_types_list",
+        "test/test_prase_it.py::BaseTests::test_file_reader_read_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_types_None",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_recurse_false",
+        "test/test_prase_it.py::BaseTests::test_file_reader_strip_trailing_slash",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 686,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_prase_it.py:766",
+          "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+        }
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_single_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_multiple_configuration_variables_works_multiple_list",
+        "test/test_prase_it.py::BaseTests::test_type_estimate_string_complex",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_empty_required_given",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_raise_required_error",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_check_order",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_in_types_list",
+        "test/test_prase_it.py::BaseTests::test_file_reader_read_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_types_None",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_recurse_false",
+        "test/test_prase_it.py::BaseTests::test_file_reader_strip_trailing_slash",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 683,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    }
+  ]
+}

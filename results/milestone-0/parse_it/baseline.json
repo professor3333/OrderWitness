@@ -1,0 +1,13 @@
+{
+  "description": "full suite in pytest's natural collection order, one run",
+  "collected": 123,
+  "passed": 123,
+  "exit_code": 0,
+  "completed": true,
+  "actual_order_matches_collection": true,
+  "wall_ms": 2117,
+  "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47",
+  "environment": {
+    "TEST_FILES_LOCATION": "test/test_files"
+  }
+}

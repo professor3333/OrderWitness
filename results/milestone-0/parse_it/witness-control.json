@@ -1,0 +1,101 @@
+{
+  "polluter": "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+  "victim": "test/test_prase_it.py::BaseTests::test_envvar_defined_false",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/test_prase_it.py:766",
+    "message_fingerprint": null
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 436,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 526,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 450,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 488,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 457,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "wall_ms": 471,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    }
+  ]
+}
