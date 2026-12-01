@@ -1,12 +1,12 @@
 """Runs must never leave processes behind: on timeout or after a normal exit."""
 
 import os
-import sys
 import textwrap
 import time
 from pathlib import Path
 
 from orderwitness.sandbox import LocalRunner
+from tests.conftest import GuestInterpreter
 
 SPAWN_CHILD = """
     import subprocess
@@ -58,9 +58,9 @@ def wait_until_dead(pid: int, within_s: float = 5.0) -> bool:
     return False
 
 
-def test_timeout_kills_the_whole_process_group(tmp_path: Path) -> None:
+def test_timeout_kills_the_whole_process_group(tmp_path: Path, guest: GuestInterpreter) -> None:
     project, pidfile = make_project(tmp_path)
-    runner = LocalRunner(python=Path(sys.executable), timeout_s=3.0)
+    runner = LocalRunner(python=guest.python, timeout_s=3.0)
 
     receipt = runner.run(project, ["test_spawn.py::test_hangs_with_a_child"])
 
@@ -72,9 +72,11 @@ def test_timeout_kills_the_whole_process_group(tmp_path: Path) -> None:
     assert wait_until_dead(int(pidfile.read_text()))
 
 
-def test_background_processes_do_not_outlive_a_normal_run(tmp_path: Path) -> None:
+def test_background_processes_do_not_outlive_a_normal_run(
+    tmp_path: Path, guest: GuestInterpreter
+) -> None:
     project, pidfile = make_project(tmp_path)
-    runner = LocalRunner(python=Path(sys.executable))
+    runner = LocalRunner(python=guest.python)
 
     receipt = runner.run(project, ["test_spawn.py::test_leaves_a_daemon_behind"])
 

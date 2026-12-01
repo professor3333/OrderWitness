@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import sys
 import textwrap
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -15,6 +14,7 @@ from typing import Any
 import pytest
 
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
+from tests.conftest import GuestInterpreter
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,7 @@ RunRecorded = Callable[..., RecordedRun]
 
 
 @pytest.fixture
-def run_recorded(tmp_path: Path) -> RunRecorded:
+def run_recorded(tmp_path: Path, guest: GuestInterpreter) -> RunRecorded:
     """Write ``files`` into an isolated project and run pytest on it with the recorder."""
 
     def run(files: dict[str, str], *args: str, record: bool = True) -> RecordedRun:
@@ -45,7 +45,7 @@ def run_recorded(tmp_path: Path) -> RunRecorded:
             path.write_text(textwrap.dedent(source))
         events_path = tmp_path / "events.jsonl"
         command = [
-            sys.executable,
+            str(guest.python),
             "-m",
             "pytest",
             "-p",

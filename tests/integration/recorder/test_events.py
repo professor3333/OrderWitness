@@ -1,8 +1,5 @@
-import platform
-
-import pytest
-
 from orderwitness.recorder.events import PhaseEvent, SessionFinish, SessionStart, parse_events
+from tests.conftest import GuestInterpreter
 from tests.integration.recorder.conftest import RunRecorded
 
 MIXED = {
@@ -30,14 +27,16 @@ MIXED = {
 }
 
 
-def test_session_start_describes_the_interpreter(run_recorded: RunRecorded) -> None:
+def test_session_start_describes_the_interpreter(
+    run_recorded: RunRecorded, guest: GuestInterpreter
+) -> None:
     run = run_recorded(MIXED)
     start = run.events[0]
     assert start["event"] == "session_start"
     assert start["seq"] == 1
     assert start["recorder_version"] == 1
-    assert start["python"] == platform.python_version()
-    assert start["pytest"] == pytest.__version__
+    assert start["python"] == guest.python_version
+    assert start["pytest"] == guest.pytest_version
     assert isinstance(start["plugins"], list)
 
 

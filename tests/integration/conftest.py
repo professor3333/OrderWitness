@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import shutil
 import stat
-import sys
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 
 from orderwitness.sandbox import LocalRunner
+from tests.conftest import GuestInterpreter
 from tests.integration.projects import FIXTURE_PROJECTS
 
 
@@ -30,5 +30,5 @@ def env_polluter(tmp_path: Path) -> Iterator[Path]:
 
 
 @pytest.fixture
-def runner() -> LocalRunner:
-    return LocalRunner(python=Path(sys.executable))
+def runner(guest: GuestInterpreter) -> LocalRunner:
+    return LocalRunner(python=guest.python)

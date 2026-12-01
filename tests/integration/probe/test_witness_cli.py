@@ -1,6 +1,5 @@
 import json
-import platform
-import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -8,17 +7,20 @@ import pytest
 
 from orderwitness.cli import main
 from orderwitness.probe.witness import WitnessReport
+from tests.conftest import GuestInterpreter
 from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
 
+BuildArgs = Callable[..., list[str]]
 
-def incident(**overrides: Any) -> dict[str, Any]:
+
+def incident(guest: GuestInterpreter, **overrides: Any) -> dict[str, Any]:
     data: dict[str, Any] = {
         "schema_version": 1,
         "repository": "https://example.invalid/fixtures/env_polluter",
         "revision": "0" * 40,
         "runner": {
-            "python_version": platform.python_version(),
-            "pytest_version": pytest.__version__,
+            "python_version": guest.python_version,
+            "pytest_version": guest.pytest_version,
             "hash_seed": "0",
         },
         "order": [POLLUTER, UNRELATED, VICTIM],
@@ -33,29 +35,37 @@ def incident(**overrides: Any) -> dict[str, Any]:
 
 
 @pytest.fixture
-def incident_file(tmp_path: Path) -> Path:
+def incident_file(tmp_path: Path, guest: GuestInterpreter) -> Path:
     path = tmp_path / "incident.json"
-    path.write_text(json.dumps(incident()))
+    path.write_text(json.dumps(incident(guest)))
     return path
 
 
-def witness_args(project: Path, incident_path: Path, polluter: str, *extra: str) -> list[str]:
-    return [
-        "witness",
-        "--project",
-        str(project),
-        "--incident",
-        str(incident_path),
-        "--polluter",
-        polluter,
-        "--python",
-        sys.executable,
-        *extra,
-    ]
+@pytest.fixture
+def witness_args(guest: GuestInterpreter) -> BuildArgs:
+    def build(project: Path, incident_path: Path, polluter: str, *extra: str) -> list[str]:
+        return [
+            "witness",
+            "--project",
+            str(project),
+            "--incident",
+            str(incident_path),
+            "--polluter",
+            polluter,
+            "--python",
+            str(guest.python),
+            *extra,
+        ]
+
+    return build
 
 
 def test_established_witness_exits_zero_and_writes_the_report(
-    env_polluter: Path, incident_file: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    env_polluter: Path,
+    incident_file: Path,
+    tmp_path: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     report_path = tmp_path / "report.json"
     args = witness_args(env_polluter, incident_file, POLLUTER, "--unsandboxed-local")
@@ -71,7 +81,10 @@ def test_established_witness_exits_zero_and_writes_the_report(
 
 
 def test_harmless_predecessor_exits_one(
-    env_polluter: Path, incident_file: Path, capsys: pytest.CaptureFixture[str]
+    env_polluter: Path,
+    incident_file: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     code = main(witness_args(env_polluter, incident_file, UNRELATED, "--unsandboxed-local"))
     assert code == 1
@@ -79,31 +92,43 @@ def test_harmless_predecessor_exits_one(
 
 
 def test_refuses_to_run_without_the_unsandboxed_acknowledgement(
-    env_polluter: Path, incident_file: Path, capsys: pytest.CaptureFixture[str]
+    env_polluter: Path,
+    incident_file: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     assert main(witness_args(env_polluter, incident_file, POLLUTER)) == 2
     assert "--unsandboxed-local" in capsys.readouterr().err
 
 
 def test_polluter_must_be_a_predecessor(
-    env_polluter: Path, incident_file: Path, capsys: pytest.CaptureFixture[str]
+    env_polluter: Path,
+    incident_file: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
-    args = witness_args(env_polluter, incident_file, VICTIM, "--unsandboxed-local")
-    assert main(args) == 2
+    assert main(witness_args(env_polluter, incident_file, VICTIM, "--unsandboxed-local")) == 2
     assert "predecessor" in capsys.readouterr().err
 
 
 def test_invalid_manifest_is_rejected(
-    env_polluter: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    env_polluter: Path,
+    tmp_path: Path,
+    guest: GuestInterpreter,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     bad = tmp_path / "bad.json"
-    bad.write_text(json.dumps(incident(order=[VICTIM, POLLUTER])))
+    bad.write_text(json.dumps(incident(guest, order=[VICTIM, POLLUTER])))
     assert main(witness_args(env_polluter, bad, POLLUTER, "--unsandboxed-local")) == 2
     assert "invalid incident manifest" in capsys.readouterr().err
 
 
 def test_missing_incident_file_is_rejected(
-    env_polluter: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    env_polluter: Path,
+    tmp_path: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     missing = tmp_path / "nope.json"
     assert main(witness_args(env_polluter, missing, POLLUTER, "--unsandboxed-local")) == 2
@@ -111,7 +136,11 @@ def test_missing_incident_file_is_rejected(
 
 
 def test_missing_interpreter_is_rejected(
-    env_polluter: Path, incident_file: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    env_polluter: Path,
+    incident_file: Path,
+    tmp_path: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     args = witness_args(env_polluter, incident_file, POLLUTER, "--unsandboxed-local")
     args[args.index("--python") + 1] = str(tmp_path / "no-such-python")
