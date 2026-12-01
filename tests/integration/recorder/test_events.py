@@ -42,8 +42,9 @@ def test_session_start_describes_the_interpreter(run_recorded: RunRecorded) -> N
 
 def test_every_phase_is_reported_in_execution_order(run_recorded: RunRecorded) -> None:
     run = run_recorded(MIXED)
-    phases = [(e["nodeid"].split("::")[1], e["when"], e["outcome"]) for e in run.of_type("phase")]
-    assert phases == [
+    phases = [(e["nodeid"], e["when"], e["outcome"]) for e in run.of_type("phase")]
+    short = [(nodeid.removeprefix("test_mixed.py::"), when, out) for nodeid, when, out in phases]
+    assert short == [
         ("test_passes", "setup", "passed"),
         ("test_passes", "call", "passed"),
         ("test_passes", "teardown", "passed"),
@@ -59,6 +60,7 @@ def test_every_phase_is_reported_in_execution_order(run_recorded: RunRecorded) -
         ("test_xpasses", "call", "xpassed"),
         ("test_xpasses", "teardown", "passed"),
     ]
+    assert all(nodeid.startswith("test_mixed.py::") for nodeid, _, _ in phases)
 
 
 def test_sequence_numbers_are_contiguous(run_recorded: RunRecorded) -> None:

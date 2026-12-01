@@ -43,9 +43,18 @@ def run_recorded(tmp_path: Path) -> RunRecorded:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(textwrap.dedent(source))
         events_path = tmp_path / "events.jsonl"
-        command = [sys.executable, "-m", "pytest", "-p", PLUGIN_MODULE, "-p", "no:cacheprovider"]
+        command = [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-p",
+            PLUGIN_MODULE,
+            "-p",
+            "no:cacheprovider",
+            f"--rootdir={project}",
+        ]
         if record:
-            command += ["--ow-events", str(events_path)]
+            command.append(f"--ow-events={events_path}")
         env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
         env |= {"PYTHONPATH": str(GUEST_PLUGIN_DIR), "PYTHONDONTWRITEBYTECODE": "1"}
         result = subprocess.run(

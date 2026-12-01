@@ -11,6 +11,12 @@ standard-library only, keep Python 3.6-compatible syntax (no
 ``from __future__ import annotations``, no walrus operator, no builtin generics
 or ``X | Y`` in annotations, string annotations for pytest types) and rely only
 on hooks available since pytest 4.6. It must never import ``orderwitness``.
+
+Invocation contract: pass options as ``--ow-events=PATH`` and
+``--ow-order=PATH`` (one token each) together with ``--rootdir=PROJECT``.
+pytest determines its root directory before ``-p`` plugins register their
+options, so a separate ``PATH`` argument would be mistaken for a test path and
+shift every node ID.
 """
 
 import json
