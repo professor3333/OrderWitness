@@ -8,7 +8,10 @@ repositories must go through an isolated runner.
 
 from __future__ import annotations
 
+import contextlib
+import os
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -24,6 +27,7 @@ from orderwitness.recorder.events import EventStreamError, RecorderEvent, parse_
 from orderwitness.sandbox.receipt import RunReceipt
 
 DEFAULT_TIMEOUT_S = 15.0
+KILL_GRACE_S = 5.0
 SAFE_PATH = "/usr/local/bin:/usr/bin:/bin"
 
 _NODE_ID = TypeAdapter[str](NodeId)
@@ -58,21 +62,7 @@ class LocalRunner:
             argv = self._argv(project, events_path, order_path, requested)
             env = self._env(plugin_dir, home)
             started = time.monotonic()
-            try:
-                completed = subprocess.run(  # noqa: S603 - argv is built from validated parts
-                    argv,
-                    cwd=project,
-                    env=env,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.STDOUT,
-                    timeout=self.timeout_s,
-                    check=False,
-                )
-                exit_code: int | None = completed.returncode
-                output, timed_out = completed.stdout, False
-            except subprocess.TimeoutExpired as expired:
-                exit_code, timed_out = None, True
-                output = expired.output or b""
+            exit_code, output, timed_out = _execute(argv, project, env, self.timeout_s)
             wall_ms = int((time.monotonic() - started) * 1000)
             events, stream_error = _read_events(events_path)
 
@@ -114,6 +104,43 @@ class LocalRunner:
             "PYTHONNOUSERSITE": "1",
             "PYTHONPATH": str(plugin_dir),
         }
+
+
+def _execute(
+    argv: list[str], cwd: Path, env: dict[str, str], timeout_s: float
+) -> tuple[int | None, bytes, bool]:
+    """Run ``argv`` as the leader of a new process group and always reap the whole group.
+
+    On timeout every process in the group is killed. After a normal exit the
+    group is swept as well, so background processes started by tests cannot
+    outlive the run and leak state into the next one.
+    """
+    with subprocess.Popen(  # noqa: S603 - argv is built from validated parts
+        argv,
+        cwd=cwd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+    ) as process:
+        try:
+            output, _ = process.communicate(timeout=timeout_s)
+            return process.returncode, output, False
+        except subprocess.TimeoutExpired:
+            _kill_group(process.pid)
+            try:
+                output, _ = process.communicate(timeout=KILL_GRACE_S)
+            except subprocess.TimeoutExpired:
+                # A process escaped the group and still holds the pipe: stop reading.
+                output = b""
+            return None, output, True
+        finally:
+            _kill_group(process.pid)
+
+
+def _kill_group(pgid: int) -> None:
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(pgid, signal.SIGKILL)
 
 
 def _read_events(path: Path) -> tuple[tuple[RecorderEvent, ...], str | None]:
