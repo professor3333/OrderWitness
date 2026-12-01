@@ -52,3 +52,10 @@ argument is mistaken for a test path and shifts every node ID. An early test run
   executed order, or the innermost project frame of a failure.
 - **Pass node IDs as positional arguments and trust pytest's order.** Rejected: other plugins can reorder items,
   and missing IDs would not be reported as drift.
+
+## Update (2026-12-01)
+
+The open consequence above is closed. The required `ci` job now re-runs every suite that spawns fixture projects
+under two old guests, Python 3.8 with pytest 6.2.5 and with pytest 4.6.11, as well as the default Python 3.12 with
+pytest 9. The guest environments are hash-locked in `tests/guests/`. No recorder change was needed to pass. Python
+3.6 and 3.7 syntax compatibility is still asserted by the grammar check only.

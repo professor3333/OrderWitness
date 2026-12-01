@@ -43,6 +43,7 @@ explanations, decides which claims the evidence supports. No source code is ever
 - **Recorder.** A dependency-free pytest plugin that runs inside the project under test. It records the order pytest
   actually ran, every phase outcome and a normalized signature for each failure: phase, exception type and the
   innermost failing line inside the project. It can also enforce an exact order and refuses to run anything else.
+  Tested under Python 3.8 with pytest 4.6 and 6.2, and Python 3.12 with pytest 9.
 - **Fresh-process runner.** Runs an exact node order in a new pytest process with a fixed environment. It cleans up
   every process the run started, caps captured output, and returns a typed receipt.
 - **Order-witness check.** `ow witness` runs the victim alone and after a suspected polluter, three fresh trials each
