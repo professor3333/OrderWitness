@@ -1,0 +1,57 @@
+# ADR 0002: Replays run in locked-down disposable containers
+
+- **Status:** Accepted
+- **Date:** 2026-12-01
+
+## Context
+
+Every replay executes a project's test suite, which is arbitrary code. OrderWitness must run reviewed historical
+snapshots of other people's repositories without those tests reaching the network, the host's files or credentials,
+or leaving state behind for the next replay. The trust model is reviewed repositories, not hostile pull requests.
+
+The target design is a disposable Linux VM on the developer's machine with unprivileged containers inside it, with
+the source read-only, no network, dropped privileges, resource limits and a kill timer. The development machine runs
+macOS, where containers already run inside a lightweight Linux VM (OrbStack). CI runs on Linux runners with Docker.
+
+## Decision
+
+Replays run through `ContainerRunner`, which drives any engine with a `docker`-compatible CLI. Each trial gets a
+fresh container from a locally built image, with:
+
+- `--network=none`, `--read-only` and a size-limited, `nosuid,nodev` tmpfs at `/tmp`;
+- the project and the recorder inputs bind-mounted read-only, plus one writable directory for the event stream;
+- a fixed unprivileged user (uid 10001), `--cap-drop=ALL`, `no-new-privileges` and the engine's default seccomp
+  profile;
+- `--cpus=2`, `--memory=1536m` with swap disabled, `--pids-limit=128`, and `--init` for signal handling;
+- only an explicit environment. The host environment reaches the `docker` client, never the container;
+- `--pull=never`: guest images are built once from a digest-pinned base and a hash-locked requirements file
+  installed with `--no-deps`, and replays never fetch anything;
+- on timeout the container is killed by name, because killing the client does not stop it, and it is always
+  removed.
+
+The boundary is verified from inside the guest. A probe project holds one test per boundary, each attempting what the
+boundary forbids or reading the kernel's view of a limit. A negative control runs the same probes without isolation
+and asserts that they fail. CI runs these tests and fails rather than skips when no engine is available. Unit tests
+pin every flag of the `docker run` command line.
+
+## Consequences
+
+- Third-party snapshots can be replayed with a tested, reproducible boundary, and every receipt records the
+  content-addressed image ID it ran in.
+- Container startup adds roughly a second to each trial, which counts against the verifier's time reserve.
+- Known gaps against the target design, to be closed before untrusted workloads or a published release:
+  - The engine is rootful Docker inside a VM (OrbStack on macOS, the runner VM in CI), not rootless containers.
+  - The VM is shared across runs rather than disposable per job, and there is no VM-level kill timer yet.
+  - The writable output directory is a host bind mount without a disk quota. The tmpfs is limited, but a test could
+    still write to the output directory until the host disk fills.
+  - The seccomp profile is the engine default, not a profile restricted to what pytest needs.
+  - Guest images are pinned and locked but not yet scanned or signed.
+
+## Alternatives considered
+
+- **Firecracker microVM per replay.** The strongest isolation and the long-term target on Linux hosts, but it needs
+  KVM, which is not available on the macOS development machine or standard CI runners.
+- **gVisor or another user-space kernel runtime.** Compatible with this design as an engine option; deferred until a
+  Linux host is part of the setup.
+- **Rootless Podman.** Drop-in through the `docker`-compatible CLI. Deferred, not rejected.
+- **Keep the local runner only.** Rejected for third-party code: it provides freshness, not isolation.
