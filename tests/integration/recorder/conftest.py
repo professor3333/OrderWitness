@@ -22,6 +22,7 @@ class RecordedRun:
     returncode: int
     events: list[dict[str, Any]]
     output: str
+    raw: bytes
 
     def of_type(self, event: str) -> list[dict[str, Any]]:
         return [e for e in self.events if e["event"] == event]
@@ -66,11 +67,8 @@ def run_recorded(tmp_path: Path) -> RunRecorded:
             timeout=60,
             check=False,
         )
-        events = (
-            [json.loads(line) for line in events_path.read_text().splitlines()]
-            if events_path.exists()
-            else []
-        )
-        return RecordedRun(result.returncode, events, result.stdout + result.stderr)
+        raw = events_path.read_bytes() if events_path.exists() else b""
+        events = [json.loads(line) for line in raw.decode().splitlines()]
+        return RecordedRun(result.returncode, events, result.stdout + result.stderr, raw)
 
     return run

@@ -2,6 +2,7 @@ import platform
 
 import pytest
 
+from orderwitness.recorder.events import PhaseEvent, SessionFinish, SessionStart, parse_events
 from tests.integration.recorder.conftest import RunRecorded
 
 MIXED = {
@@ -78,3 +79,10 @@ def test_plugin_is_inert_without_an_events_path(run_recorded: RunRecorded) -> No
     run = run_recorded({"test_ok.py": "def test_ok():\n    assert True\n"}, record=False)
     assert run.returncode == 0
     assert run.events == []
+
+
+def test_real_stream_parses_with_the_strict_controller_schema(run_recorded: RunRecorded) -> None:
+    events = parse_events(run_recorded(MIXED).raw)
+    assert isinstance(events[0], SessionStart)
+    assert isinstance(events[-1], SessionFinish)
+    assert sum(isinstance(e, PhaseEvent) for e in events) == 14

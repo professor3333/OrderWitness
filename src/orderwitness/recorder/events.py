@@ -1,0 +1,130 @@
+"""Controller-side parsing of the recorder's JSON-lines event stream.
+
+The stream comes from inside the test guest and is therefore untrusted: it is
+size-capped, every line is validated against a strict schema, and sequence
+numbers must be contiguous from 1 with exactly one leading ``session_start``.
+"""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal
+
+from pydantic import Field, TypeAdapter, ValidationError
+
+from orderwitness.models.base import StrictModel
+from orderwitness.models.enums import Outcome, Phase
+from orderwitness.models.signature import (
+    ExceptionType,
+    FailureSignature,
+    Fingerprint,
+    Location,
+)
+
+MAX_STREAM_BYTES = 4 * 1024 * 1024
+
+
+class EventStreamError(ValueError):
+    """The recorder stream is malformed, oversized or out of sequence."""
+
+
+class RecordedSignature(StrictModel):
+    """A failure signature as recorded; ``location`` is absent when no project frame failed."""
+
+    phase: Phase
+    exception_type: ExceptionType
+    location: Location | None
+    message_fingerprint: Fingerprint
+
+    def to_failure_signature(self) -> FailureSignature | None:
+        if self.location is None:
+            return None
+        return FailureSignature(
+            phase=self.phase,
+            exception_type=self.exception_type,
+            location=self.location,
+            message_fingerprint=self.message_fingerprint,
+        )
+
+
+class SessionStart(StrictModel):
+    event: Literal["session_start"]
+    seq: int
+    recorder_version: Literal[1]
+    python: str
+    pytest: str
+    hash_seed: str | None
+    plugins: tuple[tuple[str, str], ...]
+
+
+class CollectionEvent(StrictModel):
+    event: Literal["collection"]
+    seq: int
+    collected: int
+    requested: tuple[str, ...] | None
+    selected: tuple[str, ...]
+    missing: tuple[str, ...]
+    duplicates: tuple[str, ...]
+
+    @property
+    def drifted(self) -> bool:
+        return bool(self.missing or self.duplicates)
+
+
+class CollectError(StrictModel):
+    event: Literal["collect_error"]
+    seq: int
+    nodeid: str
+
+
+class PhaseEvent(StrictModel):
+    event: Literal["phase"]
+    seq: int
+    nodeid: str
+    when: Phase
+    outcome: Outcome
+    duration: float
+    signature: RecordedSignature | None
+
+
+class SessionFinish(StrictModel):
+    event: Literal["session_finish"]
+    seq: int
+    exitstatus: int
+
+
+RecorderEvent = Annotated[
+    SessionStart | CollectionEvent | CollectError | PhaseEvent | SessionFinish,
+    Field(discriminator="event"),
+]
+
+_EVENT = TypeAdapter[RecorderEvent](RecorderEvent)
+
+
+def parse_events(raw: bytes, *, max_bytes: int = MAX_STREAM_BYTES) -> tuple[RecorderEvent, ...]:
+    """Validate a complete event stream. A stream cut short by a kill is still valid."""
+    if len(raw) > max_bytes:
+        raise EventStreamError(f"event stream exceeds {max_bytes} bytes")
+    try:
+        lines = raw.decode("utf-8").splitlines()
+    except UnicodeDecodeError as error:
+        raise EventStreamError("event stream is not UTF-8") from error
+
+    events: list[RecorderEvent] = []
+    for number, line in enumerate(lines, start=1):
+        try:
+            events.append(_EVENT.validate_json(line))
+        except ValidationError as error:
+            raise EventStreamError(f"line {number} is not a valid recorder event") from error
+
+    if not events:
+        raise EventStreamError("event stream is empty")
+    if [event.seq for event in events] != list(range(1, len(events) + 1)):
+        raise EventStreamError("sequence numbers are not contiguous from 1")
+    if not isinstance(events[0], SessionStart):
+        raise EventStreamError("stream must begin with session_start")
+    if sum(isinstance(event, SessionStart) for event in events) != 1:
+        raise EventStreamError("stream must contain exactly one session_start")
+    finishes = [i for i, event in enumerate(events) if isinstance(event, SessionFinish)]
+    if finishes and finishes != [len(events) - 1]:
+        raise EventStreamError("session_finish must be the single last event")
+    return tuple(events)

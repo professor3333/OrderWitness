@@ -1,0 +1,123 @@
+import json
+from typing import Any
+
+import pytest
+
+from orderwitness.models import Outcome, Phase
+from orderwitness.recorder.events import (
+    CollectionEvent,
+    EventStreamError,
+    PhaseEvent,
+    SessionFinish,
+    SessionStart,
+    parse_events,
+)
+
+SIGNATURE = {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test_x.py:4",
+    "message_fingerprint": "0" * 64,
+}
+
+
+def stream(*events: dict[str, Any]) -> bytes:
+    lines = [dict(event, seq=index) for index, event in enumerate(events, start=1)]
+    return "".join(json.dumps(line) + "\n" for line in lines).encode()
+
+
+START = {
+    "event": "session_start",
+    "recorder_version": 1,
+    "python": "3.8.10",
+    "pytest": "6.2.5",
+    "hash_seed": "0",
+    "plugins": [["pytest-mock", "3.6.1"]],
+}
+COLLECTION = {
+    "event": "collection",
+    "collected": 3,
+    "requested": ["test_x.py::test_a", "test_x.py::test_b"],
+    "selected": ["test_x.py::test_a", "test_x.py::test_b"],
+    "missing": [],
+    "duplicates": [],
+}
+FAILED_CALL = {
+    "event": "phase",
+    "nodeid": "test_x.py::test_b",
+    "when": "call",
+    "outcome": "failed",
+    "duration": 0.01,
+    "signature": SIGNATURE,
+}
+FINISH = {"event": "session_finish", "exitstatus": 1}
+
+
+def test_parses_a_complete_stream_into_typed_events() -> None:
+    events = parse_events(stream(START, COLLECTION, FAILED_CALL, FINISH))
+    start, collection, phase, finish = events
+    assert isinstance(start, SessionStart)
+    assert start.plugins == (("pytest-mock", "3.6.1"),)
+    assert isinstance(collection, CollectionEvent)
+    assert not collection.drifted
+    assert isinstance(phase, PhaseEvent)
+    assert phase.when is Phase.CALL
+    assert phase.outcome is Outcome.FAILED
+    assert isinstance(finish, SessionFinish)
+
+
+def test_recorded_signature_converts_to_a_matchable_signature() -> None:
+    (_, phase) = parse_events(stream(START, FAILED_CALL))
+    assert isinstance(phase, PhaseEvent)
+    assert phase.signature is not None
+    signature = phase.signature.to_failure_signature()
+    assert signature is not None
+    assert signature.location == "test_x.py:4"
+
+
+def test_signature_without_a_project_frame_is_not_matchable() -> None:
+    event = dict(FAILED_CALL, signature=dict(SIGNATURE, location=None))
+    (_, phase) = parse_events(stream(START, event))
+    assert isinstance(phase, PhaseEvent)
+    assert phase.signature is not None
+    assert phase.signature.to_failure_signature() is None
+
+
+def test_a_stream_cut_short_without_session_finish_is_accepted() -> None:
+    assert len(parse_events(stream(START, COLLECTION))) == 2
+
+
+def test_drift_is_exposed_on_the_collection_event() -> None:
+    drifted = dict(COLLECTION, missing=["test_x.py::test_gone"], selected=[])
+    (_, collection) = parse_events(stream(START, drifted))
+    assert isinstance(collection, CollectionEvent)
+    assert collection.drifted
+
+
+@pytest.mark.parametrize(
+    ("raw", "message"),
+    [
+        (b"", "empty"),
+        (stream(COLLECTION, START), "begin with session_start"),
+        (stream(START, START), "exactly one session_start"),
+        (stream(START, FINISH, COLLECTION), "single last event"),
+        (stream(START, dict(FAILED_CALL, outcome="exploded")), "not a valid recorder event"),
+        (stream(START, dict(FAILED_CALL, extra="field")), "not a valid recorder event"),
+        (stream(START, {"event": "unknown"}), "not a valid recorder event"),
+        (b"\xff\xfe", "not UTF-8"),
+    ],
+)
+def test_rejects_malformed_streams(raw: bytes, message: str) -> None:
+    with pytest.raises(EventStreamError, match=message):
+        parse_events(raw)
+
+
+def test_rejects_non_contiguous_sequence_numbers() -> None:
+    lines = [json.dumps(dict(START, seq=1)), json.dumps(dict(FINISH, seq=3))]
+    with pytest.raises(EventStreamError, match="contiguous"):
+        parse_events(("\n".join(lines) + "\n").encode())
+
+
+def test_rejects_oversized_streams() -> None:
+    with pytest.raises(EventStreamError, match="exceeds"):
+        parse_events(stream(START, FINISH), max_bytes=10)
