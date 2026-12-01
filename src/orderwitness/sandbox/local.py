@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import contextlib
 import os
+import selectors
 import shutil
 import signal
 import subprocess
@@ -28,6 +29,7 @@ from orderwitness.sandbox.receipt import RunReceipt
 
 DEFAULT_TIMEOUT_S = 15.0
 KILL_GRACE_S = 5.0
+MAX_OUTPUT_BYTES = 8 * 1024
 SAFE_PATH = "/usr/local/bin:/usr/bin:/bin"
 
 _NODE_ID = TypeAdapter[str](NodeId)
@@ -72,8 +74,8 @@ class LocalRunner:
             exit_code=exit_code,
             timed_out=timed_out,
             wall_ms=wall_ms,
-            output_tail=output.decode("utf-8", "replace"),
-            output_truncated=False,
+            output_tail=output.tail.decode("utf-8", "replace"),
+            output_truncated=output.truncated,
             stream_error=stream_error,
         )
 
@@ -106,15 +108,55 @@ class LocalRunner:
         }
 
 
+class _TailBuffer:
+    """Keeps only the last ``limit`` bytes of a stream, plus how much was seen."""
+
+    def __init__(self, limit: int) -> None:
+        self._limit = limit
+        self._data = bytearray()
+        self._seen = 0
+
+    def feed(self, chunk: bytes) -> None:
+        self._seen += len(chunk)
+        self._data += chunk
+        if len(self._data) > self._limit:
+            del self._data[: -self._limit]
+
+    @property
+    def tail(self) -> bytes:
+        return bytes(self._data)
+
+    @property
+    def truncated(self) -> bool:
+        return self._seen > self._limit
+
+
+def _drain(fd: int, buffer: _TailBuffer, deadline: float) -> bool:
+    """Read ``fd`` into ``buffer`` until EOF (returns True) or ``deadline`` (False)."""
+    with selectors.DefaultSelector() as selector:
+        selector.register(fd, selectors.EVENT_READ)
+        while (remaining := deadline - time.monotonic()) > 0:
+            if selector.select(remaining):
+                chunk = os.read(fd, 65536)
+                if not chunk:
+                    return True
+                buffer.feed(chunk)
+    return False
+
+
 def _execute(
     argv: list[str], cwd: Path, env: dict[str, str], timeout_s: float
-) -> tuple[int | None, bytes, bool]:
+) -> tuple[int | None, _TailBuffer, bool]:
     """Run ``argv`` as the leader of a new process group and always reap the whole group.
 
-    On timeout every process in the group is killed. After a normal exit the
-    group is swept as well, so background processes started by tests cannot
-    outlive the run and leak state into the next one.
+    Output is streamed through a bounded tail buffer, so a test that floods
+    its output cannot exhaust the controller's memory. On timeout every
+    process in the group is killed. After a normal exit the group is swept as
+    well, so background processes started by tests cannot outlive the run and
+    leak state into the next one.
     """
+    output = _TailBuffer(MAX_OUTPUT_BYTES)
+    deadline = time.monotonic() + timeout_s
     with subprocess.Popen(  # noqa: S603 - argv is built from validated parts
         argv,
         cwd=cwd,
@@ -123,16 +165,20 @@ def _execute(
         stderr=subprocess.STDOUT,
         start_new_session=True,
     ) as process:
+        if process.stdout is None:  # pragma: no cover - guaranteed by stdout=PIPE
+            raise RuntimeError("stdout pipe was not created")
+        fd = process.stdout.fileno()
         try:
-            output, _ = process.communicate(timeout=timeout_s)
-            return process.returncode, output, False
-        except subprocess.TimeoutExpired:
+            if _drain(fd, output, deadline):
+                try:
+                    process.wait(timeout=max(deadline - time.monotonic(), 0.0))
+                    return process.returncode, output, False
+                except subprocess.TimeoutExpired:
+                    pass
             _kill_group(process.pid)
-            try:
-                output, _ = process.communicate(timeout=KILL_GRACE_S)
-            except subprocess.TimeoutExpired:
-                # A process escaped the group and still holds the pipe: stop reading.
-                output = b""
+            # Collect what the killed group already wrote. If a process escaped the
+            # group and still holds the pipe, stop reading after the grace period.
+            _drain(fd, output, time.monotonic() + KILL_GRACE_S)
             return None, output, True
         finally:
             _kill_group(process.pid)
