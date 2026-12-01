@@ -146,3 +146,37 @@ def test_missing_interpreter_is_rejected(
     args[args.index("--python") + 1] = str(tmp_path / "no-such-python")
     assert main(args) == 2
     assert "interpreter not found" in capsys.readouterr().err
+
+
+def test_isolation_modes_are_mutually_exclusive(
+    env_polluter: Path, incident_file: Path, witness_args: BuildArgs
+) -> None:
+    args = witness_args(env_polluter, incident_file, POLLUTER, "--unsandboxed-local")
+    with pytest.raises(SystemExit) as excinfo:
+        main([*args, "--container", "some-image"])
+    assert excinfo.value.code == 2
+
+
+def test_refusal_names_both_isolation_modes(
+    env_polluter: Path,
+    incident_file: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert main(witness_args(env_polluter, incident_file, POLLUTER)) == 2
+    err = capsys.readouterr().err
+    assert "--container IMAGE" in err
+    assert "--unsandboxed-local" in err
+
+
+def test_local_mode_needs_an_interpreter(
+    env_polluter: Path,
+    incident_file: Path,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    args = witness_args(env_polluter, incident_file, POLLUTER, "--unsandboxed-local")
+    position = args.index("--python")
+    del args[position : position + 2]
+    assert main(args) == 2
+    assert "needs --python" in capsys.readouterr().err

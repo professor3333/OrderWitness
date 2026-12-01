@@ -43,6 +43,7 @@ class Trial(StrictModel):
     observation: Observation
     actual_order: tuple[str, ...]
     wall_ms: int
+    image: str | None = None
 
 
 class WitnessReport(StrictModel):
@@ -100,6 +101,7 @@ def check_order_witness(
                 observation=classify(receipt, victim, target),
                 actual_order=receipt.actual_order,
                 wall_ms=receipt.wall_ms,
+                image=receipt.image,
             )
         )
     return WitnessReport(
