@@ -40,3 +40,23 @@ jobs:
 
       - name: Test
         run: uv run pytest -m "not live and not vm and not slow"
+
+      # The recorder runs under each project's own interpreter. Re-run the suites that
+      # spawn fixture projects with old guests to prove it, not just assert it.
+      - name: Prepare old guest interpreters
+        run: |
+          for guest in py38-pytest6.2 py38-pytest4.6; do
+            uv venv --python 3.8 "$RUNNER_TEMP/$guest"
+            uv pip install --python "$RUNNER_TEMP/$guest/bin/python" \
+              --require-hashes -r "tests/guests/$guest.txt"
+          done
+
+      - name: Test with a Python 3.8 / pytest 6.2 guest
+        env:
+          OW_GUEST_PYTHON: ${{ runner.temp }}/py38-pytest6.2/bin/python
+        run: uv run pytest tests/integration -m "not live and not vm and not slow"
+
+      - name: Test with a Python 3.8 / pytest 4.6 guest
+        env:
+          OW_GUEST_PYTHON: ${{ runner.temp }}/py38-pytest4.6/bin/python
+        run: uv run pytest tests/integration -m "not live and not vm and not slow"
