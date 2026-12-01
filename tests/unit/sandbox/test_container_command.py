@@ -97,3 +97,12 @@ def test_paths_that_would_break_mount_syntax_are_rejected(bad: str) -> None:
     runner = ContainerRunner(image="guest@sha256:" + "a" * 64)
     with pytest.raises(ContainerRunnerError, match="cannot be mounted safely"):
         runner.command("ow-run-test", Path(bad), INPUTS, OUTPUTS, REQUESTED)
+
+
+def test_collect_mode_lists_without_an_order_file_or_running() -> None:
+    runner = ContainerRunner(image="guest@sha256:" + "a" * 64)
+    argv = runner.command("ow-run-test", PROJECT, INPUTS, OUTPUTS, None, paths=("tests",))
+    guest = argv[argv.index("guest@sha256:" + "a" * 64) + 1 :]
+    assert "--collect-only" in guest
+    assert not any(arg.startswith("--ow-order") for arg in guest)
+    assert guest[-1] == "tests"

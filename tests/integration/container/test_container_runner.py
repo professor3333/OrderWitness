@@ -75,3 +75,12 @@ def test_a_missing_image_is_an_infrastructure_error(guest_image: str, env_pollut
     runner = ContainerRunner(image="orderwitness-guest:does-not-exist")
     with pytest.raises(ContainerRunnerError, match="not available locally"):
         runner.run(env_polluter, [VICTIM])
+
+
+def test_collects_node_ids_inside_the_container(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    result = container_runner.collect(env_polluter)
+    assert result.complete, result.output_tail
+    assert result.nodeids == (POLLUTER, UNRELATED, VICTIM)
+    assert result.image is not None

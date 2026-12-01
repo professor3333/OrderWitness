@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, Self
+
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import Phase
 from orderwitness.recorder.events import (
@@ -11,6 +13,9 @@ from orderwitness.recorder.events import (
     RecorderEvent,
     SessionFinish,
 )
+
+if TYPE_CHECKING:
+    from orderwitness.sandbox.command import GuestSession
 
 
 class RunReceipt(StrictModel):
@@ -26,6 +31,21 @@ class RunReceipt(StrictModel):
     stream_error: str | None = None
     image: str | None = None
     """Content-addressed ID of the guest image, when the run used one."""
+
+    @classmethod
+    def from_session(cls, requested: tuple[str, ...], session: GuestSession) -> Self:
+        run = session.execution
+        return cls(
+            requested=requested,
+            events=session.events,
+            exit_code=run.exit_code,
+            timed_out=run.timed_out,
+            wall_ms=run.wall_ms,
+            output_tail=run.output_tail,
+            output_truncated=run.output_truncated,
+            stream_error=session.stream_error,
+            image=session.image,
+        )
 
     @property
     def collection(self) -> CollectionEvent | None:
@@ -54,3 +74,44 @@ class RunReceipt(StrictModel):
 
     def phases(self, nodeid: str) -> tuple[PhaseEvent, ...]:
         return tuple(e for e in self.events if isinstance(e, PhaseEvent) and e.nodeid == nodeid)
+
+
+class CollectionResult(StrictModel):
+    """The node IDs pytest collected in the guest, in its natural order, without running them."""
+
+    nodeids: tuple[str, ...]
+    collect_errors: tuple[str, ...]
+    exit_code: int | None
+    timed_out: bool
+    wall_ms: int
+    output_tail: str
+    output_truncated: bool
+    stream_error: str | None = None
+    image: str | None = None
+
+    @classmethod
+    def from_session(cls, session: GuestSession) -> Self:
+        collection = next((e for e in session.events if isinstance(e, CollectionEvent)), None)
+        run = session.execution
+        return cls(
+            nodeids=collection.selected if collection is not None else (),
+            collect_errors=tuple(e.nodeid for e in session.events if isinstance(e, CollectError)),
+            exit_code=run.exit_code,
+            timed_out=run.timed_out,
+            wall_ms=run.wall_ms,
+            output_tail=run.output_tail,
+            output_truncated=run.output_truncated,
+            stream_error=session.stream_error,
+            image=session.image,
+        )
+
+    @property
+    def complete(self) -> bool:
+        """Every collector succeeded and at least one test was found."""
+        return (
+            self.exit_code == 0
+            and not self.timed_out
+            and self.stream_error is None
+            and not self.collect_errors
+            and bool(self.nodeids)
+        )

@@ -16,9 +16,17 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
-from orderwitness.sandbox.command import order_file_text, pytest_argv, read_events, validate_order
+from orderwitness.sandbox.command import (
+    GuestSession,
+    collection_paths,
+    order_file_text,
+    pytest_argv,
+    read_events,
+    validate_order,
+    validate_paths,
+)
 from orderwitness.sandbox.process import execute
-from orderwitness.sandbox.receipt import RunReceipt
+from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
 
 DEFAULT_TIMEOUT_S = 15.0
 SAFE_PATH = "/usr/local/bin:/usr/bin:/bin"
@@ -35,8 +43,16 @@ class LocalRunner:
 
     def run(self, project: Path, order: Sequence[str]) -> RunReceipt:
         requested = validate_order(order)
-        project = project.resolve(strict=True)
+        return RunReceipt.from_session(requested, self._session(project, requested, ()))
 
+    def collect(self, project: Path, paths: Sequence[str] = ()) -> CollectionResult:
+        """List node IDs in pytest's natural order without running any test."""
+        return CollectionResult.from_session(self._session(project, None, validate_paths(paths)))
+
+    def _session(
+        self, project: Path, requested: tuple[str, ...] | None, paths: tuple[str, ...]
+    ) -> GuestSession:
+        project = project.resolve(strict=True)
         with tempfile.TemporaryDirectory(prefix="ow-run-") as scratch_name:
             scratch = Path(scratch_name)
             plugin_dir = scratch / "plugin"
@@ -46,7 +62,8 @@ class LocalRunner:
             home.mkdir()
             events_path = scratch / "events.jsonl"
             order_path = scratch / "order.txt"
-            order_path.write_text(order_file_text(requested), encoding="utf-8")
+            if requested is not None:
+                order_path.write_text(order_file_text(requested), encoding="utf-8")
 
             # Anchor a relative interpreter path to the caller, not to the project the child
             # starts in. abspath, not realpath: a venv's python is a symlink, and following it
@@ -55,24 +72,15 @@ class LocalRunner:
                 os.path.abspath(self.python),
                 rootdir=str(project),
                 events_path=str(events_path),
-                order_path=str(order_path),
-                requested=requested,
+                order_path=None if requested is None else str(order_path),
+                paths=collection_paths(requested) if requested is not None else paths,
                 disabled_plugins=self.disabled_plugins,
+                collect_only=requested is None,
             )
             env = self._env(plugin_dir, home)
             result = execute(argv, cwd=project, env=env, timeout_s=self.timeout_s)
             events, stream_error = read_events(events_path)
-
-        return RunReceipt(
-            requested=requested,
-            events=events,
-            exit_code=result.exit_code,
-            timed_out=result.timed_out,
-            wall_ms=result.wall_ms,
-            output_tail=result.output_tail,
-            output_truncated=result.output_truncated,
-            stream_error=stream_error,
-        )
+        return GuestSession(result, events, stream_error)
 
     def _env(self, plugin_dir: Path, home: Path) -> dict[str, str]:
         """A fixed environment: nothing is inherited from the host process."""

@@ -29,9 +29,17 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
-from orderwitness.sandbox.command import order_file_text, pytest_argv, read_events, validate_order
+from orderwitness.sandbox.command import (
+    GuestSession,
+    collection_paths,
+    order_file_text,
+    pytest_argv,
+    read_events,
+    validate_order,
+    validate_paths,
+)
 from orderwitness.sandbox.process import execute
-from orderwitness.sandbox.receipt import RunReceipt
+from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
 
 DEFAULT_TIMEOUT_S = 15.0
 GUEST_UID = 10001
@@ -72,6 +80,15 @@ class ContainerRunner:
 
     def run(self, project: Path, order: Sequence[str]) -> RunReceipt:
         requested = validate_order(order)
+        return RunReceipt.from_session(requested, self._session(project, requested, ()))
+
+    def collect(self, project: Path, paths: Sequence[str] = ()) -> CollectionResult:
+        """List node IDs in pytest's natural order without running any test."""
+        return CollectionResult.from_session(self._session(project, None, validate_paths(paths)))
+
+    def _session(
+        self, project: Path, requested: tuple[str, ...] | None, paths: tuple[str, ...]
+    ) -> GuestSession:
         project = project.resolve(strict=True)
         image_id = self.image_id()
         name = f"ow-run-{secrets.token_hex(8)}"
@@ -81,13 +98,14 @@ class ContainerRunner:
             inputs = scratch / "in"
             (inputs / "plugin").mkdir(parents=True)
             shutil.copy2(GUEST_PLUGIN_DIR / f"{PLUGIN_MODULE}.py", inputs / "plugin")
-            (inputs / "order.txt").write_text(order_file_text(requested), encoding="utf-8")
+            if requested is not None:
+                (inputs / "order.txt").write_text(order_file_text(requested), encoding="utf-8")
             outputs = scratch / "out"
             outputs.mkdir()
             # The guest user is not the host user on Linux; scratch itself stays private.
             outputs.chmod(0o777)
 
-            argv = self.command(name, project, inputs, outputs, requested)
+            argv = self.command(name, project, inputs, outputs, requested, paths=paths)
             try:
                 result = execute(
                     argv,
@@ -102,17 +120,7 @@ class ContainerRunner:
 
         if result.exit_code == _DOCKER_RUN_FAILED and not events:
             raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
-        return RunReceipt(
-            requested=requested,
-            events=events,
-            exit_code=result.exit_code,
-            timed_out=result.timed_out,
-            wall_ms=result.wall_ms,
-            output_tail=result.output_tail,
-            output_truncated=result.output_truncated,
-            stream_error=stream_error,
-            image=image_id,
-        )
+        return GuestSession(result, events, stream_error, image=image_id)
 
     def image_id(self) -> str:
         """Content-addressed ID of the local image. Replays never pull."""
@@ -124,8 +132,16 @@ class ContainerRunner:
         return completed.stdout.strip()
 
     def command(
-        self, name: str, project: Path, inputs: Path, outputs: Path, requested: Sequence[str]
+        self,
+        name: str,
+        project: Path,
+        inputs: Path,
+        outputs: Path,
+        requested: Sequence[str] | None,
+        *,
+        paths: Sequence[str] = (),
     ) -> list[str]:
+        """The full engine command. ``requested=None`` collects ``paths`` without running."""
         for path in (project, inputs, outputs):
             if any(ch in str(path) for ch in ",\n\r"):
                 raise ContainerRunnerError(f"path cannot be mounted safely: {str(path)!r}")
@@ -159,9 +175,10 @@ class ContainerRunner:
             self.python,
             rootdir=PROJECT_DIR,
             events_path=f"{OUTPUT_DIR}/events.jsonl",
-            order_path=f"{INPUT_DIR}/order.txt",
-            requested=requested,
+            order_path=None if requested is None else f"{INPUT_DIR}/order.txt",
+            paths=collection_paths(requested) if requested is not None else paths,
             disabled_plugins=self.disabled_plugins,
+            collect_only=requested is None,
         )
         return argv
 

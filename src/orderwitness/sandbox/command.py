@@ -3,15 +3,27 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from pathlib import Path
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
 
 from pydantic import TypeAdapter
 
 from orderwitness.models.incident import NodeId
 from orderwitness.recorder import PLUGIN_MODULE
 from orderwitness.recorder.events import EventStreamError, RecorderEvent, parse_events
+from orderwitness.sandbox.process import Execution
 
 _NODE_ID = TypeAdapter[str](NodeId)
+
+
+@dataclass(frozen=True)
+class GuestSession:
+    """One pytest session in the guest: how it ended and what the recorder saw."""
+
+    execution: Execution
+    events: tuple[RecorderEvent, ...]
+    stream_error: str | None
+    image: str | None = None
 
 
 def validate_order(order: Sequence[str]) -> tuple[str, ...]:
@@ -20,6 +32,23 @@ def validate_order(order: Sequence[str]) -> tuple[str, ...]:
     if not requested:
         raise ValueError("order must contain at least one node ID")
     return requested
+
+
+def validate_paths(paths: Sequence[str]) -> tuple[str, ...]:
+    """Project-relative collection paths: no options, no absolute paths, no '..'."""
+    checked = []
+    for path in paths:
+        _NODE_ID.validate_python(path)
+        pure = PurePosixPath(path)
+        if pure.is_absolute() or ".." in pure.parts or "::" in path:
+            raise ValueError(f"collection path must be a relative project path: {path!r}")
+        checked.append(path)
+    return tuple(checked)
+
+
+def collection_paths(requested: Sequence[str]) -> tuple[str, ...]:
+    """The files that hold the requested nodes, in first-seen order."""
+    return tuple(dict.fromkeys(nodeid.split("::", 1)[0] for nodeid in requested))
 
 
 def order_file_text(requested: Sequence[str]) -> str:
@@ -31,21 +60,27 @@ def pytest_argv(
     *,
     rootdir: str,
     events_path: str,
-    order_path: str,
-    requested: Sequence[str],
+    order_path: str | None,
+    paths: Sequence[str],
     disabled_plugins: Sequence[str] = (),
+    collect_only: bool = False,
 ) -> list[str]:
     """pytest invocation honouring the recorder's single-token option contract.
 
     Paths are strings because they are interpreted where the guest runs, which
-    for a container is not the controller's filesystem.
+    for a container is not the controller's filesystem. Without an order file
+    the recorder records pytest's natural order.
     """
     argv = [python, "-m", "pytest", "-p", PLUGIN_MODULE, "-p", "no:cacheprovider"]
     for name in disabled_plugins:
         argv += ["-p", f"no:{name}"]
-    argv += [f"--rootdir={rootdir}", f"--ow-events={events_path}", f"--ow-order={order_path}", "-q"]
-    # Collect only the files that hold requested nodes; the order file decides the rest.
-    argv += list(dict.fromkeys(nodeid.split("::", 1)[0] for nodeid in requested))
+    argv += [f"--rootdir={rootdir}", f"--ow-events={events_path}"]
+    if order_path is not None:
+        argv.append(f"--ow-order={order_path}")
+    if collect_only:
+        argv.append("--collect-only")
+    argv.append("-q")
+    argv += list(paths)
     return argv
 
 
