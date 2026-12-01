@@ -38,6 +38,13 @@ def pytest_addoption(parser: "pytest.Parser") -> None:
         metavar="PATH",
         help="Append JSON-lines run events to PATH.",
     )
+    group.addoption(
+        "--ow-order",
+        dest="ow_order",
+        default=None,
+        metavar="PATH",
+        help="Run exactly the node IDs listed in PATH (one per line), in that order.",
+    )
 
 
 def pytest_configure(config: "pytest.Config") -> None:
@@ -70,6 +77,53 @@ class Recorder:
         self._stream.write(json.dumps(record, sort_keys=True) + "\n")
         self._stream.flush()
 
+    def pytest_collectreport(self, report: "pytest.CollectReport") -> None:
+        if report.failed:
+            self._emit("collect_error", nodeid=report.nodeid)
+
+    @pytest.hookimpl(trylast=True)
+    def pytest_collection_modifyitems(
+        self, session: "pytest.Session", config: "pytest.Config", items: "List[pytest.Item]"
+    ) -> None:
+        collected = len(items)
+        order_path = config.getoption("ow_order")
+        if not order_path:
+            self._emit_collection(collected, None, items, [], [])
+            return
+
+        requested = _read_order(order_path)
+        by_id = {item.nodeid: item for item in items}
+        missing = [nodeid for nodeid in requested if nodeid not in by_id]
+        duplicates = sorted({nodeid for nodeid in requested if requested.count(nodeid) > 1})
+        if missing or duplicates or not requested:
+            items[:] = []
+            self._emit_collection(collected, requested, items, missing, duplicates)
+            pytest.exit("ow-recorder: requested order cannot be run exactly", returncode=4)
+
+        wanted = set(requested)
+        deselected = [item for item in items if item.nodeid not in wanted]
+        if deselected:
+            config.hook.pytest_deselected(items=deselected)
+        items[:] = [by_id[nodeid] for nodeid in requested]
+        self._emit_collection(collected, requested, items, [], [])
+
+    def _emit_collection(
+        self,
+        collected: int,
+        requested: "List[str] | None",
+        items: "List[pytest.Item]",
+        missing: List[str],
+        duplicates: List[str],
+    ) -> None:
+        self._emit(
+            "collection",
+            collected=collected,
+            requested=requested,
+            selected=[item.nodeid for item in items],
+            missing=missing,
+            duplicates=duplicates,
+        )
+
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_makereport(
         self, item: "pytest.Item", call: "pytest.CallInfo[None]"
@@ -89,6 +143,12 @@ class Recorder:
 
     def pytest_unconfigure(self, config: "pytest.Config") -> None:
         self._stream.close()
+
+
+def _read_order(path: str) -> List[str]:
+    """Node IDs, one per line. Only line endings are stripped: IDs may contain spaces."""
+    with open(path, encoding="utf-8") as handle:
+        return [line.rstrip("\r\n") for line in handle if line.rstrip("\r\n")]
 
 
 def _outcome(report: "pytest.TestReport") -> str:
