@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------------------
+# Upstream source and raw data: never committed (identifiers only, see README)
+# ---------------------------------------------------------------------------
+/workspaces/
+/snapshots/
+/slice/
+parse_it.txt
+envvars.txt
+Test_Status.csv
+Minimized.csv
+/ipflakies_artifact/
+/idoft/
+/data/raw/
+/data/interim/
+
+# ---------------------------------------------------------------------------
+# Build and execution caches
+# ---------------------------------------------------------------------------
+/wheelhouse/
+.mirror-cache/
+*.oci.tar
+*.image.tar
+*.qcow2
+*.ext4
+vmlinux*
+/overlays/
+.index-cache/
+.context-cache/
+.http-cache/
+.model-cache/
+
+# ---------------------------------------------------------------------------
+# Run output (redacted, published results live in results/ and are committed)
+# ---------------------------------------------------------------------------
+/runs/
+/bundle/
+/exports/
+/traces/
+*.trace.jsonl
+/scratch/
+
+# ---------------------------------------------------------------------------
+# Databases and SQLite sidecars
+# ---------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*-journal
+/backups/
+
+# ---------------------------------------------------------------------------
+# Model artifacts
+# ---------------------------------------------------------------------------
+*.gguf
+*.safetensors
+/llama.cpp/
+/adapters/
+
+# ---------------------------------------------------------------------------
+# Secrets and keys (sealed evaluation labels live outside the repository)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+/signing/
+sealed/
+
+# ---------------------------------------------------------------------------
+# Python tooling
+# ---------------------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# ---------------------------------------------------------------------------
+# OS noise
+# ---------------------------------------------------------------------------
+.DS_Store
