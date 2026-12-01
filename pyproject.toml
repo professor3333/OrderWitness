@@ -76,6 +76,7 @@ markers = [
     "live: calls a real model; never runs in CI",
     "vm: needs VM-level isolation; never runs in CI",
     "slow: release-only tests",
+    "container: needs a container engine and builds the guest image",
 ]
 
 [dependency-groups]

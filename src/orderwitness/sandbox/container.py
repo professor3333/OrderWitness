@@ -1,0 +1,187 @@
+"""Run an exact node order inside a disposable, locked-down container.
+
+Each run gets a fresh container from a locally built image (runs never pull):
+
+* no network, a read-only root filesystem and a size-limited ``/tmp``;
+* the project mounted read-only, the recorder and order file mounted read-only,
+  and one writable directory that receives only the event stream;
+* a fixed unprivileged user, every Linux capability dropped,
+  ``no-new-privileges`` and the engine's default seccomp profile;
+* CPU, memory (no swap) and process-count limits;
+* only explicitly listed environment variables;
+* on timeout the container is killed by name, and it is always removed.
+
+The host environment is passed to the ``docker`` client only, never into the
+container. A container shares the kernel of the machine that runs it, so this
+boundary is meant for reviewed repositories inside a disposable VM.
+"""
+
+from __future__ import annotations
+
+import os
+import secrets
+import shutil
+import subprocess
+import tempfile
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
+from orderwitness.sandbox.command import order_file_text, pytest_argv, read_events, validate_order
+from orderwitness.sandbox.process import execute
+from orderwitness.sandbox.receipt import RunReceipt
+
+DEFAULT_TIMEOUT_S = 15.0
+GUEST_UID = 10001
+RUN_LABEL = "org.orderwitness.run"
+PROJECT_DIR = "/workspace/project"
+INPUT_DIR = "/ow/in"
+OUTPUT_DIR = "/ow/out"
+GUEST_TMP = "/tmp"  # noqa: S108 - a private, size-limited tmpfs inside the container
+_DOCKER_RUN_FAILED = 125
+_CLIENT_TIMEOUT_S = 60.0
+
+
+class ContainerRunnerError(RuntimeError):
+    """The container engine could not run the replay; this is infrastructure, not evidence."""
+
+
+@dataclass(frozen=True)
+class ContainerLimits:
+    cpus: float = 2.0
+    memory_mib: int = 1536
+    pids: int = 128
+    scratch_mib: int = 512
+
+
+@dataclass(frozen=True)
+class ContainerRunner:
+    """Isolated runner backed by a container engine with a ``docker``-compatible CLI."""
+
+    image: str
+    timeout_s: float = DEFAULT_TIMEOUT_S
+    hash_seed: str = "0"
+    disabled_plugins: tuple[str, ...] = ()
+    python: str = "python"
+    limits: ContainerLimits = field(default_factory=ContainerLimits)
+    docker: str = "docker"
+
+    def run(self, project: Path, order: Sequence[str]) -> RunReceipt:
+        requested = validate_order(order)
+        project = project.resolve(strict=True)
+        image_id = self.image_id()
+        name = f"ow-run-{secrets.token_hex(8)}"
+
+        with tempfile.TemporaryDirectory(prefix="ow-run-") as scratch_name:
+            scratch = Path(scratch_name).resolve()
+            inputs = scratch / "in"
+            (inputs / "plugin").mkdir(parents=True)
+            shutil.copy2(GUEST_PLUGIN_DIR / f"{PLUGIN_MODULE}.py", inputs / "plugin")
+            (inputs / "order.txt").write_text(order_file_text(requested), encoding="utf-8")
+            outputs = scratch / "out"
+            outputs.mkdir()
+            # The guest user is not the host user on Linux; scratch itself stays private.
+            outputs.chmod(0o777)
+
+            argv = self.command(name, project, inputs, outputs, requested)
+            try:
+                result = execute(
+                    argv,
+                    cwd=scratch,
+                    env=os.environ,
+                    timeout_s=self.timeout_s,
+                    on_timeout=lambda: self._kill(name),
+                )
+            finally:
+                self._client("rm", "--force", name)
+            events, stream_error = read_events(outputs / "events.jsonl")
+
+        if result.exit_code == _DOCKER_RUN_FAILED and not events:
+            raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
+        return RunReceipt(
+            requested=requested,
+            events=events,
+            exit_code=result.exit_code,
+            timed_out=result.timed_out,
+            wall_ms=result.wall_ms,
+            output_tail=result.output_tail,
+            output_truncated=result.output_truncated,
+            stream_error=stream_error,
+            image=image_id,
+        )
+
+    def image_id(self) -> str:
+        """Content-addressed ID of the local image. Replays never pull."""
+        completed = self._client("image", "inspect", "--format", "{{.Id}}", self.image)
+        if completed.returncode != 0 or not completed.stdout.strip():
+            raise ContainerRunnerError(
+                f"image {self.image!r} is not available locally; build it first"
+            )
+        return completed.stdout.strip()
+
+    def command(
+        self, name: str, project: Path, inputs: Path, outputs: Path, requested: Sequence[str]
+    ) -> list[str]:
+        for path in (project, inputs, outputs):
+            if any(ch in str(path) for ch in ",\n\r"):
+                raise ContainerRunnerError(f"path cannot be mounted safely: {str(path)!r}")
+        limits = self.limits
+        argv = [
+            self.docker,
+            "run",
+            "--rm",
+            "--pull=never",
+            f"--name={name}",
+            f"--label={RUN_LABEL}=1",
+            "--network=none",
+            "--read-only",
+            f"--tmpfs={GUEST_TMP}:rw,nosuid,nodev,size={limits.scratch_mib}m",
+            f"--mount=type=bind,src={project},dst={PROJECT_DIR},readonly",
+            f"--mount=type=bind,src={inputs},dst={INPUT_DIR},readonly",
+            f"--mount=type=bind,src={outputs},dst={OUTPUT_DIR}",
+            f"--workdir={PROJECT_DIR}",
+            f"--user={GUEST_UID}:{GUEST_UID}",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            f"--pids-limit={limits.pids}",
+            f"--memory={limits.memory_mib}m",
+            f"--memory-swap={limits.memory_mib}m",
+            f"--cpus={limits.cpus}",
+            "--init",
+        ]
+        argv += [f"--env={key}={value}" for key, value in sorted(self.environment().items())]
+        argv.append(self.image)
+        argv += pytest_argv(
+            self.python,
+            rootdir=PROJECT_DIR,
+            events_path=f"{OUTPUT_DIR}/events.jsonl",
+            order_path=f"{INPUT_DIR}/order.txt",
+            requested=requested,
+            disabled_plugins=self.disabled_plugins,
+        )
+        return argv
+
+    def environment(self) -> dict[str, str]:
+        """The complete environment set inside the container, on top of the image's own."""
+        return {
+            "HOME": GUEST_TMP,
+            "LC_ALL": "C",
+            "PYTHONHASHSEED": self.hash_seed,
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1",
+            "PYTHONPATH": f"{INPUT_DIR}/plugin",
+        }
+
+    def _kill(self, name: str) -> None:
+        """Stop every process in the container; killing the client alone would not."""
+        self._client("kill", name)
+
+    def _client(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(  # noqa: S603 - fixed client arguments
+            [self.docker, *args],
+            capture_output=True,
+            text=True,
+            timeout=_CLIENT_TIMEOUT_S,
+            check=False,
+        )

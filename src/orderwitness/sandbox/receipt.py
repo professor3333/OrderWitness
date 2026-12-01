@@ -24,6 +24,8 @@ class RunReceipt(StrictModel):
     output_tail: str
     output_truncated: bool
     stream_error: str | None = None
+    image: str | None = None
+    """Content-addressed ID of the guest image, when the run used one."""
 
     @property
     def collection(self) -> CollectionEvent | None:

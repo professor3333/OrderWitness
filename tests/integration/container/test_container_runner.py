@@ -1,0 +1,77 @@
+import textwrap
+from pathlib import Path
+
+import pytest
+
+from orderwitness.models import Outcome
+from orderwitness.sandbox import ContainerRunner, ContainerRunnerError
+from tests.integration.container.conftest import leftover_containers
+from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
+
+pytestmark = pytest.mark.container
+
+
+def test_victim_alone_passes_and_the_image_is_recorded(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    receipt = container_runner.run(env_polluter, [VICTIM])
+    assert receipt.completed, receipt.output_tail
+    assert receipt.exit_code == 0
+    assert receipt.actual_order == (VICTIM,)
+    assert [p.outcome for p in receipt.phases(VICTIM)] == [Outcome.PASSED] * 3
+    assert receipt.image is not None
+    assert receipt.image.startswith("sha256:")
+
+
+def test_polluter_then_victim_reproduces_the_failure(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    receipt = container_runner.run(env_polluter, [POLLUTER, UNRELATED, VICTIM])
+    assert receipt.completed, receipt.output_tail
+    assert receipt.actual_order == (POLLUTER, UNRELATED, VICTIM)
+    (failed,) = [p for p in receipt.phases(VICTIM) if p.outcome is Outcome.FAILED]
+    assert failed.signature is not None
+    assert failed.signature.location == VICTIM_LOCATION
+
+
+def test_each_run_starts_from_a_fresh_container(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    container_runner.run(env_polluter, [POLLUTER])
+    assert container_runner.run(env_polluter, [VICTIM]).exit_code == 0
+
+
+def test_drift_is_reported(container_runner: ContainerRunner, env_polluter: Path) -> None:
+    receipt = container_runner.run(env_polluter, [VICTIM, "test_settings.py::test_removed"])
+    assert receipt.exit_code == 4
+    assert receipt.collection is not None
+    assert receipt.collection.missing == ("test_settings.py::test_removed",)
+
+
+def test_runs_leave_no_container_behind(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    container_runner.run(env_polluter, [VICTIM])
+    assert leftover_containers() == []
+
+
+def test_timeout_kills_and_removes_the_container(guest_image: str, tmp_path: Path) -> None:
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "pytest.ini").write_text("[pytest]\n")
+    source = "import time\n\ndef test_hangs():\n    time.sleep(120)\n"
+    (project / "test_hang.py").write_text(textwrap.dedent(source))
+    runner = ContainerRunner(image=guest_image, timeout_s=8.0)
+
+    receipt = runner.run(project, ["test_hang.py::test_hangs"])
+
+    assert receipt.timed_out
+    assert receipt.exit_code is None
+    assert receipt.actual_order == ("test_hang.py::test_hangs",)
+    assert leftover_containers() == []
+
+
+def test_a_missing_image_is_an_infrastructure_error(guest_image: str, env_polluter: Path) -> None:
+    runner = ContainerRunner(image="orderwitness-guest:does-not-exist")
+    with pytest.raises(ContainerRunnerError, match="not available locally"):
+        runner.run(env_polluter, [VICTIM])
