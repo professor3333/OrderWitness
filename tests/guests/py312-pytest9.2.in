@@ -1,0 +1,2 @@
+# Guest environment: Python 3.12 with pytest 9.2.
+pytest==9.2.0
