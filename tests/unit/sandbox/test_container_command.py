@@ -106,3 +106,18 @@ def test_collect_mode_lists_without_an_order_file_or_running() -> None:
     assert "--collect-only" in guest
     assert not any(arg.startswith("--ow-order") for arg in guest)
     assert guest[-1] == "tests"
+
+
+def test_declared_project_environment_is_passed_after_the_base_environment() -> None:
+    runner = ContainerRunner(
+        image="guest@sha256:" + "a" * 64,
+        project_environment={"TEST_FILES_LOCATION": "test/test_files"},
+    )
+    env_flags = [arg for arg in engine_flags(command(runner)) if arg.startswith("--env=")]
+    assert "--env=TEST_FILES_LOCATION=test/test_files" in env_flags
+    assert len(env_flags) == 7
+
+
+def test_unsafe_project_environment_is_rejected() -> None:
+    with pytest.raises(ValueError, match="reserved"):
+        ContainerRunner(image="guest", project_environment={"PYTEST_ADDOPTS": "-p evil"})

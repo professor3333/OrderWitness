@@ -154,7 +154,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def _run_collect(args: argparse.Namespace) -> int:
-    runner = _runner(args, hash_seed="0", disabled_plugins=())
+    runner = _runner(args, hash_seed="0", disabled_plugins=(), environment={})
     try:
         result = runner.collect(args.project, args.paths)
     except ValueError as error:
@@ -175,6 +175,7 @@ def _run_confirm(args: argparse.Namespace) -> int:
         args,
         hash_seed=manifest.runner.hash_seed or "0",
         disabled_plugins=manifest.runner.disabled_plugins,
+        environment=manifest.runner.environment,
     )
     report = confirm_incident(
         runner, args.project, manifest, seed=args.seed, trials_per_arm=args.trials
@@ -192,6 +193,7 @@ def _run_witness(args: argparse.Namespace) -> int:
         args,
         hash_seed=manifest.runner.hash_seed or "0",
         disabled_plugins=manifest.runner.disabled_plugins,
+        environment=manifest.runner.environment,
     )
     report = check_order_witness(
         runner,
@@ -217,7 +219,11 @@ def _load_incident(path: Path) -> IncidentManifest:
 
 
 def _runner(
-    args: argparse.Namespace, *, hash_seed: str, disabled_plugins: tuple[str, ...]
+    args: argparse.Namespace,
+    *,
+    hash_seed: str,
+    disabled_plugins: tuple[str, ...],
+    environment: dict[str, str],
 ) -> AnyRunner:
     if not args.unsandboxed_local and args.container is None:
         raise InputError(_CHOOSE_ISOLATION)
@@ -229,13 +235,19 @@ def _runner(
             hash_seed=hash_seed,
             disabled_plugins=disabled_plugins,
             python=args.python or "python",
+            project_environment=environment,
         )
     if args.python is None:
         raise InputError("--unsandboxed-local needs --python")
     python = Path(args.python)
     if not (python.is_file() and os.access(python, os.X_OK)):
         raise InputError(f"interpreter not found or not executable: {python}")
-    return LocalRunner(python=python, hash_seed=hash_seed, disabled_plugins=disabled_plugins)
+    return LocalRunner(
+        python=python,
+        hash_seed=hash_seed,
+        disabled_plugins=disabled_plugins,
+        project_environment=environment,
+    )
 
 
 def _write_report(path: Path | None, report: WitnessReport | ConfirmationReport) -> None:

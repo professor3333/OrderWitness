@@ -24,10 +24,11 @@ import shutil
 import subprocess
 import tempfile
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from orderwitness.models.incident import check_environment
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox.command import (
     GuestSession,
@@ -77,6 +78,10 @@ class ContainerRunner:
     python: str = "python"
     limits: ContainerLimits = field(default_factory=ContainerLimits)
     docker: str = "docker"
+    project_environment: Mapping[str, str] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        check_environment(self.project_environment)
 
     def run(self, project: Path, order: Sequence[str]) -> RunReceipt:
         requested = validate_order(order)
@@ -191,6 +196,7 @@ class ContainerRunner:
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONNOUSERSITE": "1",
             "PYTHONPATH": f"{INPUT_DIR}/plugin",
+            **self.project_environment,
         }
 
     def _remove(self, name: str) -> None:

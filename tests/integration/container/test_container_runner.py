@@ -84,3 +84,16 @@ def test_collects_node_ids_inside_the_container(
     assert result.complete, result.output_tail
     assert result.nodeids == (POLLUTER, UNRELATED, VICTIM)
     assert result.image is not None
+
+
+def test_declared_project_environment_reaches_tests_in_the_container(
+    guest_image: str, tmp_path: Path
+) -> None:
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "pytest.ini").write_text("[pytest]\n")
+    (project / "test_setting.py").write_text(
+        'import os\n\ndef test_reads():\n    assert os.environ.get("FIXTURE_SETTING") == "on"\n'
+    )
+    runner = ContainerRunner(image=guest_image, project_environment={"FIXTURE_SETTING": "on"})
+    assert runner.run(project, ["test_setting.py::test_reads"]).exit_code == 0

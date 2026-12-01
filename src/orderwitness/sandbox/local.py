@@ -11,10 +11,11 @@ from __future__ import annotations
 import os
 import shutil
 import tempfile
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
 
+from orderwitness.models.incident import check_environment
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox.command import (
     GuestSession,
@@ -40,6 +41,10 @@ class LocalRunner:
     timeout_s: float = DEFAULT_TIMEOUT_S
     hash_seed: str = "0"
     disabled_plugins: tuple[str, ...] = ()
+    project_environment: Mapping[str, str] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        check_environment(self.project_environment)
 
     def run(self, project: Path, order: Sequence[str]) -> RunReceipt:
         requested = validate_order(order)
@@ -92,4 +97,5 @@ class LocalRunner:
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONNOUSERSITE": "1",
             "PYTHONPATH": str(plugin_dir),
+            **self.project_environment,
         }
