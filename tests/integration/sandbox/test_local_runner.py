@@ -1,4 +1,6 @@
 import hashlib
+import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -89,3 +91,16 @@ def test_rejects_option_like_or_malformed_node_ids(
 def test_rejects_an_empty_order(runner: LocalRunner, env_polluter: Path) -> None:
     with pytest.raises(ValueError, match="at least one"):
         runner.run(env_polluter, [])
+
+
+def test_relative_interpreter_path_is_anchored_to_the_caller(
+    env_polluter: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    venv_python = Path(sys.executable)
+    monkeypatch.chdir(venv_python.parent.parent)
+    relative = Path(os.path.relpath(venv_python))
+    assert not relative.is_absolute()
+    receipt = LocalRunner(python=relative).run(env_polluter, [VICTIM])
+    # pytest is importable, so the venv interpreter ran rather than its symlink target.
+    assert receipt.completed
+    assert receipt.exit_code == 0

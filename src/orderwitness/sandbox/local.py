@@ -82,7 +82,11 @@ class LocalRunner:
     def _argv(
         self, project: Path, events_path: Path, order_path: Path, requested: tuple[str, ...]
     ) -> list[str]:
-        argv = [str(self.python), "-m", "pytest", "-p", PLUGIN_MODULE, "-p", "no:cacheprovider"]
+        # Anchor a relative interpreter path to the caller, not to the project the child
+        # starts in. abspath, not realpath: a venv's python is a symlink, and following it
+        # would launch the base interpreter without the venv's packages.
+        python = os.path.abspath(self.python)
+        argv = [python, "-m", "pytest", "-p", PLUGIN_MODULE, "-p", "no:cacheprovider"]
         for name in self.disabled_plugins:
             argv += ["-p", f"no:{name}"]
         argv += [
