@@ -19,14 +19,21 @@ options, so a separate ``PATH`` argument would be mistaken for a test path and
 shift every node ID.
 """
 
+import hashlib
 import json
 import os
 import platform
-from typing import IO, Any, Dict, Generator, List, Set, Tuple
+import re
+import traceback
+from types import TracebackType
+from typing import IO, Any, Dict, Generator, List, Optional, Set, Tuple
 
 import pytest
 
 RECORDER_VERSION = 1
+MAX_MESSAGE_CHARS = 4096
+_HEX_ADDRESS = re.compile(r"0x[0-9a-fA-F]+")
+_THIRD_PARTY_DIRS = ("site-packages", "dist-packages")
 
 
 def pytest_addoption(parser: "pytest.Parser") -> None:
@@ -58,6 +65,7 @@ class Recorder:
 
     def __init__(self, config: "pytest.Config", path: str) -> None:
         self._config = config
+        self._root = _project_root(config)
         self._stream: IO[str] = open(path, "a", encoding="utf-8")  # noqa: SIM115
         self._seq = 0
         self._emit(
@@ -130,12 +138,16 @@ class Recorder:
     ) -> "Generator[None, Any, None]":
         outcome = yield
         report = outcome.get_result()
+        signature = None
+        if report.failed and call.excinfo is not None:
+            signature = _signature(call.excinfo, report.when, self._root)
         self._emit(
             "phase",
             nodeid=report.nodeid,
             when=report.when,
             outcome=_outcome(report),
             duration=round(float(report.duration), 6),
+            signature=signature,
         )
 
     def pytest_sessionfinish(self, session: "pytest.Session", exitstatus: int) -> None:
@@ -145,10 +157,56 @@ class Recorder:
         self._stream.close()
 
 
+def _project_root(config: "pytest.Config") -> str:
+    root = getattr(config, "rootpath", None)  # pytest >= 6.1
+    if root is None:
+        root = getattr(config, "rootdir")  # noqa: B009 - only older pytest has this
+    return os.path.realpath(str(root))
+
+
 def _read_order(path: str) -> List[str]:
     """Node IDs, one per line. Only line endings are stripped: IDs may contain spaces."""
     with open(path, encoding="utf-8") as handle:
         return [line.rstrip("\r\n") for line in handle if line.rstrip("\r\n")]
+
+
+def _signature(
+    excinfo: "pytest.ExceptionInfo[BaseException]", when: str, root: str
+) -> Dict[str, Any]:
+    """Normalized failure signature. Only a hash of the message leaves the guest."""
+    exc_type = excinfo.type
+    module = getattr(exc_type, "__module__", None) or "builtins"
+    qualname = getattr(exc_type, "__qualname__", None) or exc_type.__name__
+    try:
+        message = str(excinfo.value)
+    except Exception:  # a broken __str__ must not break recording
+        message = "<unprintable exception>"
+    normalized = " ".join(_HEX_ADDRESS.sub("0x?", message).split())[:MAX_MESSAGE_CHARS]
+    return {
+        "phase": when,
+        "exception_type": f"{module}.{qualname}",
+        "location": _innermost_project_frame(excinfo.tb, root),
+        "message_fingerprint": hashlib.sha256(normalized.encode("utf-8", "replace")).hexdigest(),
+    }
+
+
+def _innermost_project_frame(tb: Optional[TracebackType], root: str) -> Optional[str]:
+    """``path:line`` of the deepest frame inside the project, relative to its root.
+
+    Frames from the standard library, installed packages (even a virtualenv
+    inside the project) and pytest itself are skipped, so the location is the
+    project line that failed and is stable across machines.
+    """
+    location = None
+    for frame in traceback.extract_tb(tb):
+        if frame.filename.startswith("<") or frame.lineno is None:
+            continue
+        relative = os.path.relpath(os.path.realpath(frame.filename), root)
+        parts = relative.split(os.sep)
+        if parts[0] == os.pardir or any(part in _THIRD_PARTY_DIRS for part in parts):
+            continue
+        location = "{}:{}".format("/".join(parts), frame.lineno)
+    return location
 
 
 def _outcome(report: "pytest.TestReport") -> str:
