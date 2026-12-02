@@ -34,6 +34,9 @@ RECORDER_VERSION = 1
 MAX_MESSAGE_CHARS = 4096
 _HEX_ADDRESS = re.compile(r"0x[0-9a-fA-F]+")
 _THIRD_PARTY_DIRS = ("site-packages", "dist-packages")
+_ENV_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,127}")
+_BOUNDARY_MODES = ("restore", "transfer")
+_MODES = ("restore", "transfer", "capture")
 
 
 def pytest_addoption(parser: "pytest.Parser") -> None:
@@ -52,6 +55,13 @@ def pytest_addoption(parser: "pytest.Parser") -> None:
         metavar="PATH",
         help="Run exactly the node IDs listed in PATH (one per line), in that order.",
     )
+    group.addoption(
+        "--ow-intervention",
+        dest="ow_intervention",
+        default=None,
+        metavar="PATH",
+        help="Apply the state intervention described by the JSON file at PATH.",
+    )
 
 
 def pytest_configure(config: "pytest.Config") -> None:
@@ -68,6 +78,11 @@ class Recorder:
         self._root = _project_root(config)
         self._stream: IO[str] = open(path, "a", encoding="utf-8")  # noqa: SIM115
         self._seq = 0
+        self._intervention = _read_intervention(config.getoption("ow_intervention"))
+        # The clean state, taken before any test runs, is what a restore puts back.
+        self._snapshot: Optional[Dict[str, Any]] = None
+        if self._intervention is not None and self._intervention["mode"] == "restore":
+            self._snapshot = _env_state(self._intervention["name"])
         self._emit(
             "session_start",
             recorder_version=RECORDER_VERSION,
@@ -84,6 +99,28 @@ class Recorder:
         record["seq"] = self._seq
         self._stream.write(json.dumps(record, sort_keys=True) + "\n")
         self._stream.flush()
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_runtest_setup(self, item: "pytest.Item") -> None:
+        """Apply a boundary intervention immediately before the victim's setup."""
+        spec = self._intervention
+        if spec is None or spec["mode"] not in _BOUNDARY_MODES or item.nodeid != spec["node"]:
+            return
+        name = spec["name"]
+        before = _env_state(name)
+        state = self._snapshot if spec["mode"] == "restore" else _read_state(spec["state_path"])
+        if state is None:  # pragma: no cover - a restore always has its snapshot
+            raise RuntimeError("ow-recorder: no state to apply")
+        _apply_env(name, state)
+        # Only whether the state changed is recorded; the value never leaves the guest.
+        self._emit(
+            "intervention",
+            mode=spec["mode"],
+            kind="env",
+            name=name,
+            node=item.nodeid,
+            changed=before != state,
+        )
 
     def pytest_collectreport(self, report: "pytest.CollectReport") -> None:
         if report.failed:
@@ -155,6 +192,48 @@ class Recorder:
 
     def pytest_unconfigure(self, config: "pytest.Config") -> None:
         self._stream.close()
+
+
+def _read_intervention(path: Optional[str]) -> Optional[Dict[str, Any]]:
+    """Load and validate an intervention spec; an invalid spec stops the run before any test."""
+    if not path:
+        return None
+    with open(path, encoding="utf-8") as handle:
+        spec = json.load(handle)
+    if not isinstance(spec, dict):
+        pytest.exit("ow-recorder: invalid intervention spec", returncode=4)
+    mode, name = spec.get("mode"), spec.get("name")
+    valid = (
+        mode in _MODES
+        and spec.get("kind") == "env"
+        and isinstance(name, str)
+        and _ENV_NAME.fullmatch(name) is not None
+        and isinstance(spec.get("node"), str)
+        and (mode == "restore" or isinstance(spec.get("state_path"), str))
+    )
+    if not valid:
+        pytest.exit("ow-recorder: invalid intervention spec", returncode=4)
+    return spec
+
+
+def _env_state(name: str) -> Dict[str, Any]:
+    value = os.environ.get(name)
+    return {"present": value is not None, "value": value}
+
+
+def _apply_env(name: str, state: Dict[str, Any]) -> None:
+    if state.get("present"):
+        os.environ[name] = str(state["value"])
+    else:
+        os.environ.pop(name, None)
+
+
+def _read_state(path: str) -> Dict[str, Any]:
+    with open(path, encoding="utf-8") as handle:
+        state = json.load(handle)
+    if not isinstance(state, dict) or not isinstance(state.get("present"), bool):
+        raise ValueError("ow-recorder: invalid state file")
+    return state
 
 
 def _project_root(config: "pytest.Config") -> str:
