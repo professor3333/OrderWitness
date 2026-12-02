@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-labelledby="title desc">
+  <title id="title">ow witness on parse_it: order witness established</title>
+  <desc id="desc">Real output from the milestone-0 run: the victim passes alone in three fresh containers and fails with the target assertion after the polluter in three fresh containers.</desc>
+  <rect x="0.5" y="0.5" width="899" height="369" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <path d="M 12.5 0.5 H 887.5 A 12 12 0 0 1 899.5 12.5 V 38 H 0.5 V 12.5 A 12 12 0 0 1 12.5 0.5 Z" fill="#161b22"/>
+  <line x1="0.5" y1="38" x2="899.5" y2="38" stroke="#30363d"/>
+  <circle cx="22" cy="19" r="6" fill="#ff5f57"/>
+  <circle cx="42" cy="19" r="6" fill="#febc2e"/>
+  <circle cx="62" cy="19" r="6" fill="#28c840"/>
+  <text x="450.0" y="24" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8b949e">ow witness · parse_it @ 886d7de · isolated containers</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+    <text x="26" y="76" xml:space="preserve"><tspan fill="#3fb950" font-weight="700">$ </tspan><tspan fill="#e6edf3" font-weight="700">ow witness </tspan><tspan fill="#79c0ff">--project </tspan><tspan fill="#e6edf3">workspaces/parse_it \</tspan></text>
+    <text x="26" y="98" xml:space="preserve"><tspan fill="#79c0ff">    --incident </tspan><tspan fill="#e6edf3">benchmark/public/parse_it-envvar.json \</tspan></text>
+    <text x="26" y="120" xml:space="preserve"><tspan fill="#79c0ff">    --polluter </tspan><tspan fill="#e6edf3">test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case \</tspan></text>
+    <text x="26" y="142" xml:space="preserve"><tspan fill="#79c0ff">    --container </tspan><tspan fill="#e6edf3">orderwitness-guest:parse_it-886d7de</tspan></text>
+    <text x="26" y="186" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">order witness: </tspan><tspan fill="#3fb950" font-weight="700">ESTABLISHED</tspan></text>
+    <text x="26" y="208" xml:space="preserve"><tspan fill="#8b949e">  polluter: </tspan><tspan fill="#e6edf3">test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case</tspan></text>
+    <text x="26" y="230" xml:space="preserve"><tspan fill="#8b949e">  victim:   </tspan><tspan fill="#e6edf3">test/test_prase_it.py::BaseTests::test_envvar_defined_false</tspan></text>
+    <text x="26" y="252" xml:space="preserve"><tspan fill="#8b949e">  target:   </tspan><tspan fill="#e6edf3">call builtins.AssertionError at test/test_prase_it.py:766</tspan></text>
+    <text x="26" y="274" xml:space="preserve"><tspan fill="#8b949e">  victim alone:      </tspan><tspan fill="#3fb950">pass pass pass</tspan></text>
+    <text x="26" y="296" xml:space="preserve"><tspan fill="#8b949e">  polluter, victim:  </tspan><tspan fill="#ff7b72">target_fail target_fail target_fail</tspan></text>
+    <text x="26" y="318" xml:space="preserve"><tspan fill="#8b949e">  seed: </tspan><tspan fill="#e6edf3">301</tspan></text>
+    <text x="26" y="340" xml:space="preserve"><tspan fill="#8b949e">  runner: </tspan><tspan fill="#e6edf3">container sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47</tspan></text>
+  </g>
+</svg>
