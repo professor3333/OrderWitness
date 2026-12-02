@@ -28,19 +28,19 @@ as an environment variable or a module-level value, and the green retry threw th
 responsible. Every claim is backed by fresh-process trials that anyone can rerun.
 
 > [!NOTE]
-> **Early development.** The full five-arm verification protocol works today: the order witness and the restore,
-> sham and transfer arms that name the exact shared value, in isolated containers. It is demonstrated on fixture
-> projects and on a real repository for the order witness. Anything marked *planned* below is design, not a feature.
+> **Early development.** The full five-arm verification protocol works today, in isolated containers, on fixture
+> projects and on a real repository. A separate, signing verifier and more repositories are next. Anything marked
+> *planned* below is design, not a feature.
 
 ## First result: parse_it
 
 The iPFlakies dataset records an order-dependent pair in
 [`naorlivne/parse_it`](https://github.com/naorlivne/parse_it). OrderWitness replayed it in its **full repository**,
 with real pytest collection, setup and teardown, inside isolated containers on the project's own Python 3.8
-environment:
+environment. It named the shared value responsible, the environment key `TEST_ENV`:
 
 <p align="center">
-  <img alt="Terminal output of ow witness on parse_it: the victim passes alone three times and fails with the target assertion after the polluter three times; order witness established" src="docs/assets/witness-parse-it.svg" width="100%">
+  <img alt="Terminal output of ow verify on parse_it: all five arms hold for env:TEST_ENV. The victim passes alone, fails after the polluter, passes when TEST_ENV is restored, still fails after a sham restore, and fails when only a donor's TEST_ENV is transferred; mechanism supported" src="docs/assets/verify-parse-it.svg" width="100%">
 </p>
 
 | Check | Fresh trials | Outcome |
@@ -50,10 +50,12 @@ environment:
 | Reconstructed 14-test failing order (`ow confirm`) | 3 | `target_fail` ×3: **incident confirmed** |
 | Polluter, then victim (`ow witness`) | 3 | `target_fail` ×3: **order witness established** |
 | Unrelated predecessor, then victim (control) | 3 | `pass` ×3: not a witness |
+| Restore `TEST_ENV`, sham restore, transfer from fresh donors (`ow verify`) | 3 each | `pass`, `target_fail`, `target_fail`: **mechanism supported** |
+| Same five arms for the lowercase `test_env` (control) | 3 each | restore fails, transfer fails: order witness only |
 
-<sub>Measured 2026-12-01 on aarch64. The case study covers the environment, two fidelity findings and exact
-reproduction steps: <a href="docs/case-studies/parse_it.md">docs/case-studies/parse_it.md</a>. Raw reports are in
-<a href="results/milestone-0/parse_it/">results/milestone-0/parse_it/</a>.</sub>
+<sub>Measured 2026-12-01 and 2026-12-02 on aarch64. The case study covers the environment, two fidelity findings and
+exact reproduction steps: <a href="docs/case-studies/parse_it.md">docs/case-studies/parse_it.md</a>. Raw reports are in
+<a href="results/">results/</a>; none contains a captured value.</sub>
 
 ## How it works
 
@@ -226,7 +228,7 @@ trusted projects only.
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
 | 🚧 | **0 · Validate** | Reproduce real pairs in full-repository environments | parse_it reproduced; one more repository to go |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | five-arm verifier done; next: verify it on a real repository |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | parse_it mechanism supported; a separate signing verifier is next |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
 | ⬜ | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | planned |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation done |
