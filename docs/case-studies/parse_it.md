@@ -1,4 +1,4 @@
-# Case study: parse_it in its full repository (milestone 0)
+# Case study: parse_it in its full repository (milestones 0 and 1)
 
 Evidence labels: **[ACTUAL RESULT]** is a measurement made here. **[PUBLISHED]** is attributed to a source.
 **[NOT YET TESTED]** marks what this run does not establish.
@@ -21,10 +21,15 @@ inside isolated containers:
 | Reconstructed 14-test captured order | 3 | target failure ×3 |
 | Polluter, then victim | 3 | target failure ×3: **order witness established** |
 | Unrelated predecessor, then victim (control) | 3 | pass ×3: not a witness |
+| Restore `TEST_ENV` before the victim | 3 | pass ×3 |
+| Sham restore of an untouched placebo key | 3 | target failure ×3 |
+| Transfer a fresh donor's `TEST_ENV` into a clean victim | 3 | target failure ×3: **mechanism supported** |
+| Same five arms for the lowercase `test_env` (control) | 3 per arm | restore does not rescue, transfer does not reproduce: order witness only |
 
 The target failure is `AssertionError` in the call phase at `test/test_prase_it.py:766`. A container trial took a
-median of 0.5–0.7 s, including container start. Reports are in
-[`results/milestone-0/parse_it/`](../../results/milestone-0/parse_it/).
+median of 0.5–0.7 s, including container start, so a full five-arm check takes about 11 s. Reports are in
+[`results/milestone-0/parse_it/`](../../results/milestone-0/parse_it/) and
+[`results/milestone-1/parse_it/`](../../results/milestone-1/parse_it/).
 
 ## Environment
 
@@ -58,14 +63,36 @@ median of 0.5–0.7 s, including container start. Reports are in
 6. **Order witness.** `ow witness` established the pair 3/3. The same check against the first test of the
    captured order, an unrelated predecessor, was not established: the victim passed after it in all three trials.
 
+## The mechanism (milestone 1)
+
+[ACTUAL RESULT, 2026-12-02] `ow verify` ran the five arms for the handle `env:TEST_ENV`, three fresh containers per
+arm in a seeded order ([ADR 0003](../decisions/0003-five-arm-mechanism-verification.md)):
+
+- **Restore.** The recorder snapshotted `TEST_ENV` when the session started, before the polluter ran (it was
+  absent). It put that state back immediately before the victim's setup. The victim passed 3/3, and the recorder
+  reported that the restore changed the key each time.
+- **Sham.** The identical restore, aimed at the untouched placebo key `OW_SHAM_PLACEBO`, changed nothing. The victim
+  still failed with the target 3/3.
+- **Transfer.** Three fresh donor runs of the polluter each captured `TEST_ENV` after its teardown. Only that state
+  was applied to a clean victim that never ran the polluter. It failed with the target 3/3.
+
+All five arms held, so **the mechanism is supported**: the polluter's change to `TEST_ENV` is sufficient to break
+the victim, and undoing it is sufficient to rescue it. The value itself never left the guests and controller
+memory. Neither report contains it.
+
+**Control.** The polluter checks the lowercase spelling `test_env`, but never sets it. With `env:test_env` as the
+handle, restore did not rescue the victim and transfer did not break a clean one, so only the order witness stood.
+The verifier named the key that actually carries the state, not one that merely resembles it.
+
 ## Compared with the blueprint's source slice
 
 The blueprint's measurement ran the two original test methods, extracted by AST, in fresh CPython 3.13.3 processes
 without pytest or the rest of the repository. That covers all five arms, including restore, sham and transfer.
 
-This run covers the full repository with real pytest collection, fixtures, setup and teardown, the project's
-pinned dependencies on Python 3.8, and isolated containers. **It covers only the order-witness arms (alone and
-pair).** The pair reproduces outside the slice, so the slice result was not an artifact of extracting the methods.
+These runs cover the full repository with real pytest collection, fixtures, setup and teardown, the project's
+pinned dependencies on Python 3.8, and isolated containers, for all five arms. Both the order witness and the
+`TEST_ENV` mechanism reproduce outside the slice. One difference: the slice wrote the transferred value directly,
+while here it was captured from fresh donor runs.
 
 ## Reproduce
 
@@ -82,12 +109,15 @@ ow confirm --project workspaces/parse_it --incident benchmark/public/parse_it-en
 ow witness --project workspaces/parse_it --incident benchmark/public/parse_it-envvar.json \
   --polluter test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case \
   --container orderwitness-guest:parse_it-886d7de --json witness.json
+ow verify --project workspaces/parse_it --incident benchmark/public/parse_it-envvar.json \
+  --polluter test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case \
+  --handle env:TEST_ENV --container orderwitness-guest:parse_it-886d7de --json verify.json
 ```
 
 ## What this does not establish
 
-- [NOT YET TESTED] **The mechanism.** Restore, sham and transfer arms for the `TEST_ENV` key are not implemented
-  yet. This result is an order witness, not a mechanism-supported finding.
+- [NOT YET TESTED] **Independent verification.** The five arms ran under the controller's own identity, and the
+  results are not signed. A separate verifier service is still a gap against the target design.
 - [NOT YET TESTED] **Other architectures.** Only aarch64 was measured. The recipe resolves for Linux generally,
   but the amd64 build has not been run.
 - **A captured incident.** The order is reconstructed around a known pair, not recorded from a real CI failure.
