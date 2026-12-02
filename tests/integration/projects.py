@@ -8,3 +8,8 @@ POLLUTER = "test_settings.py::test_enables_feature_flag"
 UNRELATED = "test_settings.py::test_unrelated_arithmetic"
 VICTIM = "test_settings.py::test_feature_flag_defaults_off"
 VICTIM_LOCATION = "test_settings.py:16"
+
+# two_channels: the victim fails only when an environment key and a module flag are both set.
+TWO_POLLUTER = "test_channels.py::test_turns_both_channels_on"
+TWO_VICTIM = "test_channels.py::test_tolerates_one_channel"
+TWO_VICTIM_LOCATION = "test_channels.py:14"

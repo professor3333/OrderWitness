@@ -4,7 +4,8 @@ from pathlib import Path
 import pytest
 
 from orderwitness.cli import main
-from orderwitness.models import FailureSignature, Phase, ProbeResult
+from orderwitness.models import FailureSignature, Phase, ProbeResult, StateHandle, Verdict
+from orderwitness.probe.mechanism import verify_mechanism
 from orderwitness.probe.witness import Recipe, WitnessReport, check_order_witness
 from orderwitness.sandbox import ContainerRunner
 from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
@@ -75,3 +76,19 @@ def test_cli_reports_a_missing_image_as_an_infrastructure_failure(
     code = main(cli_args(env_polluter, incident, "orderwitness-guest:does-not-exist"))
     assert code == 3
     assert "replay infrastructure failed" in capsys.readouterr().err
+
+
+def test_mechanism_is_supported_inside_containers(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    report = verify_mechanism(
+        container_runner,
+        env_polluter,
+        POLLUTER,
+        VICTIM,
+        TARGET,
+        StateHandle.parse("env:OW_FEATURE_FLAG"),
+        seed=301,
+    )
+    assert report.verdict is Verdict.MECHANISM_SUPPORTED
+    assert {trial.image for trial in report.trials} != {None}

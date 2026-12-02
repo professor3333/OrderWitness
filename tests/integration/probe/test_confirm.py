@@ -57,5 +57,5 @@ def test_report_round_trips_through_json(runner: LocalRunner, env_polluter: Path
 
 
 def test_two_test_recipes_cannot_stand_in_for_a_prefix() -> None:
-    with pytest.raises(ValueError, match="captured order"):
+    with pytest.raises(ValueError, match="not a plain two-test replay"):
         recipe_order(Recipe.PREFIX, POLLUTER, VICTIM)

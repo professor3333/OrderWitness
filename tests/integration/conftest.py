@@ -19,14 +19,24 @@ def _set_writable(root: Path, writable: bool) -> None:
         path.chmod(mode | stat.S_IWUSR if writable else mode & ~write_bits)
 
 
-@pytest.fixture
-def env_polluter(tmp_path: Path) -> Iterator[Path]:
-    """A read-only copy of the env_polluter fixture project."""
-    project = tmp_path / "env_polluter"
-    shutil.copytree(FIXTURE_PROJECTS / "env_polluter", project)
+def _read_only_copy(name: str, tmp_path: Path) -> Iterator[Path]:
+    project = tmp_path / name
+    shutil.copytree(FIXTURE_PROJECTS / name, project)
     _set_writable(project, writable=False)
     yield project
     _set_writable(project, writable=True)
+
+
+@pytest.fixture
+def env_polluter(tmp_path: Path) -> Iterator[Path]:
+    """A read-only copy of the env_polluter fixture project."""
+    yield from _read_only_copy("env_polluter", tmp_path)
+
+
+@pytest.fixture
+def two_channels(tmp_path: Path) -> Iterator[Path]:
+    """A read-only copy of the two_channels fixture project."""
+    yield from _read_only_copy("two_channels", tmp_path)
 
 
 @pytest.fixture

@@ -28,12 +28,15 @@ class Recipe(StrEnum):
     ALONE = "alone"
     PAIR = "pair"
     PREFIX = "prefix"
+    RESTORE = "restore"
+    SHAM = "sham"
+    TRANSFER = "transfer"
 
 
 def recipe_order(recipe: Recipe, polluter: str, victim: str) -> tuple[str, ...]:
     """The order a two-test recipe replays."""
-    if recipe is Recipe.PREFIX:
-        raise ValueError("the prefix recipe replays an incident's captured order")
+    if recipe not in (Recipe.ALONE, Recipe.PAIR):
+        raise ValueError(f"the {recipe.value} recipe is not a plain two-test replay")
     return (victim,) if recipe is Recipe.ALONE else (polluter, victim)
 
 
@@ -48,6 +51,7 @@ class Trial(StrictModel):
     actual_order: tuple[str, ...]
     wall_ms: int
     image: str | None = None
+    intervention_changed: bool | None = None
 
 
 class WitnessReport(StrictModel):

@@ -24,6 +24,9 @@ class InvalidReason(StrEnum):
     PREDECESSOR_NOT_CLEAN = "predecessor_not_clean"
     VICTIM_NOT_RUN = "victim_not_run"
     VICTIM_NOT_DECISIVE = "victim_not_decisive"
+    INTERVENTION_MISSING = "intervention_missing"
+    SHAM_NOT_INERT = "sham_not_inert"
+    DONOR_INVALID = "donor_invalid"
 
 
 class Observation(StrictModel):
