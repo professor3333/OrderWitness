@@ -1,138 +1,281 @@
-# OrderWitness
+<div align="center">
 
-**A CI tool for explaining order-dependent pytest failures.** When a test fails in CI but passes when you rerun it
-alone, OrderWitness finds the earlier test that changed its behavior, then runs controlled experiments to show which
-piece of shared state made the difference.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img alt="OrderWitness: find the earlier test that breaks yours, with evidence you can replay" src="docs/assets/banner-light.svg" width="100%">
+</picture>
 
-> **Status: early development.** The repository is being built milestone by milestone (see
-> [Roadmap](#roadmap)). Only what is listed under "Works today" exists. Everything else is design, not a feature.
+<p>
+  <a href="https://github.com/professor3333/OrderWitness/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/professor3333/OrderWitness/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="Guests tested: Python 3.8 and 3.12 with pytest 4.6, 6.2 and 9" src="https://img.shields.io/badge/guests%20tested-Python%203.8%20%26%203.12%20%C2%B7%20pytest%204.6%2C%206.2%2C%209-4B8BBE">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+  <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-2A6DB2">
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-orange">
+</p>
 
-## The problem
+**[Quick start](#quick-start)** · **[First result](#first-result-parse_it)** · **[How it works](#how-it-works)** · **[Isolation](#isolation-tested-from-inside)** · **[Roadmap](#roadmap)** · **[Design decisions](docs/decisions/)**
 
-A test goes red in CI. Someone reruns it on its own and it passes. The information needed to explain the failure was
-in the process that ran *before* the test, and a green retry throws it away. Engineers then rebuild the environment,
-bisect the test order by hand and read fixtures until something looks suspicious.
+</div>
 
-## The approach
+<br>
 
-Given one failed serial pytest shard on an exact revision, OrderWitness aims to deliver a small evidence bundle that
-a maintainer can replay offline:
+A test goes red in CI. You rerun it on its own and it passes. Something that ran **earlier** changed shared state, such
+as an environment variable or a module-level value, and the green retry threw that evidence away.
 
-1. **Order witness.** The victim test passes alone (3/3 fresh processes) and fails after a specific earlier test,
-   the polluter (3/3), with the same failure signature: phase, exception type and location.
-2. **Mechanism check.** For a named piece of shared state (for example one environment variable):
-   - **restore** the state before the victim, and it passes;
-   - run a **sham** restore of an unrelated value, and it still fails;
-   - **transfer** only that value into a clean victim process, and it fails the same way.
+**OrderWitness** replays the failure in disposable, locked-down containers until it can name the earlier test
+responsible. Every claim is backed by fresh-process trials that anyone can rerun.
 
-A claim is only as strong as the experiments behind it. If the mechanism check doesn't hold, the report keeps the
-verified test pair and leaves the cause empty. An independent verifier, separate from the component that proposes
-explanations, decides which claims the evidence supports. No source code is ever edited.
+> [!NOTE]
+> **Early development.** The order-witness half of the verification protocol works today, including isolated
+> replays of real repositories. The mechanism arms that name the exact shared value (restore, sham and transfer) are
+> next. Anything marked *planned* below is design, not a feature.
+
+## First result: parse_it
+
+The iPFlakies dataset records an order-dependent pair in
+[`naorlivne/parse_it`](https://github.com/naorlivne/parse_it). OrderWitness replayed it in its **full repository**,
+with real pytest collection, setup and teardown, inside isolated containers on the project's own Python 3.8
+environment:
+
+<p align="center">
+  <img alt="Terminal output of ow witness on parse_it: the victim passes alone three times and fails with the target assertion after the polluter three times; order witness established" src="docs/assets/witness-parse-it.svg" width="100%">
+</p>
+
+| Check | Fresh trials | Outcome |
+|:--|:--:|:--|
+| Full suite in natural order | 1 | 123 of 123 pass |
+| Victim alone | 3 | `pass` ×3 |
+| Reconstructed 14-test failing order (`ow confirm`) | 3 | `target_fail` ×3: **incident confirmed** |
+| Polluter, then victim (`ow witness`) | 3 | `target_fail` ×3: **order witness established** |
+| Unrelated predecessor, then victim (control) | 3 | `pass` ×3: not a witness |
+
+<sub>Measured 2026-12-01 on aarch64. The case study covers the environment, two fidelity findings and exact
+reproduction steps: <a href="docs/case-studies/parse_it.md">docs/case-studies/parse_it.md</a>. Raw reports are in
+<a href="results/milestone-0/parse_it/">results/milestone-0/parse_it/</a>.</sub>
+
+## How it works
+
+A claim is only as strong as the experiment behind it. OrderWitness climbs a ladder of controlled replays, and every
+rung must hold in **every** fresh trial:
+
+```mermaid
+flowchart LR
+    I["Incident<br/>captured order · victim<br/>target signature"]
+    C["ow confirm<br/>victim alone ×3<br/>captured order ×3"]
+    W["ow witness<br/>victim alone ×3<br/>polluter → victim ×3"]
+    OW(["Order witness"])
+    M["Mechanism arms<br/>restore · sham · transfer<br/>×3 each"]
+    MS(["Mechanism supported"])
+    I --> C --> W --> OW
+    OW -. planned .-> M -. planned .-> MS
+    classDef done stroke:#2da44e,stroke-width:3px
+    classDef planned stroke-dasharray:6 4,stroke-width:2px
+    class OW done
+    class M,MS planned
+```
+
+1. **Confirm the incident.** The victim must pass alone, and the full captured order must fail with the incident's
+   *target signature*: phase, exception type and the innermost failing line inside the project.
+2. **Witness the pair.** The suspected polluter, run right before the victim, must reproduce that exact failure in
+   every trial, while the victim keeps passing alone.
+3. **Name the mechanism** (*planned*). Restoring one shared value before the victim must rescue it. A sham restore
+   must not. Transferring only that value into a clean victim must break it the same way.
+
+Trials run in a seeded, shuffled schedule, each in a brand-new process. A trial that times out, drifts from the
+requested order, hits a collection error, has a predecessor that didn't pass, or skips the victim is classified
+`invalid` with a typed reason. **It never counts as evidence.**
+
+```mermaid
+flowchart LR
+    subgraph host["Controller · Python 3.12"]
+        CLI["ow CLI"] --> PR["probe<br/>seeded schedule · strict classifier"]
+        PR --> RUN["ContainerRunner"]
+        REC["typed receipts"] --> PR
+    end
+    subgraph guest["Disposable container · the project's own Python"]
+        PY["pytest + ow_recorder"]
+    end
+    RUN -- "exact order · read-only source · no network" --> PY
+    PY -- "JSON-lines events" --> REC
+```
+
+Inside the guest, a dependency-free pytest plugin records what pytest **actually** ran. The controller trusts that
+stream, validated against strict schemas, rather than any summary the guest prints.
+
+## Isolation, tested from inside
+
+Replays execute other people's test code, so every trial gets a fresh, locked-down container, and each boundary is
+verified **from inside the guest** by a probe that tries to break it:
+
+| Boundary | Enforced by | Probe inside the guest |
+|:--|:--|:--|
+| Network | `--network=none` | TCP connect and DNS lookup fail |
+| Source | read-only bind mount | writing to the project fails |
+| Filesystem | `--read-only` root, 512 MiB `/tmp` tmpfs | writing to `/usr/local` fails; `/tmp` works |
+| Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, seccomp | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2` |
+| Resources | 2 CPUs · 1.5 GiB without swap · 128 processes | cgroup `cpu.max`, `memory.max`, `memory.swap.max`, `pids.max` |
+| Host data | explicit environment only, no extra mounts | host canary variable absent; symlinks to a host file unreadable; engine socket absent |
+| Cleanup | killed by name on timeout, always removed | no container outlives its run |
+
+<details>
+<summary><b>All 16 probes, with and without isolation</b></summary>
+
+<br>
+
+The same probe project run with the unsandboxed local runner is the negative control. It shows the probes do catch a
+missing boundary.
+
+| Probe | Local, no isolation | Container |
+|:--|:--:|:--:|
+| network unreachable | ❌ | ✅ |
+| DNS does not resolve | ❌ | ✅ |
+| project source read-only | ❌ | ✅ |
+| root filesystem read-only | ✅ | ✅ |
+| `/tmp` writable | ✅ | ✅ |
+| runs as the unprivileged guest user | ❌ | ✅ |
+| no capabilities remain | ❌ | ✅ |
+| privileges cannot be regained | ❌ | ✅ |
+| seccomp filter active | ❌ | ✅ |
+| process limit enforced | ❌ | ✅ |
+| memory limit enforced, no swap | ❌ | ✅ |
+| CPU limit enforced | ❌ | ✅ |
+| host environment absent | ✅ | ✅ |
+| absolute symlink to a host file unreadable | ❌ | ✅ |
+| relative symlink out of the project unreadable | ❌ | ✅ |
+| container engine socket absent | ❌ | ✅ |
+
+</details>
+
+> [!WARNING]
+> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
+> [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
+> and no disk quota on the output mount.
+
+## Quick start
+
+**Requirements:** [uv](https://docs.astral.sh/uv/), Python 3.12, and a Docker-compatible container engine (Docker
+Engine, Docker Desktop or OrbStack).
+
+```bash
+git clone https://github.com/professor3333/OrderWitness.git
+cd OrderWitness
+uv sync
+
+# Build a guest image once. This step uses the network; replays never do.
+docker build -f images/guest/Containerfile --build-arg LOCK=py312-pytest9.2.txt \
+  -t orderwitness-guest:py312-pytest9.2 tests/guests
+
+# Replay the bundled example incident in isolated containers.
+uv run ow confirm --project tests/fixtures/projects/env_polluter \
+  --incident examples/env_polluter.incident.json \
+  --container orderwitness-guest:py312-pytest9.2
+
+uv run ow witness --project tests/fixtures/projects/env_polluter \
+  --incident examples/env_polluter.incident.json \
+  --polluter test_settings.py::test_enables_feature_flag \
+  --container orderwitness-guest:py312-pytest9.2
+```
+
+| Command | What it does | Exit `0` | Exit `1` |
+|:--|:--|:--|:--|
+| `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
+| `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
+| `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
+
+Every command exits `2` when input is rejected and `3` when the replay infrastructure fails. Add `--json report.json`
+to keep the full per-trial report. `--unsandboxed-local --python PATH` runs replays on your machine instead, for
+trusted projects only.
+
+## What works today
+
+| Component | What it guarantees |
+|:--|:--|
+| **Recorder** | A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never exported. Tested under Python 3.8 (pytest 4.6 and 6.2) and Python 3.12 (pytest 9). |
+| **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. |
+| **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
+| **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
+| **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
+| **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
 
 ## Scope
 
-| Supported (planned) | Not supported |
-|---|---|
-| Serial pytest runs on Linux, with the actual failing order captured | Parallel-worker races, external services |
+| Supported | Not supported |
+|:--|:--|
+| Serial pytest runs on Linux, with the actual failing order | Parallel-worker races, external services |
 | One preceding polluter per finding | Multi-test interactions (reported as unresolved) |
-| Process environment variables, then simple module-level values | Arbitrary object state |
-| Reviewed repositories, offline replays in disposable environments | Untrusted pull requests |
-
-## Works today
-
-- **Recorder.** A dependency-free pytest plugin that runs inside the project under test. It records the order pytest
-  actually ran, every phase outcome and a normalized signature for each failure: phase, exception type and the
-  innermost failing line inside the project. It can also enforce an exact order and refuses to run anything else.
-  Tested under Python 3.8 with pytest 4.6 and 6.2, and Python 3.12 with pytest 9.
-- **Isolated container runner.** Replays an exact node order in a fresh, locked-down container: no network, read-only
-  source and root filesystem, an unprivileged user with every capability dropped, CPU, memory and process limits, and
-  only an explicit environment. Containers are killed on timeout and always removed. Tests run inside the guest
-  verify each of these boundaries. See [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md), including
-  its known gaps.
-- **Local runner.** Runs the same exact order in a fresh local pytest process with a fixed environment, for trusted
-  projects. It cleans up every process the run started, caps captured output, and returns a typed receipt.
-- **Incident checks.**
-  - `ow confirm` replays the victim alone and the incident's full captured order, three fresh trials each in a
-    seeded order. It reports whether the incident reproduces.
-  - `ow witness` does the same for a suspected polluter and the victim. It reports whether the polluter reproducibly
-    turns a passing victim into the incident's failure.
-  - `ow collect` lists a project's tests in pytest's natural order without running them.
-  - Incidents can declare the non-secret environment variables a project's CI set. Credential-like and reserved
-    names are rejected.
-
-## First result
-
-[ACTUAL RESULT] The order-dependent pair that iPFlakies records in `naorlivne/parse_it` was replayed in its full
-repository, inside isolated containers. The victim passed alone 3/3. A reconstructed 14-test failing order failed
-with the target signature 3/3. Polluter-then-victim failed with it 3/3, while an unrelated predecessor was not a
-witness. The mechanism arms are not implemented yet. See the [case study](docs/case-studies/parse_it.md) for the
-environment, the two environment-fidelity findings, and how to reproduce it.
-
-> `ow witness` makes you choose how replays run: `--container IMAGE` for isolation, or `--unsandboxed-local` to run
-> tests with your own user, files and network (trusted projects only). It refuses to start without one.
-
-### Example
-
-An incident manifest names the repository, revision, captured order, victim and the failure to explain:
-
-Build a guest image once (this step uses the network; replays never do):
-
-```bash
-docker build -f images/guest/Containerfile --build-arg LOCK=py312-pytest9.2.txt \
-  -t orderwitness-guest:py312-pytest9.2 tests/guests
-```
-
-Then check whether a suspected polluter is an order witness for the incident:
-
-```bash
-ow witness --project path/to/project --incident incident.json \
-  --polluter test_settings.py::test_enables_feature_flag \
-  --container orderwitness-guest:py312-pytest9.2 --json report.json
-```
-
-```text
-order witness: ESTABLISHED
-  polluter: test_settings.py::test_enables_feature_flag
-  victim:   test_settings.py::test_feature_flag_defaults_off
-  target:   call builtins.AssertionError at test_settings.py:16
-  victim alone:      pass pass pass
-  polluter, victim:  target_fail target_fail target_fail
-  seed: 301
-  runner: container sha256:…
-```
-
-Exit status is `0` when the witness is established, `1` when it is not, `2` when the input is rejected and `3` when
-the replay infrastructure fails. This output
-comes from the synthetic fixture project in `tests/fixtures/projects/env_polluter`.
+| Environment variables first, then simple module-level values (*planned*) | Arbitrary object state |
+| Reviewed repositories, replayed offline in disposable containers | Untrusted pull requests |
 
 ## Roadmap
 
-| Milestone | Goal | Status |
-|---|---|---|
-| 0 · Validate | Reproduce real order-dependent pairs in full-repository environments | In progress: parse_it reproduced (1 of 2 repositories) |
-| 1 · Vertical slice | Record actual order, replay a pair, verify one environment-variable mechanism end to end | In progress: recorder, runner and order witness done |
-| 2 · Runtime and retrieval | Durable job ledger, budgets, crash recovery, code index | Planned |
-| 3 · Diagnostic intelligence | Ranked search baseline, hypothesis-driven probes | Planned |
-| 4 · Reliability and security | Isolation, offline execution, redaction, signed manifests | In progress: container isolation done |
-| 5 · Controlled evaluation | Paired comparison against strong deterministic baselines | Planned |
-| 6 · Production integration | GitHub check, webhook intake, backup and restore | Planned |
-| 7 · Release | Clean-machine reproduction, documentation, demo | Planned |
+| | Milestone | Goal | Status |
+|:--:|:--|:--|:--|
+| 🚧 | **0 · Validate** | Reproduce real pairs in full-repository environments | parse_it reproduced; one more repository to go |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | recorder, runners and order witness done; mechanism arms next |
+| ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
+| ⬜ | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | planned |
+| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation done |
+| ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
+| ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
+| ⬜ | **7 · Release** | Clean-machine reproduction, documentation, demo | planned |
+
+<details>
+<summary><b>Project layout</b></summary>
+
+```text
+src/orderwitness/
+├── models/          strict schemas: failure signatures, verdicts, incidents
+├── recorder/        in-guest pytest plugin and the controller-side event parser
+├── sandbox/         local and container runners, typed receipts
+├── probe/           classifier, order-witness check, incident confirmation
+├── curation.py      reconstructing incident orders around known pairs
+└── cli.py           the ow command
+images/guest/        generic guest Containerfile
+recipes/             reviewed, hash-locked environments for real projects
+benchmark/public/    publishable incident manifests
+examples/            a runnable incident for the bundled fixture project
+results/             measured results, with no third-party source
+docs/                design decisions, case studies, artwork
+tests/               unit, integration, container and guest-compatibility suites
+```
+
+</details>
 
 ## Development
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
-
 ```bash
-uv sync                 # create the virtual environment from uv.lock
-uv run pytest           # run the test suite
+uv sync                 # create the environment from uv.lock
+uv run pytest           # full suite; container tests skip when no engine is running
 uv run ruff check       # lint
 uv run ruff format      # format
-uv run mypy             # type-check (strict)
+uv run mypy             # strict type-check
+
+# Run the fixture projects under another guest interpreter:
+OW_GUEST_PYTHON=/path/to/python3.8 uv run pytest tests/integration -m "not container"
 ```
 
-Tests need no API keys and no model weights. Container tests build the guest image and skip when no container
-engine is running; CI requires one. Design decisions are recorded in
-[`docs/decisions/`](docs/decisions/).
+CI runs lint, strict type-checking and the full suite on every push and pull request. The suite includes the container
+boundary probes, and CI requires a container engine so they can never silently skip. The integration suites run
+again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys and no model weights.
+
+## Design decisions
+
+| ADR | Decision |
+|:--|:--|
+| [0001](docs/decisions/0001-dependency-free-in-guest-recorder.md) | The in-guest recorder is a dependency-free pytest plugin that runs under old project interpreters |
+| [0002](docs/decisions/0002-container-isolation-for-replays.md) | Replays run in locked-down disposable containers, with the boundary verified from inside, and the known gaps recorded |
+
+## Data and attribution
+
+Order-dependent pairs come from the iPFlakies dataset by Wang, Chen and Lam
+([doi:10.5281/zenodo.6176417](https://doi.org/10.5281/zenodo.6176417)), licensed CC BY 4.0. Third-party project source
+is never redistributed: recipes and incidents hold identifiers, digests and dependency locks only.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) to report a vulnerability privately and for the execution trust model.
 
 ## License
 
