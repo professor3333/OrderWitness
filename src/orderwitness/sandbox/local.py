@@ -8,6 +8,7 @@ repositories must go through an isolated runner.
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import tempfile
@@ -15,6 +16,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import check_environment
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox.command import (
@@ -26,6 +28,7 @@ from orderwitness.sandbox.command import (
     validate_order,
     validate_paths,
 )
+from orderwitness.sandbox.intervention import HandleState, Intervention
 from orderwitness.sandbox.process import execute
 from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
 
@@ -46,16 +49,32 @@ class LocalRunner:
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
 
-    def run(self, project: Path, order: Sequence[str]) -> RunReceipt:
+    def run(
+        self, project: Path, order: Sequence[str], intervention: Intervention | None = None
+    ) -> RunReceipt:
         requested = validate_order(order)
-        return RunReceipt.from_session(requested, self._session(project, requested, ()))
+        session = self._session(project, requested, (), intervention)
+        return RunReceipt.from_session(requested, session)
+
+    def capture(
+        self, project: Path, order: Sequence[str], handle: StateHandle, node: str
+    ) -> tuple[RunReceipt, HandleState | None]:
+        """Run a donor order and capture ``handle`` after ``node``'s teardown."""
+        requested = validate_order(order)
+        intervention = Intervention("capture", handle, node)
+        session = self._session(project, requested, (), intervention)
+        return RunReceipt.from_session(requested, session), session.captured
 
     def collect(self, project: Path, paths: Sequence[str] = ()) -> CollectionResult:
         """List node IDs in pytest's natural order without running any test."""
         return CollectionResult.from_session(self._session(project, None, validate_paths(paths)))
 
     def _session(
-        self, project: Path, requested: tuple[str, ...] | None, paths: tuple[str, ...]
+        self,
+        project: Path,
+        requested: tuple[str, ...] | None,
+        paths: tuple[str, ...],
+        intervention: Intervention | None = None,
     ) -> GuestSession:
         project = project.resolve(strict=True)
         with tempfile.TemporaryDirectory(prefix="ow-run-") as scratch_name:
@@ -69,6 +88,13 @@ class LocalRunner:
             order_path = scratch / "order.txt"
             if requested is not None:
                 order_path.write_text(order_file_text(requested), encoding="utf-8")
+            spec_path = scratch / "intervention.json"
+            state_path = scratch / "state.json"
+            if intervention is not None:
+                if intervention.state is not None:
+                    intervention.state.write(state_path)
+                spec = intervention.spec(str(state_path))
+                spec_path.write_text(json.dumps(spec), encoding="utf-8")
 
             # Anchor a relative interpreter path to the caller, not to the project the child
             # starts in. abspath, not realpath: a venv's python is a symlink, and following it
@@ -81,11 +107,15 @@ class LocalRunner:
                 paths=collection_paths(requested) if requested is not None else paths,
                 disabled_plugins=self.disabled_plugins,
                 collect_only=requested is None,
+                intervention_path=None if intervention is None else str(spec_path),
             )
             env = self._env(plugin_dir, home)
             result = execute(argv, cwd=project, env=env, timeout_s=self.timeout_s)
             events, stream_error = read_events(events_path)
-        return GuestSession(result, events, stream_error)
+            captured = None
+            if intervention is not None and intervention.mode == "capture":
+                captured = HandleState.read(state_path)
+        return GuestSession(result, events, stream_error, captured=captured)
 
     def _env(self, plugin_dir: Path, home: Path) -> dict[str, str]:
         """A fixed environment: nothing is inherited from the host process."""

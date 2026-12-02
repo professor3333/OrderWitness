@@ -18,6 +18,7 @@ boundary is meant for reviewed repositories inside a disposable VM.
 
 from __future__ import annotations
 
+import json
 import os
 import secrets
 import shutil
@@ -28,6 +29,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import check_environment
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox.command import (
@@ -39,6 +41,7 @@ from orderwitness.sandbox.command import (
     validate_order,
     validate_paths,
 )
+from orderwitness.sandbox.intervention import HandleState, Intervention
 from orderwitness.sandbox.process import execute
 from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
 
@@ -83,16 +86,32 @@ class ContainerRunner:
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
 
-    def run(self, project: Path, order: Sequence[str]) -> RunReceipt:
+    def run(
+        self, project: Path, order: Sequence[str], intervention: Intervention | None = None
+    ) -> RunReceipt:
         requested = validate_order(order)
-        return RunReceipt.from_session(requested, self._session(project, requested, ()))
+        session = self._session(project, requested, (), intervention)
+        return RunReceipt.from_session(requested, session)
+
+    def capture(
+        self, project: Path, order: Sequence[str], handle: StateHandle, node: str
+    ) -> tuple[RunReceipt, HandleState | None]:
+        """Run a donor order and capture ``handle`` after ``node``'s teardown."""
+        requested = validate_order(order)
+        intervention = Intervention("capture", handle, node)
+        session = self._session(project, requested, (), intervention)
+        return RunReceipt.from_session(requested, session), session.captured
 
     def collect(self, project: Path, paths: Sequence[str] = ()) -> CollectionResult:
         """List node IDs in pytest's natural order without running any test."""
         return CollectionResult.from_session(self._session(project, None, validate_paths(paths)))
 
     def _session(
-        self, project: Path, requested: tuple[str, ...] | None, paths: tuple[str, ...]
+        self,
+        project: Path,
+        requested: tuple[str, ...] | None,
+        paths: tuple[str, ...],
+        intervention: Intervention | None = None,
     ) -> GuestSession:
         project = project.resolve(strict=True)
         image_id = self.image_id()
@@ -109,8 +128,27 @@ class ContainerRunner:
             outputs.mkdir()
             # The guest user is not the host user on Linux; scratch itself stays private.
             outputs.chmod(0o777)
+            if intervention is not None:
+                # A transfer reads its state from the read-only inputs; a capture writes to outputs.
+                if intervention.state is not None:
+                    intervention.state.write(inputs / "state.json")
+                guest_state = (
+                    f"{OUTPUT_DIR}/state.json"
+                    if intervention.mode == "capture"
+                    else f"{INPUT_DIR}/state.json"
+                )
+                spec = json.dumps(intervention.spec(guest_state))
+                (inputs / "intervention.json").write_text(spec, encoding="utf-8")
 
-            argv = self.command(name, project, inputs, outputs, requested, paths=paths)
+            argv = self.command(
+                name,
+                project,
+                inputs,
+                outputs,
+                requested,
+                paths=paths,
+                intervention=intervention is not None,
+            )
             try:
                 result = execute(
                     argv,
@@ -122,10 +160,13 @@ class ContainerRunner:
             finally:
                 self._remove(name)
             events, stream_error = read_events(outputs / "events.jsonl")
+            captured = None
+            if intervention is not None and intervention.mode == "capture":
+                captured = HandleState.read(outputs / "state.json")
 
         if result.exit_code == _DOCKER_RUN_FAILED and not events:
             raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
-        return GuestSession(result, events, stream_error, image=image_id)
+        return GuestSession(result, events, stream_error, image=image_id, captured=captured)
 
     def image_id(self) -> str:
         """Content-addressed ID of the local image. Replays never pull."""
@@ -145,6 +186,7 @@ class ContainerRunner:
         requested: Sequence[str] | None,
         *,
         paths: Sequence[str] = (),
+        intervention: bool = False,
     ) -> list[str]:
         """The full engine command. ``requested=None`` collects ``paths`` without running."""
         for path in (project, inputs, outputs):
@@ -184,6 +226,7 @@ class ContainerRunner:
             paths=collection_paths(requested) if requested is not None else paths,
             disabled_plugins=self.disabled_plugins,
             collect_only=requested is None,
+            intervention_path=f"{INPUT_DIR}/intervention.json" if intervention else None,
         )
         return argv
 

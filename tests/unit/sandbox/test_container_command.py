@@ -121,3 +121,12 @@ def test_declared_project_environment_is_passed_after_the_base_environment() -> 
 def test_unsafe_project_environment_is_rejected() -> None:
     with pytest.raises(ValueError, match="reserved"):
         ContainerRunner(image="guest", project_environment={"PYTEST_ADDOPTS": "-p evil"})
+
+
+def test_intervention_spec_is_passed_only_when_requested() -> None:
+    runner = ContainerRunner(image="guest@sha256:" + "a" * 64)
+    with_spec = runner.command(
+        "ow-run-test", PROJECT, INPUTS, OUTPUTS, REQUESTED, intervention=True
+    )
+    assert "--ow-intervention=/ow/in/intervention.json" in with_spec
+    assert not any(arg.startswith("--ow-intervention") for arg in command())

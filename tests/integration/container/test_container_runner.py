@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from orderwitness.models import Outcome
-from orderwitness.sandbox import ContainerRunner, ContainerRunnerError
+from orderwitness.models import Outcome, StateHandle
+from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, Intervention
 from tests.integration.container.conftest import leftover_containers
 from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
 
@@ -97,3 +97,21 @@ def test_declared_project_environment_reaches_tests_in_the_container(
     )
     runner = ContainerRunner(image=guest_image, project_environment={"FIXTURE_SETTING": "on"})
     assert runner.run(project, ["test_setting.py::test_reads"]).exit_code == 0
+
+
+def test_restore_and_transfer_run_inside_containers(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    flag = StateHandle.parse("env:OW_FEATURE_FLAG")
+    restored = container_runner.run(
+        env_polluter, [POLLUTER, VICTIM], Intervention("restore", flag, VICTIM)
+    )
+    assert restored.exit_code == 0, restored.output_tail
+    donor, state = container_runner.capture(env_polluter, [POLLUTER], flag, POLLUTER)
+    assert donor.exit_code == 0
+    assert state is not None
+    assert state.present
+    receiver = container_runner.run(
+        env_polluter, [VICTIM], Intervention("transfer", flag, VICTIM, state)
+    )
+    assert receiver.exit_code == 1

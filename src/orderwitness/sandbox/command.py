@@ -11,6 +11,7 @@ from pydantic import TypeAdapter
 from orderwitness.models.incident import NodeId
 from orderwitness.recorder import PLUGIN_MODULE
 from orderwitness.recorder.events import EventStreamError, RecorderEvent, parse_events
+from orderwitness.sandbox.intervention import HandleState
 from orderwitness.sandbox.process import Execution
 
 _NODE_ID = TypeAdapter[str](NodeId)
@@ -24,6 +25,7 @@ class GuestSession:
     events: tuple[RecorderEvent, ...]
     stream_error: str | None
     image: str | None = None
+    captured: HandleState | None = None
 
 
 def validate_order(order: Sequence[str]) -> tuple[str, ...]:
@@ -64,6 +66,7 @@ def pytest_argv(
     paths: Sequence[str],
     disabled_plugins: Sequence[str] = (),
     collect_only: bool = False,
+    intervention_path: str | None = None,
 ) -> list[str]:
     """pytest invocation honouring the recorder's single-token option contract.
 
@@ -77,6 +80,8 @@ def pytest_argv(
     argv += [f"--rootdir={rootdir}", f"--ow-events={events_path}"]
     if order_path is not None:
         argv.append(f"--ow-order={order_path}")
+    if intervention_path is not None:
+        argv.append(f"--ow-intervention={intervention_path}")
     if collect_only:
         argv.append("--collect-only")
     argv.append("-q")
