@@ -81,7 +81,7 @@ class Recorder:
         self._intervention = _read_intervention(config.getoption("ow_intervention"))
         # The clean state, taken before any test runs, is what a restore puts back.
         self._snapshot: Optional[Dict[str, Any]] = None
-        if self._intervention is not None and self._intervention["mode"] == "restore":
+        if self._intervention is not None and self._intervention["mode"] in ("restore", "capture"):
             self._snapshot = _env_state(self._intervention["name"])
         self._emit(
             "session_start",
@@ -120,6 +120,24 @@ class Recorder:
             name=name,
             node=item.nodeid,
             changed=before != state,
+        )
+
+    def pytest_runtest_logreport(self, report: "pytest.TestReport") -> None:
+        """Capture the key's state once the donor node's teardown has finished."""
+        spec = self._intervention
+        if spec is None or spec["mode"] != "capture":
+            return
+        if report.nodeid != spec["node"] or report.when != "teardown":
+            return
+        state = _env_state(spec["name"])
+        _write_state(spec["state_path"], state)
+        self._emit(
+            "intervention",
+            mode="capture",
+            kind="env",
+            name=spec["name"],
+            node=report.nodeid,
+            changed=state != self._snapshot,
         )
 
     def pytest_collectreport(self, report: "pytest.CollectReport") -> None:
@@ -226,6 +244,11 @@ def _apply_env(name: str, state: Dict[str, Any]) -> None:
         os.environ[name] = str(state["value"])
     else:
         os.environ.pop(name, None)
+
+
+def _write_state(path: str, state: Dict[str, Any]) -> None:
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(state, handle)
 
 
 def _read_state(path: str) -> Dict[str, Any]:

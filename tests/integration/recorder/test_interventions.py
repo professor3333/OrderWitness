@@ -138,3 +138,43 @@ def test_an_invalid_spec_stops_the_run_before_any_test(
     run = run_with(run_recorded, tmp_path, [SETS, ABSENT], spec)
     assert run.returncode == 4
     assert run.of_type("phase") == []
+
+
+def capture(node: str, path: Path) -> dict[str, Any]:
+    return {
+        "mode": "capture",
+        "kind": "env",
+        "name": "FEATURE_FLAG",
+        "node": node,
+        "state_path": str(path),
+    }
+
+
+def test_capture_records_the_state_after_the_donor_teardown(
+    run_recorded: RunRecorded, tmp_path: Path
+) -> None:
+    captured = tmp_path / "captured.json"
+    run = run_with(run_recorded, tmp_path, [SETS], capture(SETS, captured))
+    assert run.returncode == 0
+    assert json.loads(captured.read_text()) == {"present": True, "value": "on"}
+    (event,) = run.of_type("intervention")
+    assert (event["mode"], event["node"], event["changed"]) == ("capture", SETS, True)
+    assert b'"on"' not in run.raw
+
+
+def test_capture_reports_no_change_for_a_node_that_leaves_the_key_alone(
+    run_recorded: RunRecorded, tmp_path: Path
+) -> None:
+    captured = tmp_path / "captured.json"
+    run = run_with(run_recorded, tmp_path, [ABSENT], capture(ABSENT, captured))
+    assert json.loads(captured.read_text()) == {"present": False, "value": None}
+    assert run.of_type("intervention")[0]["changed"] is False
+
+
+def test_a_captured_state_transfers_into_a_clean_victim(
+    run_recorded: RunRecorded, tmp_path: Path
+) -> None:
+    captured = tmp_path / "captured.json"
+    run_with(run_recorded, tmp_path, [SETS], capture(SETS, captured))
+    receiver = run_with(run_recorded, tmp_path, [ABSENT], transfer(ABSENT, str(captured)))
+    assert receiver.returncode == 1
