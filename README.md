@@ -28,9 +28,9 @@ as an environment variable or a module-level value, and the green retry threw th
 responsible. Every claim is backed by fresh-process trials that anyone can rerun.
 
 > [!NOTE]
-> **Early development.** The order-witness half of the verification protocol works today, including isolated
-> replays of real repositories. The mechanism arms that name the exact shared value (restore, sham and transfer) are
-> next. Anything marked *planned* below is design, not a feature.
+> **Early development.** The full five-arm verification protocol works today: the order witness and the restore,
+> sham and transfer arms that name the exact shared value, in isolated containers. It is demonstrated on fixture
+> projects and on a real repository for the order witness. Anything marked *planned* below is design, not a feature.
 
 ## First result: parse_it
 
@@ -66,22 +66,27 @@ flowchart LR
     C["ow confirm<br/>victim alone ×3<br/>captured order ×3"]
     W["ow witness<br/>victim alone ×3<br/>polluter → victim ×3"]
     OW(["Order witness"])
-    M["Mechanism arms<br/>restore · sham · transfer<br/>×3 each"]
+    M["ow verify<br/>restore · sham · transfer<br/>×3 each"]
     MS(["Mechanism supported"])
+    OO(["Order witness only<br/>cause left empty"])
     I --> C --> W --> OW
-    OW -. planned .-> M -. planned .-> MS
+    OW --> M
+    M -- every arm holds --> MS
+    M -- any arm fails --> OO
     classDef done stroke:#2da44e,stroke-width:3px
-    classDef planned stroke-dasharray:6 4,stroke-width:2px
-    class OW done
-    class M,MS planned
+    classDef partial stroke:#bf8700,stroke-width:2px
+    class OW,MS done
+    class OO partial
 ```
 
 1. **Confirm the incident.** The victim must pass alone, and the full captured order must fail with the incident's
    *target signature*: phase, exception type and the innermost failing line inside the project.
 2. **Witness the pair.** The suspected polluter, run right before the victim, must reproduce that exact failure in
    every trial, while the victim keeps passing alone.
-3. **Name the mechanism** (*planned*). Restoring one shared value before the victim must rescue it. A sham restore
-   must not. Transferring only that value into a clean victim must break it the same way.
+3. **Name the mechanism.** Restoring one shared value before the victim must rescue it. A sham restore of an
+   untouched placebo key must not. Transferring only that value, captured from a fresh donor run, into a clean victim
+   must break it the same way. If any arm fails, only the order witness stands and the cause stays empty.
+   Captured values never leave memory: reports record only whether a state changed.
 
 Trials run in a seeded, shuffled schedule, each in a brand-new process. A trial that times out, drifts from the
 requested order, hits a collection error, has a predecessor that didn't pass, or skips the victim is classified
@@ -176,6 +181,12 @@ uv run ow witness --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
   --polluter test_settings.py::test_enables_feature_flag \
   --container orderwitness-guest:py312-pytest9.2
+
+# Name the mechanism: is the environment key OW_FEATURE_FLAG the reason?
+uv run ow verify --project tests/fixtures/projects/env_polluter \
+  --incident examples/env_polluter.incident.json \
+  --polluter test_settings.py::test_enables_feature_flag \
+  --handle env:OW_FEATURE_FLAG --container orderwitness-guest:py312-pytest9.2
 ```
 
 | Command | What it does | Exit `0` | Exit `1` |
@@ -183,6 +194,7 @@ uv run ow witness --project tests/fixtures/projects/env_polluter \
 | `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
+| `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer | mechanism supported | order witness only or inconclusive |
 
 Every command exits `2` when input is rejected and `3` when the replay infrastructure fails. Add `--json report.json`
 to keep the full per-trial report. `--unsandboxed-local --python PATH` runs replays on your machine instead, for
@@ -196,6 +208,7 @@ trusted projects only.
 | **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. |
 | **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
 | **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
+| **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. |
 | **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
 | **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
 
@@ -205,7 +218,7 @@ trusted projects only.
 |:--|:--|
 | Serial pytest runs on Linux, with the actual failing order | Parallel-worker races, external services |
 | One preceding polluter per finding | Multi-test interactions (reported as unresolved) |
-| Environment variables first, then simple module-level values (*planned*) | Arbitrary object state |
+| Environment variables (module-level values *planned*) | Arbitrary object state |
 | Reviewed repositories, replayed offline in disposable containers | Untrusted pull requests |
 
 ## Roadmap
@@ -213,7 +226,7 @@ trusted projects only.
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
 | 🚧 | **0 · Validate** | Reproduce real pairs in full-repository environments | parse_it reproduced; one more repository to go |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | recorder, runners and order witness done; mechanism arms next |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | five-arm verifier done; next: verify it on a real repository |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
 | ⬜ | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | planned |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation done |
@@ -229,7 +242,7 @@ src/orderwitness/
 ├── models/          strict schemas: failure signatures, verdicts, incidents
 ├── recorder/        in-guest pytest plugin and the controller-side event parser
 ├── sandbox/         local and container runners, typed receipts
-├── probe/           classifier, order-witness check, incident confirmation
+├── probe/           classifier, order witness, incident confirmation, mechanism verifier
 ├── curation.py      reconstructing incident orders around known pairs
 └── cli.py           the ow command
 images/guest/        generic guest Containerfile
@@ -266,6 +279,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 |:--|:--|
 | [0001](docs/decisions/0001-dependency-free-in-guest-recorder.md) | The in-guest recorder is a dependency-free pytest plugin that runs under old project interpreters |
 | [0002](docs/decisions/0002-container-isolation-for-replays.md) | Replays run in locked-down disposable containers, with the boundary verified from inside, and the known gaps recorded |
+| [0003](docs/decisions/0003-five-arm-mechanism-verification.md) | A mechanism verdict rests on five controlled arms: alone, pair, restore, sham and transfer |
 
 ## Data and attribution
 
