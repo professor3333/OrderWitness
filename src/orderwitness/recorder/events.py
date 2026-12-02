@@ -86,6 +86,18 @@ class PhaseEvent(StrictModel):
     signature: RecordedSignature | None
 
 
+class InterventionEvent(StrictModel):
+    """A state intervention the recorder applied or captured. Values are never recorded."""
+
+    event: Literal["intervention"]
+    seq: int
+    mode: Literal["restore", "transfer", "capture"]
+    kind: Literal["env"]
+    name: str
+    node: str
+    changed: bool
+
+
 class SessionFinish(StrictModel):
     event: Literal["session_finish"]
     seq: int
@@ -93,7 +105,7 @@ class SessionFinish(StrictModel):
 
 
 RecorderEvent = Annotated[
-    SessionStart | CollectionEvent | CollectError | PhaseEvent | SessionFinish,
+    SessionStart | CollectionEvent | CollectError | PhaseEvent | InterventionEvent | SessionFinish,
     Field(discriminator="event"),
 ]
 

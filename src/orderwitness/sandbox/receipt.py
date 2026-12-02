@@ -9,6 +9,7 @@ from orderwitness.models.enums import Phase
 from orderwitness.recorder.events import (
     CollectError,
     CollectionEvent,
+    InterventionEvent,
     PhaseEvent,
     RecorderEvent,
     SessionFinish,
@@ -54,6 +55,10 @@ class RunReceipt(StrictModel):
     @property
     def collect_errors(self) -> tuple[str, ...]:
         return tuple(e.nodeid for e in self.events if isinstance(e, CollectError))
+
+    @property
+    def interventions(self) -> tuple[InterventionEvent, ...]:
+        return tuple(e for e in self.events if isinstance(e, InterventionEvent))
 
     @property
     def actual_order(self) -> tuple[str, ...]:

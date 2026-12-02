@@ -7,6 +7,7 @@ from orderwitness.models import Outcome, Phase
 from orderwitness.recorder.events import (
     CollectionEvent,
     EventStreamError,
+    InterventionEvent,
     PhaseEvent,
     SessionFinish,
     SessionStart,
@@ -121,3 +122,28 @@ def test_rejects_non_contiguous_sequence_numbers() -> None:
 def test_rejects_oversized_streams() -> None:
     with pytest.raises(EventStreamError, match="exceeds"):
         parse_events(stream(START, FINISH), max_bytes=10)
+
+
+INTERVENTION = {
+    "event": "intervention",
+    "mode": "restore",
+    "kind": "env",
+    "name": "FEATURE_FLAG",
+    "node": "test_x.py::test_b",
+    "changed": True,
+}
+
+
+def test_parses_intervention_events() -> None:
+    (_, event) = parse_events(stream(START, INTERVENTION))
+    assert isinstance(event, InterventionEvent)
+    assert (event.mode, event.name, event.changed) == ("restore", "FEATURE_FLAG", True)
+
+
+@pytest.mark.parametrize(
+    "override",
+    [{"mode": "delete"}, {"kind": "file"}, {"changed": "yes"}, {"value": "secret"}],
+)
+def test_rejects_malformed_or_value_bearing_intervention_events(override: dict[str, Any]) -> None:
+    with pytest.raises(EventStreamError, match="not a valid recorder event"):
+        parse_events(stream(START, dict(INTERVENTION, **override)))

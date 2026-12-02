@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from orderwitness.recorder.events import InterventionEvent, parse_events
 from tests.integration.recorder.conftest import RecordedRun, RunRecorded
 
 PROJECT = {
@@ -178,3 +179,12 @@ def test_a_captured_state_transfers_into_a_clean_victim(
     run_with(run_recorded, tmp_path, [SETS], capture(SETS, captured))
     receiver = run_with(run_recorded, tmp_path, [ABSENT], transfer(ABSENT, str(captured)))
     assert receiver.returncode == 1
+
+
+def test_real_intervention_streams_parse_with_the_controller_schema(
+    run_recorded: RunRecorded, tmp_path: Path
+) -> None:
+    run = run_with(run_recorded, tmp_path, [SETS, ABSENT], restore("FEATURE_FLAG", ABSENT))
+    events = parse_events(run.raw)
+    (intervention,) = [e for e in events if isinstance(e, InterventionEvent)]
+    assert intervention.node == ABSENT
