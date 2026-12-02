@@ -69,6 +69,12 @@ def _check_hash_seed(value: str) -> str:
     return value
 
 
+def looks_like_credential(name: str) -> bool:
+    """Whether a variable name suggests a secret. Case-insensitive; denied by default."""
+    upper = name.upper()
+    return any(hint in upper for hint in _CREDENTIAL_HINTS)
+
+
 def check_environment(environment: Mapping[str, str]) -> dict[str, str]:
     """Validate a project's declared test environment: plain, non-secret, non-reserved names."""
     if len(environment) > _MAX_ENV_VARS:
@@ -76,7 +82,7 @@ def check_environment(environment: Mapping[str, str]) -> dict[str, str]:
     for name, value in environment.items():
         if not _ENV_NAME.fullmatch(name):
             raise ValueError(f"environment name must be an uppercase identifier: {name!r}")
-        if any(hint in name for hint in _CREDENTIAL_HINTS):
+        if looks_like_credential(name):
             raise ValueError(f"environment name looks like a credential: {name!r}")
         if name in _RESERVED_NAMES or name.startswith(_RESERVED_PREFIXES):
             raise ValueError(f"environment name is reserved: {name!r}")
