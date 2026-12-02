@@ -11,10 +11,12 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from orderwitness import __version__
-from orderwitness.models.enums import ProbeResult
+from orderwitness.models.enums import ProbeResult, Verdict
+from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.models.signature import FailureSignature
 from orderwitness.probe.confirm import ConfirmationReport, confirm_incident
+from orderwitness.probe.mechanism import MechanismReport, verify_mechanism
 from orderwitness.probe.witness import (
     TRIALS_PER_ARM,
     Recipe,
@@ -58,6 +60,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_collect_parser(commands)
     _add_confirm_parser(commands)
     _add_witness_parser(commands)
+    _add_verify_parser(commands)
     return parser
 
 
@@ -131,6 +134,25 @@ def _add_witness_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
     witness.add_argument("--polluter", required=True, help="node ID of the suspected polluter")
 
 
+def _add_verify_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    verify = commands.add_parser(
+        "verify",
+        help="check whether one shared value is why the polluter breaks the victim",
+        description=(
+            "Run five arms, three fresh trials each in a seeded order: victim alone, polluter "
+            "then victim, restore of the handle, a sham restore of an untouched placebo key, and "
+            "a transfer of a fresh donor's captured state into a clean victim. Exit status 0 "
+            "means the mechanism is supported and 1 means it is not. " + _EXIT_HELP
+        ),
+    )
+    _add_isolation_args(verify)
+    _add_trial_args(verify)
+    verify.add_argument("--polluter", required=True, help="node ID of the polluter")
+    verify.add_argument(
+        "--handle", required=True, help="shared state to test, for example env:TEST_ENV"
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -138,6 +160,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "collect": _run_collect,
         "confirm": _run_confirm,
         "witness": _run_witness,
+        "verify": _run_verify,
     }
     handler = handlers.get(args.command)
     if handler is None:
@@ -209,6 +232,35 @@ def _run_witness(args: argparse.Namespace) -> int:
     return EXIT_OK if report.established else EXIT_NEGATIVE
 
 
+def _run_verify(args: argparse.Namespace) -> int:
+    manifest = _load_incident(args.incident)
+    if args.polluter not in manifest.predecessors:
+        raise InputError("--polluter must be a predecessor of the victim")
+    try:
+        handle = StateHandle.parse(args.handle)
+    except ValueError as error:
+        raise InputError(f"invalid --handle: {error}") from error
+    runner = _runner(
+        args,
+        hash_seed=manifest.runner.hash_seed or "0",
+        disabled_plugins=manifest.runner.disabled_plugins,
+        environment=manifest.runner.environment,
+    )
+    report = verify_mechanism(
+        runner,
+        args.project,
+        args.polluter,
+        manifest.victim,
+        manifest.signature,
+        handle,
+        seed=args.seed,
+        trials_per_arm=args.trials,
+    )
+    _write_report(args.json, report)
+    print(_verify_summary(report))
+    return EXIT_OK if report.verdict is Verdict.MECHANISM_SUPPORTED else EXIT_NEGATIVE
+
+
 def _load_incident(path: Path) -> IncidentManifest:
     try:
         return IncidentManifest.model_validate_json(path.read_bytes())
@@ -250,7 +302,9 @@ def _runner(
     )
 
 
-def _write_report(path: Path | None, report: WitnessReport | ConfirmationReport) -> None:
+def _write_report(
+    path: Path | None, report: WitnessReport | ConfirmationReport | MechanismReport
+) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
 
@@ -282,6 +336,27 @@ def _confirm_summary(report: ConfirmationReport) -> str:
             _target_line(report.target),
             f"  victim alone:      {_results(report.results(Recipe.ALONE))}",
             f"  captured order:    {_results(report.results(Recipe.PREFIX))}",
+            f"  seed: {report.seed}",
+            f"  runner: {_runner_label(report.trials)}",
+            *_invalid_line(report.trials),
+        ]
+    )
+
+
+def _verify_summary(report: MechanismReport) -> str:
+    verdict = report.verdict.value.replace("_", " ").upper()
+    return "\n".join(
+        [
+            f"verdict: {verdict}",
+            f"  polluter: {report.polluter}",
+            f"  victim:   {report.victim}",
+            f"  handle:   {report.handle}",
+            _target_line(report.target),
+            f"  victim alone:      {_results(report.results(Recipe.ALONE))}",
+            f"  polluter, victim:  {_results(report.results(Recipe.PAIR))}",
+            f"  restore:           {_results(report.results(Recipe.RESTORE))}",
+            f"  sham:              {_results(report.results(Recipe.SHAM))}",
+            f"  transfer:          {_results(report.results(Recipe.TRANSFER))}",
             f"  seed: {report.seed}",
             f"  runner: {_runner_label(report.trials)}",
             *_invalid_line(report.trials),
