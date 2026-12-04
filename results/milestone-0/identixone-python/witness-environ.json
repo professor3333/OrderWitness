@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+  "victim": "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/utils/test_environment.py:20",
+    "message_fingerprint": null
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix"
+      ],
+      "wall_ms": 455,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix"
+      ],
+      "wall_ms": 383,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix"
+      ],
+      "wall_ms": 444,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/utils/test_environment.py:20",
+          "message_fingerprint": "83536249ec6a47ad350ae0bfd624f95cf3d11b9c3ec113eb50a855e37119b71e"
+        }
+      },
+      "actual_order": [
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix"
+      ],
+      "wall_ms": 665,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/utils/test_environment.py:20",
+          "message_fingerprint": "83536249ec6a47ad350ae0bfd624f95cf3d11b9c3ec113eb50a855e37119b71e"
+        }
+      },
+      "actual_order": [
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix"
+      ],
+      "wall_ms": 617,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/utils/test_environment.py:20",
+          "message_fingerprint": "83536249ec6a47ad350ae0bfd624f95cf3d11b9c3ec113eb50a855e37119b71e"
+        }
+      },
+      "actual_order": [
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix"
+      ],
+      "wall_ms": 603,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    }
+  ]
+}

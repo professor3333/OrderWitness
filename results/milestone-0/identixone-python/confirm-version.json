@@ -1,0 +1,174 @@
+{
+  "incident_digest": "542265277d20d139a4cf4ce6e68fad703eacf6ab0d8a53a101df39e9bc1f1da3",
+  "victim": "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception",
+  "order": [
+    "tests/api/test_api_modules.py::TestAPISourcesModule::test_get_sources",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_idxids_list",
+    "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_delete_tokens",
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_me",
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_change_password_no_none_values_in_request",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids",
+    "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_fill_optional_values_in_request",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids_in_lists",
+    "tests/api/test_api_modules.py::TestAPIUtilityModule::test_utility_liveness",
+    "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_no_none_values_in_request",
+    "tests/api/test_api_modules.py::TestAPINotificationsModule::test_get_notifications",
+    "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/api/test_api_client.py:17",
+    "message_fingerprint": null
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+      ],
+      "wall_ms": 889,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+      ],
+      "wall_ms": 594,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+      ],
+      "wall_ms": 812,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api/test_api_client.py:17",
+          "message_fingerprint": "1fe7c5d7bdfce416b5875ab56db64d15367af69506315ef1a9cd3e3a1e2be503"
+        }
+      },
+      "actual_order": [
+        "tests/api/test_api_modules.py::TestAPISourcesModule::test_get_sources",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_idxids_list",
+        "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_delete_tokens",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_me",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_change_password_no_none_values_in_request",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids",
+        "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_fill_optional_values_in_request",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids_in_lists",
+        "tests/api/test_api_modules.py::TestAPIUtilityModule::test_utility_liveness",
+        "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_no_none_values_in_request",
+        "tests/api/test_api_modules.py::TestAPINotificationsModule::test_get_notifications",
+        "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+      ],
+      "wall_ms": 840,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api/test_api_client.py:17",
+          "message_fingerprint": "1fe7c5d7bdfce416b5875ab56db64d15367af69506315ef1a9cd3e3a1e2be503"
+        }
+      },
+      "actual_order": [
+        "tests/api/test_api_modules.py::TestAPISourcesModule::test_get_sources",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_idxids_list",
+        "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_delete_tokens",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_me",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_change_password_no_none_values_in_request",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids",
+        "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_fill_optional_values_in_request",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids_in_lists",
+        "tests/api/test_api_modules.py::TestAPIUtilityModule::test_utility_liveness",
+        "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_no_none_values_in_request",
+        "tests/api/test_api_modules.py::TestAPINotificationsModule::test_get_notifications",
+        "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+      ],
+      "wall_ms": 537,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api/test_api_client.py:17",
+          "message_fingerprint": "1fe7c5d7bdfce416b5875ab56db64d15367af69506315ef1a9cd3e3a1e2be503"
+        }
+      },
+      "actual_order": [
+        "tests/api/test_api_modules.py::TestAPISourcesModule::test_get_sources",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_idxids_list",
+        "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_delete_tokens",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_me",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_change_password_no_none_values_in_request",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids",
+        "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_fill_optional_values_in_request",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_create_idxids_in_lists",
+        "tests/api/test_api_modules.py::TestAPIUtilityModule::test_utility_liveness",
+        "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_no_none_values_in_request",
+        "tests/api/test_api_modules.py::TestAPINotificationsModule::test_get_notifications",
+        "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+      ],
+      "wall_ms": 459,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+      "intervention_changed": null
+    }
+  ]
+}

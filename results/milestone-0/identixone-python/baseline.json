@@ -1,0 +1,11 @@
+{
+  "description": "full suite in pytest's natural collection order, one run",
+  "collected": 65,
+  "passed": 65,
+  "exit_code": 0,
+  "completed": true,
+  "actual_order_matches_collection": true,
+  "wall_ms": 1534,
+  "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+  "environment": {}
+}
