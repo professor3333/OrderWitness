@@ -84,6 +84,18 @@ memory. Neither report contains it.
 handle, restore did not rescue the victim and transfer did not break a clean one, so only the order witness stood.
 The verifier named the key that actually carries the state, not one that merely resembles it.
 
+## Finding the polluter automatically
+
+[ACTUAL RESULT, 2026-12-04] Given only the 14-test captured order, `ow search` found the polluter itself, without
+the dataset's label. It replayed the order and the victim alone, then narrowed the predecessors with
+order-preserving delta debugging ([ADR 0004](../decisions/0004-order-preserving-polluter-search.md)), and stopped
+at `test_envvar_defined_false_upper_case` after **7 of its 24** container replays (about 4 s).
+
+iPFlakies records three polluters for this victim: `test_envvar_defined_false_upper_case`,
+`test_envvar_defined_true` and `test_envvar_defined_true_upper_case`. Only the first is in the reconstructed order,
+and that is the one search found. The report is in
+[`results/search/parse_it-envvar.json`](../../results/search/parse_it-envvar.json).
+
 ## Compared with the blueprint's source slice
 
 The blueprint's measurement ran the two original test methods, extracted by AST, in fresh CPython 3.13.3 processes
@@ -109,6 +121,8 @@ ow confirm --project workspaces/parse_it --incident benchmark/public/parse_it-en
 ow witness --project workspaces/parse_it --incident benchmark/public/parse_it-envvar.json \
   --polluter test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case \
   --container orderwitness-guest:parse_it-886d7de --json witness.json
+ow search --project workspaces/parse_it --incident benchmark/public/parse_it-envvar.json \
+  --container orderwitness-guest:parse_it-886d7de --json search.json
 ow verify --project workspaces/parse_it --incident benchmark/public/parse_it-envvar.json \
   --polluter test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case \
   --handle env:TEST_ENV --container orderwitness-guest:parse_it-886d7de --json verify.json

@@ -69,6 +69,21 @@ and [`results/milestone-1/identixone-python/`](../../results/milestone-1/identix
 9. **A usability fix.** Recording those refusals showed the CLI printing pydantic's raw error dump. It now prints
    one concise reason per problem.
 
+## Finding the polluters automatically
+
+[ACTUAL RESULT, 2026-12-04] Given only each incident's 14-test captured order, `ow search` found the recorded
+polluter for all three families without seeing the dataset's labels
+([ADR 0004](../decisions/0004-order-preserving-polluter-search.md)):
+
+| Family | Polluter found | Replays used (budget 24) |
+|:--|:--|:--:|
+| API version | `test_version_get_from_environ` | 8 |
+| API token | `test_token_get_from_environ` | 8 |
+| environment helper | `test_os_environ_valid_var` | 7 |
+
+Each search took about 3 to 4 s in containers. The reports are in
+[`results/search/`](../../results/search/).
+
 ## Reproduce
 
 ```bash
@@ -79,6 +94,7 @@ API=tests/api/test_api_client.py::TestAPIClient
 
 ow collect --project $P --container $IMG
 ow confirm --project $P --incident benchmark/public/identixone-version.json --container $IMG
+ow search  --project $P --incident benchmark/public/identixone-version.json --container $IMG
 ow witness --project $P --incident benchmark/public/identixone-version.json \
   --polluter $API::test_version_get_from_environ --container $IMG
 ow verify  --project $P --incident benchmark/public/identixone-version.json \
