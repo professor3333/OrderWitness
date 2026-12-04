@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/identixone/identixone-python",
+  "revision": "232e5dfcf98ebe91a3ed433a265be161ee965a5e",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/identixone/identixone-python/tar.gz/232e5dfcf98ebe91a3ed433a265be161ee965a5e",
+    "sha256": "0ada9e1fb0876477a9bc124064ed262f85c60ab82574472ff4a3f82360fa14a2"
+  },
+  "tree": {
+    "files": 93,
+    "sha256": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 4
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/identixone-python/requirements.txt",
+    "tag": "orderwitness-guest:identixone-232e5df"
+  },
+  "excluded_requirements": []
+}

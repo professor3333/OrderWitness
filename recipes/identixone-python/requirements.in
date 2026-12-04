@@ -1,0 +1,6 @@
+# identixone-python at 232e5dfcf98ebe91a3ed433a265be161ee965a5e: what its tox test environment
+# installs to run the tests, pinned to versions contemporary with the 0.1.6.3 release (2019-09-10).
+# install_requires (requests>=2.0.0), pinned:
+requests==2.22.0
+# the pytest version pinned in requirements.txt:
+pytest==5.2.1
