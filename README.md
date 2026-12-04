@@ -80,12 +80,13 @@ rung must hold in **every** fresh trial:
 flowchart LR
     I["Incident<br/>captured order · victim<br/>target signature"]
     C["ow confirm<br/>victim alone ×3<br/>captured order ×3"]
+    S["ow search<br/>order-preserving narrowing<br/>≤ 24 replays"]
     W["ow witness<br/>victim alone ×3<br/>polluter → victim ×3"]
     OW(["Order witness"])
     M["ow verify<br/>restore · sham · transfer<br/>×3 each"]
     MS(["Mechanism supported"])
     OO(["Order witness only<br/>cause left empty"])
-    I --> C --> W --> OW
+    I --> C --> S --> W --> OW
     OW --> M
     M -- every arm holds --> MS
     M -- any arm fails --> OO
@@ -97,9 +98,12 @@ flowchart LR
 
 1. **Confirm the incident.** The victim must pass alone, and the full captured order must fail with the incident's
    *target signature*: phase, exception type and the innermost failing line inside the project.
-2. **Witness the pair.** The suspected polluter, run right before the victim, must reproduce that exact failure in
-   every trial, while the victim keeps passing alone.
-3. **Name the mechanism.** Restoring one shared value before the victim must rescue it. A sham restore of an
+2. **Find the polluter.** `ow search` narrows the captured order with order-preserving delta debugging, trying
+   chunks and their complements until removing any single remaining test stops the failure. It copes with cleaners
+   and reports interactions. Each probe is one replay within a fixed budget.
+3. **Witness the pair.** The polluter, run right before the victim, must reproduce that exact failure in every
+   trial, while the victim keeps passing alone.
+4. **Name the mechanism.** Restoring one shared value before the victim must rescue it. A sham restore of an
    untouched placebo key must not. Transferring only that value, captured from a fresh donor run, into a clean victim
    must break it the same way. If any arm fails, only the order witness stands and the cause stays empty.
    Captured values never leave memory: reports record only whether a state changed.
@@ -193,6 +197,11 @@ uv run ow confirm --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
   --container orderwitness-guest:py312-pytest9.2
 
+# Find the polluter in the captured order, then confirm it.
+uv run ow search --project tests/fixtures/projects/env_polluter \
+  --incident examples/env_polluter.incident.json \
+  --container orderwitness-guest:py312-pytest9.2
+
 uv run ow witness --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
   --polluter test_settings.py::test_enables_feature_flag \
@@ -209,6 +218,7 @@ uv run ow verify --project tests/fixtures/projects/env_polluter \
 |:--|:--|:--|:--|
 | `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
+| `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe | polluter found | interaction, budget exhausted or not reproducible |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer | mechanism supported | order witness only or inconclusive |
 
@@ -223,6 +233,7 @@ trusted projects only.
 | **Recorder** | A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never exported. Tested in CI under Python 3.8 (pytest 4.6 and 6.2) and 3.12 (pytest 9), and run unchanged on Python 3.6 (pytest 5.2) in a real project. |
 | **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. |
 | **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
+| **Polluter search** | Order-preserving delta debugging over the captured order: chunks, complements, refining granularity, with a cache and a replay budget. Copes with cleaners, reports interactions, and is 1-minimal when it finishes. |
 | **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
 | **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. |
 | **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
@@ -244,7 +255,7 @@ trusted projects only.
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | parse_it mechanism supported; a separate signing verifier is next |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
-| ⬜ | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | planned |
+| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search baseline done; ranking next |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
@@ -258,7 +269,7 @@ src/orderwitness/
 ├── models/          strict schemas: failure signatures, verdicts, incidents
 ├── recorder/        in-guest pytest plugin and the controller-side event parser
 ├── sandbox/         local and container runners, typed receipts
-├── probe/           classifier, order witness, incident confirmation, mechanism verifier
+├── probe/           classifier, polluter search, order witness, confirmation, mechanism verifier
 ├── curation.py      reconstructing incident orders around known pairs
 └── cli.py           the ow command
 images/guest/        generic guest Containerfile
@@ -296,6 +307,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 | [0001](docs/decisions/0001-dependency-free-in-guest-recorder.md) | The in-guest recorder is a dependency-free pytest plugin that runs under old project interpreters |
 | [0002](docs/decisions/0002-container-isolation-for-replays.md) | Replays run in locked-down disposable containers, with the boundary verified from inside, and the known gaps recorded |
 | [0003](docs/decisions/0003-five-arm-mechanism-verification.md) | A mechanism verdict rests on five controlled arms: alone, pair, restore, sham and transfer |
+| [0004](docs/decisions/0004-order-preserving-polluter-search.md) | Polluter search is order-preserving delta debugging with a replay budget |
 
 ## Data and attribution
 
