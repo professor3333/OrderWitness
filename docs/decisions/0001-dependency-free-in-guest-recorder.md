@@ -59,3 +59,10 @@ The open consequence above is closed. The required `ci` job now re-runs every su
 under two old guests, Python 3.8 with pytest 6.2.5 and with pytest 4.6.11, as well as the default Python 3.12 with
 pytest 9. The guest environments are hash-locked in `tests/guests/`. No recorder change was needed to pass. Python
 3.6 and 3.7 syntax compatibility is still asserted by the grammar check only.
+
+## Update (2026-12-04)
+
+The recorder has now run under **Python 3.6.15 with pytest 5.2.1**, the identixone-python guest's own environment,
+without any change. It collected 65 tests, recorded a full natural-order run, and applied and captured state
+interventions for all five mechanism arms. Python 3.6 therefore holds in practice, not only by the grammar check.
+CI still covers 3.6 by grammar only, because its guest interpreters come from uv, which cannot install 3.6.
