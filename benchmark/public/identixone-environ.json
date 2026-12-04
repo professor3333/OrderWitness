@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/identixone/identixone-python",
+  "revision": "232e5dfcf98ebe91a3ed433a265be161ee965a5e",
+  "provenance": "reconstructed",
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "5.2.1",
+    "hash_seed": "0"
+  },
+  "order": [
+    "tests/api/test_api_client.py::TestAPIClient::test_no_version_raises_exception",
+    "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_id_persons",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_delete_idxid_from_lists",
+    "tests/api/test_api_modules.py::TestAPIPersonsModule::test_create_persons_no_none_values_in_request",
+    "tests/api/test_api_modules.py::TestAPIAuthModule::test_create_temp_token",
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_update_tokens",
+    "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+    "tests/api/test_api_modules.py::TestAPIUtilityModule::test_utility_customer",
+    "tests/api/test_api_modules.py::TestAPIPersonsModule::test_reinit_image_persons_fill_optional_values_in_request",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_update",
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_get_tokens",
+    "tests/api/test_api_modules.py::TestAPISourcesModule::test_delete_sources",
+    "tests/api/test_api_modules.py::TestAPINotificationsModule::test_update_notifications",
+    "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix"
+  ],
+  "victim": "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/utils/test_environment.py:20"
+  }
+}
