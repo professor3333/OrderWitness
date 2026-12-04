@@ -74,3 +74,29 @@ def test_verify_inside_containers(
     ]
     assert main(["verify", *args]) == 0
     assert "verdict: MECHANISM SUPPORTED" in capsys.readouterr().out
+
+
+def test_search_inside_containers(
+    guest_image: str, env_polluter: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    incident = tmp_path / "incident.json"
+    incident.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "repository": "https://example.invalid/fixtures/env_polluter",
+                "revision": "0" * 40,
+                "runner": {"python_version": "3.12", "pytest_version": "9.2.0"},
+                "order": [UNRELATED, POLLUTER, VICTIM],
+                "victim": VICTIM,
+                "signature": {
+                    "phase": "call",
+                    "exception_type": "builtins.AssertionError",
+                    "location": VICTIM_LOCATION,
+                },
+            }
+        )
+    )
+    args = [f"--project={env_polluter}", f"--container={guest_image}", f"--incident={incident}"]
+    assert main(["search", *args]) == 0
+    assert f"  polluter: {POLLUTER}" in capsys.readouterr().out

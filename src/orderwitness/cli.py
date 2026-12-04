@@ -17,6 +17,13 @@ from orderwitness.models.incident import IncidentManifest
 from orderwitness.models.signature import FailureSignature
 from orderwitness.probe.confirm import ConfirmationReport, confirm_incident
 from orderwitness.probe.mechanism import MechanismReport, verify_mechanism
+from orderwitness.probe.search import (
+    DEFAULT_BUDGET,
+    Probe,
+    SearchReport,
+    SearchStatus,
+    search_polluter,
+)
 from orderwitness.probe.witness import (
     TRIALS_PER_ARM,
     Recipe,
@@ -59,6 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", metavar="COMMAND")
     _add_collect_parser(commands)
     _add_confirm_parser(commands)
+    _add_search_parser(commands)
     _add_witness_parser(commands)
     _add_verify_parser(commands)
     return parser
@@ -119,6 +127,28 @@ def _add_confirm_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
     _add_trial_args(confirm)
 
 
+def _add_search_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    search = commands.add_parser(
+        "search",
+        help="find the earlier test in the captured order that breaks the victim",
+        description=(
+            "Replay the captured order and the victim alone, then narrow the predecessors with "
+            "order-preserving delta debugging until the failing prefix is 1-minimal. Each probe is "
+            "one fresh replay. Exit status 0 means a single polluter was found and 1 means an "
+            "interaction, an exhausted budget or an incident that does not reproduce. " + _EXIT_HELP
+        ),
+    )
+    _add_isolation_args(search)
+    search.add_argument("--incident", type=Path, required=True, help="incident manifest (JSON)")
+    search.add_argument(
+        "--budget",
+        type=int,
+        default=DEFAULT_BUDGET,
+        help=f"maximum replays, including the two opening probes (default: {DEFAULT_BUDGET})",
+    )
+    search.add_argument("--json", type=Path, help="also write the full report to this file")
+
+
 def _add_witness_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     witness = commands.add_parser(
         "witness",
@@ -159,6 +189,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     handlers: dict[str, Callable[[argparse.Namespace], int]] = {
         "collect": _run_collect,
         "confirm": _run_confirm,
+        "search": _run_search,
         "witness": _run_witness,
         "verify": _run_verify,
     }
@@ -206,6 +237,24 @@ def _run_confirm(args: argparse.Namespace) -> int:
     _write_report(args.json, report)
     print(_confirm_summary(report))
     return EXIT_OK if report.confirmed else EXIT_NEGATIVE
+
+
+def _run_search(args: argparse.Namespace) -> int:
+    manifest = _load_incident(args.incident)
+    if args.budget < 2:
+        raise InputError("--budget must be at least 2")
+    runner = _runner(
+        args,
+        hash_seed=manifest.runner.hash_seed or "0",
+        disabled_plugins=manifest.runner.disabled_plugins,
+        environment=manifest.runner.environment,
+    )
+    report = search_polluter(
+        runner, args.project, manifest.order, manifest.signature, budget=args.budget
+    )
+    _write_report(args.json, report)
+    print(_search_summary(report, args.incident))
+    return EXIT_OK if report.status is SearchStatus.POLLUTER_FOUND else EXIT_NEGATIVE
 
 
 def _run_witness(args: argparse.Namespace) -> int:
@@ -317,7 +366,8 @@ def _runner(
 
 
 def _write_report(
-    path: Path | None, report: WitnessReport | ConfirmationReport | MechanismReport
+    path: Path | None,
+    report: WitnessReport | ConfirmationReport | MechanismReport | SearchReport,
 ) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
@@ -357,6 +407,30 @@ def _confirm_summary(report: ConfirmationReport) -> str:
     )
 
 
+def _search_summary(report: SearchReport, incident: Path) -> str:
+    lines = [
+        f"search: {report.status.value.replace('_', ' ').upper()}",
+        f"  victim:   {report.victim}",
+        f"  captured order: {len(report.captured)} tests",
+    ]
+    if report.polluter is not None:
+        lines.append(f"  polluter: {report.polluter}")
+    elif report.minimal:
+        lines.append("  minimal failing prefix:")
+        lines += [f"    {nodeid}" for nodeid in report.minimal]
+    lines += [
+        f"  probes: {len(report.probes)} of {report.budget}",
+        f"  runner: {_runner_label(report.probes)}",
+        *_invalid_line(report.probes),
+    ]
+    if report.polluter is not None:
+        lines.append(
+            "  next: confirm with three fresh trials per arm:\n"
+            f"    ow witness --incident {incident} --polluter {report.polluter} ..."
+        )
+    return "\n".join(lines)
+
+
 def _verify_summary(report: MechanismReport) -> str:
     verdict = report.verdict.value.replace("_", " ").upper()
     return "\n".join(
@@ -386,12 +460,12 @@ def _results(results: Sequence[ProbeResult]) -> str:
     return " ".join(result.value for result in results)
 
 
-def _invalid_line(trials: Sequence[Trial]) -> list[str]:
+def _invalid_line(trials: Sequence[Trial | Probe]) -> list[str]:
     reasons = sorted({t.observation.reason.value for t in trials if t.observation.reason})
     return [f"  invalid trials:    {', '.join(reasons)}"] if reasons else []
 
 
-def _runner_label(trials: Sequence[Trial]) -> str:
+def _runner_label(trials: Sequence[Trial | Probe]) -> str:
     images = {t.image for t in trials}
     if images == {None}:
         return "unsandboxed local"
