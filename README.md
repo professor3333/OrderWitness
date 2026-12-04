@@ -35,15 +35,17 @@ responsible. Every claim is backed by fresh-process trials that anyone can rerun
 ## Results on real repositories
 
 Pairs recorded by the iPFlakies dataset, replayed in their **full repositories** on each project's own interpreter,
-inside isolated containers. Every cell is a unanimous result over fresh trials:
+inside isolated containers. Search counts single exploratory replays out of a budget of 24. The other columns are
+unanimous results over three fresh trials per arm:
 
-| Repository | Guest | Fault families | Order witness | Mechanism |
-|:--|:--|:--:|:--|:--|
-| [`naorlivne/parse_it`](docs/case-studies/parse_it.md) @ `886d7de` | Python 3.8 · pytest 6.2 | 1 | established | **supported**: `TEST_ENV` |
-| [`identixone/identixone-python`](docs/case-studies/identixone-python.md) @ `232e5df` | Python 3.6 · pytest 5.2 | 3 | established in all 3 | **supported**: `IDENTIXONE_VERSION`; 2 refused by the credential policy |
+| Repository | Guest | Fault families | Polluter found by search | Order witness | Mechanism |
+|:--|:--|:--:|:--|:--|:--|
+| [`naorlivne/parse_it`](docs/case-studies/parse_it.md) @ `886d7de` | Python 3.8 · pytest 6.2 | 1 | ✅ 7 replays | established | **supported**: `TEST_ENV` |
+| [`identixone/identixone-python`](docs/case-studies/identixone-python.md) @ `232e5df` | Python 3.6 · pytest 5.2 | 3 | ✅ all 3, 7–8 replays each | established in all 3 | **supported**: `IDENTIXONE_VERSION`; 2 refused by the credential policy |
 
-Each mechanism also has a near-miss control that correctly ends as *order witness only*: the lowercase `test_env`
-and the unprefixed `VERSION`.
+Search sees only each incident's captured order, never the dataset's labels, yet it named a recorded polluter every
+time. Each mechanism also has a near-miss control that correctly ends as *order witness only*: the lowercase
+`test_env` and the unprefixed `VERSION`.
 
 ### parse_it in detail
 
