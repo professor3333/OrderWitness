@@ -6,6 +6,7 @@ import pytest
 from orderwitness.cli import main
 from orderwitness.models import FailureSignature, Phase, ProbeResult, StateHandle, Verdict
 from orderwitness.probe.mechanism import verify_mechanism
+from orderwitness.probe.search import SearchStatus, search_polluter
 from orderwitness.probe.witness import Recipe, WitnessReport, check_order_witness
 from orderwitness.sandbox import ContainerRunner
 from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
@@ -92,3 +93,12 @@ def test_mechanism_is_supported_inside_containers(
     )
     assert report.verdict is Verdict.MECHANISM_SUPPORTED
     assert {trial.image for trial in report.trials} != {None}
+
+
+def test_search_finds_the_polluter_inside_containers(
+    container_runner: ContainerRunner, env_polluter: Path
+) -> None:
+    report = search_polluter(container_runner, env_polluter, [POLLUTER, UNRELATED, VICTIM], TARGET)
+    assert report.status is SearchStatus.POLLUTER_FOUND
+    assert report.polluter == POLLUTER
+    assert all(probe.image is not None for probe in report.probes)
