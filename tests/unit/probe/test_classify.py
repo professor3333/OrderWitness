@@ -196,3 +196,39 @@ def test_unusable_runs_are_invalid_with_a_reason(build: Any, reason: InvalidReas
 def test_victim_must_be_the_last_requested_node() -> None:
     with pytest.raises(ValueError, match="last node"):
         classify(receipt((V, P), clean(V) + clean(P)), V, TARGET)
+
+
+def failing_predecessor_then_target() -> RunReceipt:
+    return receipt(
+        (P, V),
+        [
+            phase(P, "setup", "passed"),
+            phase(P, "call", "failed", sig("t.py:3")),
+            phase(P, "teardown", "passed"),
+            *victim_fails(),
+        ],
+    )
+
+
+def test_search_mode_judges_the_victim_even_when_a_predecessor_fails() -> None:
+    observation = classify(
+        failing_predecessor_then_target(), V, TARGET, require_clean_predecessors=False
+    )
+    assert observation.result is ProbeResult.TARGET_FAIL
+
+
+def test_search_mode_still_rejects_order_mismatches_and_timeouts() -> None:
+    mismatch = receipt((P, V), clean(V) + clean(P))
+    assert classify(mismatch, V, TARGET, require_clean_predecessors=False).reason is (
+        InvalidReason.ORDER_MISMATCH
+    )
+    timed_out = receipt((V,), clean(V), timed_out=True, finished=False)
+    assert classify(timed_out, V, TARGET, require_clean_predecessors=False).reason is (
+        InvalidReason.TIMED_OUT
+    )
+
+
+def test_strict_mode_is_the_default() -> None:
+    assert classify(failing_predecessor_then_target(), V, TARGET).reason is (
+        InvalidReason.PREDECESSOR_NOT_CLEAN
+    )

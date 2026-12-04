@@ -37,16 +37,25 @@ class Observation(StrictModel):
     victim_signature: FailureSignature | None = None
 
 
-def classify(receipt: RunReceipt, victim: str, target: FailureSignature) -> Observation:
+def classify(
+    receipt: RunReceipt,
+    victim: str,
+    target: FailureSignature,
+    *,
+    require_clean_predecessors: bool = True,
+) -> Observation:
     """Classify the victim's outcome in ``receipt``. The victim must be the last requested node.
 
-    Every predecessor must pass all of its phases: a pair run where the
-    polluter itself failed or skipped is not evidence about the victim.
+    By default every predecessor must pass all of its phases: a pair run where
+    the polluter itself failed or skipped is not evidence about the victim.
+    Polluter search relaxes only that rule, because a candidate subset may
+    hold other order-dependent tests whose failures say nothing about this
+    victim. Every other rule still applies.
     """
     if not receipt.requested or receipt.requested[-1] != victim:
         raise ValueError("the victim must be the last node of the requested order")
 
-    reason = _invalid_reason(receipt, victim)
+    reason = _invalid_reason(receipt, victim, require_clean_predecessors)
     if reason is not None:
         return Observation(result=ProbeResult.INVALID, reason=reason)
 
@@ -59,7 +68,9 @@ def classify(receipt: RunReceipt, victim: str, target: FailureSignature) -> Obse
     return Observation(result=ProbeResult.OTHER_FAIL, victim_signature=observed)
 
 
-def _invalid_reason(receipt: RunReceipt, victim: str) -> InvalidReason | None:
+def _invalid_reason(
+    receipt: RunReceipt, victim: str, require_clean_predecessors: bool
+) -> InvalidReason | None:
     if receipt.timed_out:
         return InvalidReason.TIMED_OUT
     if receipt.stream_error is not None:
@@ -72,7 +83,7 @@ def _invalid_reason(receipt: RunReceipt, victim: str) -> InvalidReason | None:
         return InvalidReason.DRIFT
     if receipt.actual_order != receipt.requested:
         return InvalidReason.ORDER_MISMATCH
-    for predecessor in receipt.requested[:-1]:
+    for predecessor in receipt.requested[:-1] if require_clean_predecessors else ():
         phases = receipt.phases(predecessor)
         if len(phases) != 3 or any(p.outcome is not Outcome.PASSED for p in phases):
             return InvalidReason.PREDECESSOR_NOT_CLEAN
