@@ -8,14 +8,14 @@
 <p>
   <a href="https://github.com/professor3333/OrderWitness/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/professor3333/OrderWitness/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white">
-  <img alt="Guests tested: Python 3.8 and 3.12 with pytest 4.6, 6.2 and 9" src="https://img.shields.io/badge/guests%20tested-Python%203.8%20%26%203.12%20%C2%B7%20pytest%204.6%2C%206.2%2C%209-4B8BBE">
+  <img alt="Guests tested: Python 3.6, 3.8 and 3.12" src="https://img.shields.io/badge/guests%20tested-Python%203.6%20%C2%B7%203.8%20%C2%B7%203.12-4B8BBE">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-2A6DB2">
   <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
   <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-orange">
 </p>
 
-**[Quick start](#quick-start)** · **[First result](#first-result-parse_it)** · **[How it works](#how-it-works)** · **[Isolation](#isolation-tested-from-inside)** · **[Roadmap](#roadmap)** · **[Design decisions](docs/decisions/)**
+**[Quick start](#quick-start)** · **[Results](#results-on-real-repositories)** · **[How it works](#how-it-works)** · **[Isolation](#isolation-tested-from-inside)** · **[Roadmap](#roadmap)** · **[Design decisions](docs/decisions/)**
 
 </div>
 
@@ -29,10 +29,23 @@ responsible. Every claim is backed by fresh-process trials that anyone can rerun
 
 > [!NOTE]
 > **Early development.** The full five-arm verification protocol works today, in isolated containers, on fixture
-> projects and on a real repository. A separate, signing verifier and more repositories are next. Anything marked
-> *planned* below is design, not a feature.
+> projects and on two real repositories. Automatic polluter search and a separate, signing verifier are next.
+> Anything marked *planned* below is design, not a feature.
 
-## First result: parse_it
+## Results on real repositories
+
+Pairs recorded by the iPFlakies dataset, replayed in their **full repositories** on each project's own interpreter,
+inside isolated containers. Every cell is a unanimous result over fresh trials:
+
+| Repository | Guest | Fault families | Order witness | Mechanism |
+|:--|:--|:--:|:--|:--|
+| [`naorlivne/parse_it`](docs/case-studies/parse_it.md) @ `886d7de` | Python 3.8 · pytest 6.2 | 1 | established | **supported**: `TEST_ENV` |
+| [`identixone/identixone-python`](docs/case-studies/identixone-python.md) @ `232e5df` | Python 3.6 · pytest 5.2 | 3 | established in all 3 | **supported**: `IDENTIXONE_VERSION`; 2 refused by the credential policy |
+
+Each mechanism also has a near-miss control that correctly ends as *order witness only*: the lowercase `test_env`
+and the unprefixed `VERSION`.
+
+### parse_it in detail
 
 The iPFlakies dataset records an order-dependent pair in
 [`naorlivne/parse_it`](https://github.com/naorlivne/parse_it). OrderWitness replayed it in its **full repository**,
@@ -53,8 +66,9 @@ environment. It named the shared value responsible, the environment key `TEST_EN
 | Restore `TEST_ENV`, sham restore, transfer from fresh donors (`ow verify`) | 3 each | `pass`, `target_fail`, `target_fail`: **mechanism supported** |
 | Same five arms for the lowercase `test_env` (control) | 3 each | restore fails, transfer fails: order witness only |
 
-<sub>Measured 2026-12-01 and 2026-12-02 on aarch64. The case study covers the environment, two fidelity findings and
-exact reproduction steps: <a href="docs/case-studies/parse_it.md">docs/case-studies/parse_it.md</a>. Raw reports are in
+<sub>Measured 2026-12-01 to 2026-12-04 on aarch64. The case studies cover environments, fidelity findings and exact
+reproduction steps: <a href="docs/case-studies/parse_it.md">parse_it</a>,
+<a href="docs/case-studies/identixone-python.md">identixone-python</a>. Raw reports are in
 <a href="results/">results/</a>; none contains a captured value.</sub>
 
 ## How it works
@@ -206,7 +220,7 @@ trusted projects only.
 
 | Component | What it guarantees |
 |:--|:--|
-| **Recorder** | A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never exported. Tested under Python 3.8 (pytest 4.6 and 6.2) and Python 3.12 (pytest 9). |
+| **Recorder** | A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never exported. Tested in CI under Python 3.8 (pytest 4.6 and 6.2) and 3.12 (pytest 9), and run unchanged on Python 3.6 (pytest 5.2) in a real project. |
 | **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. |
 | **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
 | **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
@@ -227,7 +241,7 @@ trusted projects only.
 
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
-| 🚧 | **0 · Validate** | Reproduce real pairs in full-repository environments | parse_it reproduced; one more repository to go |
+| ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | parse_it mechanism supported; a separate signing verifier is next |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
 | ⬜ | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | planned |
@@ -287,7 +301,8 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 
 Order-dependent pairs come from the iPFlakies dataset by Wang, Chen and Lam
 ([doi:10.5281/zenodo.6176417](https://doi.org/10.5281/zenodo.6176417)), licensed CC BY 4.0. Third-party project source
-is never redistributed: recipes and incidents hold identifiers, digests and dependency locks only.
+(parse_it is LGPL-3.0, identixone-python is MIT) is never redistributed: recipes and incidents hold identifiers,
+digests and dependency locks only.
 
 ## Security
 
