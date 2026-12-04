@@ -1,0 +1,8 @@
+$ ow verify --incident benchmark/public/identixone-token.json --polluter tests/api/test_api_client.py::TestAPIClient::test_token_get_from_environ --handle env:IDENTIXONE_TOKEN --container orderwitness-guest:identixone-232e5df
+ow verify: invalid --handle: name: handle name looks like a credential: 'IDENTIXONE_TOKEN'
+exit status: 2
+
+$ ow verify --incident benchmark/public/identixone-environ.json --polluter tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var --handle env:IDENTIXONE_KEY --container orderwitness-guest:identixone-232e5df
+ow verify: invalid --handle: name: handle name looks like a credential: 'IDENTIXONE_KEY'
+exit status: 2
+
