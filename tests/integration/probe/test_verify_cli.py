@@ -87,3 +87,16 @@ def test_unsafe_or_malformed_handles_are_rejected(
 ) -> None:
     assert main(verify_args(env_polluter, incident, guest, handle)) == 2
     assert message in capsys.readouterr().err
+
+
+def test_rejected_handle_reason_is_concise(
+    env_polluter: Path,
+    incident: Path,
+    guest: GuestInterpreter,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert main(verify_args(env_polluter, incident, guest, "env:GH_TOKEN")) == 2
+    err = capsys.readouterr().err.strip()
+    assert (
+        err == "ow verify: invalid --handle: name: handle name looks like a credential: 'GH_TOKEN'"
+    )

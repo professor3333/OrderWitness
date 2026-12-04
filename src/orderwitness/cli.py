@@ -239,7 +239,7 @@ def _run_verify(args: argparse.Namespace) -> int:
     try:
         handle = StateHandle.parse(args.handle)
     except ValueError as error:
-        raise InputError(f"invalid --handle: {error}") from error
+        raise InputError(f"invalid --handle: {_describe(error)}") from error
     runner = _runner(
         args,
         hash_seed=manifest.runner.hash_seed or "0",
@@ -267,7 +267,21 @@ def _load_incident(path: Path) -> IncidentManifest:
     except OSError as error:
         raise InputError(f"cannot read incident: {error}") from error
     except ValidationError as error:
-        raise InputError(f"invalid incident manifest:\n{error}") from error
+        raise InputError(f"invalid incident manifest:\n{_describe(error)}") from error
+
+
+def _describe(error: ValueError) -> str:
+    """A concise reason for a rejected input, without pydantic's boilerplate and links."""
+    if not isinstance(error, ValidationError):
+        return str(error)
+    reasons = []
+    for detail in error.errors():
+        message = str(detail["msg"]).removeprefix("Value error, ")
+        location = ".".join(str(part) for part in detail["loc"])
+        reasons.append(f"{location}: {message}" if location else message)
+    if len(reasons) == 1:
+        return reasons[0]
+    return "\n".join(f"  - {reason}" for reason in reasons)
 
 
 def _runner(

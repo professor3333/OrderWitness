@@ -180,3 +180,20 @@ def test_local_mode_needs_an_interpreter(
     del args[position : position + 2]
     assert main(args) == 2
     assert "needs --python" in capsys.readouterr().err
+
+
+def test_invalid_manifest_lists_each_field_without_pydantic_boilerplate(
+    env_polluter: Path,
+    tmp_path: Path,
+    guest: GuestInterpreter,
+    witness_args: BuildArgs,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps(incident(guest, revision="abc", victim=" padded")))
+    assert main(witness_args(env_polluter, bad, POLLUTER, "--unsandboxed-local")) == 2
+    err = capsys.readouterr().err
+    assert "  - revision: must be a full 40-character lowercase git SHA" in err
+    assert "  - victim: node ID must not be padded or start with '-'" in err
+    assert "errors.pydantic.dev" not in err
+    assert "input_value" not in err
