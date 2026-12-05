@@ -11,6 +11,7 @@ from orderwitness.bundle.manifest import load_bundle
 from orderwitness.bundle.replay import ReplayReport, ReplayStatus
 from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
+from orderwitness.probe.search import SearchReport, Strategy
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
 
@@ -70,3 +71,21 @@ def test_published_bundle_loads_and_its_replay_reproduced(bundle_dir: Path) -> N
     assert replay.status is ReplayStatus.REPRODUCED
     assert replay.candidate_digest == bundle.signed.statement.candidate_digest
     assert replay.replayed_verdict is bundle.manifest.verdict
+
+
+@pytest.mark.parametrize(
+    "plain_path",
+    sorted((REPO / "results" / "search").glob("*.json")),
+    ids=lambda p: p.stem,
+)
+def test_published_searches_parse_and_ranked_never_costs_more(plain_path: Path) -> None:
+    plain = SearchReport.model_validate_json(plain_path.read_text())
+    ranked = SearchReport.model_validate_json(
+        (REPO / "results" / "search-ranked" / plain_path.name).read_text()
+    )
+    assert plain.strategy is Strategy.DDMIN
+    assert ranked.strategy is Strategy.RANKED
+    assert ranked.polluter is not None
+    assert ranked.polluter == plain.polluter
+    assert len(ranked.probes) <= len(plain.probes)
+    assert any(h.held for h in ranked.hypotheses)
