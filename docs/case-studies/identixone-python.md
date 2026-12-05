@@ -84,6 +84,13 @@ polluter for all three families without seeing the dataset's labels
 Each search took about 3 to 4 s in containers. The reports are in
 [`results/search/`](../../results/search/).
 
+## Signed by the independent verifier
+
+[ACTUAL RESULT, 2026-12-05] `ow-verifier` replayed the version family from a frozen candidate, with a schedule seed
+it chose itself (856075591). It signed **mechanism supported** for `env:IDENTIXONE_VERSION`, and **order witness
+only** for the `env:VERSION` control. The verdicts and the public key that checks them are in
+[`results/signed/`](../../results/signed/).
+
 ## Reproduce
 
 ```bash
@@ -107,8 +114,8 @@ The token and environment-helper incidents replay the same way with their own ma
 
 - [NOT YET TESTED] **Mechanisms behind credential-like keys.** Verifying them would need an explicit, reviewed
   allowlist entry. Relaxing the denylist is not the answer.
-- [NOT YET TESTED] **Independent verification.** The arms ran under the controller's own identity, and results are
-  not signed.
+- **Separation by operating-system account.** The version verdicts are signed by the independent verifier, but
+  it ran as the same user as the controller on the development machine (uid 501).
 - [NOT YET TESTED] **Other architectures.** Only aarch64 was measured.
 - **Captured incidents.** The orders are reconstructed around known pairs.
 - **Evaluation value.** These are disclosed, historical examples graded HIGH contamination: demo and development

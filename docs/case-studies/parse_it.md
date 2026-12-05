@@ -96,6 +96,14 @@ iPFlakies records three polluters for this victim: `test_envvar_defined_false_up
 and that is the one search found. The report is in
 [`results/search/parse_it-envvar.json`](../../results/search/parse_it-envvar.json).
 
+## Signed by the independent verifier
+
+[ACTUAL RESULT, 2026-12-05] The claim was frozen with `ow freeze` and handed to `ow-verifier`, which re-checked the
+source tree, drew its own schedule seed (356061167) and replayed all fifteen trials itself
+([ADR 0005](../decisions/0005-independent-signing-verifier.md)). It signed **mechanism supported** for
+`env:TEST_ENV`, and **order witness only** for the `env:test_env` control. Both verdicts and the verifier's public
+key are in [`results/signed/`](../../results/signed/), and anyone can check them with `ow check`.
+
 ## Compared with the blueprint's source slice
 
 The blueprint's measurement ran the two original test methods, extracted by AST, in fresh CPython 3.13.3 processes
@@ -130,11 +138,13 @@ ow verify --project workspaces/parse_it --incident benchmark/public/parse_it-env
 
 ## What this does not establish
 
-- [NOT YET TESTED] **Independent verification.** The five arms ran under the controller's own identity, and the
-  results are not signed. A separate verifier service is still a gap against the target design.
+- **Separation by operating-system account.** The verdicts are signed by the independent verifier, but on the
+  development machine it ran as the same user as the controller (uid 501). Only its key's file permissions and
+  the enforced import boundary separated them.
 - [NOT YET TESTED] **Other architectures.** Only aarch64 was measured. The recipe resolves for Linux generally,
   but the amd64 build has not been run.
 - **A captured incident.** The order is reconstructed around a known pair, not recorded from a real CI failure.
 - **Evaluation value.** This is a disclosed, historical example graded HIGH contamination. It is a demo and
   development case, never a blind evaluation case.
-- **Milestone 0 overall.** The exit test needs two full-repo pairs on distinct repositories. This is the first.
+- **Milestone 0 on its own.** This is one of the two full-repository pairs the exit test needs. The second is
+  [identixone-python](identixone-python.md).
