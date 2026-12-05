@@ -8,85 +8,14 @@ from pydantic import ValidationError
 
 from orderwitness.models import ProbeResult, Verdict
 from orderwitness.models.candidate import Candidate
-from orderwitness.probe.classify import Observation
-from orderwitness.probe.mechanism import EXPECTED, MechanismReport
-from orderwitness.probe.witness import Trial
-from orderwitness.verifier.keys import PUBLIC_KEY_FILE, generate_key, load_private_key
+from orderwitness.verifier.keys import generate_key, load_private_key
 from orderwitness.verifier.manifest import (
-    SignedVerdict,
     StaleReason,
     VerdictRejectedError,
-    VerdictStatement,
-    VerifierIdentity,
     check_verdict,
 )
-from orderwitness.verifier.signing import key_id, load_public_key, sign
 from tests.unit.models.test_candidate import data as candidate_data
-
-IMAGE = "sha256:" + "c" * 64
-TREE = "b" * 64
-
-
-def candidate() -> Candidate:
-    return Candidate.model_validate_json(json.dumps(candidate_data()))
-
-
-def report(results: dict[Any, ProbeResult] | None = None, image: str = IMAGE) -> MechanismReport:
-    c = candidate()
-    outcomes = {**EXPECTED, **(results or {})}
-    trials = [
-        Trial(
-            index=index,
-            recipe=recipe,
-            observation=Observation(result=outcomes[recipe]),
-            actual_order=(),
-            wall_ms=10,
-            image=image,
-        )
-        for index, recipe in enumerate(r for r in EXPECTED for _ in range(3))
-    ]
-    return MechanismReport(
-        polluter=c.polluter,
-        victim=c.incident.victim,
-        target=c.incident.signature,
-        handle=c.handle,
-        seed=7,
-        trials_per_arm=3,
-        trials=tuple(trials),
-    )
-
-
-@pytest.fixture
-def keys(tmp_path: Path) -> tuple[Any, Any]:
-    generate_key(tmp_path / "k")
-    private = load_private_key(tmp_path / "k")
-    public = load_public_key((tmp_path / "k" / PUBLIC_KEY_FILE).read_bytes())
-    return private, public
-
-
-def statement(public: Any, **overrides: Any) -> VerdictStatement:
-    c = candidate()
-    fields: dict[str, Any] = {
-        "schema_version": 1,
-        "candidate": c,
-        "candidate_digest": c.digest(),
-        "verdict": Verdict.MECHANISM_SUPPORTED,
-        "project_tree_before": TREE,
-        "project_tree_after": TREE,
-        "report": report(),
-        "verifier": VerifierIdentity(
-            key_id=key_id(public), software="orderwitness test", os_uid=501
-        ),
-        "issued_at": "2026-12-05T09:30:00Z",
-    }
-    fields.update(overrides)
-    return VerdictStatement(**fields)
-
-
-def signed_json(private: Any, s: VerdictStatement) -> str:
-    return SignedVerdict(
-        statement=s, signature=sign(private, s.model_dump(mode="json"))
-    ).model_dump_json()
+from tests.unit.verdicts import candidate, report, signed_json, statement
 
 
 def test_a_signed_verdict_checks_and_round_trips(keys: tuple[Any, Any]) -> None:
