@@ -14,7 +14,7 @@ globally shortest reproducing prefix.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 
 
@@ -35,22 +35,33 @@ class _BudgetExhaustedError(Exception):
 
 
 def narrow[T](
-    items: Sequence[T], reproduces: Callable[[tuple[T, ...]], bool], *, budget: int
+    items: Sequence[T],
+    reproduces: Callable[[tuple[T, ...]], bool],
+    *,
+    budget: int,
+    known: Mapping[tuple[T, ...], bool] | None = None,
 ) -> Narrowing[T]:
     """Shrink ``items`` while ``reproduces`` stays true.
 
     The caller must already know that the full sequence reproduces; that probe
-    is not repeated here. Each distinct subsequence costs one unit of
-    ``budget``.
+    is not repeated here. ``known`` holds outcomes the caller has already
+    observed, which are reused and cost nothing. Every other distinct
+    subsequence costs one unit of ``budget``.
     """
     if budget < 0:
         raise ValueError("budget must not be negative")
-    cache: dict[tuple[T, ...], bool] = {tuple(items): True}
+    cache: dict[tuple[T, ...], bool] = dict(known or {})
+    if cache.get(tuple(items)) is False:
+        raise ValueError("known outcomes say the full sequence does not reproduce")
+    cache[tuple(items)] = True
+    spent = 0
 
     def test(candidate: tuple[T, ...]) -> bool:
+        nonlocal spent
         if candidate not in cache:
-            if len(cache) - 1 >= budget:
+            if spent >= budget:
                 raise _BudgetExhaustedError
+            spent += 1
             cache[candidate] = reproduces(candidate)
         return cache[candidate]
 
@@ -72,8 +83,8 @@ def narrow[T](
                 break
             granularity = min(len(current), granularity * 2)
     except _BudgetExhaustedError:
-        return Narrowing(current, len(cache) - 1, exhausted=True)
-    return Narrowing(current, len(cache) - 1, exhausted=False)
+        return Narrowing(current, spent, exhausted=True)
+    return Narrowing(current, spent, exhausted=False)
 
 
 def _split[T](items: tuple[T, ...], parts: int) -> list[tuple[T, ...]]:

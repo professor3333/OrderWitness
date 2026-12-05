@@ -111,3 +111,25 @@ def test_arbitrary_oracles_give_a_reproducing_one_minimal_subsequence(
     if len(result.minimal) >= 2:
         for index in range(len(result.minimal)):
             assert not oracle(result.minimal[:index] + result.minimal[index + 1 :])
+
+
+def test_known_outcomes_are_reused_without_charge() -> None:
+    items = tuple(range(8))
+    calls: list[tuple[int, ...]] = []
+
+    def oracle(candidate: tuple[int, ...]) -> bool:
+        calls.append(candidate)
+        return 5 in candidate
+
+    first_half, second_half = items[:4], items[4:]
+    known = {first_half: False, second_half: True}
+    result = narrow(items, oracle, budget=20, known=known)
+    assert result.minimal == (5,)
+    assert first_half not in calls
+    assert second_half not in calls
+    assert result.probes == len(calls)
+
+
+def test_known_outcomes_cannot_contradict_the_full_sequence() -> None:
+    with pytest.raises(ValueError, match="does not reproduce"):
+        narrow((1, 2), lambda _c: True, budget=4, known={(1, 2): False})
