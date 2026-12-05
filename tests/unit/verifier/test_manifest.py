@@ -75,7 +75,7 @@ def statement(public: Any, **overrides: Any) -> VerdictStatement:
         "project_tree_after": TREE,
         "report": report(),
         "verifier": VerifierIdentity(
-            key_id=key_id(public), software="orderwitness test", os_user="verifier", os_uid=501
+            key_id=key_id(public), software="orderwitness test", os_uid=501
         ),
         "issued_at": "2026-12-05T09:30:00Z",
     }
@@ -103,7 +103,7 @@ def test_a_signed_verdict_checks_and_round_trips(keys: tuple[Any, Any]) -> None:
         (("statement", "verdict"), "order_witness_only"),
         (("statement", "report", "seed"), 8),
         (("statement", "candidate", "handle", "name"), "OTHER_FLAG"),
-        (("statement", "verifier", "os_user"), "someone-else"),
+        (("statement", "verifier", "os_uid"), 0),
         (("statement", "issued_at"), "2026-12-06T09:30:00Z"),
     ],
 )

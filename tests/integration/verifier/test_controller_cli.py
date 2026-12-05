@@ -35,6 +35,7 @@ def test_an_authentic_verdict_checks(
     out = capsys.readouterr().out
     assert "check: AUTHENTIC" in out
     assert "verdict:   stale" in out
+    assert "signed under your own account" in out
 
 
 def test_an_edited_verdict_is_rejected(

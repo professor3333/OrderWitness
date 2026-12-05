@@ -8,7 +8,6 @@ own seed and records it, so anyone can replay the same schedule later.
 from __future__ import annotations
 
 import os
-import pwd
 import secrets
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -95,10 +94,8 @@ def verify_candidate(
 
 
 def identity(private_key: Ed25519PrivateKey) -> VerifierIdentity:
-    uid = os.getuid()
     return VerifierIdentity(
         key_id=key_id(private_key.public_key()),
         software=f"orderwitness {__version__}",
-        os_user=pwd.getpwuid(uid).pw_name,
-        os_uid=uid,
+        os_uid=os.getuid(),
     )

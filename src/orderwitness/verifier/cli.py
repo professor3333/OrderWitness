@@ -162,7 +162,7 @@ def summary(signed: SignedVerdict, out: Path) -> str:
         lines.append(f"  stale: {reason.value.replace('_', ' ')}")
     identity = statement.verifier
     lines += [
-        f"  signed by key {identity.key_id[:16]} as {identity.os_user} (uid {identity.os_uid})",
+        f"  signed by key {identity.key_id[:16]} as uid {identity.os_uid}",
         f"  wrote {out}",
     ]
     return "\n".join(lines)

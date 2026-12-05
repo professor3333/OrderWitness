@@ -44,11 +44,14 @@ class StaleReason(StrEnum):
 
 
 class VerifierIdentity(StrictModel):
-    """Which key signed, which software ran, and under which operating-system account."""
+    """Which key signed, which software ran, and under which operating-system account.
+
+    The account is recorded by numeric uid only: verdicts are meant to be
+    published, and an account name can identify a person.
+    """
 
     key_id: Sha256Hex
     software: str = Field(min_length=1)
-    os_user: str = Field(min_length=1)
     os_uid: int = Field(ge=0)
 
 

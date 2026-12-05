@@ -418,7 +418,12 @@ def _run_check(args: argparse.Namespace) -> int:
     print(f"check: AUTHENTIC, signed by key {key_id(public)[:16]}")
     print(f"  verdict:   {statement.verdict.value}")
     print(f"  candidate: {statement.candidate_digest[:16]}")
-    print(f"  issued:    {statement.issued_at} by {statement.verifier.os_user}")
+    print(f"  issued:    {statement.issued_at} by uid {statement.verifier.os_uid}")
+    if statement.verifier.os_uid == os.getuid():
+        print(
+            "  note: signed under your own account, so the verifier was not separated from "
+            "the controller by operating-system identity"
+        )
     return EXIT_OK
 
 
