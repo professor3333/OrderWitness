@@ -1,4 +1,4 @@
-"""Published results must stay checkable: signed verdicts verify, and file names never collide."""
+"""Published results must stay checkable: verdicts and bundles verify, names never collide."""
 
 import shutil
 import subprocess
@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from orderwitness.bundle.manifest import load_bundle
+from orderwitness.bundle.replay import ReplayReport, ReplayStatus
 from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
 from orderwitness.verifier.manifest import check_verdict
@@ -47,3 +49,24 @@ def test_no_two_tracked_files_differ_only_by_case() -> None:
     names = listed.stdout.decode().split("\0")
     counts = Counter(name.casefold() for name in names if name)
     assert [name for name, count in counts.items() if count > 1] == []
+
+
+BUNDLES = sorted(p for p in (REPO / "results" / "bundles").iterdir() if p.is_dir())
+
+
+def test_every_signed_verdict_has_a_bundle() -> None:
+    assert [b.name for b in BUNDLES] == [p.name.removesuffix(".candidate.json") for p in CANDIDATES]
+
+
+@pytest.mark.parametrize("bundle_dir", BUNDLES, ids=lambda p: p.name)
+def test_published_bundle_loads_and_its_replay_reproduced(bundle_dir: Path) -> None:
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    bundle = load_bundle(bundle_dir / "manifest.json", trusted_key=public)
+    signed_copy = SIGNED / f"{bundle_dir.name}.verdict.json"
+    assert (bundle_dir / "verdict.json").read_bytes() == signed_copy.read_bytes()
+    replay = ReplayReport.model_validate_json(
+        bundle_dir.with_name(f"{bundle_dir.name}.replay.json").read_text()
+    )
+    assert replay.status is ReplayStatus.REPRODUCED
+    assert replay.candidate_digest == bundle.signed.statement.candidate_digest
+    assert replay.replayed_verdict is bundle.manifest.verdict
