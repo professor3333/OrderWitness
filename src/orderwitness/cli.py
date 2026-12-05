@@ -28,6 +28,7 @@ from orderwitness.console import (
     InputError,
     describe,
 )
+from orderwitness.context.rank import TIER_LABELS, rank_predecessors
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
@@ -40,6 +41,7 @@ from orderwitness.probe.search import (
     Probe,
     SearchReport,
     SearchStatus,
+    Strategy,
     search_polluter,
 )
 from orderwitness.probe.witness import (
@@ -162,6 +164,15 @@ def _add_search_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
         type=int,
         default=DEFAULT_BUDGET,
         help=f"maximum replays, including the two opening probes (default: {DEFAULT_BUDGET})",
+    )
+    search.add_argument(
+        "--strategy",
+        choices=[s.value for s in Strategy],
+        default=Strategy.DDMIN.value,
+        help=(
+            "ddmin narrows the whole prefix; ranked first tests the predecessors that a static "
+            "reading of the source says write shared state (default: ddmin)"
+        ),
     )
     search.add_argument("--json", type=Path, help="also write the full report to this file")
 
@@ -373,8 +384,16 @@ def _run_search(args: argparse.Namespace) -> int:
         disabled_plugins=manifest.runner.disabled_plugins,
         environment=manifest.runner.environment,
     )
+    ranking = None
+    if args.strategy == Strategy.RANKED.value:
+        ranking = rank_predecessors(args.project, manifest.order)
     report = search_polluter(
-        runner, args.project, manifest.order, manifest.signature, budget=args.budget
+        runner,
+        args.project,
+        manifest.order,
+        manifest.signature,
+        budget=args.budget,
+        ranking=ranking,
     )
     _write_report(args.json, report)
     print(_search_summary(report, args.incident))
@@ -704,7 +723,20 @@ def _search_summary(report: SearchReport, incident: Path) -> str:
         f"search: {report.status.value.replace('_', ' ').upper()}",
         f"  victim:   {report.victim}",
         f"  captured order: {len(report.captured)} tests",
+        f"  strategy: {report.strategy.value}",
     ]
+    if report.strategy is Strategy.RANKED:
+        writers = sum(1 for ranked in report.ranking if ranked.score > 0)
+        lines.append(
+            f"  ranking: {writers} of {len(report.ranking)} predecessors write shared state"
+        )
+        for number, hypothesis in enumerate(report.hypotheses, start=1):
+            count = len(hypothesis.suspects)
+            outcome = "held" if hypothesis.held else "did not hold"
+            lines.append(
+                f"  hypothesis {number}: {TIER_LABELS[hypothesis.threshold]} "
+                f"({count} suspect{'s' if count != 1 else ''}): {outcome}"
+            )
     if report.polluter is not None:
         lines.append(f"  polluter: {report.polluter}")
     elif report.minimal:
