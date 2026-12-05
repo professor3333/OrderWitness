@@ -87,6 +87,15 @@ class MechanismReport(StrictModel):
         return Verdict.ORDER_WITNESS_ONLY
 
 
+def mechanism_schedule(seed: int, trials_per_arm: int = TRIALS_PER_ARM) -> tuple[Recipe, ...]:
+    """The order the trials run in: every arm ``trials_per_arm`` times, shuffled by ``seed``."""
+    if trials_per_arm < 1:
+        raise ValueError("trials_per_arm must be at least 1")
+    schedule = [recipe for recipe in EXPECTED for _ in range(trials_per_arm)]
+    random.Random(seed).shuffle(schedule)  # noqa: S311 - reproducible scheduling, not secrecy
+    return tuple(schedule)
+
+
 def verify_mechanism(
     runner: MechanismRunner,
     project: Path,
@@ -103,10 +112,7 @@ def verify_mechanism(
         raise ValueError("polluter and victim must be different tests")
     if handle == PLACEBO:
         raise ValueError("the sham's placebo key cannot be the handle under test")
-    if trials_per_arm < 1:
-        raise ValueError("trials_per_arm must be at least 1")
-    schedule = [recipe for recipe in EXPECTED for _ in range(trials_per_arm)]
-    random.Random(seed).shuffle(schedule)  # noqa: S311 - reproducible scheduling, not secrecy
+    schedule = mechanism_schedule(seed, trials_per_arm)
     arm = _Arms(runner, project, polluter, victim, target, handle)
     trials = tuple(arm.run(index, recipe) for index, recipe in enumerate(schedule))
     return MechanismReport(

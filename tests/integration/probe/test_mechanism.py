@@ -3,7 +3,12 @@ from pathlib import Path
 import pytest
 
 from orderwitness.models import PLACEBO, FailureSignature, Phase, ProbeResult, StateHandle, Verdict
-from orderwitness.probe.mechanism import MechanismReport, verify_mechanism
+from orderwitness.probe.mechanism import (
+    EXPECTED,
+    MechanismReport,
+    mechanism_schedule,
+    verify_mechanism,
+)
 from orderwitness.probe.witness import Recipe
 from orderwitness.sandbox import LocalRunner
 from tests.integration.projects import (
@@ -118,3 +123,11 @@ def test_rejects_the_placebo_and_a_self_pair(runner: LocalRunner, env_polluter: 
         )
     with pytest.raises(ValueError, match="different"):
         verify(runner, env_polluter, VICTIM, VICTIM, VICTIM_LOCATION, "env:OW_FEATURE_FLAG")
+
+
+def test_the_schedule_is_a_pure_function_of_seed_and_trials() -> None:
+    assert mechanism_schedule(301) == mechanism_schedule(301)
+    assert mechanism_schedule(301) != mechanism_schedule(302)
+    assert sorted(mechanism_schedule(301)) == sorted(r for r in EXPECTED for _ in range(3))
+    with pytest.raises(ValueError, match="at least 1"):
+        mechanism_schedule(301, 0)
