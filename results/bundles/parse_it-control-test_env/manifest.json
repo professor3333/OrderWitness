@@ -1,0 +1,160 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "parse_it-control-test_env",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "order_witness_only",
+  "candidate_digest": "b717986c25eb25cdf8406684e466fcfc1b289c5cfb71986a72bc943a10b8faf6",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "349768e1d1fefb6ca32c0a1e78c5f1478014154529a95c84e136f1d1109e2894",
+      "size": 14228
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "81622142b8aec34f8090d9d2b9c430e4fea1bc6c24c72951658c425ffc5988e3",
+      "size": 2353
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "4a410ca66d38e88bb7fbefe87bc31afe4398ee3a6467e1cf92539ca3dd0917b7",
+      "size": 3012
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/naorlivne/parse_it",
+    "revision": "886d7de0e74e67edc136411a5220e35c1149e743",
+    "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47",
+    "project_tree": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec",
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "6.2.5",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {
+        "TEST_FILES_LOCATION": "test/test_files"
+      }
+    },
+    "seed": 1912046641,
+    "trials_per_arm": 3,
+    "schedule": [
+      "pair",
+      "sham",
+      "transfer",
+      "sham",
+      "alone",
+      "alone",
+      "pair",
+      "alone",
+      "transfer",
+      "transfer",
+      "restore",
+      "restore",
+      "sham",
+      "pair",
+      "restore"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "test_env"
+            },
+            "at": "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "OW_SHAM_PLACEBO"
+            },
+            "at": "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "env",
+              "name": "test_env"
+            },
+            "at": "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case"
+          },
+          {
+            "order": [
+              "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "env",
+              "name": "test_env"
+            },
+            "at": "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+          }
+        ]
+      }
+    ]
+  }
+}

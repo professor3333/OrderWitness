@@ -1,0 +1,158 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "identixone-python-claim-IDENTIXONE_VERSION",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "mechanism_supported",
+  "candidate_digest": "ec1283ff74c5b890cfeb8203f73ea44fab67d9e6e3ca635104d2544ae72e1580",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "28c406cda553bb7d745aed2afde389fd23b9b3c780093f5b88c0a5e66de58c1e",
+      "size": 14803
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "f3190cf9e1a17a2bb48fee519f77d6279ff18e8ac4b8a6ed1ff38c6af4fc6ea5",
+      "size": 2401
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "42d89a5dcda129858d836b88f1cfaf492e39076a79e76b23b9f9b649df7a58c2",
+      "size": 2911
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/identixone/identixone-python",
+    "revision": "232e5dfcf98ebe91a3ed433a265be161ee965a5e",
+    "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52",
+    "project_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+    "runner": {
+      "python_version": "3.6",
+      "pytest_version": "5.2.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {}
+    },
+    "seed": 856075591,
+    "trials_per_arm": 3,
+    "schedule": [
+      "pair",
+      "transfer",
+      "sham",
+      "pair",
+      "alone",
+      "transfer",
+      "restore",
+      "sham",
+      "restore",
+      "alone",
+      "pair",
+      "transfer",
+      "sham",
+      "alone",
+      "restore"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+              "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+              "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "IDENTIXONE_VERSION"
+            },
+            "at": "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+              "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "OW_SHAM_PLACEBO"
+            },
+            "at": "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "env",
+              "name": "IDENTIXONE_VERSION"
+            },
+            "at": "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ"
+          },
+          {
+            "order": [
+              "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "env",
+              "name": "IDENTIXONE_VERSION"
+            },
+            "at": "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception"
+          }
+        ]
+      }
+    ]
+  }
+}
