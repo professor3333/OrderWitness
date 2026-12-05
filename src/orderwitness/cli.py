@@ -11,6 +11,14 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from orderwitness import __version__
+from orderwitness.console import (
+    EXIT_INFRASTRUCTURE,
+    EXIT_NEGATIVE,
+    EXIT_OK,
+    EXIT_USAGE,
+    InputError,
+    describe,
+)
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import IncidentManifest
@@ -33,11 +41,6 @@ from orderwitness.probe.witness import (
 )
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRunner
 
-EXIT_OK = 0
-EXIT_NEGATIVE = 1
-EXIT_USAGE = 2
-EXIT_INFRASTRUCTURE = 3
-
 _EXIT_HELP = (
     "Exit status 2 means the input was rejected and 3 means the replay infrastructure failed."
 )
@@ -48,10 +51,6 @@ _CHOOSE_ISOLATION = (
 )
 
 AnyRunner = ContainerRunner | LocalRunner
-
-
-class InputError(Exception):
-    """The command line or its inputs were rejected; the message says why."""
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -288,7 +287,7 @@ def _run_verify(args: argparse.Namespace) -> int:
     try:
         handle = StateHandle.parse(args.handle)
     except ValueError as error:
-        raise InputError(f"invalid --handle: {_describe(error)}") from error
+        raise InputError(f"invalid --handle: {describe(error)}") from error
     runner = _runner(
         args,
         hash_seed=manifest.runner.hash_seed or "0",
@@ -316,21 +315,7 @@ def _load_incident(path: Path) -> IncidentManifest:
     except OSError as error:
         raise InputError(f"cannot read incident: {error}") from error
     except ValidationError as error:
-        raise InputError(f"invalid incident manifest:\n{_describe(error)}") from error
-
-
-def _describe(error: ValueError) -> str:
-    """A concise reason for a rejected input, without pydantic's boilerplate and links."""
-    if not isinstance(error, ValidationError):
-        return str(error)
-    reasons = []
-    for detail in error.errors():
-        message = str(detail["msg"]).removeprefix("Value error, ")
-        location = ".".join(str(part) for part in detail["loc"])
-        reasons.append(f"{location}: {message}" if location else message)
-    if len(reasons) == 1:
-        return reasons[0]
-    return "\n".join(f"  - {reason}" for reason in reasons)
+        raise InputError(f"invalid incident manifest:\n{describe(error)}") from error
 
 
 def _runner(
