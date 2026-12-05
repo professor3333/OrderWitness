@@ -17,7 +17,7 @@ from pydantic import AfterValidator, Field, ValidationError, model_validator
 from orderwitness.models.base import StrictModel
 from orderwitness.models.candidate import Candidate, Sha256Hex
 from orderwitness.models.enums import Verdict
-from orderwitness.probe.mechanism import EXPECTED, MechanismReport
+from orderwitness.probe.mechanism import EXPECTED, MechanismReport, mechanism_schedule
 from orderwitness.probe.witness import TRIALS_PER_ARM
 from orderwitness.verifier.signing import is_valid, key_id
 
@@ -103,9 +103,9 @@ class VerdictStatement(StrictModel):
             raise ValueError(f"the verifier runs exactly {TRIALS_PER_ARM} trials per arm")
         if sorted(t.index for t in report.trials) != list(range(len(EXPECTED) * TRIALS_PER_ARM)):
             raise ValueError("the report must hold every scheduled trial exactly once")
-        for recipe in EXPECTED:
-            if len(report.results(recipe)) != TRIALS_PER_ARM:
-                raise ValueError(f"the {recipe.value} arm needs {TRIALS_PER_ARM} trials")
+        ran = tuple(t.recipe for t in sorted(report.trials, key=lambda t: t.index))
+        if ran != mechanism_schedule(report.seed, report.trials_per_arm):
+            raise ValueError("the trials did not run in the schedule their seed determines")
         if any(t.image != self.candidate.image for t in report.trials):
             raise ValueError("every trial must run in the candidate's image")
         if report.verdict is not self.verdict:

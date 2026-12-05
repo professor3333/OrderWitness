@@ -132,3 +132,25 @@ def test_the_verdict_contains_no_private_key_material(
     text = signed_json(private, statement(public))
     assert "PRIVATE" not in text
     assert (tmp_path / "k" / "verifier.key").read_text().split("\n")[1] not in text
+
+
+def test_trials_must_follow_the_schedule_their_seed_determines(keys: tuple[Any, Any]) -> None:
+    honest = report(seed=11)
+    statement(keys[1], report=honest)
+    claimed_other_seed = honest.model_copy(update={"seed": 12})
+    with pytest.raises(ValidationError, match="schedule their seed determines"):
+        statement(keys[1], report=claimed_other_seed)
+    first, second = (
+        honest.trials[0],
+        next(t for t in honest.trials if t.recipe != honest.trials[0].recipe),
+    )
+    swapped = tuple(
+        t.model_copy(update={"recipe": second.recipe})
+        if t.index == first.index
+        else t.model_copy(update={"recipe": first.recipe})
+        if t.index == second.index
+        else t
+        for t in honest.trials
+    )
+    with pytest.raises(ValidationError, match="schedule their seed determines"):
+        statement(keys[1], report=honest.model_copy(update={"trials": swapped}))
