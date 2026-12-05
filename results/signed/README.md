@@ -1,0 +1,50 @@
+# Signed verdicts on real repositories
+
+[ACTUAL RESULT, 2026-12-05] Each claim was frozen by the controller (`ow freeze`), then replayed and signed by the
+independent verifier (`ow-verifier verify`). The verifier re-checked the source tree, drew its own schedule seed, and
+ran all five arms three times each in fresh containers built from the candidate's image. See
+[ADR 0005](../../docs/decisions/0005-independent-signing-verifier.md).
+
+| Repository | Handle | Role | Verdict | Arms (alone · pair · restore · sham · transfer) | Seed |
+|:--|:--|:--|:--|:--|--:|
+| parse_it @ `886d7de` | `env:TEST_ENV` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 356061167 |
+| parse_it @ `886d7de` | `env:test_env` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1912046641 |
+| identixone-python @ `232e5df` | `env:IDENTIXONE_VERSION` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 856075591 |
+| identixone-python @ `232e5df` | `env:VERSION` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1560503790 |
+
+Each arm shows how many trials gave the expected result: pass for alone and restore, the target failure for pair,
+sham and transfer. For each control, the pair still reproduces, but restoring or transferring the wrong key changes
+nothing, so the cause stays empty.
+
+## Files
+
+- `verifier.pub` is the verifier's Ed25519 public key, ID `4f921ebf728ca770…`. Its private key never leaves the
+  verifier's own key directory.
+- `<repository>-<role>-<handle>.candidate.json` is the frozen claim: the incident, polluter and handle, pinned to the
+  project's tree digest and the guest image's ID.
+- `<repository>-<role>-<handle>.verdict.json` is the signed verdict: the candidate, the tree digests before and
+  after, all fifteen trials, and the verifier's key ID, software and uid.
+
+No third-party source, captured value or account name appears in these files. Images are identified by local
+content-addressed IDs, built on arm64 from the recipes in [`recipes/`](../../recipes/).
+
+## Check them
+
+```bash
+for c in results/signed/*.candidate.json; do
+  uv run ow check --public-key results/signed/verifier.pub \
+    --candidate "$c" --verdict "${c%.candidate.json}.verdict.json"
+done
+```
+
+The test suite runs the same check on every commit, so a verdict that stops verifying fails CI.
+
+## Limits
+
+- Both programs ran as the same operating-system user (uid 501) on the development machine. Only the key's file
+  permissions and the enforced import boundary separated them. `ow check` reports this.
+- **One re-run.** An earlier signed run of the parse_it `TEST_ENV` claim (seed 969337459) also gave mechanism
+  supported. Its file was overwritten by the `test_env` control, because macOS file names are case-insensitive. That
+  is why files are now named by role. The claim was verified again, and the table shows the re-run.
+- Re-verifying elsewhere needs the same images, rebuilt from the recipes. A rebuilt image may have a different ID,
+  which means a new candidate.
