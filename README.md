@@ -106,7 +106,9 @@ flowchart LR
    *target signature*: phase, exception type and the innermost failing line inside the project.
 2. **Find the polluter.** `ow search` narrows the captured order with order-preserving delta debugging, trying
    chunks and their complements until removing any single remaining test stops the failure. It copes with cleaners
-   and reports interactions. Each probe is one replay within a fixed budget.
+   and reports interactions. Each probe is one replay within a fixed budget. With `--strategy ranked`, it first
+   tests the predecessors that a static reading of the source says write shared state, and records each guess as a
+   hypothesis that held or failed.
 3. **Witness the pair.** The polluter, run right before the victim, must reproduce that exact failure in every
    trial, while the victim keeps passing alone.
 4. **Name the mechanism.** Restoring one shared value before the victim must rescue it. A sham restore of an
@@ -253,7 +255,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 |:--|:--|:--|:--|
 | `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
-| `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe | polluter found | interaction, budget exhausted or not reproducible |
+| `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first | polluter found | interaction, budget exhausted or not reproducible |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
 | `ow freeze` | Pins polluter, victim and handle to the source tree digest and the image ID | candidate written | |
@@ -275,6 +277,7 @@ trusted projects only.
 | **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. |
 | **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
 | **Polluter search** | Order-preserving delta debugging over the captured order: chunks, complements, refining granularity, with a cache and a replay budget. Copes with cleaners, reports interactions, and is 1-minimal when it finishes. |
+| **Ranked search** | A static `ast` reading of each earlier test (never imported or run) finds environment writes, imported attributes and module globals it changes, one hop into helpers. Predecessors are scored, and the strongest suspect sets are tested first, as recorded hypotheses, before narrowing. On four real incidents it needed 3 replays where plain narrowing needed 7–8. Opt-in until evaluated beyond development cases. |
 | **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
 | **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. |
 | **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
@@ -298,7 +301,7 @@ trusted projects only.
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported on two repositories; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
-| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search baseline done; ranking next |
+| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-scalar handles next |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
@@ -315,6 +318,7 @@ src/orderwitness/
 ├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
 ├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
 ├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log
+├── context/         read-only static facts: the shared state each test writes, predecessor ranking
 ├── curation.py      reconstructing incident orders around known pairs
 ├── tree.py          source-tree digests, identical to the recipes' shell pipeline
 └── cli.py           the ow command
@@ -356,6 +360,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 | [0004](docs/decisions/0004-order-preserving-polluter-search.md) | Polluter search is order-preserving delta debugging with a replay budget |
 | [0005](docs/decisions/0005-independent-signing-verifier.md) | An independent verifier, with its own key, replays every claim and signs the verdict |
 | [0006](docs/decisions/0006-evidence-bundles.md) | Evidence bundles derive everything from the signed verdict and replay offline |
+| [0007](docs/decisions/0007-ranked-polluter-search.md) | Ranked search tests static suspects first, and stays opt-in until evaluated |
 
 ## Data and attribution
 
