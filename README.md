@@ -47,7 +47,8 @@ Search sees only each incident's captured order, never the dataset's labels, yet
 time. Each mechanism also has a near-miss control that correctly ends as *order witness only*: the lowercase
 `test_env` and the unprefixed `VERSION`. Both claims and both controls were then replayed from scratch by the
 independent verifier, with seeds it chose, and signed. The [verdicts and public key](results/signed/) are
-published, and the test suite checks every one of them on each commit.
+published, and each one also ships as an [evidence bundle](results/bundles/) with a reviewer's report. Replayed
+offline, all four bundles reproduced their verdicts. The test suite checks every verdict and bundle on each commit.
 
 ### parse_it in detail
 

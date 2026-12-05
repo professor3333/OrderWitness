@@ -102,7 +102,9 @@ and that is the one search found. The report is in
 source tree, drew its own schedule seed (356061167) and replayed all fifteen trials itself
 ([ADR 0005](../decisions/0005-independent-signing-verifier.md)). It signed **mechanism supported** for
 `env:TEST_ENV`, and **order witness only** for the `env:test_env` control. Both verdicts and the verifier's public
-key are in [`results/signed/`](../../results/signed/), and anyone can check them with `ow check`.
+key are in [`results/signed/`](../../results/signed/), and anyone can check them with `ow check`. Both also ship
+as evidence bundles in [`results/bundles/`](../../results/bundles/), each with a reviewer's report. Replayed offline
+with `ow replay`, both reproduced their verdicts.
 
 ## Compared with the blueprint's source slice
 

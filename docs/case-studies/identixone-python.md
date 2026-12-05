@@ -89,7 +89,8 @@ Each search took about 3 to 4 s in containers. The reports are in
 [ACTUAL RESULT, 2026-12-05] `ow-verifier` replayed the version family from a frozen candidate, with a schedule seed
 it chose itself (856075591). It signed **mechanism supported** for `env:IDENTIXONE_VERSION`, and **order witness
 only** for the `env:VERSION` control. The verdicts and the public key that checks them are in
-[`results/signed/`](../../results/signed/).
+[`results/signed/`](../../results/signed/). Their evidence bundles in [`results/bundles/`](../../results/bundles/)
+both reproduced when replayed offline.
 
 ## Reproduce
 
