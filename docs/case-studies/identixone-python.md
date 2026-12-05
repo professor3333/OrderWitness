@@ -84,6 +84,11 @@ polluter for all three families without seeing the dataset's labels
 Each search took about 3 to 4 s in containers. The reports are in
 [`results/search/`](../../results/search/).
 
+Ranked search ([ADR 0007](../decisions/0007-ranked-polluter-search.md)) found the same three polluters in **3
+replays each**. The token family has a decoy that ranks below the real polluter: `test_os_environ_valid_var` changes
+the environment through a computed key (score 2), while `test_token_get_from_environ` writes the literal key
+`IDENTIXONE_TOKEN` (score 3). The reports are in [`results/search-ranked/`](../../results/search-ranked/).
+
 ## Signed by the independent verifier
 
 [ACTUAL RESULT, 2026-12-05] `ow-verifier` replayed the version family from a frozen candidate, with a schedule seed

@@ -96,6 +96,11 @@ iPFlakies records three polluters for this victim: `test_envvar_defined_false_up
 and that is the one search found. The report is in
 [`results/search/parse_it-envvar.json`](../../results/search/parse_it-envvar.json).
 
+With `--strategy ranked`, a static reading of the tests scored the polluter 4: it writes `TEST_ENV`, and the
+victim's source names `TEST_ENV`. No other predecessor writes shared state. Testing that single suspect confirmed
+it in **3 replays** instead of 7
+([`results/search-ranked/`](../../results/search-ranked/), [ADR 0007](../decisions/0007-ranked-polluter-search.md)).
+
 ## Signed by the independent verifier
 
 [ACTUAL RESULT, 2026-12-05] The claim was frozen with `ow freeze` and handed to `ow-verifier`, which re-checked the
