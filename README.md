@@ -85,13 +85,14 @@ flowchart LR
     S["ow search<br/>order-preserving narrowing<br/>≤ 24 replays"]
     W["ow witness<br/>victim alone ×3<br/>polluter → victim ×3"]
     OW(["Order witness"])
-    M["ow verify<br/>restore · sham · transfer<br/>×3 each"]
-    MS(["Mechanism supported"])
+    F["ow freeze<br/>claim pinned to<br/>source tree + image"]
+    V["ow-verifier<br/>its own seed · five arms ×3<br/>signs the verdict"]
+    MS(["Mechanism supported<br/>signed"])
     OO(["Order witness only<br/>cause left empty"])
     I --> C --> S --> W --> OW
-    OW --> M
-    M -- every arm holds --> MS
-    M -- any arm fails --> OO
+    OW --> F --> V
+    V -- every arm holds --> MS
+    V -- any arm fails --> OO
     classDef done stroke:#2da44e,stroke-width:3px
     classDef partial stroke:#bf8700,stroke-width:2px
     class OW,MS done
@@ -109,6 +110,11 @@ flowchart LR
    untouched placebo key must not. Transferring only that value, captured from a fresh donor run, into a clean victim
    must break it the same way. If any arm fails, only the order witness stands and the cause stays empty.
    Captured values never leave memory: reports record only whether a state changed.
+5. **Have it accepted by someone else.** The tool that proposes a mechanism can't accept it. `ow freeze` pins the
+   claim to the project's tree digest and the image's content-addressed ID. `ow-verifier` is a separate program with
+   its own signing key: it re-checks the tree, draws its own schedule seed, runs all five arms itself and signs the
+   verdict. Anyone can check that verdict with the public key alone, using `ow check`. A tree that changed since the
+   freeze gets a signed *stale* verdict, and nothing runs.
 
 Trials run in a seeded, shuffled schedule, each in a brand-new process. A trial that times out, drifts from the
 requested order, hits a collection error, has a predecessor that didn't pass, or skips the victim is classified
@@ -124,8 +130,14 @@ flowchart LR
     subgraph guest["Disposable container · the project's own Python"]
         PY["pytest + ow_recorder"]
     end
+    subgraph verifier["Verifier · its own program, key and account"]
+        VER["ow-verifier<br/>own seed · own replays"] --> SIG["Ed25519-signed verdict"]
+    end
     RUN -- "exact order · read-only source · no network" --> PY
     PY -- "JSON-lines events" --> REC
+    CLI -- "frozen candidate only" --> VER
+    VER -- "fresh containers per trial" --> PY
+    SIG -. "ow check: public key only" .-> CLI
 ```
 
 Inside the guest, a dependency-free pytest plugin records what pytest **actually** ran. The controller trusts that
@@ -209,11 +221,22 @@ uv run ow witness --project tests/fixtures/projects/env_polluter \
   --polluter test_settings.py::test_enables_feature_flag \
   --container orderwitness-guest:py312-pytest9.2
 
-# Name the mechanism: is the environment key OW_FEATURE_FLAG the reason?
+# Explore a mechanism (unsigned): is the environment key OW_FEATURE_FLAG the reason?
 uv run ow verify --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
   --polluter test_settings.py::test_enables_feature_flag \
   --handle env:OW_FEATURE_FLAG --container orderwitness-guest:py312-pytest9.2
+
+# Get a signed verdict: freeze the claim, let the independent verifier replay it, check the signature.
+uv run ow-verifier init        # once; ideally under the verifier's own OS account
+uv run ow freeze --project tests/fixtures/projects/env_polluter \
+  --incident examples/env_polluter.incident.json \
+  --polluter test_settings.py::test_enables_feature_flag \
+  --handle env:OW_FEATURE_FLAG --container orderwitness-guest:py312-pytest9.2 --out candidate.json
+uv run ow-verifier verify --candidate candidate.json \
+  --project tests/fixtures/projects/env_polluter --out verdict.json
+uv run ow check --verdict verdict.json --candidate candidate.json \
+  --public-key ~/.config/orderwitness-verifier/verifier.pub
 ```
 
 | Command | What it does | Exit `0` | Exit `1` |
@@ -222,7 +245,10 @@ uv run ow verify --project tests/fixtures/projects/env_polluter \
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe | polluter found | interaction, budget exhausted or not reproducible |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
-| `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer | mechanism supported | order witness only or inconclusive |
+| `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
+| `ow freeze` | Pins polluter, victim and handle to the source tree digest and the image ID | candidate written | |
+| `ow-verifier verify` | Re-checks the tree, runs the five arms with its own seed, signs the verdict | mechanism supported | order witness only, inconclusive or stale |
+| `ow check` | Checks a verdict's signature with the verifier's public key alone | authentic | rejected |
 
 Every command exits `2` when input is rejected and `3` when the replay infrastructure fails. Add `--json report.json`
 to keep the full per-trial report. `--unsandboxed-local --python PATH` runs replays on your machine instead, for
@@ -238,6 +264,7 @@ trusted projects only.
 | **Polluter search** | Order-preserving delta debugging over the captured order: chunks, complements, refining granularity, with a cache and a replay budget. Copes with cleaners, reports interactions, and is 1-minimal when it finishes. |
 | **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
 | **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. |
+| **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
 | **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
 | **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
 
@@ -255,10 +282,10 @@ trusted projects only.
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | parse_it mechanism supported; a separate signing verifier is next |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported on two repositories; separate signing verifier done; a dedicated OS account for it and an exportable replay bundle remain |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search baseline done; ranking next |
-| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation done |
+| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
 | ⬜ | **7 · Release** | Clean-machine reproduction, documentation, demo | planned |
@@ -271,8 +298,10 @@ src/orderwitness/
 ├── models/          strict schemas: failure signatures, verdicts, incidents
 ├── recorder/        in-guest pytest plugin and the controller-side event parser
 ├── sandbox/         local and container runners, typed receipts
-├── probe/           classifier, polluter search, order witness, confirmation, mechanism verifier
+├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
+├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
 ├── curation.py      reconstructing incident orders around known pairs
+├── tree.py          source-tree digests, identical to the recipes' shell pipeline
 └── cli.py           the ow command
 images/guest/        generic guest Containerfile
 recipes/             reviewed, hash-locked environments for real projects
@@ -310,6 +339,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 | [0002](docs/decisions/0002-container-isolation-for-replays.md) | Replays run in locked-down disposable containers, with the boundary verified from inside, and the known gaps recorded |
 | [0003](docs/decisions/0003-five-arm-mechanism-verification.md) | A mechanism verdict rests on five controlled arms: alone, pair, restore, sham and transfer |
 | [0004](docs/decisions/0004-order-preserving-polluter-search.md) | Polluter search is order-preserving delta debugging with a replay budget |
+| [0005](docs/decisions/0005-independent-signing-verifier.md) | An independent verifier, with its own key, replays every claim and signs the verdict |
 
 ## Data and attribution
 

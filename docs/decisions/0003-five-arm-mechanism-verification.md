@@ -54,6 +54,8 @@ recorded seed:
   witness only, which the `two_channels` fixture demonstrates.
 - The verifier still runs under the controller's identity and does not sign its results. A separate verifier
   service with its own identity and signing remains a gap against the target design.
+  *Update 2026-12-05: closed by [ADR 0005](0005-independent-signing-verifier.md). `ow-verifier` re-runs these arms
+  with its own seed and signs the verdict; `ow verify` stays an unsigned exploration tool.*
 
 ## Alternatives considered
 
