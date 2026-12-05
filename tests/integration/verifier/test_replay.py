@@ -1,10 +1,6 @@
-import shutil
-import stat
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-
-import pytest
 
 from orderwitness.bundle.manifest import Bundle, export_bundle
 from orderwitness.bundle.replay import ReplayStatus, replay_bundle
@@ -34,17 +30,6 @@ class IgnoresInterventions:
         self, project: Path, order: Sequence[str], handle: StateHandle, node: str
     ) -> tuple[RunReceipt, HandleState | None]:
         return self.inner.capture(project, order, handle, node)
-
-
-@pytest.fixture
-def project(env_polluter: Path, tmp_path: Path) -> Path:
-    copy = tmp_path / "project"
-    shutil.copytree(
-        env_polluter, copy, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache")
-    )
-    for path in [copy, *copy.rglob("*")]:
-        path.chmod(path.stat().st_mode | stat.S_IWUSR)
-    return copy
 
 
 def make_bundle(

@@ -1,8 +1,5 @@
-import shutil
-import stat
 from pathlib import Path
 
-import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from orderwitness.models import FailureSignature, Phase, Verdict
@@ -39,17 +36,6 @@ def make_candidate(project: Path, handle: str, polluter: str = POLLUTER) -> Cand
         project_tree=tree_digest(project).sha256,
         image=STAMP,
     )
-
-
-@pytest.fixture
-def project(env_polluter: Path, tmp_path: Path) -> Path:
-    copy = tmp_path / "project"
-    shutil.copytree(
-        env_polluter, copy, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache")
-    )
-    for path in [copy, *copy.rglob("*")]:
-        path.chmod(path.stat().st_mode | stat.S_IWUSR)
-    return copy
 
 
 def verify(

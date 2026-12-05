@@ -1,3 +1,5 @@
+import shutil
+import stat
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,3 +40,15 @@ def key_dir(tmp_path: Path) -> Path:
     generate_key(directory)
     assert (directory / PUBLIC_KEY_FILE).is_file()
     return directory
+
+
+@pytest.fixture
+def project(env_polluter: Path, tmp_path: Path) -> Path:
+    """A writable copy of the env_polluter fixture project."""
+    copy = tmp_path / "project"
+    shutil.copytree(
+        env_polluter, copy, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache")
+    )
+    for path in [copy, *copy.rglob("*")]:
+        path.chmod(path.stat().st_mode | stat.S_IWUSR)
+    return copy
