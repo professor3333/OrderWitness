@@ -1,0 +1,219 @@
+{
+  "victim": "test/test_prase_it.py::BaseTests::test_envvar_defined_false",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/test_prase_it.py:766",
+    "message_fingerprint": null
+  },
+  "captured": [
+    "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+    "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_single_file",
+    "test/test_prase_it.py::BaseTests::test_parser_read_multiple_configuration_variables_works_multiple_list",
+    "test/test_prase_it.py::BaseTests::test_type_estimate_string_complex",
+    "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_empty_required_given",
+    "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_raise_required_error",
+    "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_check_order",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_in_types_list",
+    "test/test_prase_it.py::BaseTests::test_file_reader_read_file",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_types_None",
+    "test/test_prase_it.py::BaseTests::test_parser_read_configuration_recurse_false",
+    "test/test_prase_it.py::BaseTests::test_file_reader_strip_trailing_slash",
+    "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_single_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_multiple_configuration_variables_works_multiple_list",
+        "test/test_prase_it.py::BaseTests::test_type_estimate_string_complex",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_empty_required_given",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_raise_required_error",
+        "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_check_order",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_in_types_list",
+        "test/test_prase_it.py::BaseTests::test_file_reader_read_file",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_types_None",
+        "test/test_prase_it.py::BaseTests::test_parser_read_configuration_recurse_false",
+        "test/test_prase_it.py::BaseTests::test_file_reader_strip_trailing_slash",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_prase_it.py:766",
+          "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+        }
+      },
+      "wall_ms": 1164,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 1,
+      "order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 520,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    },
+    {
+      "index": 2,
+      "order": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_prase_it.py:766",
+          "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+        }
+      },
+      "wall_ms": 618,
+      "image": "sha256:0f5c06d14c311647289998b0c1a12fcfb7f4cbba110aca0a82637406bbe88d47"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_init_envvar_divider_none",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+      "score": 4,
+      "reasons": [
+        "writes environment variable TEST_ENV, which the victim names (line 774)"
+      ],
+      "writes": [
+        {
+          "kind": "env_key",
+          "target": "TEST_ENV",
+          "line": 774,
+          "via": null
+        }
+      ]
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_configuration_single_file",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_multiple_configuration_variables_works_multiple_list",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_type_estimate_string_complex",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_empty_required_given",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_raise_required_error",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_all_configuration_variables_check_order",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_in_types_list",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_file_reader_read_file",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_configuration_variable_check_allowed_types_None",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_parser_read_configuration_recurse_false",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_prase_it.py::BaseTests::test_file_reader_strip_trailing_slash",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": [
+    {
+      "threshold": 4,
+      "suspects": [
+        "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case"
+      ],
+      "probe": 2,
+      "held": true
+    }
+  ]
+}

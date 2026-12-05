@@ -1,0 +1,226 @@
+{
+  "victim": "tests/api/test_api_client.py::TestAPIClient::test_no_token_raises_exception",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/api/test_api_client.py:25",
+    "message_fingerprint": null
+  },
+  "captured": [
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_update_tokens",
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_me",
+    "tests/http/test_http_client.py::TestHttpClientRequest::test_set_accept_header_if_missing",
+    "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+    "tests/api/test_api_modules.py::TestAPISourcesModule::test_list_sources",
+    "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_change_password_reset_tokens_in_request",
+    "tests/api/test_api_modules.py::TestAPIPersonsModule::test_delete_persons",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_list",
+    "tests/api/test_api_client.py::TestAPIClient::test_token_get_from_environ",
+    "tests/api/test_api_client.py::TestAPIClient::test_no_version_raises_exception",
+    "tests/api/test_api_modules.py::TestAPISourcesModule::test_delete_sources",
+    "tests/api/test_api_modules.py::TestAPISourcesModule::test_get_sources",
+    "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_update",
+    "tests/api/test_api_client.py::TestAPIClient::test_no_token_raises_exception"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/api/test_api_client.py::TestAPIClient::test_token_get_from_environ"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_update_tokens",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_me",
+        "tests/http/test_http_client.py::TestHttpClientRequest::test_set_accept_header_if_missing",
+        "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+        "tests/api/test_api_modules.py::TestAPISourcesModule::test_list_sources",
+        "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_change_password_reset_tokens_in_request",
+        "tests/api/test_api_modules.py::TestAPIPersonsModule::test_delete_persons",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_list",
+        "tests/api/test_api_client.py::TestAPIClient::test_token_get_from_environ",
+        "tests/api/test_api_client.py::TestAPIClient::test_no_version_raises_exception",
+        "tests/api/test_api_modules.py::TestAPISourcesModule::test_delete_sources",
+        "tests/api/test_api_modules.py::TestAPISourcesModule::test_get_sources",
+        "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_update",
+        "tests/api/test_api_client.py::TestAPIClient::test_no_token_raises_exception"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api/test_api_client.py:25",
+          "message_fingerprint": "1fe7c5d7bdfce416b5875ab56db64d15367af69506315ef1a9cd3e3a1e2be503"
+        }
+      },
+      "wall_ms": 856,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/api/test_api_client.py::TestAPIClient::test_no_token_raises_exception"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 615,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/api/test_api_client.py::TestAPIClient::test_token_get_from_environ",
+        "tests/api/test_api_client.py::TestAPIClient::test_no_token_raises_exception"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api/test_api_client.py:25",
+          "message_fingerprint": "1fe7c5d7bdfce416b5875ab56db64d15367af69506315ef1a9cd3e3a1e2be503"
+        }
+      },
+      "wall_ms": 498,
+      "image": "sha256:f36367039bbf29ccba88c7d60c0f5e6cecd5f83b6035c398d487a8b3d1194b52"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_update_tokens",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_me",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/http/test_http_client.py::TestHttpClientRequest::test_set_accept_header_if_missing",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+      "score": 2,
+      "reasons": [
+        "changes the environment through a computed key (line 13)"
+      ],
+      "writes": [
+        {
+          "kind": "env_computed",
+          "target": null,
+          "line": 13,
+          "via": null
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPISourcesModule::test_list_sources",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPIUsersModule::test_users_change_password_reset_tokens_in_request",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPIPersonsModule::test_delete_persons",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_list",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_client.py::TestAPIClient::test_token_get_from_environ",
+      "score": 3,
+      "reasons": [
+        "writes environment variable IDENTIXONE_TOKEN (line 28)"
+      ],
+      "writes": [
+        {
+          "kind": "env_key",
+          "target": "IDENTIXONE_TOKEN",
+          "line": 28,
+          "via": null
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/api/test_api_client.py::TestAPIClient::test_no_version_raises_exception",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPISourcesModule::test_delete_sources",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPISourcesModule::test_get_sources",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api/test_api_modules.py::TestAPIPersonListsModule::test_person_list_update",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": [
+    {
+      "threshold": 3,
+      "suspects": [
+        "tests/api/test_api_client.py::TestAPIClient::test_token_get_from_environ"
+      ],
+      "probe": 2,
+      "held": true
+    }
+  ]
+}
