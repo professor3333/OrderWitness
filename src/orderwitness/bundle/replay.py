@@ -71,9 +71,12 @@ def replay_runner(recipe: ReplayRecipe, image: str) -> ContainerRunner:
 
 
 def replay_bundle(
-    bundle: Bundle, project: Path, runner: MechanismRunner, *, seed: int | None = None
+    bundle: Bundle, project: Path, runner: MechanismRunner | None, *, seed: int | None = None
 ) -> ReplayReport:
-    """Repeat the bundle's five arms against ``project``. Uses the verdict's own seed by default."""
+    """Repeat the bundle's five arms against ``project``. Uses the verdict's own seed by default.
+
+    ``runner`` may be None only for a stale verdict, which has nothing to run.
+    """
     statement = bundle.signed.statement
     candidate = statement.candidate
     observed = tree_digest(project).sha256
@@ -93,6 +96,8 @@ def replay_bundle(
         return result(ReplayStatus.NOTHING_TO_REPLAY)
     if observed != candidate.project_tree:
         return result(ReplayStatus.PROJECT_MISMATCH)
+    if runner is None:
+        raise ValueError("replaying a verdict's trials needs a runner")
     chosen = recipe.seed if seed is None else seed
     report = verify_mechanism(
         runner,

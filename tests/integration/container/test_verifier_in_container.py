@@ -59,3 +59,25 @@ def test_freeze_verify_check_end_to_end(
     public = f"--public-key={key_dir / PUBLIC_KEY_FILE}"
     assert ow(["check", f"--verdict={verdict}", public, f"--candidate={candidate}"]) == 0
     assert "verdict:   mechanism_supported" in capsys.readouterr().out
+
+
+def test_export_and_replay_reproduce_inside_containers(
+    guest_image: str, env_polluter: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    key_dir = tmp_path / "keys"
+    generate_key(key_dir)
+    frozen = make_candidate(env_polluter, "env:OW_FEATURE_FLAG")
+    image = ContainerRunner(image=guest_image).image_id()
+    candidate, verdict = tmp_path / "candidate.json", tmp_path / "verdict.json"
+    candidate.write_text(frozen.model_copy(update={"image": image}).model_dump_json())
+    verify = [f"--key-dir={key_dir}", f"--candidate={candidate}", f"--project={env_polluter}"]
+    assert main(["verify", *verify, f"--out={verdict}"]) == 0
+    public, bundle = key_dir / PUBLIC_KEY_FILE, tmp_path / "bundle"
+    assert ow(["export", f"--verdict={verdict}", f"--public-key={public}", f"--out={bundle}"]) == 0
+    capsys.readouterr()
+    replay = ["replay", str(bundle / "manifest.json"), f"--project={env_polluter}"]
+    assert ow([*replay, f"--public-key={public}"]) == 0
+    out = capsys.readouterr().out
+    assert "replay: REPRODUCED" in out
+    assert "restore  signed 3/3, replayed 3/3 pass" in out
+    assert "different image" not in out

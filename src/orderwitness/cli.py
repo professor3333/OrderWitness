@@ -11,6 +11,15 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from orderwitness import __version__
+from orderwitness.bundle.manifest import (
+    MANIFEST_FILE,
+    Bundle,
+    BundleError,
+    export_bundle,
+    load_bundle,
+)
+from orderwitness.bundle.replay import ReplayReport, ReplayStatus, replay_bundle, replay_runner
+from orderwitness.bundle.review import Decision, append_review, disposition, read_reviews
 from orderwitness.console import (
     EXIT_INFRASTRUCTURE,
     EXIT_NEGATIVE,
@@ -74,6 +83,9 @@ def build_parser() -> argparse.ArgumentParser:
     _add_verify_parser(commands)
     _add_freeze_parser(commands)
     _add_check_parser(commands)
+    _add_export_parser(commands)
+    _add_replay_parser(commands)
+    _add_review_parser(commands)
     return parser
 
 
@@ -228,6 +240,68 @@ def _add_check_parser(commands: argparse._SubParsersAction[argparse.ArgumentPars
     check.add_argument("--candidate", type=Path, help="also require this exact candidate")
 
 
+def _add_export_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    export = commands.add_parser(
+        "export",
+        help="package a signed verdict as a bundle to review and replay offline",
+        description=(
+            "Write a bundle directory: the signed verdict, its candidate, the verifier's public "
+            "key, a Markdown report and a manifest with every file's digest and the replay "
+            "recipe. The verdict must check against the key. " + _EXIT_HELP
+        ),
+    )
+    export.add_argument("--verdict", type=Path, required=True, help="signed verdict (JSON)")
+    export.add_argument(
+        "--public-key", type=Path, required=True, help="the verifier's public key (PEM)"
+    )
+    export.add_argument("--out", type=Path, required=True, help="new bundle directory")
+
+
+def _add_replay_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    replay = commands.add_parser(
+        "replay",
+        help="re-run a bundle's arms offline and compare with its signed verdict",
+        description=(
+            "Check the bundle's integrity and signature, confirm the project is the source tree "
+            "the verdict is about, then repeat all five arms in fresh containers. Exit status 0 "
+            "means the signed verdict was reproduced and 1 means it was not, or the project "
+            "does not match. " + _EXIT_HELP
+        ),
+    )
+    replay.add_argument("manifest", type=Path, help="the bundle's manifest.json")
+    replay.add_argument("--project", type=Path, required=True, help="project root to replay")
+    replay.add_argument(
+        "--public-key",
+        type=Path,
+        help="require the verdict to be signed by this key (recommended)",
+    )
+    replay.add_argument(
+        "--container",
+        metavar="IMAGE",
+        help="guest image to use instead of the verifier's, for example one rebuilt from a recipe",
+    )
+    replay.add_argument("--seed", type=int, help="schedule seed (default: the verdict's own)")
+    replay.add_argument("--json", type=Path, help="also write the full replay report here")
+
+
+def _add_review_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    review = commands.add_parser(
+        "review",
+        help="record or show the owner's decision on a bundle",
+        description=(
+            "Append a decision to the bundle's review log, or show the log when no decision is "
+            "given. Later decisions supersede earlier ones; nothing is rewritten. " + _EXIT_HELP
+        ),
+    )
+    review.add_argument("bundle", type=Path, help="bundle directory")
+    review.add_argument(
+        "--decision", choices=["accepted", "rejected", "needs-more-evidence"], help="your decision"
+    )
+    review.add_argument("--reason", default="", help="why; required when rejecting")
+    review.add_argument("--reviewer", help="optional name or role to record with the decision")
+    review.add_argument("--public-key", type=Path, help="require this verifier key")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -239,6 +313,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "verify": _run_verify,
         "freeze": _run_freeze,
         "check": _run_check,
+        "export": _run_export,
+        "replay": _run_replay,
+        "review": _run_review,
     }
     handler = handlers.get(args.command)
     if handler is None:
@@ -427,6 +504,86 @@ def _run_check(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _run_export(args: argparse.Namespace) -> int:
+    try:
+        text, pem = args.verdict.read_text(), args.public_key.read_bytes()
+    except OSError as error:
+        raise InputError(f"cannot read input: {error}") from error
+    try:
+        bundle = export_bundle(text, pem, args.out)
+    except BundleError as error:
+        raise InputError(str(error)) from error
+    print(f"exported bundle {bundle.manifest.name}: {bundle.manifest.verdict.value}")
+    for entry in bundle.manifest.files:
+        print(f"  {entry.path:<15}{entry.sha256[:16]}  {entry.size} bytes")
+    print(f"  {MANIFEST_FILE}")
+    print(f"next: read {args.out / 'report.md'}, then replay it:")
+    print(f"  ow replay {args.out / MANIFEST_FILE} --project PATH --public-key {args.public_key}")
+    return EXIT_OK
+
+
+def _load_bundle(manifest: Path, public_key: Path | None) -> tuple[Bundle, str | None]:
+    trusted = None
+    if public_key is not None:
+        try:
+            trusted = load_public_key(public_key.read_bytes())
+        except OSError as error:
+            raise InputError(f"cannot read public key: {error}") from error
+        except ValueError as error:
+            raise InputError(f"not an Ed25519 public key: {public_key}") from error
+    try:
+        bundle = load_bundle(manifest, trusted_key=trusted)
+    except BundleError as error:
+        raise InputError(f"bundle rejected: {error}") from error
+    note = None
+    if trusted is None:
+        note = (
+            f"checked against the bundle's own key {bundle.manifest.verifier_key_id[:16]}; "
+            "pass --public-key to require a verifier you trust"
+        )
+    return bundle, note
+
+
+def _run_replay(args: argparse.Namespace) -> int:
+    bundle, note = _load_bundle(args.manifest, args.public_key)
+    if not args.project.is_dir():
+        raise InputError(f"project directory not found: {args.project}")
+    recipe = bundle.manifest.replay
+    image = args.container or (recipe.image if recipe is not None else "unused")
+    runner = replay_runner(recipe, image) if recipe is not None else None
+    report = replay_bundle(bundle, args.project, runner, seed=args.seed)
+    _write_report(args.json, report)
+    print(_replay_summary(report, note))
+    return EXIT_OK if report.status is ReplayStatus.REPRODUCED else EXIT_NEGATIVE
+
+
+def _run_review(args: argparse.Namespace) -> int:
+    bundle, note = _load_bundle(args.bundle / MANIFEST_FILE, args.public_key)
+    if args.decision is not None:
+        try:
+            append_review(
+                bundle, Decision(args.decision.replace("-", "_")), args.reason, args.reviewer
+            )
+        except ValidationError as error:
+            raise InputError(describe(error)) from error
+    try:
+        reviews = read_reviews(bundle)
+    except BundleError as error:
+        raise InputError(f"review log rejected: {error}") from error
+    current = disposition(reviews)
+    print(f"bundle {bundle.manifest.name}: verdict {bundle.manifest.verdict.value}")
+    if current is None:
+        print("  no decision recorded yet")
+    for review in reviews:
+        marker = "*" if review is current else " "
+        who = f" by {review.reviewer}" if review.reviewer else ""
+        reason = f": {review.reason}" if review.reason else ""
+        print(f" {marker} {review.recorded_at}  {review.decision.value}{who}{reason}")
+    if note:
+        print(f"  note: {note}")
+    return EXIT_OK
+
+
 def _load_incident(path: Path) -> IncidentManifest:
     try:
         return IncidentManifest.model_validate_json(path.read_bytes())
@@ -470,7 +627,7 @@ def _runner(
 
 def _write_report(
     path: Path | None,
-    report: WitnessReport | ConfirmationReport | MechanismReport | SearchReport,
+    report: WitnessReport | ConfirmationReport | MechanismReport | SearchReport | ReplayReport,
 ) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
@@ -508,6 +665,38 @@ def _confirm_summary(report: ConfirmationReport) -> str:
             *_invalid_line(report.trials),
         ]
     )
+
+
+def _replay_summary(report: ReplayReport, note: str | None) -> str:
+    lines = [
+        f"replay: {report.status.value.replace('_', ' ').upper()}",
+        f"  bundle:         {report.bundle}",
+        f"  signed verdict: {report.signed_verdict.value}",
+    ]
+    if report.replayed_verdict is not None:
+        lines.append(f"  replayed:       {report.replayed_verdict.value} (seed {report.seed})")
+        for arm in report.arms:
+            signed = sum(r is arm.expected for r in arm.signed)
+            replayed = sum(r is arm.expected for r in arm.replayed)
+            lines.append(
+                f"    {arm.arm.value:<9}signed {signed}/{len(arm.signed)}, "
+                f"replayed {replayed}/{len(arm.replayed)} {arm.expected.value}"
+            )
+        if report.same_image is False:
+            lines.append(
+                "  note: replayed in a different image than the verifier used: "
+                + ", ".join(report.images)
+            )
+    if report.status is ReplayStatus.PROJECT_MISMATCH:
+        lines.append(
+            f"  the project's tree digest {report.project_tree[:16]} is not the one the verdict "
+            "is about; nothing ran"
+        )
+    if report.status is ReplayStatus.NOTHING_TO_REPLAY:
+        lines.append("  a stale verdict has no trials to repeat")
+    if note:
+        lines.append(f"  note: {note}")
+    return "\n".join(lines)
 
 
 def _search_summary(report: SearchReport, incident: Path) -> str:
