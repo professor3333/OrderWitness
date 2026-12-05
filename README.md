@@ -239,6 +239,13 @@ uv run ow-verifier verify --candidate candidate.json \
   --project tests/fixtures/projects/env_polluter --out verdict.json
 uv run ow check --verdict verdict.json --candidate candidate.json \
   --public-key ~/.config/orderwitness-verifier/verifier.pub
+
+# Package it for the maintainer, who can read report.md, replay it offline and record a decision.
+uv run ow export --verdict verdict.json \
+  --public-key ~/.config/orderwitness-verifier/verifier.pub --out env-polluter-bundle
+uv run ow replay env-polluter-bundle/manifest.json --project tests/fixtures/projects/env_polluter \
+  --public-key ~/.config/orderwitness-verifier/verifier.pub
+uv run ow review env-polluter-bundle --decision accepted --reason "reproduced locally"
 ```
 
 | Command | What it does | Exit `0` | Exit `1` |
@@ -251,6 +258,9 @@ uv run ow check --verdict verdict.json --candidate candidate.json \
 | `ow freeze` | Pins polluter, victim and handle to the source tree digest and the image ID | candidate written | |
 | `ow-verifier verify` | Re-checks the tree, runs the five arms with its own seed, signs the verdict | mechanism supported | order witness only, inconclusive or stale |
 | `ow check` | Checks a verdict's signature with the verifier's public key alone | authentic | rejected |
+| `ow export` | Packages a signed verdict with its candidate, key, report and replay recipe | bundle written | |
+| `ow replay` | Checks a bundle, then re-runs its five arms against the same source tree | verdict reproduced | different verdict, or not the verdict's source tree |
+| `ow review` | Appends the owner's decision to the bundle's log, or shows the log | recorded | |
 
 Every command exits `2` when input is rejected and `3` when the replay infrastructure fails. Add `--json report.json`
 to keep the full per-trial report. `--unsandboxed-local --python PATH` runs replays on your machine instead, for
@@ -267,6 +277,7 @@ trusted projects only.
 | **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
 | **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. |
 | **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
+| **Evidence bundles** | `ow export` packages a signed verdict with a deterministic Markdown report and a declarative replay recipe. Loading proves every file against its digest and re-derives the report and recipe from the signed verdict, so an edited report or doctored recipe is caught. `ow replay` repeats the arms offline with the verdict's own seed and reports whether it reproduced; `ow review` keeps an append-only log of the owner's decisions. |
 | **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
 | **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
 
@@ -284,7 +295,7 @@ trusted projects only.
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported on two repositories; separate signing verifier done; a dedicated OS account for it and an exportable replay bundle remain |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported on two repositories; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search baseline done; ranking next |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
@@ -302,6 +313,7 @@ src/orderwitness/
 ├── sandbox/         local and container runners, typed receipts
 ├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
 ├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
+├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log
 ├── curation.py      reconstructing incident orders around known pairs
 ├── tree.py          source-tree digests, identical to the recipes' shell pipeline
 └── cli.py           the ow command
@@ -342,6 +354,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 | [0003](docs/decisions/0003-five-arm-mechanism-verification.md) | A mechanism verdict rests on five controlled arms: alone, pair, restore, sham and transfer |
 | [0004](docs/decisions/0004-order-preserving-polluter-search.md) | Polluter search is order-preserving delta debugging with a replay budget |
 | [0005](docs/decisions/0005-independent-signing-verifier.md) | An independent verifier, with its own key, replays every claim and signs the verdict |
+| [0006](docs/decisions/0006-evidence-bundles.md) | Evidence bundles derive everything from the signed verdict and replay offline |
 
 ## Data and attribution
 
