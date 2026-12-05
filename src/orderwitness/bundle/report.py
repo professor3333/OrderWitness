@@ -6,13 +6,15 @@ rendering it again from the signed verdict and comparing bytes.
 
 from __future__ import annotations
 
+from typing import Final
+
 from orderwitness.models.enums import Verdict
 from orderwitness.models.handle import PLACEBO
 from orderwitness.probe.mechanism import EXPECTED, MechanismReport
 from orderwitness.probe.witness import Recipe
 from orderwitness.verifier.manifest import SignedVerdict, VerdictStatement
 
-REPORT_FILE = "report.md"
+REPORT_FILE: Final = "report.md"
 
 _ARM_RUNS = {
     Recipe.ALONE: "victim alone",
