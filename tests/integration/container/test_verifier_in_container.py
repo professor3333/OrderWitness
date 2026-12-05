@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from orderwitness.cli import main as ow
 from orderwitness.models import Verdict
 from orderwitness.sandbox import ContainerRunner
 from orderwitness.verifier.cli import main
@@ -31,3 +32,30 @@ def test_the_verifier_signs_a_mechanism_it_replayed_in_containers(
     assert statement.verdict is Verdict.MECHANISM_SUPPORTED
     assert statement.report is not None
     assert {trial.image for trial in statement.report.trials} == {image}
+
+
+def test_freeze_verify_check_end_to_end(
+    guest_image: str, env_polluter: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    key_dir = tmp_path / "keys"
+    assert main(["init", f"--key-dir={key_dir}"]) == 0
+    incident = tmp_path / "incident.json"
+    incident.write_text(
+        make_candidate(env_polluter, "env:OW_FEATURE_FLAG").incident.model_dump_json()
+    )
+    candidate, verdict = tmp_path / "candidate.json", tmp_path / "verdict.json"
+    freeze = [
+        "freeze",
+        f"--project={env_polluter}",
+        f"--incident={incident}",
+        "--polluter=test_settings.py::test_enables_feature_flag",
+        "--handle=env:OW_FEATURE_FLAG",
+        f"--container={guest_image}",
+        f"--out={candidate}",
+    ]
+    assert ow(freeze) == 0
+    verify = [f"--key-dir={key_dir}", f"--candidate={candidate}", f"--project={env_polluter}"]
+    assert main(["verify", *verify, f"--out={verdict}"]) == 0
+    public = f"--public-key={key_dir / PUBLIC_KEY_FILE}"
+    assert ow(["check", f"--verdict={verdict}", public, f"--candidate={candidate}"]) == 0
+    assert "verdict:   mechanism_supported" in capsys.readouterr().out

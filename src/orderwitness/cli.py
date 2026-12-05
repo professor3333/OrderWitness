@@ -19,6 +19,7 @@ from orderwitness.console import (
     InputError,
     describe,
 )
+from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import IncidentManifest
@@ -40,6 +41,9 @@ from orderwitness.probe.witness import (
     check_order_witness,
 )
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRunner
+from orderwitness.tree import tree_digest
+from orderwitness.verifier.manifest import VerdictRejectedError, check_verdict
+from orderwitness.verifier.signing import key_id, load_public_key
 
 _EXIT_HELP = (
     "Exit status 2 means the input was rejected and 3 means the replay infrastructure failed."
@@ -68,6 +72,8 @@ def build_parser() -> argparse.ArgumentParser:
     _add_search_parser(commands)
     _add_witness_parser(commands)
     _add_verify_parser(commands)
+    _add_freeze_parser(commands)
+    _add_check_parser(commands)
     return parser
 
 
@@ -182,6 +188,46 @@ def _add_verify_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
     )
 
 
+def _add_freeze_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    freeze = commands.add_parser(
+        "freeze",
+        help="freeze a candidate for the independent verifier",
+        description=(
+            "Pin a claim (incident, polluter, handle) to the project's tree digest and the "
+            "content-addressed ID of the container image, and write it as JSON. Only "
+            "ow-verifier can turn a candidate into a verdict. " + _EXIT_HELP
+        ),
+    )
+    freeze.add_argument("--project", type=Path, required=True, help="project root to replay")
+    freeze.add_argument("--incident", type=Path, required=True, help="incident manifest (JSON)")
+    freeze.add_argument("--polluter", required=True, help="node ID of the polluter")
+    freeze.add_argument(
+        "--handle", required=True, help="shared state to claim, for example env:TEST_ENV"
+    )
+    freeze.add_argument(
+        "--container", required=True, metavar="IMAGE", help="guest image the verifier must use"
+    )
+    freeze.add_argument("--out", type=Path, required=True, help="where to write the candidate")
+
+
+def _add_check_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    check = commands.add_parser(
+        "check",
+        help="check that a verdict was signed by the verifier and not modified",
+        description=(
+            "Verify a signed verdict with the verifier's public key alone. Exit status 0 means "
+            "the verdict is authentic, whatever it says, and 1 means it was rejected: a "
+            "different key, an edited field, a malformed document, or a different candidate "
+            "than --candidate. " + _EXIT_HELP
+        ),
+    )
+    check.add_argument("--verdict", type=Path, required=True, help="signed verdict (JSON)")
+    check.add_argument(
+        "--public-key", type=Path, required=True, help="the verifier's public key (PEM)"
+    )
+    check.add_argument("--candidate", type=Path, help="also require this exact candidate")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -191,6 +237,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "search": _run_search,
         "witness": _run_witness,
         "verify": _run_verify,
+        "freeze": _run_freeze,
+        "check": _run_check,
     }
     handler = handlers.get(args.command)
     if handler is None:
@@ -307,6 +355,71 @@ def _run_verify(args: argparse.Namespace) -> int:
     _write_report(args.json, report)
     print(_verify_summary(report))
     return EXIT_OK if report.verdict is Verdict.MECHANISM_SUPPORTED else EXIT_NEGATIVE
+
+
+def _run_freeze(args: argparse.Namespace) -> int:
+    manifest = _load_incident(args.incident)
+    if not args.project.is_dir():
+        raise InputError(f"project directory not found: {args.project}")
+    if args.polluter not in manifest.predecessors:
+        raise InputError("--polluter must be a predecessor of the victim")
+    try:
+        handle = StateHandle.parse(args.handle)
+    except ValueError as error:
+        raise InputError(f"invalid --handle: {describe(error)}") from error
+    image = ContainerRunner(image=args.container).image_id()
+    try:
+        candidate = Candidate(
+            schema_version=1,
+            incident=manifest,
+            polluter=args.polluter,
+            handle=handle,
+            project_tree=tree_digest(args.project).sha256,
+            image=image,
+        )
+    except ValidationError as error:
+        raise InputError(f"cannot freeze this candidate:\n{describe(error)}") from error
+    args.out.write_text(candidate.model_dump_json(indent=2) + "\n")
+    print(f"froze candidate {candidate.digest()[:16]}")
+    print(f"  polluter: {candidate.polluter}")
+    print(f"  victim:   {manifest.victim}")
+    print(f"  handle:   {handle}")
+    print(f"  tree:     {candidate.project_tree[:16]}")
+    print(f"  image:    {image}")
+    print("next: have the independent verifier replay and sign it:")
+    print(
+        f"  ow-verifier verify --candidate {args.out} --project {args.project} --out verdict.json"
+    )
+    return EXIT_OK
+
+
+def _run_check(args: argparse.Namespace) -> int:
+    try:
+        public = load_public_key(args.public_key.read_bytes())
+        text = args.verdict.read_text()
+    except OSError as error:
+        raise InputError(f"cannot read input: {error}") from error
+    except ValueError as error:
+        raise InputError(f"not an Ed25519 public key: {args.public_key}") from error
+    expected = None
+    if args.candidate is not None:
+        try:
+            expected = Candidate.model_validate_json(args.candidate.read_bytes())
+        except OSError as error:
+            raise InputError(f"cannot read candidate: {error}") from error
+        except ValidationError as error:
+            raise InputError(f"invalid candidate:\n{describe(error)}") from error
+    try:
+        signed = check_verdict(text, public, candidate=expected)
+    except VerdictRejectedError as error:
+        print(f"check: REJECTED: {error}")
+        return EXIT_NEGATIVE
+    statement = signed.statement
+    print(f"check: AUTHENTIC, signed by key {key_id(public)[:16]}")
+    print(f"  verdict:   {statement.verdict.value}")
+    print(f"  candidate: {statement.candidate_digest[:16]}")
+    print(f"  issued:    {statement.issued_at} by {statement.verifier.os_user}")
+    return EXIT_OK
 
 
 def _load_incident(path: Path) -> IncidentManifest:
