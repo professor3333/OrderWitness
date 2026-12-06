@@ -66,9 +66,13 @@ def test_each_screening_failure_has_its_own_status(
     )
     result = draft(runner, failing, "test_f.py::test_p", "test_f.py::test_v")
     assert result.status is DraftStatus.VICTIM_FAILS_ALONE
+    assert result.reason == (
+        "victim alone: fails in call with builtins.AssertionError at test_f.py:5"
+    )
     broken = make_project(
         tmp_path / "broken",
         {"test_ok.py": "def test_a():\n    pass\n", "test_bad.py": "def test_b(:\n"},
     )
     result = draft(runner, broken, "test_ok.py::test_a", "test_ok.py::test_a")
     assert result.status is DraftStatus.COLLECTION_FAILED
+    assert result.reason == "collection errors in test_bad.py"

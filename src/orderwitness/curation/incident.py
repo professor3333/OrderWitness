@@ -62,8 +62,11 @@ def draft_incident(
     collection = runner.collect(project, paths)
     collected = collection.nodeids
     if not collection.complete:
-        errors = ", ".join(collection.collect_errors[:3]) or "collection did not complete"
-        return Draft(status=DraftStatus.COLLECTION_FAILED, reason=errors, collected=len(collected))
+        return Draft(
+            status=DraftStatus.COLLECTION_FAILED,
+            reason=_collection_failure(collection),
+            collected=len(collected),
+        )
     missing = [node for node in (polluter, victim) if node not in collected]
     if missing:
         return Draft(
@@ -73,7 +76,13 @@ def draft_incident(
         )
     alone = victim_failure(runner.run(project, (victim,)), victim)
     if alone.result is not ProbeResult.PASS:
-        detail = alone.reason.value if alone.reason else alone.result.value
+        if alone.reason is not None:
+            detail = f"invalid run ({alone.reason.value})"
+        elif alone.victim_signature is not None:
+            s = alone.victim_signature
+            detail = f"fails in {s.phase.value} with {s.exception_type} at {s.location}"
+        else:
+            detail = "fails without a recordable signature"
         return Draft(
             status=DraftStatus.VICTIM_FAILS_ALONE,
             reason=f"victim alone: {detail}",
@@ -120,6 +129,18 @@ def draft_incident(
         collected=len(collected),
         incident=incident,
     )
+
+
+def _collection_failure(collection: CollectionResult) -> str:
+    if collection.timed_out:
+        return f"collection timed out after {collection.wall_ms / 1000:.0f} s"
+    if collection.collect_errors:
+        shown = ", ".join(collection.collect_errors[:3])
+        more = len(collection.collect_errors) - 3
+        return f"collection errors in {shown}" + (f" and {more} more" if more > 0 else "")
+    lines = [line.strip() for line in collection.output_tail.splitlines() if line.strip()]
+    tail = " | ".join(lines[-3:])[:300]
+    return f"collection exited with status {collection.exit_code}: {tail}"
 
 
 def runner_config(

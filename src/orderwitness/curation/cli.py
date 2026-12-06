@@ -100,6 +100,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="a non-secret variable the project's tests need",
     )
     draft.add_argument("--path", action="append", default=[], help="limit collection to a path")
+    draft.add_argument(
+        "--timeout",
+        type=float,
+        default=15.0,
+        help="seconds per run; raise it for an emulated image's slow first start (default: 15)",
+    )
     draft.add_argument("--out", type=Path, required=True)
 
     note = commands.add_parser("record", help="append the next repository's screening outcome")
@@ -198,6 +204,7 @@ def _run_draft(args: argparse.Namespace) -> int:
     )
     runner = ContainerRunner(
         image=args.container,
+        timeout_s=args.timeout,
         hash_seed=config.hash_seed or "0",
         disabled_plugins=config.disabled_plugins,
         project_environment=config.environment,
