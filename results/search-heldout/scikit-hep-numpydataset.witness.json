@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/dataset/test_numpydataset.py::test_transformations",
+  "victim": "tests/dataset/test_numpydataset.py::test_methods",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/dataset/test_numpydataset.py:46",
+    "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "wall_ms": 1355,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "wall_ms": 1189,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "wall_ms": 1425,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "actual_order": [
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "wall_ms": 1598,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "actual_order": [
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "wall_ms": 1412,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "actual_order": [
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "wall_ms": 1195,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "intervention_changed": null
+    }
+  ]
+}

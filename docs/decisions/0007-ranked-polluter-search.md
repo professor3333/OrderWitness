@@ -71,9 +71,11 @@ The pre-registered screening batch (ADR 0008) produced the first incidents that 
 |:--|:--:|:--:|:--|
 | wcraas_common, environment variables | 6 replays | **3** | a literal environment write (score 3); that hypothesis held |
 | cornice.ext.swagger, library state | 8 | 8 | no visible writes, so no hypotheses: plain narrowing |
+| scikit-hep, library state | 8 | 8 | no visible writes: plain narrowing |
 
-One win and one tie. Across all six incidents ranked search has never cost more than plain narrowing, but four
-repositories cannot support a superiority claim. Plain narrowing stays the default
+One win and two ties. Across all seven incidents ranked search has never cost more than plain narrowing, but five
+repositories cannot support a superiority claim. The ties show the next gap: state changed through calls into the
+code under test, which a reading of the test's own source cannot see. Plain narrowing stays the default
 ([`results/search-heldout/`](../../results/search-heldout/)).
 
 ## Consequences

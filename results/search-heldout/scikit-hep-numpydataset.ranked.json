@@ -1,0 +1,299 @@
+{
+  "victim": "tests/dataset/test_numpydataset.py::test_methods",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/dataset/test_numpydataset.py:46",
+    "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+  },
+  "captured": [
+    "tests/modeling/test_bayesianblocks.py::test_bayesian_blocks",
+    "tests/visual/test_hists.py::test_error_bars",
+    "tests/visual/test_hists.py::test_ratio_plot_stacked",
+    "tests/dataset/test_numpydataset.py::test_transformations",
+    "tests/utils/test_provenance.py::test_MultiProvenance",
+    "tests/visual/test_hists.py::test_simple_hist2",
+    "tests/utils/test_provenance.py::test_Transformation",
+    "tests/visual/test_hists.py::test_error_bars2",
+    "tests/math/test_kinematics.py::test_kinematics_Kallen_function",
+    "tests/visual/test_hists.py::test_error_bars3",
+    "tests/visual/test_hists.py::test_multi_hist1",
+    "tests/math/test_kinematics.py::test_valid_Armenteros_Podolanski_variables",
+    "tests/dataset/test_selection.py::test_constructors",
+    "tests/dataset/test_numpydataset.py::test_methods"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/dataset/test_numpydataset.py::test_transformations"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/modeling/test_bayesianblocks.py::test_bayesian_blocks",
+        "tests/visual/test_hists.py::test_error_bars",
+        "tests/visual/test_hists.py::test_ratio_plot_stacked",
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/utils/test_provenance.py::test_MultiProvenance",
+        "tests/visual/test_hists.py::test_simple_hist2",
+        "tests/utils/test_provenance.py::test_Transformation",
+        "tests/visual/test_hists.py::test_error_bars2",
+        "tests/math/test_kinematics.py::test_kinematics_Kallen_function",
+        "tests/visual/test_hists.py::test_error_bars3",
+        "tests/visual/test_hists.py::test_multi_hist1",
+        "tests/math/test_kinematics.py::test_valid_Armenteros_Podolanski_variables",
+        "tests/dataset/test_selection.py::test_constructors",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "wall_ms": 3758,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1269,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/modeling/test_bayesianblocks.py::test_bayesian_blocks",
+        "tests/visual/test_hists.py::test_error_bars",
+        "tests/visual/test_hists.py::test_ratio_plot_stacked",
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/utils/test_provenance.py::test_MultiProvenance",
+        "tests/visual/test_hists.py::test_simple_hist2",
+        "tests/utils/test_provenance.py::test_Transformation",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "wall_ms": 3442,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/modeling/test_bayesianblocks.py::test_bayesian_blocks",
+        "tests/visual/test_hists.py::test_error_bars",
+        "tests/visual/test_hists.py::test_ratio_plot_stacked",
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "wall_ms": 3594,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/modeling/test_bayesianblocks.py::test_bayesian_blocks",
+        "tests/visual/test_hists.py::test_error_bars",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 3153,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/visual/test_hists.py::test_ratio_plot_stacked",
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "wall_ms": 3140,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/visual/test_hists.py::test_ratio_plot_stacked",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 3154,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    },
+    {
+      "index": 7,
+      "order": [
+        "tests/dataset/test_numpydataset.py::test_transformations",
+        "tests/dataset/test_numpydataset.py::test_methods"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/dataset/test_numpydataset.py:46",
+          "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+        }
+      },
+      "wall_ms": 1314,
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/modeling/test_bayesianblocks.py::test_bayesian_blocks",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/visual/test_hists.py::test_error_bars",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/visual/test_hists.py::test_ratio_plot_stacked",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/dataset/test_numpydataset.py::test_transformations",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/utils/test_provenance.py::test_MultiProvenance",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/visual/test_hists.py::test_simple_hist2",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/utils/test_provenance.py::test_Transformation",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/visual/test_hists.py::test_error_bars2",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/math/test_kinematics.py::test_kinematics_Kallen_function",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/visual/test_hists.py::test_error_bars3",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/visual/test_hists.py::test_multi_hist1",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/math/test_kinematics.py::test_valid_Armenteros_Podolanski_variables",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/dataset/test_selection.py::test_constructors",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}
