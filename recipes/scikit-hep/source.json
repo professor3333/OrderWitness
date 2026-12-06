@@ -1,0 +1,34 @@
+{
+  "repository": "https://github.com/scikit-hep/scikit-hep",
+  "revision": "e78234da9e754e380a7d871afb56b20baa73b99b",
+  "license": "BSD-3-Clause",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/scikit-hep/scikit-hep/tar.gz/e78234da9e754e380a7d871afb56b20baa73b99b",
+    "sha256": "9ce5e5b670aecb50c093ef75abefb78e110209e516f657d04de0e2c1e367bbdd"
+  },
+  "tree": {
+    "files": 99,
+    "sha256": "72e713fe618d057ccc5b02bfe18ba08db9a46dd7c9ec801326593be497663c0d",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "platform": "linux/amd64",
+    "lock": "recipes/scikit-hep/requirements.txt",
+    "tag": "orderwitness-guest:scikit-hep-e78234d"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

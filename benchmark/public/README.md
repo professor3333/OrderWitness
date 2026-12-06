@@ -11,6 +11,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `identixone-environ.json` | `identixone/identixone-python` @ `232e5df` | reconstructed | public demo | HIGH |
 | `wcraas_common-env.json` | `WCraaS/wcraas_common` @ `af209ab` | reconstructed | screened, held out from ranked search | HIGH |
 | `cornice.ext.swagger-spec.json` | `Cornices/cornice.ext.swagger` @ `17a63e8` | reconstructed | screened, held out from ranked search | HIGH |
+| `scikit-hep-numpydataset.json` | `scikit-hep/scikit-hep` @ `e78234d` | reconstructed, scratch-copy workspace | screened (secondary), held out from ranked search | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last

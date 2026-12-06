@@ -20,10 +20,12 @@ def test_the_default_workspace_is_read_only_and_never_serialized() -> None:
     "path", sorted((REPO / "benchmark" / "public").glob("*.json")), ids=lambda p: p.stem
 )
 def test_published_incidents_keep_their_serialization(path: Path) -> None:
-    """No published incident gains a key, so the signed candidates' digests stay valid."""
+    """Only scratch-copy incidents carry the key, so older candidates' digests stay valid."""
     manifest = IncidentManifest.model_validate_json(path.read_text())
-    assert manifest.runner.workspace is Workspace.READ_ONLY
-    assert "workspace" not in manifest.model_dump(mode="json")["runner"]
+    original = json.loads(path.read_text())["runner"]
+    serialized = manifest.model_dump(mode="json")["runner"]
+    assert ("workspace" in serialized) is (manifest.runner.workspace is Workspace.SCRATCH_COPY)
+    assert serialized.get("workspace") == original.get("workspace")
     reparsed = IncidentManifest.model_validate_json(manifest.model_dump_json())
     assert reparsed.digest() == manifest.digest()
 

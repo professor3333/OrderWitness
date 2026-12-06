@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/scikit-hep/scikit-hep",
+  "revision": "e78234da9e754e380a7d871afb56b20baa73b99b",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/modeling/test_bayesianblocks.py::test_bayesian_blocks",
+    "tests/visual/test_hists.py::test_error_bars",
+    "tests/visual/test_hists.py::test_ratio_plot_stacked",
+    "tests/dataset/test_numpydataset.py::test_transformations",
+    "tests/utils/test_provenance.py::test_MultiProvenance",
+    "tests/visual/test_hists.py::test_simple_hist2",
+    "tests/utils/test_provenance.py::test_Transformation",
+    "tests/visual/test_hists.py::test_error_bars2",
+    "tests/math/test_kinematics.py::test_kinematics_Kallen_function",
+    "tests/visual/test_hists.py::test_error_bars3",
+    "tests/visual/test_hists.py::test_multi_hist1",
+    "tests/math/test_kinematics.py::test_valid_Armenteros_Podolanski_variables",
+    "tests/dataset/test_selection.py::test_constructors",
+    "tests/dataset/test_numpydataset.py::test_methods"
+  ],
+  "victim": "tests/dataset/test_numpydataset.py::test_methods",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/dataset/test_numpydataset.py:46",
+    "message_fingerprint": "a1f2a11c6e2155301f3cc4d5fe8f833cd79a89d4e932c665390feccc0b4b4fa7"
+  },
+  "provenance": "reconstructed"
+}
