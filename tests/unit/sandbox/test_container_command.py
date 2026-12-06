@@ -144,3 +144,23 @@ def test_an_engine_that_stops_answering_is_an_infrastructure_error(
         runner.image_id()
     with pytest.raises(ContainerRunnerError, match="did not answer 'kill'"):
         runner._kill("ow-run-hung")
+
+
+def test_a_scratch_copy_runs_pytest_in_a_writable_copy_behind_the_read_only_mount() -> None:
+    argv = command(ContainerRunner(image="guest@sha256:" + "a" * 64, scratch_copy=True))
+    image_at = argv.index("guest@sha256:" + "a" * 64)
+    assert f"--mount=type=bind,src={PROJECT},dst=/workspace/project,readonly" in argv[:image_at]
+    assert argv[image_at + 1 : image_at + 3] == ["/bin/sh", "-c"]
+    prologue = argv[image_at + 3]
+    assert prologue.startswith("cp -R /workspace/project /tmp/project && chmod -R u+w /tmp/project")
+    assert prologue.endswith('cd /tmp/project && unset PWD OLDPWD && exec "$@"')
+    assert argv[image_at + 4] == "ow-scratch"
+    assert argv[image_at + 5 : image_at + 8] == ["python", "-m", "pytest"]
+    assert "--rootdir=/tmp/project" in argv
+    assert "--rootdir=/workspace/project" not in argv
+
+
+def test_the_default_runs_in_the_read_only_mount() -> None:
+    argv = command()
+    assert "/bin/sh" not in argv
+    assert "--rootdir=/workspace/project" in argv

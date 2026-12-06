@@ -42,3 +42,27 @@ def two_channels(tmp_path: Path) -> Iterator[Path]:
 @pytest.fixture
 def runner(guest: GuestInterpreter) -> LocalRunner:
     return LocalRunner(python=guest.python)
+
+
+WRITER_NODE = "test_writer.py::test_writes_into_the_working_directory"
+_WRITER_SOURCE = """from pathlib import Path
+
+
+def test_writes_into_the_working_directory():
+    Path("output.npz").write_text("data")
+    assert Path("output.npz").read_text() == "data"
+"""
+
+
+@pytest.fixture
+def writer(tmp_path: Path) -> Iterator[Path]:
+    """A read-only project whose only test writes a file into its working directory."""
+    project = tmp_path / "writer"
+    project.mkdir()
+    (project / "pytest.ini").write_text("[pytest]\n")
+    (project / "test_writer.py").write_text(_WRITER_SOURCE)
+    for path in project.iterdir():
+        path.chmod(0o444)
+    project.chmod(0o555)
+    yield project
+    project.chmod(0o755)

@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import stat
 import tempfile
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -45,6 +46,8 @@ class LocalRunner:
     hash_seed: str = "0"
     disabled_plugins: tuple[str, ...] = ()
     project_environment: Mapping[str, str] = field(default_factory=dict)
+    scratch_copy: bool = False
+    """Run in a writable copy of the project inside the run's temporary directory."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
@@ -88,6 +91,8 @@ class LocalRunner:
             order_path = scratch / "order.txt"
             if requested is not None:
                 order_path.write_text(order_file_text(requested), encoding="utf-8")
+            if self.scratch_copy:
+                project = _writable_copy(project, scratch / "project")
             spec_path = scratch / "intervention.json"
             state_path = scratch / "state.json"
             if intervention is not None:
@@ -129,3 +134,16 @@ class LocalRunner:
             "PYTHONPATH": str(plugin_dir),
             **self.project_environment,
         }
+
+
+def _writable_copy(project: Path, destination: Path) -> Path:
+    """Copy ``project`` without following symlinks and make every copied file writable.
+
+    The copy is returned resolved, as the project is: pytest names nodes relative
+    to the real root, and a temporary directory may sit behind a symlink.
+    """
+    shutil.copytree(project, destination, symlinks=True)
+    for path in [destination, *destination.rglob("*")]:
+        if not path.is_symlink():
+            path.chmod(path.stat().st_mode | stat.S_IWUSR)
+    return destination.resolve(strict=True)

@@ -52,6 +52,12 @@ PROJECT_DIR = "/workspace/project"
 INPUT_DIR = "/ow/in"
 OUTPUT_DIR = "/ow/out"
 GUEST_TMP = "/tmp"  # noqa: S108 - a private, size-limited tmpfs inside the container
+SCRATCH_PROJECT = f"{GUEST_TMP}/project"
+SCRATCH_PROLOGUE = (
+    f"cp -R {PROJECT_DIR} {SCRATCH_PROJECT} && chmod -R u+w {SCRATCH_PROJECT} "
+    f'&& cd {SCRATCH_PROJECT} && unset PWD OLDPWD && exec "$@"'
+)
+"""Copy the read-only source into the bounded tmpfs, make the copy writable, then run there."""
 _DOCKER_RUN_FAILED = 125
 _CLIENT_TIMEOUT_S = 60.0
 _REMOVAL_TIMEOUT_S = 30.0
@@ -82,6 +88,8 @@ class ContainerRunner:
     limits: ContainerLimits = field(default_factory=ContainerLimits)
     docker: str = "docker"
     project_environment: Mapping[str, str] = field(default_factory=dict)
+    scratch_copy: bool = False
+    """Run in a writable copy of the source inside the scratch tmpfs; the mount stays read-only."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
@@ -218,9 +226,11 @@ class ContainerRunner:
         ]
         argv += [f"--env={key}={value}" for key, value in sorted(self.environment().items())]
         argv.append(self.image)
+        if self.scratch_copy:
+            argv += ["/bin/sh", "-c", SCRATCH_PROLOGUE, "ow-scratch"]
         argv += pytest_argv(
             self.python,
-            rootdir=PROJECT_DIR,
+            rootdir=SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR,
             events_path=f"{OUTPUT_DIR}/events.jsonl",
             order_path=None if requested is None else f"{INPUT_DIR}/order.txt",
             paths=collection_paths(requested) if requested is not None else paths,
