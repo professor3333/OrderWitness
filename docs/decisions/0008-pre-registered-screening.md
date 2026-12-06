@@ -88,6 +88,11 @@ before an amendment keep their outcome.
   confirmed under the earlier drafting: a sampled unrelated test failed even alone, so no trial was clean. An
   unrelated test that cannot pass is not a plausible predecessor.
 
+- **2026-12-06, from position 10: scratch copies.** Drafts run with `--scratch-copy`
+  ([ADR 0009](0009-scratch-copy-workspace.md)), so tests that write into their working directory can run while the
+  source stays read-only. Position 1 was recorded as victim fails alone for exactly that reason, and keeps its
+  outcome.
+
 ## Resolution notes
 
 These are not rule changes. They record how the rules were carried out.

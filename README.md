@@ -172,7 +172,7 @@ verified **from inside the guest** by a probe that tries to break it:
 | Boundary | Enforced by | Probe inside the guest |
 |:--|:--|:--|
 | Network | `--network=none` | TCP connect and DNS lookup fail |
-| Source | read-only bind mount | writing to the project fails |
+| Source | read-only bind mount; an incident may ask for a writable scratch copy in `/tmp` | writing to the project fails |
 | Filesystem | `--read-only` root, 512 MiB `/tmp` tmpfs | writing to `/usr/local` fails; `/tmp` works |
 | Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, seccomp | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2` |
 | Resources | 2 CPUs · 1.5 GiB without swap · 128 processes | cgroup `cpu.max`, `memory.max`, `memory.swap.max`, `pids.max` |
@@ -290,7 +290,7 @@ trusted projects only.
 | Component | What it guarantees |
 |:--|:--|
 | **Recorder** | A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never exported. Tested in CI under Python 3.8 (pytest 4.6 and 6.2) and 3.12 (pytest 9), and run unchanged on Python 3.6 (pytest 5.2) in a real project. |
-| **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. |
+| **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. An incident can ask for a writable scratch copy of the source in the run's bounded tmpfs, so tests that write into their working directory work while the source stays read-only. |
 | **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
 | **Polluter search** | Order-preserving delta debugging over the captured order: chunks, complements, refining granularity, with a cache and a replay budget. Copes with cleaners, reports interactions, and is 1-minimal when it finishes. |
 | **Ranked search** | A static `ast` reading of each earlier test (never imported or run) finds environment writes, imported attributes and module globals it changes, one hop into helpers. Predecessors are scored, and the strongest suspect sets are tested first, as recorded hypotheses, before narrowing. On four development incidents it needed 3 replays where plain narrowing needed 7–8; on two held-out incidents it won once (3 against 6) and tied once, when the state changed inside a library. Opt-in until evaluated on more held-out cases. |
@@ -392,6 +392,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 | [0006](docs/decisions/0006-evidence-bundles.md) | Evidence bundles derive everything from the signed verdict and replay offline |
 | [0007](docs/decisions/0007-ranked-polluter-search.md) | Ranked search tests static suspects first, and stays opt-in until evaluated |
 | [0008](docs/decisions/0008-pre-registered-screening.md) | Dataset candidates are screened in a pre-registered order, and every outcome is recorded |
+| [0009](docs/decisions/0009-scratch-copy-workspace.md) | Tests can run in a writable scratch copy while the source stays read-only |
 
 ## Data and attribution
 
