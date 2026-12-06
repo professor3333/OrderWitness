@@ -289,3 +289,18 @@ class ContainerRunner:
             raise ContainerRunnerError(
                 f"the container engine did not answer '{args[0]}' within {_CLIENT_TIMEOUT_S:.0f} s"
             ) from error
+
+
+def engine_version(docker: str = "docker", timeout_s: float = 20.0) -> str | None:
+    """The container engine's server version, or None when it does not answer in time."""
+    try:
+        result = subprocess.run(  # noqa: S603 - fixed engine arguments
+            [docker, "version", "--format", "{{.Server.Version}}"],
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return result.stdout.strip() or None
