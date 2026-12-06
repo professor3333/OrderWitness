@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_wcraas_common.py::test_custom_env_load",
+  "victim": "tests/test_wcraas_common.py::test_default_env_load",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_wcraas_common.py:20",
+    "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "wall_ms": 1519,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "wall_ms": 937,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "wall_ms": 959,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_wcraas_common.py:20",
+          "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+        }
+      },
+      "actual_order": [
+        "tests/test_wcraas_common.py::test_custom_env_load",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "wall_ms": 1008,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_wcraas_common.py:20",
+          "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+        }
+      },
+      "actual_order": [
+        "tests/test_wcraas_common.py::test_custom_env_load",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "wall_ms": 872,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_wcraas_common.py:20",
+          "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+        }
+      },
+      "actual_order": [
+        "tests/test_wcraas_common.py::test_custom_env_load",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "wall_ms": 947,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "intervention_changed": null
+    }
+  ]
+}

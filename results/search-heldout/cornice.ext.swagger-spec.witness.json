@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+  "victim": "tests/test_app.py::AppSpecViewTest::test_validate_spec",
+  "target": {
+    "phase": "call",
+    "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+    "location": "cornice_swagger/swagger.py:511",
+    "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1883,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 834,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1016,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "actual_order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1128,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "actual_order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1108,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "actual_order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 961,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    }
+  ]
+}

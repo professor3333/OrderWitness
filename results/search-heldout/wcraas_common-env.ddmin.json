@@ -1,0 +1,136 @@
+{
+  "victim": "tests/test_wcraas_common.py::test_default_env_load",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_wcraas_common.py:20",
+    "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+  },
+  "captured": [
+    "tests/test_wcraas_common.py::test_decorator_consume",
+    "tests/test_wcraas_common.py::test_worker_func_discover",
+    "tests/test_wcraas_common.py::test_decorator_is_rpc",
+    "tests/test_wcraas_common.py::test_direct_worker_creation",
+    "tests/test_wcraas_common.py::test_subclass_worker_creation",
+    "tests/test_wcraas_common.py::test_custom_env_load",
+    "tests/test_wcraas_common.py::test_default_env_load"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_wcraas_common.py::test_custom_env_load"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_wcraas_common.py::test_decorator_consume",
+        "tests/test_wcraas_common.py::test_worker_func_discover",
+        "tests/test_wcraas_common.py::test_decorator_is_rpc",
+        "tests/test_wcraas_common.py::test_direct_worker_creation",
+        "tests/test_wcraas_common.py::test_subclass_worker_creation",
+        "tests/test_wcraas_common.py::test_custom_env_load",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_wcraas_common.py:20",
+          "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+        }
+      },
+      "wall_ms": 1441,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1419,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_wcraas_common.py::test_decorator_consume",
+        "tests/test_wcraas_common.py::test_worker_func_discover",
+        "tests/test_wcraas_common.py::test_decorator_is_rpc",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 724,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_wcraas_common.py::test_direct_worker_creation",
+        "tests/test_wcraas_common.py::test_subclass_worker_creation",
+        "tests/test_wcraas_common.py::test_custom_env_load",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_wcraas_common.py:20",
+          "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+        }
+      },
+      "wall_ms": 779,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test_wcraas_common.py::test_direct_worker_creation",
+        "tests/test_wcraas_common.py::test_subclass_worker_creation",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 850,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/test_wcraas_common.py::test_custom_env_load",
+        "tests/test_wcraas_common.py::test_default_env_load"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_wcraas_common.py:20",
+          "message_fingerprint": "a11a6ebae70955b8f16a528ec5020a263f3a70b8af659542b7e9c00bb363df6f"
+        }
+      },
+      "wall_ms": 502,
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

@@ -1,0 +1,194 @@
+{
+  "victim": "tests/test_app.py::AppSpecViewTest::test_validate_spec",
+  "target": {
+    "phase": "call",
+    "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+    "location": "cornice_swagger/swagger.py:511",
+    "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+  },
+  "captured": [
+    "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+    "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+    "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+    "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+    "tests/test_swagger.py::ExtractTagsTest::test_view_defined_tags",
+    "tests/test_swagger.py::ExtractSecurityTest::test_listed_default_security",
+    "tests/test_swagger.py::ExtractTagsTest::test_invalid_service_tag_raises_exception",
+    "tests/converters/test_schema.py::ConversionTest::test_validate_all",
+    "tests/test_response_handler.py::SchemaResponseConversionTest::test_status_codes",
+    "tests/converters/test_schema.py::StringConversionTest::test_sanity",
+    "tests/converters/test_parameters.py::ParameterConversionTest::test_supports_description",
+    "tests/test_response_handler.py::RefResponseTest::test_from_schema_mapping",
+    "tests/test_parameter_handler.py::SchemaParamConversionTest::test_covert_path_with_request_validator_schema",
+    "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+        "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_swagger.py::ExtractTagsTest::test_view_defined_tags",
+        "tests/test_swagger.py::ExtractSecurityTest::test_listed_default_security",
+        "tests/test_swagger.py::ExtractTagsTest::test_invalid_service_tag_raises_exception",
+        "tests/converters/test_schema.py::ConversionTest::test_validate_all",
+        "tests/test_response_handler.py::SchemaResponseConversionTest::test_status_codes",
+        "tests/converters/test_schema.py::StringConversionTest::test_sanity",
+        "tests/converters/test_parameters.py::ParameterConversionTest::test_supports_description",
+        "tests/test_response_handler.py::RefResponseTest::test_from_schema_mapping",
+        "tests/test_parameter_handler.py::SchemaParamConversionTest::test_covert_path_with_request_validator_schema",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "wall_ms": 1190,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 874,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+        "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_swagger.py::ExtractTagsTest::test_view_defined_tags",
+        "tests/test_swagger.py::ExtractSecurityTest::test_listed_default_security",
+        "tests/test_swagger.py::ExtractTagsTest::test_invalid_service_tag_raises_exception",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "wall_ms": 1099,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+        "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "wall_ms": 925,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+        "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1571,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "wall_ms": 2129,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 2055,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    },
+    {
+      "index": 7,
+      "order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "wall_ms": 1096,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}
