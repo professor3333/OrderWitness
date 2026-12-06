@@ -1,0 +1,44 @@
+{
+  "orderwitness": "0.0.1",
+  "machine": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.6",
+    "engine": "29.8.2"
+  },
+  "reproduced": 4,
+  "bundles": [
+    {
+      "bundle": "identixone-python-claim-IDENTIXONE_VERSION",
+      "signed": "mechanism_supported",
+      "replayed": "mechanism_supported",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "identixone-python-control-VERSION",
+      "signed": "order_witness_only",
+      "replayed": "order_witness_only",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "parse_it-claim-TEST_ENV",
+      "signed": "mechanism_supported",
+      "replayed": "mechanism_supported",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "parse_it-control-test_env",
+      "signed": "order_witness_only",
+      "replayed": "order_witness_only",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    }
+  ]
+}

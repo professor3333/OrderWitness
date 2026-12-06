@@ -1,5 +1,6 @@
 """Published results must stay checkable: verdicts and bundles verify, names never collide."""
 
+import json
 import shutil
 import subprocess
 from collections import Counter
@@ -161,3 +162,12 @@ def test_the_held_out_single_key_check_stays_a_partial_verdict() -> None:
     assert report.verdict is Verdict.ORDER_WITNESS_ONLY
     assert report.holds(Recipe.TRANSFER)
     assert not report.holds(Recipe.RESTORE)
+
+
+def test_published_reproduction_runs_cover_every_bundle_and_name_no_one() -> None:
+    bundles = {p.name for p in (REPO / "results" / "bundles").iterdir() if p.is_dir()}
+    for path in sorted((REPO / "results" / "reproduction").glob("*.json")):
+        summary = json.loads(path.read_text())
+        assert {b["bundle"] for b in summary["bundles"]} == bundles
+        assert summary["reproduced"] == sum(b["status"] == "reproduced" for b in summary["bundles"])
+        assert set(summary["machine"]) == {"system", "machine", "python", "engine"}
