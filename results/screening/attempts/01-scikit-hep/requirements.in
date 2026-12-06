@@ -1,0 +1,12 @@
+# scikit-hep e78234d: declared install requirements (requirements.txt) and pytest 7.0.1 (no pin; tests_require asks for pytest>3.0)
+hepunits==1.1.*
+particle==0.9.*
+decaylanguage==0.6.*;python_version>="3.4"
+awkward==0.12.*
+uproot-methods==0.7.*
+uproot==3.11.*
+boost-histogram==0.6.*
+iminuit==1.3.*
+numpy>=1.13.1
+matplotlib>2.0.0
+pytest==7.0.1

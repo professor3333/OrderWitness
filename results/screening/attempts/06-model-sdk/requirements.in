@@ -1,0 +1,18 @@
+# model-sdk 3132b2a: install requirements (requirements.txt) plus the requirements-dev.txt pins the tests import (pytest, pytest-cov, deepdiff, websocket-client); docs and release tooling left out
+Flask>=0.12.2
+Flask-Cors>=3.0.2
+numpy>=1.15.0
+Pillow>=4.3.0
+gevent>=1.4.0
+six>=1.12.0
+colorcet>=2.0.1
+Flask-Sockets==0.2.1
+scipy>=1.2.1
+urllib3[secure]>=1.25.7
+Unidecode>=1.1.1
+flask-compress>=1.3.1
+imageio>=2.5.0
+pytest==4.4.0
+pytest-cov==2.8.1
+deepdiff==3.3.0
+websocket-client==0.56.0

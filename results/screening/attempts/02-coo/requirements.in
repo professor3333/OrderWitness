@@ -1,0 +1,4 @@
+# coo da9e75d: declared dependencies (pyproject: pendulum ^2.0, python-twitter ^3.5) and the project's pytest constraint (^4.0)
+pendulum>=2.0,<3
+python-twitter>=3.5,<4
+pytest>=4.0,<5

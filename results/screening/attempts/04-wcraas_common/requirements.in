@@ -1,0 +1,5 @@
+# wcraas_common af209ab: declared install requirements (setup.py) and the project's pytest pin (requirements_dev.txt)
+aio-pika
+environs
+yarl>=1.3.0
+pytest==4.6.5

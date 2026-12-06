@@ -1,0 +1,2 @@
+# yamicache 1109d08: no install requirements; the project's pytest pin (requirements_dev.txt)
+pytest==3.2.1

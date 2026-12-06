@@ -1,0 +1,2 @@
+# DotDot 89a6f7a: no install requirements; pytest 7.0.1 (unpinned)
+pytest==7.0.1
