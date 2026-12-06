@@ -130,3 +130,17 @@ def test_intervention_spec_is_passed_only_when_requested() -> None:
     )
     assert "--ow-intervention=/ow/in/intervention.json" in with_spec
     assert not any(arg.startswith("--ow-intervention") for arg in command())
+
+
+def test_an_engine_that_stops_answering_is_an_infrastructure_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    hung = tmp_path / "docker"
+    hung.write_text("#!/bin/sh\nsleep 30\n")
+    hung.chmod(0o755)
+    monkeypatch.setattr("orderwitness.sandbox.container._CLIENT_TIMEOUT_S", 0.2)
+    runner = ContainerRunner(image="orderwitness-guest:never", docker=str(hung))
+    with pytest.raises(ContainerRunnerError, match="did not answer 'image' within"):
+        runner.image_id()
+    with pytest.raises(ContainerRunnerError, match="did not answer 'kill'"):
+        runner._kill("ow-run-hung")

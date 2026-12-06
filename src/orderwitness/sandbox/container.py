@@ -266,10 +266,16 @@ class ContainerRunner:
         self._client("kill", name)
 
     def _client(self, *args: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(  # noqa: S603 - fixed client arguments
-            [self.docker, *args],
-            capture_output=True,
-            text=True,
-            timeout=_CLIENT_TIMEOUT_S,
-            check=False,
-        )
+        """Run one engine command; an engine that stops answering is infrastructure."""
+        try:
+            return subprocess.run(  # noqa: S603 - fixed client arguments
+                [self.docker, *args],
+                capture_output=True,
+                text=True,
+                timeout=_CLIENT_TIMEOUT_S,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise ContainerRunnerError(
+                f"the container engine did not answer '{args[0]}' within {_CLIENT_TIMEOUT_S:.0f} s"
+            ) from error
