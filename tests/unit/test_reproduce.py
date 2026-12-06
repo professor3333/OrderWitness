@@ -1,0 +1,127 @@
+import dataclasses
+import hashlib
+import io
+import shutil
+import tarfile
+from pathlib import Path
+
+import pytest
+
+from orderwitness.reproduce import (
+    Recipe,
+    ReproduceError,
+    fetch_source,
+    load_recipes,
+    reproduce,
+    table,
+)
+from orderwitness.tree import tree_digest
+
+REPO = Path(__file__).resolve().parents[2]
+FILES = {"README.md": b"demo\n", "pkg/__init__.py": b"", "tests/test_x.py": b"def test_x(): pass\n"}
+
+
+def make_archive(path: Path, files: dict[str, bytes], top: str = "demo-abc123") -> str:
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as tar:
+        for name, data in files.items():
+            info = tarfile.TarInfo(f"{top}/{name}")
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+    path.write_bytes(buffer.getvalue())
+    return hashlib.sha256(buffer.getvalue()).hexdigest()
+
+
+@pytest.fixture
+def recipe(tmp_path: Path) -> Recipe:
+    archive = tmp_path / "upstream.tar.gz"
+    sha = make_archive(archive, FILES)
+    expected = tmp_path / "expected"
+    for name, data in FILES.items():
+        (expected / name).parent.mkdir(parents=True, exist_ok=True)
+        (expected / name).write_bytes(data)
+    digest = tree_digest(expected)
+    return Recipe(
+        name="demo",
+        directory=tmp_path / "recipes" / "demo",
+        repository="https://example.invalid/owner/demo",
+        revision="a" * 40,
+        archive_url=archive.as_uri(),
+        archive_sha256=sha,
+        tree_sha256=digest.sha256,
+        tree_files=digest.files,
+        base_image="python:3.8-slim@sha256:" + "b" * 64,
+        tag="orderwitness-guest:demo",
+        platform=None,
+    )
+
+
+def test_every_published_recipe_loads() -> None:
+    recipes = load_recipes(REPO / "recipes")
+    assert "https://github.com/naorlivne/parse_it" in recipes
+    assert recipes["https://github.com/scikit-hep/scikit-hep"].platform == "linux/amd64"
+    assert all(r.archive_url.startswith("https://codeload.github.com/") for r in recipes.values())
+
+
+def test_a_verified_source_is_extracted_without_its_top_directory(
+    recipe: Recipe, tmp_path: Path
+) -> None:
+    workspaces = tmp_path / "workspaces"
+    project = fetch_source(recipe, workspaces)
+    assert project == workspaces / "demo"
+    assert (project / "tests" / "test_x.py").read_bytes() == FILES["tests/test_x.py"]
+    assert fetch_source(recipe, workspaces) == project
+
+
+def test_a_wrong_archive_digest_is_refused_and_discarded(recipe: Recipe, tmp_path: Path) -> None:
+    workspaces = tmp_path / "workspaces"
+    bad = dataclasses.replace(recipe, archive_sha256="0" * 64)
+    with pytest.raises(ReproduceError, match="archive SHA-256"):
+        fetch_source(bad, workspaces)
+    assert not (workspaces / "demo").exists()
+    assert not list((workspaces / "archives").glob("*.tar.gz"))
+
+
+def test_a_wrong_tree_is_never_put_in_place(recipe: Recipe, tmp_path: Path) -> None:
+    bad = dataclasses.replace(recipe, tree_sha256="0" * 64)
+    with pytest.raises(ReproduceError, match="tree digest"):
+        fetch_source(bad, tmp_path / "workspaces")
+    assert not (tmp_path / "workspaces" / "demo").exists()
+
+
+def test_archives_that_escape_or_insecure_urls_are_refused(recipe: Recipe, tmp_path: Path) -> None:
+    evil = tmp_path / "evil.tar.gz"
+    sha = make_archive(evil, {"../../escaped.txt": b"x"})
+    escaping = dataclasses.replace(recipe, archive_url=evil.as_uri(), archive_sha256=sha)
+    with pytest.raises(ReproduceError, match="unsafe archive member"):
+        fetch_source(escaping, tmp_path / "w1")
+    assert not (tmp_path / "escaped.txt").exists()
+    plain_http = dataclasses.replace(recipe, archive_url="http://example.invalid/a.tar.gz")
+    with pytest.raises(ReproduceError, match="refusing to download"):
+        fetch_source(plain_http, tmp_path / "w2")
+
+
+def test_unprepared_sources_are_reported_and_nothing_is_replayed(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    shutil.copytree(REPO / "results" / "bundles", repo / "results" / "bundles")
+    shutil.copytree(REPO / "results" / "signed", repo / "results" / "signed")
+    shutil.copytree(REPO / "recipes" / "parse_it", repo / "recipes" / "parse_it")
+    source = repo / "recipes" / "parse_it" / "source.json"
+    source.write_text(source.read_text().replace("https://codeload", "http://codeload"))
+    built: list[str] = []
+    outcomes = reproduce(
+        repo,
+        workspaces=tmp_path / "ws",
+        out=tmp_path / "out",
+        build=lambda r: built.append(r.name),
+        log=lambda _m: None,
+    )
+    by_status = {o.bundle: o.status for o in outcomes}
+    assert by_status["parse_it-claim-TEST_ENV"] == "not_prepared"
+    assert by_status["parse_it-control-test_env"] == "not_prepared"
+    assert by_status["identixone-python-claim-IDENTIXONE_VERSION"] == "skipped"
+    assert built == []
+    assert (tmp_path / "out" / "summary.json").is_file()
+    rendered = table(outcomes)
+    assert "reproduced 0 of 4 bundles" in rendered
+    assert "no recipe for this repository" in rendered

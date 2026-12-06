@@ -35,6 +35,7 @@ vmlinux*
 /runs/
 /bundle/
 /exports/
+/reproduce/
 /traces/
 *.trace.jsonl
 /scratch/
