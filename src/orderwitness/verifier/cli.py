@@ -7,6 +7,9 @@ only copy of the signing key, and the controller (``ow``) never reads it.
 from __future__ import annotations
 
 import argparse
+import os
+import pwd
+import stat
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -25,8 +28,13 @@ from orderwitness.console import (
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import Verdict
 from orderwitness.probe.mechanism import EXPECTED
-from orderwitness.sandbox import ContainerRunnerError
-from orderwitness.verifier.keys import PUBLIC_KEY_FILE, generate_key, load_private_key
+from orderwitness.sandbox import ContainerRunnerError, engine_version
+from orderwitness.verifier.keys import (
+    PRIVATE_KEY_FILE,
+    PUBLIC_KEY_FILE,
+    generate_key,
+    load_private_key,
+)
 from orderwitness.verifier.manifest import SignedVerdict
 from orderwitness.verifier.service import verify_candidate
 from orderwitness.verifier.signing import key_id, load_public_key
@@ -51,6 +59,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     public = commands.add_parser("public-key", help="print the public key that checks verdicts")
     _add_key_dir(public)
+
+    doctor = commands.add_parser(
+        "doctor",
+        help="check that this verifier is ready and separated from the controller",
+        description=(
+            "Check the signing key's ownership and permissions, whether the verifier runs under a "
+            "different account than the controller, and whether the container engine answers. "
+            "Exit status 0 means every check passed."
+        ),
+    )
+    _add_key_dir(doctor)
+    doctor.add_argument(
+        "--controller-user", help="the account the controller (ow) runs as, to check separation"
+    )
 
     verify = commands.add_parser(
         "verify",
@@ -83,6 +105,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     handlers: dict[str, Callable[[argparse.Namespace], int]] = {
         "init": _run_init,
         "public-key": _run_public_key,
+        "doctor": _run_doctor,
         "verify": _run_verify,
     }
     handler = handlers.get(args.command)
@@ -119,6 +142,64 @@ def _run_public_key(args: argparse.Namespace) -> int:
     except OSError as error:
         raise InputError(f"no verifier key: run 'ow-verifier init' first ({error})") from error
     return EXIT_OK
+
+
+def _run_doctor(args: argparse.Namespace) -> int:
+    checks = doctor_checks(args.key_dir, args.controller_user)
+    for passed, message in checks:
+        mark = {True: "ok  ", False: "FAIL", None: "note"}[passed]
+        print(f"[{mark}] {message}")
+    print(
+        "note: an administrator can still read any file with sudo. Account separation keeps the "
+        "key from the controller process, not from the machine's owner."
+    )
+    return EXIT_OK if all(passed is not False for passed, _ in checks) else EXIT_NEGATIVE
+
+
+def doctor_checks(key_dir: Path, controller_user: str | None) -> list[tuple[bool | None, str]]:
+    """Each check as (passed, message); passed is None for an informational line."""
+    uid = os.getuid()
+    me = pwd.getpwuid(uid).pw_name
+    checks: list[tuple[bool | None, str]] = [(None, f"verifier runs as {me} (uid {uid})")]
+    key = key_dir / PRIVATE_KEY_FILE
+    if not key.is_file():
+        checks.append((False, f"no signing key in {key_dir}: run 'ow-verifier init'"))
+    else:
+        key_stat, dir_stat = key.stat(), key_dir.stat()
+        checks.append(
+            (
+                key_stat.st_uid == uid and dir_stat.st_uid == uid,
+                f"the key and its directory belong to {me}",
+            )
+        )
+        checks.append(
+            (
+                stat.S_IMODE(key_stat.st_mode) & 0o077 == 0
+                and stat.S_IMODE(dir_stat.st_mode) & 0o077 == 0,
+                "no other account can read the key or list its directory",
+            )
+        )
+    if controller_user is None:
+        checks.append((None, "separation not checked: pass --controller-user NAME"))
+    else:
+        try:
+            controller_uid = pwd.getpwnam(controller_user).pw_uid
+        except KeyError as error:
+            raise InputError(f"no such account: {controller_user}") from error
+        separate = controller_uid != uid
+        checks.append(
+            (
+                separate,
+                f"the controller runs as {controller_user} (uid {controller_uid}), "
+                + ("a different account" if separate else "the same account"),
+            )
+        )
+    version = engine_version()
+    if version is None:
+        checks.append((False, "container engine does not answer: start Docker or OrbStack"))
+    else:
+        checks.append((True, f"container engine answers (version {version})"))
+    return checks
 
 
 def _run_verify(args: argparse.Namespace) -> int:
