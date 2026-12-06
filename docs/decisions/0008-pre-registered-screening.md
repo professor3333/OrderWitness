@@ -1,0 +1,74 @@
+# ADR 0008: Dataset candidates are screened in a pre-registered order, and every outcome is recorded
+
+- **Status:** Accepted
+- **Date:** 2026-12-06
+
+## Context
+
+Two repositories were reproduced so far, both chosen by hand from examples the blueprint names. That says nothing
+about how often a recorded order-dependent pair can be rebuilt and reproduced, which the blueprint lists as the
+first unknown. It also leaves ranked search (ADR 0007) without incidents it was not developed on.
+
+Screening invites selection bias. A curator who picks promising repositories, skips ones that fail to build, or
+stops after a good run produces a yield that measures their choices rather than the data. The blueprint asks for:
+- sampling across repositories before sampling more victims;
+- every screened row recorded;
+- invalid cases and exclusions published with reasons.
+
+## Decision
+
+**The order is drawn before anything is screened.**
+- `ow-curate sample` verifies `Minimized.csv` against its published MD5 and applies the blueprint's filter (17,536
+  rows → 12,441 → 563 victims in 158 repositories).
+- It groups victims by repository, with every recorded polluter, and shuffles the repositories with a recorded
+  seed.
+- Deliberate exclusions are written into the sample with their reasons:
+  - parse_it and identixone-python were screened by hand before sampling;
+  - `efe/zula` is excluded automatically, because the published rows under that URL and revision belong to sixteen
+    unrelated projects.
+
+**Repositories are screened in that order, and none is skipped.** `ow-curate record` appends one record per
+repository to a ledger and refuses gaps, reordering, or victims the dataset does not record there. Every record
+states:
+- the furthest stage reached: source unavailable, unsupported Python, build failed, collection failed, pair not
+  collected, victim fails alone, pair passes, invalid run, no signature, not confirmed, or reproduced;
+- the reason;
+- the environment tried;
+- each pair's outcome.
+
+**The protocol is fixed before screening:**
+
+| Rule | Choice |
+|:--|:--|
+| Seed | `20261206` |
+| First batch | positions 0–9, in order |
+| Victims per repository | the first three recorded victims, in sorted order |
+| Polluters per victim | recorded polluters in sorted order, at most three, until one reproduces |
+| Time per repository | about 45 minutes. A repository that does not build or collect by then is recorded with the reason, not debugged further |
+| Interpreter | the newest Python 3 version the project declares (classifiers, tox, CI, `python_requires`), capped at 3.9, the newest release when iPFlakies ran. 3.8 when nothing is declared. One fallback to the oldest declared version if the build fails. Python 2 only projects are recorded as unsupported |
+| pytest | the project's own pin if it has one, otherwise 7.0.1, the release current when the dataset was published |
+| Dependencies | the project's declared install and test requirements, resolved with `uv pip compile --exclude-newer 2022-02-20` (the dataset's publication date) for Linux, hash-locked. Packages the tests never import are left out, with that recorded |
+| Gate | a pair counts as **reproduced** only when its drafted incident passes `ow confirm`: the victim passes alone and the reconstructed order fails with the target, in every fresh trial |
+
+`ow-curate draft` runs the candidate's tests only in containers: the projects are third-party code. The source
+tree, the image and the dependency lock follow the existing recipe format, with no source redistributed.
+
+## Consequences
+
+- The yield is the number of reproduced repositories over the number screened, with every failure in the
+  denominator.
+- The rules choose the environment, so a repository that might reproduce under a hand-tuned environment can be
+  recorded as failing. That is a bias towards understatement, and the records say what was tried.
+- Ten repositories give a rough first estimate, not a precise rate. The ledger can be extended in the same order.
+- Builds run on arm64 hardware. Old packages without arm64 wheels need a compiler that the slim images do not have.
+  Such failures are recorded as such, and an amd64 rerun could change them.
+- Reproduced incidents from this sample were not used to develop the ranked search, so they can serve as its first
+  held-out cases. They are still public, graded HIGH contamination, and say nothing about a model.
+
+## Alternatives considered
+
+- **Pick the repositories most likely to build.** Rejected: the yield would measure the picking.
+- **Screen every victim of a repository.** Rejected for the first batch: one large repository would dominate the
+  effort and the counts. Sampling across repositories first is what the blueprint asks.
+- **Tune each environment until it works.** Rejected: open-ended tuning makes the rate depend on effort. The
+  time-box and fixed rules keep the effort comparable, and the records keep it visible.

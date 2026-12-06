@@ -320,7 +320,7 @@ src/orderwitness/
 ├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
 ├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log
 ├── context/         read-only static facts: the shared state each test writes, predecessor ranking
-├── curation.py      reconstructing incident orders around known pairs
+├── curation/        screening dataset candidates: sample, survey, incident drafts, ledger
 ├── tree.py          source-tree digests, identical to the recipes' shell pipeline
 └── cli.py           the ow command
 images/guest/        generic guest Containerfile
@@ -347,6 +347,20 @@ uv run mypy             # strict type-check
 OW_GUEST_PYTHON=/path/to/python3.8 uv run pytest tests/integration -m "not container"
 ```
 
+### Screening new repositories
+
+Curators bring up new benchmark incidents with `ow-curate`, following the pre-registered protocol in
+[ADR 0008](docs/decisions/0008-pre-registered-screening.md):
+
+```bash
+uv run ow-curate sample --seed 20261206 --out sample.json   # verified CSV, seeded order
+uv run ow-curate survey workspaces/<project>                 # recipe facts, read as data
+uv run ow-curate draft --project workspaces/<project> --container <image> ... --out incident.json
+uv run ow confirm --project workspaces/<project> --incident incident.json --container <image>
+uv run ow-curate record --sample sample.json --ledger records.jsonl --position N --status ...
+uv run ow-curate summary --sample sample.json --ledger records.jsonl
+```
+
 CI runs lint, strict type-checking and the full suite on every push and pull request. The suite includes the container
 boundary probes, and CI requires a container engine so they can never silently skip. The integration suites run
 again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys and no model weights.
@@ -362,6 +376,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 | [0005](docs/decisions/0005-independent-signing-verifier.md) | An independent verifier, with its own key, replays every claim and signs the verdict |
 | [0006](docs/decisions/0006-evidence-bundles.md) | Evidence bundles derive everything from the signed verdict and replay offline |
 | [0007](docs/decisions/0007-ranked-polluter-search.md) | Ranked search tests static suspects first, and stays opt-in until evaluated |
+| [0008](docs/decisions/0008-pre-registered-screening.md) | Dataset candidates are screened in a pre-registered order, and every outcome is recorded |
 
 ## Data and attribution
 
