@@ -63,6 +63,19 @@ one the design intends: a decoy writes the very key the victim names but cleans 
 through another module. The failed hypothesis cost exactly one extra replay before the fallback found the real
 polluter.
 
+### Held-out update, 2026-12-06
+
+The pre-registered screening batch (ADR 0008) produced the first incidents that ranked search was not developed on:
+
+| Incident | Plain narrowing | Ranked | What the ranking saw |
+|:--|:--:|:--:|:--|
+| wcraas_common, environment variables | 6 replays | **3** | a literal environment write (score 3); that hypothesis held |
+| cornice.ext.swagger, library state | 8 | 8 | no visible writes, so no hypotheses: plain narrowing |
+
+One win and one tie. Across all six incidents ranked search has never cost more than plain narrowing, but four
+repositories cannot support a superiority claim. Plain narrowing stays the default
+([`results/search-heldout/`](../../results/search-heldout/)).
+
 ## Consequences
 
 - When a predecessor visibly writes the state, confirming it takes three replays: the captured order, the victim
