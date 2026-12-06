@@ -224,6 +224,8 @@ def _run_draft(args: argparse.Namespace) -> int:
     print(f"draft: {result.status.value.replace('_', ' ').upper()}")
     print(f"  {result.reason}")
     print(f"  collected: {result.collected} tests")
+    if result.dropped:
+        print(f"  dropped unrelated tests that did not pass: {', '.join(result.dropped)}")
     if result.incident is None:
         return EXIT_NEGATIVE
     args.out.write_text(result.incident.model_dump_json(indent=2) + "\n")

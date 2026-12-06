@@ -2,8 +2,11 @@
 
 The draft collects the project, checks that the victim passes alone, runs the
 polluter before the victim once to learn the target failure signature, and
-reconstructs a seeded order around the pair. A draft is not yet evidence: it
-qualifies only once ``ow confirm`` reproduces it in every fresh trial.
+reconstructs a seeded order around the pair. It replays that order once: an
+unrelated test that does not pass is not a plausible predecessor, so it is
+dropped and the order redrawn, a bounded number of times. A draft is not yet
+evidence: it qualifies only once ``ow confirm`` reproduces it in every fresh
+trial.
 """
 
 from __future__ import annotations
@@ -15,12 +18,13 @@ from typing import Protocol
 
 from orderwitness.curation.reconstruct import reconstruct_order
 from orderwitness.models.base import StrictModel
-from orderwitness.models.enums import ProbeResult
+from orderwitness.models.enums import Outcome, ProbeResult
 from orderwitness.models.incident import IncidentManifest, Provenance, RunnerConfig
-from orderwitness.probe.classify import victim_failure
+from orderwitness.probe.classify import classify, victim_failure
 from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
 
 DEFAULT_UNRELATED = 12
+MAX_REDRAWS = 3
 
 
 class DraftStatus(StrEnum):
@@ -31,6 +35,10 @@ class DraftStatus(StrEnum):
     PAIR_PASSES = "pair_passes"
     INVALID_RUN = "invalid_run"
     NO_SIGNATURE = "no_signature"
+    ORDER_DOES_NOT_FAIL = "order_does_not_fail"
+    """The reconstructed order, with clean predecessors, did not fail with the target."""
+    UNCLEAN_ORDER = "unclean_order"
+    """Unrelated tests kept failing after every redraw."""
 
 
 class DraftRunner(Protocol):
@@ -44,6 +52,8 @@ class Draft(StrictModel):
     reason: str
     collected: int = 0
     incident: IncidentManifest | None = None
+    dropped: tuple[str, ...] = ()
+    """Unrelated tests left out because they did not pass in a replay of the order."""
 
 
 def draft_incident(
@@ -107,10 +117,35 @@ def draft_incident(
             reason="the victim failed without a recordable signature",
             collected=len(collected),
         )
-    others = len(set(collected) - {polluter, victim})
-    order = reconstruct_order(
-        collected, polluter, victim, unrelated=min(unrelated, others), seed=seed
-    )
+    target = pair.victim_signature
+    dropped: list[str] = []
+    for _ in range(MAX_REDRAWS + 1):
+        pool = [node for node in collected if node not in dropped]
+        others = len(set(pool) - {polluter, victim})
+        order = reconstruct_order(
+            pool, polluter, victim, unrelated=min(unrelated, others), seed=seed
+        )
+        receipt = runner.run(project, order)
+        unclean = [node for node in order[:-1] if node != polluter and not _clean(receipt, node)]
+        if not unclean:
+            break
+        dropped.extend(unclean)
+    else:
+        return Draft(
+            status=DraftStatus.UNCLEAN_ORDER,
+            reason=f"unrelated tests kept failing after {MAX_REDRAWS} redraws",
+            collected=len(collected),
+            dropped=tuple(dropped),
+        )
+    observed = classify(receipt, victim, target)
+    if observed.result is not ProbeResult.TARGET_FAIL:
+        detail = observed.reason.value if observed.reason else observed.result.value
+        return Draft(
+            status=DraftStatus.ORDER_DOES_NOT_FAIL,
+            reason=f"the reconstructed order gave {detail} for the victim, not the target",
+            collected=len(collected),
+            dropped=tuple(dropped),
+        )
     incident = IncidentManifest(
         schema_version=1,
         repository=repository,
@@ -118,17 +153,24 @@ def draft_incident(
         runner=runner_config,
         order=order,
         victim=victim,
-        signature=pair.victim_signature,
+        signature=target,
         provenance=Provenance.RECONSTRUCTED,
     )
     return Draft(
         status=DraftStatus.DRAFTED,
         reason=(
-            f"victim passes alone and fails after the polluter at {pair.victim_signature.location}"
+            "victim passes alone, fails after the polluter and in the reconstructed order at "
+            f"{target.location}"
         ),
         collected=len(collected),
         incident=incident,
+        dropped=tuple(dropped),
     )
+
+
+def _clean(receipt: RunReceipt, node: str) -> bool:
+    phases = receipt.phases(node)
+    return len(phases) == 3 and all(p.outcome is Outcome.PASSED for p in phases)
 
 
 def _collection_failure(collection: CollectionResult) -> str:
