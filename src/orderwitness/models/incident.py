@@ -7,9 +7,15 @@ import json
 import re
 from collections.abc import Mapping
 from enum import StrEnum
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
-from pydantic import AfterValidator, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    Field,
+    SerializerFunctionWrapHandler,
+    model_serializer,
+    model_validator,
+)
 
 from orderwitness.models.base import StrictModel
 from orderwitness.models.signature import FailureSignature
@@ -110,6 +116,18 @@ class Provenance(StrEnum):
     """Built by a curator around a known pair; it still has to fail in a clean replay."""
 
 
+class Workspace(StrEnum):
+    """Where the tests run, relative to the read-only source."""
+
+    READ_ONLY = "read_only"
+    """In the read-only source mount itself: a test that writes there fails."""
+    SCRATCH_COPY = "scratch_copy"
+    """In a writable copy of the source in the run's bounded scratch area.
+
+    The source mount itself stays read-only, and the copy is discarded with the run.
+    """
+
+
 class RunnerConfig(StrictModel):
     """How the captured run executed. Replays must reproduce it exactly."""
 
@@ -119,6 +137,15 @@ class RunnerConfig(StrictModel):
     hash_seed: HashSeed | None = None
     environment: ProjectEnvironment = Field(default_factory=dict)
     """Non-secret variables the project's tests need, as its own CI set them."""
+    workspace: Workspace = Workspace.READ_ONLY
+
+    @model_serializer(mode="wrap")
+    def _omit_default_workspace(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """Omit the default workspace, so earlier manifests and their digests are unchanged."""
+        data: dict[str, Any] = handler(self)
+        if self.workspace is Workspace.READ_ONLY:
+            data.pop("workspace", None)
+        return data
 
 
 class IncidentManifest(StrictModel):
