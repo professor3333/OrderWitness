@@ -16,6 +16,7 @@ from orderwitness.models.candidate import Candidate
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.search import SearchReport, Strategy
+from orderwitness.probe.witness import WitnessReport
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
 
@@ -129,3 +130,24 @@ def test_every_reproduced_repository_has_a_confirmed_incident() -> None:
     assert {url.rstrip("/") for url in reproduced} <= incidents
     for report in sorted((SCREENING / "confirmations").glob("*.json")):
         assert ConfirmationReport.model_validate_json(report.read_text()).confirmed
+
+
+HELDOUT = REPO / "results" / "search-heldout"
+
+
+@pytest.mark.parametrize(
+    "plain_path", sorted(HELDOUT.glob("*.ddmin.json")), ids=lambda p: p.name.split(".ddmin")[0]
+)
+def test_held_out_searches_agree_and_ranked_never_costs_more(plain_path: Path) -> None:
+    plain = SearchReport.model_validate_json(plain_path.read_text())
+    ranked = SearchReport.model_validate_json(
+        plain_path.with_name(plain_path.name.replace(".ddmin.", ".ranked.")).read_text()
+    )
+    witness = WitnessReport.model_validate_json(
+        plain_path.with_name(plain_path.name.replace(".ddmin.", ".witness.")).read_text()
+    )
+    assert (plain.strategy, ranked.strategy) == (Strategy.DDMIN, Strategy.RANKED)
+    assert plain.polluter is not None
+    assert ranked.polluter == plain.polluter == witness.polluter
+    assert len(ranked.probes) <= len(plain.probes)
+    assert witness.established
