@@ -68,6 +68,24 @@ def classify(
     return Observation(result=ProbeResult.OTHER_FAIL, victim_signature=observed)
 
 
+def victim_failure(receipt: RunReceipt, victim: str) -> Observation:
+    """The victim's outcome when no target is known yet, for drafting a new incident.
+
+    The same validity rules apply. A failure is reported as ``other_fail`` with
+    the observed signature, which can become the incident's target.
+    """
+    if not receipt.requested or receipt.requested[-1] != victim:
+        raise ValueError("the victim must be the last node of the requested order")
+    reason = _invalid_reason(receipt, victim, require_clean_predecessors=True)
+    if reason is not None:
+        return Observation(result=ProbeResult.INVALID, reason=reason)
+    failed = next((p for p in receipt.phases(victim) if p.outcome is Outcome.FAILED), None)
+    if failed is None:
+        return Observation(result=ProbeResult.PASS)
+    observed = failed.signature.to_failure_signature() if failed.signature else None
+    return Observation(result=ProbeResult.OTHER_FAIL, victim_signature=observed)
+
+
 def _invalid_reason(
     receipt: RunReceipt, victim: str, require_clean_predecessors: bool
 ) -> InvalidReason | None:
