@@ -9,8 +9,12 @@ import pytest
 
 from orderwitness.bundle.manifest import load_bundle
 from orderwitness.bundle.replay import ReplayReport, ReplayStatus
+from orderwitness.curation.ipflakies import ScreeningSample
+from orderwitness.curation.screening import ScreeningStatus, read_records, summary
 from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
+from orderwitness.models.incident import IncidentManifest
+from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.search import SearchReport, Strategy
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
@@ -89,3 +93,39 @@ def test_published_searches_parse_and_ranked_never_costs_more(plain_path: Path) 
     assert ranked.polluter == plain.polluter
     assert len(ranked.probes) <= len(plain.probes)
     assert any(h.held for h in ranked.hypotheses)
+
+
+SCREENING = REPO / "results" / "screening"
+
+
+def test_the_published_screening_ledger_follows_its_sample() -> None:
+    sample = ScreeningSample.model_validate_json((SCREENING / "sample.json").read_text())
+    records = read_records(SCREENING / "records.jsonl")
+    assert [r.position for r in records] == list(range(len(records)))
+    for record in records:
+        expected = sample.order[record.position]
+        assert (record.url, record.revision) == (expected.url, expected.revision)
+        assert {p.victim for p in record.pairs} <= {p.victim for p in expected.pairs}
+    counts = {k: v for k, v in summary(sample, records).items() if v}
+    assert counts == {
+        "sampled": 155,
+        "screened": 10,
+        "source_unavailable": 1,
+        "unsupported_python": 1,
+        "collection_failed": 1,
+        "victim_fails_alone": 2,
+        "not_confirmed": 3,
+        "reproduced": 2,
+    }
+
+
+def test_every_reproduced_repository_has_a_confirmed_incident() -> None:
+    records = read_records(SCREENING / "records.jsonl")
+    reproduced = {r.url for r in records if r.status is ScreeningStatus.REPRODUCED}
+    incidents = {
+        IncidentManifest.model_validate_json(p.read_text()).repository
+        for p in (REPO / "benchmark" / "public").glob("*.json")
+    }
+    assert {url.rstrip("/") for url in reproduced} <= incidents
+    for report in sorted((SCREENING / "confirmations").glob("*.json")):
+        assert ConfirmationReport.model_validate_json(report.read_text()).confirmed
