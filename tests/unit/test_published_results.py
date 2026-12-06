@@ -15,8 +15,9 @@ from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.probe.confirm import ConfirmationReport
+from orderwitness.probe.mechanism import MechanismReport
 from orderwitness.probe.search import SearchReport, Strategy
-from orderwitness.probe.witness import WitnessReport
+from orderwitness.probe.witness import Recipe, WitnessReport
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
 
@@ -151,3 +152,12 @@ def test_held_out_searches_agree_and_ranked_never_costs_more(plain_path: Path) -
     assert ranked.polluter == plain.polluter == witness.polluter
     assert len(ranked.probes) <= len(plain.probes)
     assert witness.established
+
+
+def test_the_held_out_single_key_check_stays_a_partial_verdict() -> None:
+    report = MechanismReport.model_validate_json(
+        (HELDOUT / "wcraas_common-env.verify-host.json").read_text()
+    )
+    assert report.verdict is Verdict.ORDER_WITNESS_ONLY
+    assert report.holds(Recipe.TRANSFER)
+    assert not report.holds(Recipe.RESTORE)

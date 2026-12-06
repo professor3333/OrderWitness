@@ -13,6 +13,23 @@ strategies ran in containers on each project's recipe image.
 Both polluters were then confirmed with the three-trial order witness: the victim passes alone 3/3 and fails after
 the polluter 3/3 (`*.witness.json`).
 
+## A partial verdict: one key cannot explain four
+
+The wcraas_common polluter writes four environment variables (`COTTONTAIL_HOST`, `PORT`, `USER` and `PASS`), and the
+victim asserts all four defaults, `host` first. A five-arm check of the single handle `env:COTTONTAIL_HOST`
+(`wcraas_common-env.verify-host.json`) gave:
+
+| Arm | Result (3 trials each) | Meaning |
+|:--|:--|:--|
+| alone, pair | pass; target failure at line 20 | the order witness holds |
+| restore | a **different** failure, at line 21 | with `host` restored, the victim fails on `port` instead |
+| sham | target failure | the restore hook alone rescues nothing |
+| transfer | target failure at line 20 | the `host` value alone reproduces this failure in a clean victim |
+
+**Verdict: order witness only, cause left empty.** The `host` value is sufficient to cause the target failure, but
+restoring it is not enough to rescue the victim, because three other keys remain polluted. A single-key handle
+cannot claim this mechanism, and the verifier correctly declines to.
+
 ## How to read this
 
 - **One win, one tie, no loss.** Where the polluter writes state its own source names, ranking cut the replays in
