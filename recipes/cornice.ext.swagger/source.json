@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/Cornices/cornice.ext.swagger",
+  "revision": "17a63e86751c7d8f1b2b75d49056161c80f4cef2",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Cornices/cornice.ext.swagger/tar.gz/17a63e86751c7d8f1b2b75d49056161c80f4cef2",
+    "sha256": "9631e1cdc1f63252f4f74dcef6d3a89b013fae0f4d9aa594157bb4f5bba134ff"
+  },
+  "tree": {
+    "files": 46,
+    "sha256": "81f5a6945916a87fe96da22215b8c46cc23773de9f2e7f3743512bef404e0af0",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/cornice.ext.swagger/requirements.txt",
+    "tag": "orderwitness-guest:cornice.ext.swagger-17a63e8"
+  },
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

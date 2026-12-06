@@ -1,0 +1,174 @@
+{
+  "incident_digest": "56b2b5dedec2e9eab34f9206d18b7d90c52f5abd3a7533e3a5d9e0c657dff888",
+  "victim": "tests/test_app.py::AppSpecViewTest::test_validate_spec",
+  "order": [
+    "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+    "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+    "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+    "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+    "tests/test_swagger.py::ExtractTagsTest::test_view_defined_tags",
+    "tests/test_swagger.py::ExtractSecurityTest::test_listed_default_security",
+    "tests/test_swagger.py::ExtractTagsTest::test_invalid_service_tag_raises_exception",
+    "tests/converters/test_schema.py::ConversionTest::test_validate_all",
+    "tests/test_response_handler.py::SchemaResponseConversionTest::test_status_codes",
+    "tests/converters/test_schema.py::StringConversionTest::test_sanity",
+    "tests/converters/test_parameters.py::ParameterConversionTest::test_supports_description",
+    "tests/test_response_handler.py::RefResponseTest::test_from_schema_mapping",
+    "tests/test_parameter_handler.py::SchemaParamConversionTest::test_covert_path_with_request_validator_schema",
+    "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+    "location": "cornice_swagger/swagger.py:511",
+    "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1780,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1205,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1338,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "actual_order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+        "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_swagger.py::ExtractTagsTest::test_view_defined_tags",
+        "tests/test_swagger.py::ExtractSecurityTest::test_listed_default_security",
+        "tests/test_swagger.py::ExtractTagsTest::test_invalid_service_tag_raises_exception",
+        "tests/converters/test_schema.py::ConversionTest::test_validate_all",
+        "tests/test_response_handler.py::SchemaResponseConversionTest::test_status_codes",
+        "tests/converters/test_schema.py::StringConversionTest::test_sanity",
+        "tests/converters/test_parameters.py::ParameterConversionTest::test_supports_description",
+        "tests/test_response_handler.py::RefResponseTest::test_from_schema_mapping",
+        "tests/test_parameter_handler.py::SchemaParamConversionTest::test_covert_path_with_request_validator_schema",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1831,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "actual_order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+        "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_swagger.py::ExtractTagsTest::test_view_defined_tags",
+        "tests/test_swagger.py::ExtractSecurityTest::test_listed_default_security",
+        "tests/test_swagger.py::ExtractTagsTest::test_invalid_service_tag_raises_exception",
+        "tests/converters/test_schema.py::ConversionTest::test_validate_all",
+        "tests/test_response_handler.py::SchemaResponseConversionTest::test_status_codes",
+        "tests/converters/test_schema.py::StringConversionTest::test_sanity",
+        "tests/converters/test_parameters.py::ParameterConversionTest::test_supports_description",
+        "tests/test_response_handler.py::RefResponseTest::test_from_schema_mapping",
+        "tests/test_parameter_handler.py::SchemaParamConversionTest::test_covert_path_with_request_validator_schema",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 2285,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cornice_swagger.swagger.CorniceSwaggerException",
+          "location": "cornice_swagger/swagger.py:511",
+          "message_fingerprint": "7fe3578e7dcda5976969d9edec1b77b1848c9e33b61ffb10d3787d136097d1ac"
+        }
+      },
+      "actual_order": [
+        "tests/test_swagger.py::ExtractContentTypesTest::test_unkown_renderer",
+        "tests/converters/test_schema.py::ConversionTest::test_raise_no_such_converter_on_invalid_type",
+        "tests/converters/test_schema.py::MappingConversionTest::test_sanity",
+        "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+        "tests/test_swagger.py::ExtractTagsTest::test_view_defined_tags",
+        "tests/test_swagger.py::ExtractSecurityTest::test_listed_default_security",
+        "tests/test_swagger.py::ExtractTagsTest::test_invalid_service_tag_raises_exception",
+        "tests/converters/test_schema.py::ConversionTest::test_validate_all",
+        "tests/test_response_handler.py::SchemaResponseConversionTest::test_status_codes",
+        "tests/converters/test_schema.py::StringConversionTest::test_sanity",
+        "tests/converters/test_parameters.py::ParameterConversionTest::test_supports_description",
+        "tests/test_response_handler.py::RefResponseTest::test_from_schema_mapping",
+        "tests/test_parameter_handler.py::SchemaParamConversionTest::test_covert_path_with_request_validator_schema",
+        "tests/test_app.py::AppSpecViewTest::test_validate_spec"
+      ],
+      "wall_ms": 1756,
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "intervention_changed": null
+    }
+  ]
+}

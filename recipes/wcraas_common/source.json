@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/WCraaS/wcraas_common",
+  "revision": "af209ab412c18473edfaaf2871eef9c0357b91e9",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/WCraaS/wcraas_common/tar.gz/af209ab412c18473edfaaf2871eef9c0357b91e9",
+    "sha256": "461116508b75c3e8556ec3057763058a5f5d361e7279a29b4fd979ea540af7b7"
+  },
+  "tree": {
+    "files": 35,
+    "sha256": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/wcraas_common/requirements.txt",
+    "tag": "orderwitness-guest:wcraas_common-af209ab"
+  },
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

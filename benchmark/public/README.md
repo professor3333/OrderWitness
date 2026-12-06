@@ -9,11 +9,17 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `identixone-version.json` | `identixone/identixone-python` @ `232e5df` | reconstructed | public demo | HIGH |
 | `identixone-token.json` | `identixone/identixone-python` @ `232e5df` | reconstructed | public demo | HIGH |
 | `identixone-environ.json` | `identixone/identixone-python` @ `232e5df` | reconstructed | public demo | HIGH |
+| `wcraas_common-env.json` | `WCraaS/wcraas_common` @ `af209ab` | reconstructed | screened, held out from ranked search | HIGH |
+| `cornice.ext.swagger-spec.json` | `Cornices/cornice.ext.swagger` @ `17a63e8` | reconstructed | screened, held out from ranked search | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
   (`orderwitness.curation.reconstruct_order`, recorded seed). It only qualifies after a clean replay of the
   whole order fails with the target signature (`ow confirm`).
+- **Screened incidents** come from the pre-registered screening sample
+  ([ADR 0008](../../docs/decisions/0008-pre-registered-screening.md), [`results/screening/`](../../results/screening/)).
+  Their orders were drafted with `ow-curate draft`, which replays the order and drops unrelated tests that do not pass.
+  They were not used to develop ranked search, so they are its first held-out cases.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two
