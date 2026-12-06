@@ -19,7 +19,7 @@ from typing import Protocol
 from orderwitness.curation.reconstruct import reconstruct_order
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import Outcome, ProbeResult
-from orderwitness.models.incident import IncidentManifest, Provenance, RunnerConfig
+from orderwitness.models.incident import IncidentManifest, Provenance, RunnerConfig, Workspace
 from orderwitness.probe.classify import classify, victim_failure
 from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
 
@@ -192,6 +192,7 @@ def runner_config(
     hash_seed: str = "0",
     disabled_plugins: Sequence[str] = (),
     environment: Mapping[str, str] | None = None,
+    workspace: Workspace = Workspace.READ_ONLY,
 ) -> RunnerConfig:
     return RunnerConfig(
         python_version=python_version,
@@ -199,4 +200,5 @@ def runner_config(
         hash_seed=hash_seed,
         disabled_plugins=tuple(disabled_plugins),
         environment=dict(environment or {}),
+        workspace=workspace,
     )

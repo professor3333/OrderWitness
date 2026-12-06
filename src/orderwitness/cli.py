@@ -32,7 +32,7 @@ from orderwitness.context.rank import TIER_LABELS, rank_predecessors
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
-from orderwitness.models.incident import IncidentManifest
+from orderwitness.models.incident import IncidentManifest, Workspace
 from orderwitness.models.signature import FailureSignature
 from orderwitness.probe.confirm import ConfirmationReport, confirm_incident
 from orderwitness.probe.mechanism import MechanismReport, verify_mechanism
@@ -365,6 +365,7 @@ def _run_confirm(args: argparse.Namespace) -> int:
         hash_seed=manifest.runner.hash_seed or "0",
         disabled_plugins=manifest.runner.disabled_plugins,
         environment=manifest.runner.environment,
+        workspace=manifest.runner.workspace,
     )
     report = confirm_incident(
         runner, args.project, manifest, seed=args.seed, trials_per_arm=args.trials
@@ -383,6 +384,7 @@ def _run_search(args: argparse.Namespace) -> int:
         hash_seed=manifest.runner.hash_seed or "0",
         disabled_plugins=manifest.runner.disabled_plugins,
         environment=manifest.runner.environment,
+        workspace=manifest.runner.workspace,
     )
     ranking = None
     if args.strategy == Strategy.RANKED.value:
@@ -409,6 +411,7 @@ def _run_witness(args: argparse.Namespace) -> int:
         hash_seed=manifest.runner.hash_seed or "0",
         disabled_plugins=manifest.runner.disabled_plugins,
         environment=manifest.runner.environment,
+        workspace=manifest.runner.workspace,
     )
     report = check_order_witness(
         runner,
@@ -437,6 +440,7 @@ def _run_verify(args: argparse.Namespace) -> int:
         hash_seed=manifest.runner.hash_seed or "0",
         disabled_plugins=manifest.runner.disabled_plugins,
         environment=manifest.runner.environment,
+        workspace=manifest.runner.workspace,
     )
     report = verify_mechanism(
         runner,
@@ -618,6 +622,7 @@ def _runner(
     hash_seed: str,
     disabled_plugins: tuple[str, ...],
     environment: dict[str, str],
+    workspace: Workspace = Workspace.READ_ONLY,
 ) -> AnyRunner:
     if not args.unsandboxed_local and args.container is None:
         raise InputError(_CHOOSE_ISOLATION)
@@ -630,6 +635,7 @@ def _runner(
             disabled_plugins=disabled_plugins,
             python=args.python or "python",
             project_environment=environment,
+            scratch_copy=workspace is Workspace.SCRATCH_COPY,
         )
     if args.python is None:
         raise InputError("--unsandboxed-local needs --python")
@@ -641,6 +647,7 @@ def _runner(
         hash_seed=hash_seed,
         disabled_plugins=disabled_plugins,
         project_environment=environment,
+        scratch_copy=workspace is Workspace.SCRATCH_COPY,
     )
 
 

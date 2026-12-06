@@ -39,6 +39,7 @@ from orderwitness.curation.screening import (
     summary,
 )
 from orderwitness.curation.survey import survey
+from orderwitness.models.incident import Workspace
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError
 
 
@@ -100,6 +101,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="a non-secret variable the project's tests need",
     )
     draft.add_argument("--path", action="append", default=[], help="limit collection to a path")
+    draft.add_argument(
+        "--scratch-copy",
+        action="store_true",
+        help="run the tests in a writable copy of the source; recorded in the incident",
+    )
     draft.add_argument(
         "--timeout",
         type=float,
@@ -201,6 +207,7 @@ def _run_draft(args: argparse.Namespace) -> int:
         hash_seed=args.hash_seed,
         disabled_plugins=args.disable_plugin,
         environment=environment,
+        workspace=Workspace.SCRATCH_COPY if args.scratch_copy else Workspace.READ_ONLY,
     )
     runner = ContainerRunner(
         image=args.container,
@@ -208,6 +215,7 @@ def _run_draft(args: argparse.Namespace) -> int:
         hash_seed=config.hash_seed or "0",
         disabled_plugins=config.disabled_plugins,
         project_environment=config.environment,
+        scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
     )
     result = draft_incident(
         runner,
