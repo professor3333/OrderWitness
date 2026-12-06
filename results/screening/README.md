@@ -31,7 +31,7 @@ attempt's dependency input and hash-locked resolution are in [`attempts/`](attem
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
 | Upstream gone | 1 | nothing: the source is lost |
-| Runner and recorder limits | 3 | a writable scratch overlay over the source (#1), recorder support for Python 3.5 (#3), dropping `--rootdir` for old pytest (#5) |
+| Runner and recorder limits | 3 | a writable scratch copy of the source (#1, now built, see below), recorder support for Python 3.5 (#3), dropping `--rootdir` for old pytest (#5) |
 | Out of scope by design | 1 | nothing: external services need a different evidence contract (#2) |
 | Reconstructed order | 3 | choosing unrelated tests that neither fail nor clean; the drafter now drops tests that fail (applied from #7) |
 | Reproduced | 2 | |
@@ -41,17 +41,28 @@ isolation: the victim passed alone and failed right after the polluter. Three of
 incidents, because a random reconstructed order brought in tests that fail or clean the state. Whether a pair
 reproduces is not the same question as whether an incident built around it reproduces.
 
+### Secondary analysis after the scratch copy, 2026-12-06
+
+ADR 0009 added the writable scratch copy that position 1 lacked. Re-drafted with `--scratch-copy`, scikit-hep's pair
+**confirms**: victim alone pass 3/3, reconstructed order target failure 3/3 at
+`tests/dataset/test_numpydataset.py:46`, on linux/amd64. Under the amended runner, the first ten repositories would
+give **3 of 10**.
+
+This is a post-hoc analysis. The primary, pre-registered yield stays **2 of 10**, and the ledger keeps position 1's
+recorded outcome. From position 10 on, the protocol uses scratch copies (ADR 0008, dated amendment).
+
 ## Incidents
 
-The two reproduced repositories became benchmark incidents, each re-confirmed with the image rebuilt from its
-published recipe ([`confirmations/`](confirmations/)):
+The reproduced repositories became benchmark incidents, each re-confirmed with the image rebuilt from its published
+recipe ([`confirmations/`](confirmations/)):
 
 | Incident | Recipe | Target |
 |:--|:--|:--|
 | [`wcraas_common-env.json`](../../benchmark/public/wcraas_common-env.json) | [`recipes/wcraas_common`](../../recipes/wcraas_common/) | `AssertionError` at `tests/test_wcraas_common.py:20` |
 | [`cornice.ext.swagger-spec.json`](../../benchmark/public/cornice.ext.swagger-spec.json) | [`recipes/cornice.ext.swagger`](../../recipes/cornice.ext.swagger/) | `CorniceSwaggerException` at `cornice_swagger/swagger.py:511` |
+| [`scikit-hep-numpydataset.json`](../../benchmark/public/scikit-hep-numpydataset.json) (secondary, scratch copy) | [`recipes/scikit-hep`](../../recipes/scikit-hep/) | `AssertionError` at `tests/dataset/test_numpydataset.py:46` |
 
-They were not used to develop ranked search, so they are its first held-out cases.
+None of them was used to develop ranked search, so they are its held-out cases.
 
 ## Limits
 

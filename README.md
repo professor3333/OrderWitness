@@ -63,8 +63,10 @@ environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
 
 **2 of 10** became confirmed incidents (`wcraas_common`, `cornice.ext.swagger`). In five of the ten, a recorded pair
 reproduced in isolation, but a randomly reconstructed order often brought in tests that fail, clean the state or
-pollute each other. Every failure is recorded with its reason, and three point at runner limits worth fixing. Ten
-repositories is a rough first estimate.
+pollute each other. Every failure is recorded with its reason, and three point at runner limits worth fixing. The
+first of those is now fixed: with a [writable scratch copy](docs/decisions/0009-scratch-copy-workspace.md) of the
+source, scikit-hep reproduces too, which is reported as a secondary analysis. Ten repositories is a rough first
+estimate.
 
 ### parse_it in detail
 
