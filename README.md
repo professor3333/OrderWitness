@@ -51,6 +51,21 @@ independent verifier, with seeds it chose, and signed. The [verdicts and public 
 published, and each one also ships as an [evidence bundle](results/bundles/) with a reviewer's report. Replayed
 offline, all four bundles reproduced their verdicts. The test suite checks every verdict and bundle on each commit.
 
+### How often do recorded pairs reproduce?
+
+Both repositories above were chosen by hand. To measure the rate without choosing, the first ten repositories of a
+[pre-registered, seeded screening order](results/screening/) were screened in order, none skipped, under fixed
+environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
+
+| Reproduced | Not confirmed | Victim fails alone | Collection failed | Unsupported Python | Source gone |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| **2** | 3 | 2 | 1 | 1 | 1 |
+
+**2 of 10** became confirmed incidents (`wcraas_common`, `cornice.ext.swagger`). In five of the ten, a recorded pair
+reproduced in isolation, but a randomly reconstructed order often brought in tests that fail, clean the state or
+pollute each other. Every failure is recorded with its reason, and three point at runner limits worth fixing. Ten
+repositories is a rough first estimate.
+
 ### parse_it in detail
 
 The iPFlakies dataset records an order-dependent pair in
