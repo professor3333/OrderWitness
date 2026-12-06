@@ -364,6 +364,13 @@ uv run mypy             # strict type-check
 OW_GUEST_PYTHON=/path/to/python3.8 uv run pytest tests/integration -m "not container"
 ```
 
+### Reproducing the published evidence
+
+`make reproduce` downloads and verifies every upstream source, rebuilds the guest images and replays every published
+bundle with the published verifier key pinned. It exits 0 only if every signed verdict is reproduced. Guides:
+[reproducing on a second machine](docs/operations/second-machine.md) and
+[running the verifier under its own account](docs/operations/verifier-account.md).
+
 ### Screening new repositories
 
 Curators bring up new benchmark incidents with `ow-curate`, following the pre-registered protocol in
