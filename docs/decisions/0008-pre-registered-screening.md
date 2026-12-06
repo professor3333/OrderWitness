@@ -72,3 +72,30 @@ tree, the image and the dependency lock follow the existing recipe format, with 
   effort and the counts. Sampling across repositories first is what the blueprint asks.
 - **Tune each environment until it works.** Rejected: open-ended tuning makes the rate depend on effort. The
   time-box and fixed rules keep the effort comparable, and the records keep it visible.
+
+## Amendments
+
+Each amendment is dated, says when it took effect, and applies to every repository screened after it. Records made
+before an amendment keep their outcome.
+
+- **2026-12-06, from position 1: one amd64 retry.** If a guest cannot be built for arm64 because a dependency has
+  no arm64 wheel and needs a compiler, one retry builds it for linux/amd64 under emulation. The record names the
+  platform. The original environments were almost certainly x86_64. Position 0 was not affected; position 1 was the
+  first to use it.
+- **2026-12-06, from position 7: drafts replay their order.** `ow-curate draft` now replays the reconstructed order
+  once. Unrelated tests that do not pass are dropped and the order is redrawn with the same seed, at most three
+  times. If the order still does not fail with the target, the draft says so. Position 6 was recorded as not
+  confirmed under the earlier drafting: a sampled unrelated test failed even alone, so no trial was clean. An
+  unrelated test that cannot pass is not a plausible predecessor.
+
+## Resolution notes
+
+These are not rule changes. They record how the rules were carried out.
+
+- **Build interpreter.** When a source distribution must be built to read its metadata, uv builds it with Python 3.8
+  while resolving for the target version. The host's Python 3.12 cannot run 2022-era setuptools.
+- **`atomicwrites`.** Every release before 1.4.1 was deleted from PyPI in July 2022, and pytest older than 5.4
+  requires it. That one package may resolve up to 2022-07-09.
+- **Locks are published with local path comments removed**, so `# via -r` lines name `requirements.in`.
+- **`efe/zula`.** Its rows name sixteen unrelated projects in all, seven of them among the filtered victims. The
+  sample's exclusion reason counts the seven.
