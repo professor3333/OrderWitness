@@ -1,0 +1,159 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "config-better-claim-XDG_CACHE_HOME",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "mechanism_supported",
+  "candidate_digest": "3363a7a98e2eaef2e7072958df318923e01e72a03e77960571626274daadeaac",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "0ccb0fb7d3b071aa40eab818e75b04bd785806ec289ec9d391254e6d0009d2cc",
+      "size": 13664
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "31ef0685ba751c60b1e35e7c001641466a2c629bb5e900a23e261aef4cb48f33",
+      "size": 1999
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "752e9969cf5a561f9a6aad9ca75d6f4849cd3b672c89633425c1428199dd398b",
+      "size": 2810
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/kade-robertson/config-better",
+    "revision": "c14638da3fe95a669a04db2602e1f6ea15591c36",
+    "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+    "project_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "seed": 2094894073,
+    "trials_per_arm": 3,
+    "schedule": [
+      "transfer",
+      "alone",
+      "restore",
+      "restore",
+      "pair",
+      "alone",
+      "pair",
+      "sham",
+      "transfer",
+      "sham",
+      "restore",
+      "sham",
+      "transfer",
+      "alone",
+      "pair"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test___init__.py::TestXDG::test_xdg_cache",
+              "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test___init__.py::TestXDG::test_xdg_cache",
+              "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "XDG_CACHE_HOME"
+            },
+            "at": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test___init__.py::TestXDG::test_xdg_cache",
+              "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "OW_SHAM_PLACEBO"
+            },
+            "at": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test___init__.py::TestXDG::test_xdg_cache"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "env",
+              "name": "XDG_CACHE_HOME"
+            },
+            "at": "tests/test___init__.py::TestXDG::test_xdg_cache"
+          },
+          {
+            "order": [
+              "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "env",
+              "name": "XDG_CACHE_HOME"
+            },
+            "at": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          }
+        ]
+      }
+    ]
+  }
+}

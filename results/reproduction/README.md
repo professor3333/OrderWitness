@@ -28,6 +28,9 @@ after the runner began creating each container before the timed run
 ([ADR 0002 amendment](../../docs/decisions/0002-container-isolation-for-replays.md#amendments)), so the replays
 went through the changed runner.
 
+The config-better bundles were published after these runs, so no clean-machine run covers them yet; the next run of
+the workflow replays all six.
+
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner
 image.

@@ -13,7 +13,7 @@ reproduces them is a release gate: it shows the results do not depend on that ma
 3. replay the bundle's five arms, three fresh trials each, with the published verifier key pinned, and compare the
    outcome with the signed verdict.
 
-Four bundles are published: two mechanisms supported and two order-witness-only controls (partial verdicts). The
+Six bundles are published: three mechanisms supported and three order-witness-only controls (partial verdicts). The
 release gate asks for at least three, including a partial one.
 
 ## No second computer? Use a GitHub-hosted runner
@@ -75,7 +75,7 @@ The run ends with a table and exits with status 0 only if every bundle reproduce
 bundle                                       signed                replayed              status
 identixone-python-claim-IDENTIXONE_VERSION   mechanism_supported   mechanism_supported   reproduced (rebuilt image)
 ...
-reproduced 4 of 4 bundles
+reproduced 6 of 6 bundles
 ```
 
 - **`reproduced (rebuilt image)`** is the expected result: image IDs are local to the machine that builds them, so a

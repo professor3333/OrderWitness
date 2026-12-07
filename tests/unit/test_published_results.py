@@ -164,11 +164,12 @@ def test_the_held_out_single_key_check_stays_a_partial_verdict() -> None:
     assert not report.holds(Recipe.RESTORE)
 
 
-def test_published_reproduction_runs_cover_every_bundle_and_name_no_one() -> None:
+def test_published_reproduction_runs_cover_published_bundles_and_name_no_one() -> None:
+    # A run covers the bundles published when it ran; bundles added later appear in later runs.
     bundles = {p.name for p in (REPO / "results" / "bundles").iterdir() if p.is_dir()}
     for path in sorted((REPO / "results" / "reproduction").glob("*.json")):
         summary = json.loads(path.read_text())
-        assert {b["bundle"] for b in summary["bundles"]} == bundles
+        assert {b["bundle"] for b in summary["bundles"]} <= bundles
         assert summary["reproduced"] == sum(b["status"] == "reproduced" for b in summary["bundles"])
         assert set(summary["machine"]) == {"system", "machine", "python", "engine"}
         hosted = summary.get("hosted_run")

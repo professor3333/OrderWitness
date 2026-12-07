@@ -1,0 +1,362 @@
+{
+  "statement": {
+    "schema_version": 1,
+    "candidate": {
+      "schema_version": 1,
+      "incident": {
+        "schema_version": 1,
+        "repository": "https://github.com/kade-robertson/config-better",
+        "revision": "c14638da3fe95a669a04db2602e1f6ea15591c36",
+        "image_digest": null,
+        "runner": {
+          "python_version": "3.8",
+          "pytest_version": "7.0.1",
+          "disabled_plugins": [],
+          "hash_seed": "0",
+          "environment": {},
+          "workspace": "scratch_copy"
+        },
+        "order": [
+          "tests/test___init__.py::TestRmdirs::test_windows_edgecase_rmdir",
+          "tests/test___init__.py::TestMacNoXDG::test_noxdg_config",
+          "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config",
+          "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data",
+          "tests/test___init__.py::TestMacForceUnix::test_noxdg_config",
+          "tests/test___init__.py::TestRmdirs::test_cache_rmdir",
+          "tests/test___init__.py::TestRmdirs::test_config_rmdir",
+          "tests/test___init__.py::TestXDG::test_xdg_cache",
+          "tests/test___init__.py::TestMakedirs::test_cache_dir",
+          "tests/test___init__.py::TestMakedirs::test_config_dir",
+          "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+          "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+          "tests/test___init__.py::TestXDG::test_xdg_data",
+          "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+        ],
+        "victim": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache",
+        "signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test___init__.py:124",
+          "message_fingerprint": "ee00702ab2b0797c0dc7b33a147518af8cf7a63a24ff4a2af4667d4d93fbcfab"
+        },
+        "provenance": "reconstructed"
+      },
+      "polluter": "tests/test___init__.py::TestXDG::test_xdg_cache",
+      "handle": {
+        "kind": "env",
+        "name": "XDG_CONFIG_HOME"
+      },
+      "project_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286"
+    },
+    "candidate_digest": "d7a896d177777bda8e2fcf4aba5633e02a0add8b2efcdc2996b1058d25610d9b",
+    "verdict": "order_witness_only",
+    "stale_reasons": [],
+    "project_tree_before": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+    "project_tree_after": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+    "report": {
+      "polluter": "tests/test___init__.py::TestXDG::test_xdg_cache",
+      "victim": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache",
+      "target": {
+        "phase": "call",
+        "exception_type": "builtins.AssertionError",
+        "location": "tests/test___init__.py:124",
+        "message_fingerprint": "ee00702ab2b0797c0dc7b33a147518af8cf7a63a24ff4a2af4667d4d93fbcfab"
+      },
+      "handle": {
+        "kind": "env",
+        "name": "XDG_CONFIG_HOME"
+      },
+      "seed": 785471611,
+      "trials_per_arm": 3,
+      "trials": [
+        {
+          "index": 0,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "374bdec233378c5ccb42b4862c96c09d911ea2fc40a1f193c653ed897f9ebbdb"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 400,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": null
+        },
+        {
+          "index": 1,
+          "recipe": "transfer",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 961,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": true
+        },
+        {
+          "index": 2,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 420,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": null
+        },
+        {
+          "index": 3,
+          "recipe": "restore",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "b190562063497f5b9617659a5069ff6cddade3f8b24300cc80e348eee864015c"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 511,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": true
+        },
+        {
+          "index": 4,
+          "recipe": "transfer",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 854,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": true
+        },
+        {
+          "index": 5,
+          "recipe": "restore",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "3bd88b0a698addedd0fb02dfbe896d7fcf090226ed415342b018e9d6719cb9cc"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 455,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": true
+        },
+        {
+          "index": 6,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "5d1826e81517b1f6ca7d814a4a291f7138f345c0fd1b1e31ef8b747238c0a61d"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 469,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": false
+        },
+        {
+          "index": 7,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 1496,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": null
+        },
+        {
+          "index": 8,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "85b8c88e61438a679f8c7a8476d878ce362583ce6cb3d86141623d4cb832995b"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 455,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": false
+        },
+        {
+          "index": 9,
+          "recipe": "transfer",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 801,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": true
+        },
+        {
+          "index": 10,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "08d84efff320f37cc5268a110049df565a1cac234235398665d33e1f9c43dabc"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 368,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": false
+        },
+        {
+          "index": 11,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 410,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": null
+        },
+        {
+          "index": 12,
+          "recipe": "restore",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "62a31c8674f9a1bc0f4ff1c58cfda6cd55d8d221db5342d2adb2725fa6dcc8c8"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 437,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": true
+        },
+        {
+          "index": 13,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "6b425c55fb4ef5a22cad8218d0dbb128fa33a8ae159a6d9aeb4cd058385e9cd6"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 412,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": null
+        },
+        {
+          "index": 14,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test___init__.py:124",
+              "message_fingerprint": "b19386b9db8dec4e9da9e0ce74f035a24f63b732304b3e00d1989c416c79a60d"
+            }
+          },
+          "actual_order": [
+            "tests/test___init__.py::TestXDG::test_xdg_cache",
+            "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+          ],
+          "wall_ms": 421,
+          "image": "sha256:1970e804752311ed071152e57f55675a4758f281436b3840f2341c8d1b771286",
+          "intervention_changed": null
+        }
+      ]
+    },
+    "verifier": {
+      "key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+      "software": "orderwitness 0.0.1",
+      "os_uid": 501
+    },
+    "issued_at": "2026-12-07T04:48:28Z"
+  },
+  "signature": "eDR+0y6xDqX5AUVbzMSdhCcs1UuP3BURgw24yx22cB/kgUunS6MFzHDpYtFFfOhRaJgH/HxvWXZJuV6+a1+RAw=="
+}

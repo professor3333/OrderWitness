@@ -1,8 +1,8 @@
 # Evidence bundles for the signed verdicts
 
-[ACTUAL RESULT, 2026-12-05] Each signed verdict in [`../signed/`](../signed/) was packaged with `ow export` and
-then replayed offline with `ow replay` against its repository's exported source tree, in the verifier's image and
-with the verifier's seed. See [ADR 0006](../../docs/decisions/0006-evidence-bundles.md).
+[ACTUAL RESULT, 2026-12-05 and 2026-12-07] Each signed verdict in [`../signed/`](../signed/) was packaged with
+`ow export` and then replayed offline with `ow replay` against its repository's exported source tree, in the
+verifier's image and with the verifier's seed. See [ADR 0006](../../docs/decisions/0006-evidence-bundles.md).
 
 | Bundle | Signed verdict | Replay | alone · pair · restore · sham · transfer (replayed) |
 |:--|:--|:--|:--|
@@ -10,6 +10,8 @@ with the verifier's seed. See [ADR 0006](../../docs/decisions/0006-evidence-bund
 | [`parse_it-control-test_env`](parse_it-control-test_env/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 | [`identixone-python-claim-IDENTIXONE_VERSION`](identixone-python-claim-IDENTIXONE_VERSION/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
 | [`identixone-python-control-VERSION`](identixone-python-control-VERSION/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
+| [`config-better-claim-XDG_CACHE_HOME`](config-better-claim-XDG_CACHE_HOME/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
+| [`config-better-control-XDG_CONFIG_HOME`](config-better-control-XDG_CONFIG_HOME/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 
 Each bundle's `report.md` is the reviewer's report. `<bundle>.replay.json` is the full, unsigned replay report,
 with every trial. Each bundled `verdict.json` is byte-identical to the one in `results/signed/`, and the test suite
@@ -34,5 +36,7 @@ used, and still compares the verdicts.
 ## Limits
 
 - **Weakest form of reproduction.** These replays ran on the machine that produced the verdicts, in the same images,
-  with the same seeds. Reproduction on a second, clean machine is still to be done; it is a release gate.
+  with the same seeds. The parse_it and identixone-python bundles have since reproduced on fresh GitHub-hosted
+  runners ([`../reproduction/`](../reproduction/)); the config-better bundles were added after those runs and go into
+  the next one.
 - **Unsigned.** Replays are the maintainer's own check, not new evidence.

@@ -1,8 +1,8 @@
 # Signed verdicts on real repositories
 
-[ACTUAL RESULT, 2026-12-05] Each claim was frozen by the controller (`ow freeze`), then replayed and signed by the
-independent verifier (`ow-verifier verify`). The verifier re-checked the source tree, drew its own schedule seed, and
-ran all five arms three times each in fresh containers built from the candidate's image. See
+[ACTUAL RESULT, 2026-12-05 and 2026-12-07] Each claim was frozen by the controller (`ow freeze`), then replayed and
+signed by the independent verifier (`ow-verifier verify`). The verifier re-checked the source tree, drew its own
+schedule seed, and ran all five arms three times each in fresh containers built from the candidate's image. See
 [ADR 0005](../../docs/decisions/0005-independent-signing-verifier.md).
 
 | Repository | Handle | Role | Verdict | Arms (alone · pair · restore · sham · transfer) | Seed |
@@ -11,10 +11,16 @@ ran all five arms three times each in fresh containers built from the candidate'
 | parse_it @ `886d7de` | `env:test_env` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1912046641 |
 | identixone-python @ `232e5df` | `env:IDENTIXONE_VERSION` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 856075591 |
 | identixone-python @ `232e5df` | `env:VERSION` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1560503790 |
+| config-better @ `c14638d` | `env:XDG_CACHE_HOME` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 2094894073 |
+| config-better @ `c14638d` | `env:XDG_CONFIG_HOME` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 785471611 |
 
 Each arm shows how many trials gave the expected result: pass for alone and restore, the target failure for pair,
 sham and transfer. For each control, the pair still reproduces, but restoring or transferring the wrong key changes
 nothing, so the cause stays empty.
+
+The config-better rows (2026-12-07) are the first signed mechanism on an incident from the
+[pre-registered screening](../screening/), not one chosen by hand. Its polluter sets three `XDG_*` variables; the
+victim reads only `XDG_CACHE_HOME`, so `XDG_CONFIG_HOME` is the near-miss control.
 
 ## Files
 

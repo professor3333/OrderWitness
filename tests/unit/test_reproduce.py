@@ -123,8 +123,11 @@ def test_unprepared_sources_are_reported_and_nothing_is_replayed(tmp_path: Path)
     assert by_status["identixone-python-claim-IDENTIXONE_VERSION"] == "skipped"
     assert built == []
     assert (tmp_path / "out" / "summary.json").is_file()
+    published = [p for p in (REPO / "results" / "bundles").iterdir() if p.is_dir()]
+    without_recipe = [p.name for p in published if not p.name.startswith("parse_it")]
+    assert all(by_status[name] == "skipped" for name in without_recipe)
     rendered = table(outcomes)
-    assert "reproduced 0 of 4 bundles" in rendered
+    assert f"reproduced 0 of {len(published)} bundles" in rendered
     assert "no recipe for this repository" in rendered
 
 
