@@ -30,7 +30,7 @@ from pydantic import Field
 
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import ProbeResult, Verdict
-from orderwitness.models.handle import PLACEBO, StateHandle
+from orderwitness.models.handle import StateHandle, is_placebo, placebo_for
 from orderwitness.models.signature import FailureSignature
 from orderwitness.probe.classify import InvalidReason, Observation, classify
 from orderwitness.probe.witness import TRIALS_PER_ARM, Recipe, Trial, unanimous
@@ -110,7 +110,7 @@ def verify_mechanism(
     """Run all five arms. Every trial runs, even after a disagreement."""
     if polluter == victim:
         raise ValueError("polluter and victim must be different tests")
-    if handle == PLACEBO:
+    if is_placebo(handle):
         raise ValueError("the sham's placebo key cannot be the handle under test")
     schedule = mechanism_schedule(seed, trials_per_arm)
     arm = _Arms(runner, project, polluter, victim, target, handle)
@@ -154,7 +154,7 @@ class _Arms:
             return self._intervened(index, recipe, receipt, "restore")
         if recipe is Recipe.SHAM:
             receipt = self.runner.run(
-                self.project, pair, Intervention("restore", PLACEBO, self.victim)
+                self.project, pair, Intervention("restore", placebo_for(self.handle), self.victim)
             )
             return self._intervened(index, recipe, receipt, "restore", must_be_inert=True)
         return self._transfer(index)

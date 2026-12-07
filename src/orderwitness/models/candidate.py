@@ -10,7 +10,7 @@ from typing import Annotated, Literal, Self
 from pydantic import AfterValidator, model_validator
 
 from orderwitness.models.base import StrictModel
-from orderwitness.models.handle import PLACEBO, StateHandle
+from orderwitness.models.handle import StateHandle, is_placebo
 from orderwitness.models.incident import ImageDigest, IncidentManifest, NodeId
 
 _SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -43,7 +43,7 @@ class Candidate(StrictModel):
     def _check_claim(self) -> Self:
         if self.polluter not in self.incident.predecessors:
             raise ValueError("polluter must be a predecessor of the incident's victim")
-        if self.handle == PLACEBO:
+        if is_placebo(self.handle):
             raise ValueError("the sham's placebo key cannot be the handle under test")
         return self
 

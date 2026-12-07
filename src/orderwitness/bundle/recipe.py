@@ -7,7 +7,7 @@ from typing import Literal
 from orderwitness.models.base import StrictModel
 from orderwitness.models.candidate import Sha256Hex
 from orderwitness.models.enums import ProbeResult
-from orderwitness.models.handle import PLACEBO, StateHandle
+from orderwitness.models.handle import StateHandle, placebo_for
 from orderwitness.models.incident import GitSha, ImageDigest, NodeId, RepositoryUrl, RunnerConfig
 from orderwitness.probe.mechanism import EXPECTED, mechanism_schedule
 from orderwitness.probe.witness import Recipe
@@ -56,7 +56,12 @@ def replay_recipe(statement: VerdictStatement) -> ReplayRecipe | None:
             ReplayRun(order=(polluter, victim), intervention="restore", handle=handle, at=victim),
         ),
         Recipe.SHAM: (
-            ReplayRun(order=(polluter, victim), intervention="restore", handle=PLACEBO, at=victim),
+            ReplayRun(
+                order=(polluter, victim),
+                intervention="restore",
+                handle=placebo_for(handle),
+                at=victim,
+            ),
         ),
         Recipe.TRANSFER: (
             ReplayRun(order=(polluter,), intervention="capture", handle=handle, at=polluter),

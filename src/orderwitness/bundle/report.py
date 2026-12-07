@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Final
 
 from orderwitness.models.enums import Verdict
-from orderwitness.models.handle import PLACEBO
+from orderwitness.models.handle import StateHandle, placebo_for
 from orderwitness.probe.mechanism import EXPECTED, MechanismReport
 from orderwitness.probe.witness import Recipe
 from orderwitness.verifier.manifest import SignedVerdict, VerdictStatement
@@ -20,7 +20,7 @@ _ARM_RUNS = {
     Recipe.ALONE: "victim alone",
     Recipe.PAIR: "polluter, then victim",
     Recipe.RESTORE: "polluter, restore the handle before the victim",
-    Recipe.SHAM: f"polluter, restore the untouched placebo `{PLACEBO}` before the victim",
+    Recipe.SHAM: "polluter, restore the untouched placebo `{placebo}` before the victim",
     Recipe.TRANSFER: (
         "fresh donor polluter captures the handle; a clean victim gets only that value"
     ),
@@ -81,7 +81,7 @@ def render_report(signed: SignedVerdict, *, bundle_name: str = "BUNDLE") -> str:
         "",
     ]
     if statement.report is not None:
-        lines += _evidence(statement.report)
+        lines += _evidence(statement.report, candidate.handle)
     for reason in statement.stale_reasons:
         lines += [f"- Stale: {reason.value.replace('_', ' ')}.", ""]
     lines += _environment(statement)
@@ -89,7 +89,7 @@ def render_report(signed: SignedVerdict, *, bundle_name: str = "BUNDLE") -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def _evidence(report: MechanismReport) -> list[str]:
+def _evidence(report: MechanismReport, handle: StateHandle) -> list[str]:
     lines = [
         "## Evidence",
         "",
@@ -105,7 +105,8 @@ def _evidence(report: MechanismReport) -> list[str]:
         others = sorted({r.value for r in results if r is not expected})
         detail = f" (other: {', '.join(others)})" if others else ""
         lines.append(
-            f"| {recipe.value} | {_ARM_RUNS[recipe]} | `{expected.value}` | "
+            f"| {recipe.value} | {_ARM_RUNS[recipe].format(placebo=placebo_for(handle))} | "
+            f"`{expected.value}` | "
             f"{matching}/{len(results)}{detail} |"
         )
     dissent = [t for t in report.trials if t.observation.result is not EXPECTED[t.recipe]]

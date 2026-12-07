@@ -1,9 +1,10 @@
 from orderwitness.bundle.recipe import replay_recipe
-from orderwitness.models import Verdict
-from orderwitness.models.handle import PLACEBO
+from orderwitness.bundle.report import render_report
+from orderwitness.models import StateHandle, Verdict
+from orderwitness.models.handle import ATTR_PLACEBO, PLACEBO
 from orderwitness.probe.witness import Recipe
 from orderwitness.verifier.manifest import StaleReason
-from tests.unit.verdicts import Keys, candidate, statement
+from tests.unit.verdicts import Keys, candidate, report, signed, statement
 
 
 def test_recipe_states_every_arm_and_the_schedule_the_trials_ran_in(keys: Keys) -> None:
@@ -50,3 +51,22 @@ def test_a_stale_verdict_has_no_recipe(keys: Keys) -> None:
         report=None,
     )
     assert replay_recipe(stale) is None
+
+
+def test_an_attribute_claim_shams_with_the_attribute_placebo(keys: Keys) -> None:
+    attr = StateHandle.parse("attr:shared:SETTINGS")
+    c = candidate().model_copy(update={"handle": attr})
+    s = statement(
+        keys[1],
+        candidate=c,
+        candidate_digest=c.digest(),
+        report=report().model_copy(update={"handle": attr}),
+    )
+    recipe = replay_recipe(s)
+    assert recipe is not None
+    arms = {arm.arm: arm for arm in recipe.arms}
+    assert arms[Recipe.RESTORE].runs[0].handle == attr
+    assert arms[Recipe.SHAM].runs[0].handle == ATTR_PLACEBO
+    assert {run.handle for run in arms[Recipe.TRANSFER].runs} == {attr}
+    rendered = render_report(signed(keys[0], s))
+    assert "restore the untouched placebo `attr:ow_recorder:OW_SHAM_PLACEBO`" in rendered

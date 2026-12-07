@@ -14,23 +14,51 @@ from orderwitness.models.incident import NodeId
 
 _NODE_ID = TypeAdapter[str](NodeId)
 Mode = Literal["restore", "transfer", "capture"]
+MAX_STATE_BYTES = 256 * 1024
+"""A captured state file larger than this is refused unread; the guest caps values at 64 KiB."""
+_MAX_DEPTH = 32
+
+
+def is_json_data(value: object, depth: int = 0) -> bool:
+    """Plain JSON data of exact builtin types, as ADR 0011 allows a captured value to be."""
+    if depth > _MAX_DEPTH:
+        return False
+    if value is None or type(value) in (bool, int, str):
+        return True
+    if type(value) is float:
+        return value == value and value not in (float("inf"), float("-inf"))
+    if type(value) is list:
+        return all(is_json_data(item, depth + 1) for item in value)
+    if type(value) is dict:
+        return all(
+            type(key) is str and is_json_data(item, depth + 1) for key, item in value.items()
+        )
+    return False
 
 
 @dataclass(frozen=True)
 class HandleState:
-    """A captured state. The value lives in memory only and never enters a report."""
+    """A captured state. The value lives in memory only and never enters a report.
+
+    For an environment variable the value is a string; for an attribute handle it is plain
+    JSON data. The guest writes it, so it is checked again here before it is used.
+    """
 
     present: bool
-    value: str | None = field(default=None, repr=False)
+    value: object = field(default=None, repr=False)
 
     @classmethod
     def read(cls, path: Path) -> Self | None:
         """The state the recorder captured, or None if the donor never got that far."""
         if not path.exists():
             return None
+        if path.stat().st_size > MAX_STATE_BYTES:
+            raise ValueError("captured state file is too large")
         data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("captured state file is malformed")
         present, value = data.get("present"), data.get("value")
-        if not isinstance(present, bool) or not (value is None or isinstance(value, str)):
+        if not isinstance(present, bool) or not is_json_data(value):
             raise ValueError("captured state file is malformed")
         return cls(present=present, value=value if present else None)
 

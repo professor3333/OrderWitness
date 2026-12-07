@@ -92,7 +92,7 @@ class InterventionEvent(StrictModel):
     event: Literal["intervention"]
     seq: int
     mode: Literal["restore", "transfer", "capture"]
-    kind: Literal["env"]
+    kind: Literal["env", "attr"]
     name: str
     node: str
     changed: bool

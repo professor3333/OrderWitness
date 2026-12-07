@@ -207,7 +207,7 @@ def _add_verify_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
     _add_trial_args(verify)
     verify.add_argument("--polluter", required=True, help="node ID of the polluter")
     verify.add_argument(
-        "--handle", required=True, help="shared state to test, for example env:TEST_ENV"
+        "--handle", required=True, help="shared state to test: env:NAME or attr:MODULE:QUALNAME"
     )
 
 
@@ -225,7 +225,7 @@ def _add_freeze_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
     freeze.add_argument("--incident", type=Path, required=True, help="incident manifest (JSON)")
     freeze.add_argument("--polluter", required=True, help="node ID of the polluter")
     freeze.add_argument(
-        "--handle", required=True, help="shared state to claim, for example env:TEST_ENV"
+        "--handle", required=True, help="shared state to claim: env:NAME or attr:MODULE:QUALNAME"
     )
     freeze.add_argument(
         "--container", required=True, metavar="IMAGE", help="guest image the verifier must use"
