@@ -9,7 +9,8 @@ Each run gets a fresh container from a locally built image (runs never pull):
   ``no-new-privileges`` and the engine's default seccomp profile;
 * CPU, memory (no swap) and process-count limits;
 * only explicitly listed environment variables;
-* on timeout the container is killed by name, and it is always removed.
+* the container is created before the timed run starts, so on timeout it is
+  always found and killed by name, and it is always removed.
 
 The host environment is passed to the ``docker`` client only, never into the
 container. A container shares the kernel of the machine that runs it, so this
@@ -58,7 +59,7 @@ SCRATCH_PROLOGUE = (
     f'&& cd {SCRATCH_PROJECT} && unset PWD OLDPWD && exec "$@"'
 )
 """Copy the read-only source into the bounded tmpfs, make the copy writable, then run there."""
-_DOCKER_RUN_FAILED = 125
+_NEVER_STARTED = "0001-01-01T00:00:00Z"
 _CLIENT_TIMEOUT_S = 60.0
 _REMOVAL_TIMEOUT_S = 30.0
 _REMOVAL_POLL_S = 0.1
@@ -157,14 +158,20 @@ class ContainerRunner:
                 paths=paths,
                 intervention=intervention is not None,
             )
+            started = False
             try:
+                # Create first, with its own bounded client call: once the timed run
+                # begins the engine already knows the container, so a timeout can
+                # never race its creation and leave an orphan behind.
+                self._create(argv)
                 result = execute(
-                    argv,
+                    [self.docker, "start", "--attach", name],
                     cwd=scratch,
                     env=os.environ,
                     timeout_s=self.timeout_s,
                     on_timeout=lambda: self._kill(name),
                 )
+                started = self._started(name)
             finally:
                 self._remove(name)
             events, stream_error = read_events(outputs / "events.jsonl")
@@ -172,7 +179,7 @@ class ContainerRunner:
             if intervention is not None and intervention.mode == "capture":
                 captured = HandleState.read(outputs / "state.json")
 
-        if result.exit_code == _DOCKER_RUN_FAILED and not events:
+        if not started and not events:
             raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
         return GuestSession(result, events, stream_error, image=image_id, captured=captured)
 
@@ -196,15 +203,18 @@ class ContainerRunner:
         paths: Sequence[str] = (),
         intervention: bool = False,
     ) -> list[str]:
-        """The full engine command. ``requested=None`` collects ``paths`` without running."""
+        """The engine command that creates the container; ``requested=None`` collects ``paths``.
+
+        There is no ``--rm``: the runner removes every container itself, after it
+        has read whether the container ever started.
+        """
         for path in (project, inputs, outputs):
             if any(ch in str(path) for ch in ",\n\r"):
                 raise ContainerRunnerError(f"path cannot be mounted safely: {str(path)!r}")
         limits = self.limits
         argv = [
             self.docker,
-            "run",
-            "--rm",
+            "create",
             "--pull=never",
             f"--name={name}",
             f"--label={RUN_LABEL}=1",
@@ -252,12 +262,23 @@ class ContainerRunner:
             **self.project_environment,
         }
 
+    def _create(self, argv: list[str]) -> None:
+        created = self._client(*argv[1:])
+        if created.returncode != 0:
+            detail = (created.stderr or created.stdout).strip()[-2000:]
+            raise ContainerRunnerError(f"the container could not be created:\n{detail}")
+
+    def _started(self, name: str) -> bool:
+        """Whether the engine ever started the container; a failed start leaves no start time."""
+        state = self._client("container", "inspect", "--format", "{{.State.StartedAt}}", name)
+        return state.returncode == 0 and state.stdout.strip() not in ("", _NEVER_STARTED)
+
     def _remove(self, name: str) -> None:
         """Remove the container and return only once the engine no longer knows it.
 
-        After a timeout the client is killed before it can wait for ``--rm``, so
-        the engine's own removal may still be in progress when ``rm --force``
-        returns. Poll until the container is gone, retrying removal meanwhile.
+        The engine may still be stopping or removing the container when
+        ``rm --force`` returns, for example right after a timeout killed it. Poll
+        until the container is gone, retrying removal meanwhile.
         """
         deadline = time.monotonic() + _REMOVAL_TIMEOUT_S
         while True:

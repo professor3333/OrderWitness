@@ -1,4 +1,4 @@
-"""The docker run command line is the isolation boundary, so every flag is pinned here."""
+"""The docker create command line is the isolation boundary, so every flag is pinned here."""
 
 from pathlib import Path
 
@@ -22,7 +22,6 @@ def engine_flags(argv: list[str]) -> list[str]:
 @pytest.mark.parametrize(
     "flag",
     [
-        "--rm",
         "--pull=never",
         "--network=none",
         "--read-only",
@@ -41,6 +40,12 @@ def engine_flags(argv: list[str]) -> list[str]:
 )
 def test_isolation_flags_are_present(flag: str) -> None:
     assert flag in engine_flags(command())
+
+
+def test_the_container_is_created_and_removed_by_the_runner_not_by_the_engine() -> None:
+    argv = command()
+    assert argv[1] == "create"
+    assert "--rm" not in engine_flags(argv)
 
 
 def test_only_the_project_and_inputs_are_mounted_and_both_read_only() -> None:
