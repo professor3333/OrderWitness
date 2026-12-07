@@ -49,7 +49,9 @@ the tests; these are development cases, so it stays opt-in. Each mechanism also 
 `test_env` and the unprefixed `VERSION`. Both claims and both controls were then replayed from scratch by the
 independent verifier, with seeds it chose, and signed. The [verdicts and public key](results/signed/) are
 published, and each one also ships as an [evidence bundle](results/bundles/) with a reviewer's report. Replayed
-offline, all four bundles reproduced their verdicts. The test suite checks every verdict and bundle on each commit.
+offline, all four bundles reproduced their verdicts, on the development machine and on a
+[fresh GitHub-hosted runner](results/reproduction/) (Linux, x86_64). The test suite checks every verdict and bundle on
+each commit.
 
 ### How often do recorded pairs reproduce?
 
@@ -323,7 +325,7 @@ trusted projects only.
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
-| ⬜ | **7 · Release** | Clean-machine reproduction, documentation, demo | planned |
+| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction done on a GitHub-hosted runner (4 of 4 bundles); documentation and demo not done |
 
 <details>
 <summary><b>Project layout</b></summary>

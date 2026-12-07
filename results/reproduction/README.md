@@ -7,10 +7,20 @@ outcome.
 | Run | Machine | Bundles reproduced | Independent of the original |
 |:--|:--|:--:|:--|
 | [`2026-12-06-development-machine.json`](2026-12-06-development-machine.json) | macOS, arm64, engine 29.8.2 | **4 of 4** | no: same machine, fresh download and rebuild |
+| [`2026-12-07-github-hosted.json`](2026-12-07-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **4 of 4** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
 the two mechanisms and the two partial verdicts, in about two minutes. It is a dress rehearsal, not independent
-reproduction: it ran on the machine that produced the verdicts. **A second, clean machine is still to be run**, and
-its summary will be added here. Without a second computer, the hand-started GitHub-hosted runner
-([ADR 0010](../../docs/decisions/0010-hosted-reproduction-runner.md)) provides one.
+reproduction: it ran on the machine that produced the verdicts.
+
+[ACTUAL RESULT, 2026-12-07] A fresh GitHub-hosted runner reproduced all four signed verdicts, the two mechanisms and
+the two partial verdicts, in about a minute ([run](https://github.com/professor3333/OrderWitness/actions/runs/47739909476),
+[ADR 0010](../../docs/decisions/0010-hosted-reproduction-runner.md)). It shared nothing with the development machine
+except this repository: a different operating system and architecture, no caches, and images rebuilt from the
+recipes. It was the first native amd64 build of the parse_it and identixone-python recipes. The file is the run's
+`summary.json`, unchanged; it names the run, the commit and the runner image.
+
+This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
+outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner
+image.
