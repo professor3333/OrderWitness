@@ -10,6 +10,7 @@ outcome.
 | [`2026-12-07-github-hosted.json`](2026-12-07-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **4 of 4** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-07-github-hosted-2.json`](2026-12-07-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **4 of 4** | yes: a fresh GitHub-hosted runner, started by the owner |
 | [`2026-12-07-github-hosted-3.json`](2026-12-07-github-hosted-3.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **6 of 6** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-07-github-hosted-4.json`](2026-12-07-github-hosted-4.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **8 of 8** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -32,8 +33,11 @@ went through the changed runner.
 [ACTUAL RESULT, 2026-12-07] After the config-better bundles were published, a third hosted run at commit `a342605`
 reproduced all six signed verdicts, three mechanisms and three partial verdicts
 ([run](https://github.com/professor3333/OrderWitness/actions/runs/47754271823)). The earlier runs list four bundles
-because only four existed then. The django-hug bundles were published after the third run; the next run replays all
-eight.
+because only four existed then.
+
+[ACTUAL RESULT, 2026-12-07] After the django-hug bundles were published, a fourth hosted run at commit `4c8b806`
+reproduced all eight signed verdicts ([run](https://github.com/professor3333/OrderWitness/actions/runs/47805105721)),
+including the first mechanism with a module-attribute handle.
 
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner

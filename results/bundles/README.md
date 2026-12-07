@@ -38,7 +38,6 @@ used, and still compares the verdicts.
 ## Limits
 
 - **Weakest form of reproduction.** These replays ran on the machine that produced the verdicts, in the same images,
-  with the same seeds. The first six have since reproduced on a fresh GitHub-hosted runner
-  ([`../reproduction/`](../reproduction/)); the django-hug bundles were added after that run and go into the next
-  one.
+  with the same seeds. All eight have since reproduced on a fresh GitHub-hosted runner
+  ([`../reproduction/`](../reproduction/)).
 - **Unsigned.** Replays are the maintainer's own check, not new evidence.
