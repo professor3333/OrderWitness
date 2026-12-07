@@ -36,7 +36,6 @@ used, and still compares the verdicts.
 ## Limits
 
 - **Weakest form of reproduction.** These replays ran on the machine that produced the verdicts, in the same images,
-  with the same seeds. The parse_it and identixone-python bundles have since reproduced on fresh GitHub-hosted
-  runners ([`../reproduction/`](../reproduction/)); the config-better bundles were added after those runs and go into
-  the next one.
+  with the same seeds. All six have since reproduced on a fresh GitHub-hosted runner
+  ([`../reproduction/`](../reproduction/)).
 - **Unsigned.** Replays are the maintainer's own check, not new evidence.

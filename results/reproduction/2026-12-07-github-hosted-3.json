@@ -1,0 +1,66 @@
+{
+  "orderwitness": "0.0.1",
+  "machine": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "engine": "28.0.4"
+  },
+  "reproduced": 6,
+  "bundles": [
+    {
+      "bundle": "config-better-claim-XDG_CACHE_HOME",
+      "signed": "mechanism_supported",
+      "replayed": "mechanism_supported",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "config-better-control-XDG_CONFIG_HOME",
+      "signed": "order_witness_only",
+      "replayed": "order_witness_only",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "identixone-python-claim-IDENTIXONE_VERSION",
+      "signed": "mechanism_supported",
+      "replayed": "mechanism_supported",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "identixone-python-control-VERSION",
+      "signed": "order_witness_only",
+      "replayed": "order_witness_only",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "parse_it-claim-TEST_ENV",
+      "signed": "mechanism_supported",
+      "replayed": "mechanism_supported",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    },
+    {
+      "bundle": "parse_it-control-test_env",
+      "signed": "order_witness_only",
+      "replayed": "order_witness_only",
+      "status": "reproduced",
+      "same_image": false,
+      "detail": ""
+    }
+  ],
+  "hosted_run": {
+    "provider": "github-actions",
+    "image": "ubuntu24 20261129.29.1",
+    "commit": "a342605790a578ce25d9e79168114b84d2937832",
+    "run": "https://github.com/professor3333/OrderWitness/actions/runs/47754271823"
+  }
+}
