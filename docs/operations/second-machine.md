@@ -33,12 +33,13 @@ discards afterwards ([ADR 0010](../decisions/0010-hosted-reproduction-runner.md)
 gh workflow run reproduce.yml --ref main      # start a run on main
 gh run list --workflow reproduce.yml -L 1     # find its ID
 gh run watch <run-id>                         # follow it until it ends
-gh run download <run-id> -n reproduction -D reproduce-hosted   # summary.json and replay reports
+gh run download <run-id> -n reproduction -D reproduce/hosted-<run-id>   # git-ignored
 ```
 
 A green run means every bundle reproduced. The result table is on the run's summary page. Publish the run by
 copying its `summary.json`, unchanged, into [`results/reproduction/`](../../results/reproduction/) as
-`<date>-github-hosted.json`. It already records the run URL, commit and runner image.
+`<date>-github-hosted.json` (`-2`, `-3` for later runs that day). It already records the run URL, commit and runner
+image.
 
 The run is started from the owner's account, so it is a clean machine, not an outside reviewer. The steps below are
 for anyone who can run it on their own computer.
