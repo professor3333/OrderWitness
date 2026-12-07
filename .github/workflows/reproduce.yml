@@ -1,0 +1,70 @@
+name: reproduce
+
+# Reproduces every published evidence bundle on a fresh GitHub-hosted runner: a clean
+# x86_64 Linux machine that has never seen the development machine's caches or images.
+#
+# It downloads upstream projects at their pinned revisions and runs their tests (inside
+# the offline, read-only guest containers), so it is started by hand only, never on push
+# or pull request, and it uses no secrets. See docs/decisions/0010.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reproduce
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  reproduce:
+    name: reproduce
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Show the container engine
+        run: docker version
+
+      - name: Reproduce the published bundles
+        run: |
+          uv run python -m orderwitness.reproduce 2>&1 | tee "$RUNNER_TEMP/reproduce.txt"
+
+      - name: Summarize
+        if: always()
+        run: |
+          {
+            echo '## Reproduction'
+            echo
+            echo '```text'
+            cat "$RUNNER_TEMP/reproduce.txt" 2>/dev/null || echo 'no output'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # summary.json holds versions and outcomes only; the replay reports hold verdicts,
+      # counts and signatures. Neither contains upstream source.
+      - name: Upload the reproduction record
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reproduction
+          path: |
+            reproduce/summary.json
+            reproduce/*.replay.json
+          if-no-files-found: warn
+          retention-days: 90
