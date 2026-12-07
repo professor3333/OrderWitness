@@ -1,0 +1,179 @@
+{
+  "victim": "test/unit/test_config.py::test_read",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/unit/test_config.py:100",
+    "message_fingerprint": "b9072fe08030769a478f7727eaec35b7fd616ed52d052cf4da83b4052b434455"
+  },
+  "captured": [
+    "test/unit/test_vm.py::test_virtual_machine_ip_timeout",
+    "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+    "test/unit/test_vm.py::test_set_autostart",
+    "test/unit/test_vm.py::test_virtual_machine_ssh_download_fail",
+    "test/unit/test_helpers.py::test_wait_for_vcenter_task_timeout",
+    "test/unit/test_vm.py::test_virtual_machine_create_not_enough_disk_space",
+    "test/unit/test_helpers.py::test_get_vcenter_object_by_name",
+    "test/unit/test_session.py::test_session",
+    "test/unit/test_vm.py::test_virtual_machine_create",
+    "test/unit/test_vm.py::test_virtual_machine_create_snapshot",
+    "test/unit/test_helpers.py::test_timeout_loop_success",
+    "test/unit/test_config.py::test_configurable_and_reset",
+    "test/unit/test_vm.py::test_virtual_machine_ssh_download_success",
+    "test/unit/test_config.py::test_read"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "test/unit/test_vm.py::test_virtual_machine_ip_timeout",
+        "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+        "test/unit/test_vm.py::test_set_autostart",
+        "test/unit/test_vm.py::test_virtual_machine_ssh_download_fail",
+        "test/unit/test_helpers.py::test_wait_for_vcenter_task_timeout",
+        "test/unit/test_vm.py::test_virtual_machine_create_not_enough_disk_space",
+        "test/unit/test_helpers.py::test_get_vcenter_object_by_name",
+        "test/unit/test_session.py::test_session",
+        "test/unit/test_vm.py::test_virtual_machine_create",
+        "test/unit/test_vm.py::test_virtual_machine_create_snapshot",
+        "test/unit/test_helpers.py::test_timeout_loop_success",
+        "test/unit/test_config.py::test_configurable_and_reset",
+        "test/unit/test_vm.py::test_virtual_machine_ssh_download_success",
+        "test/unit/test_config.py::test_read"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/unit/test_config.py:100",
+          "message_fingerprint": "5c8a636b2d3aa8acc73168434200b15f646893b2524a14cddb3e6c2bc314c828"
+        }
+      },
+      "wall_ms": 4183,
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0"
+    },
+    {
+      "index": 1,
+      "order": [
+        "test/unit/test_config.py::test_read"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 790,
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0"
+    },
+    {
+      "index": 2,
+      "order": [
+        "test/unit/test_vm.py::test_virtual_machine_ip_timeout",
+        "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+        "test/unit/test_vm.py::test_set_autostart",
+        "test/unit/test_vm.py::test_virtual_machine_ssh_download_fail",
+        "test/unit/test_helpers.py::test_wait_for_vcenter_task_timeout",
+        "test/unit/test_vm.py::test_virtual_machine_create_not_enough_disk_space",
+        "test/unit/test_helpers.py::test_get_vcenter_object_by_name",
+        "test/unit/test_config.py::test_read"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/unit/test_config.py:100",
+          "message_fingerprint": "873f50bf570f4ee212078ac21f076461b5d8eb9685c69e4a163a43066be8e0ae"
+        }
+      },
+      "wall_ms": 3232,
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0"
+    },
+    {
+      "index": 3,
+      "order": [
+        "test/unit/test_vm.py::test_virtual_machine_ip_timeout",
+        "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+        "test/unit/test_vm.py::test_set_autostart",
+        "test/unit/test_vm.py::test_virtual_machine_ssh_download_fail",
+        "test/unit/test_config.py::test_read"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/unit/test_config.py:100",
+          "message_fingerprint": "7f43c5f403a5005546cb903a919ff75b514a70204827c7447d9101feafd37722"
+        }
+      },
+      "wall_ms": 2345,
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0"
+    },
+    {
+      "index": 4,
+      "order": [
+        "test/unit/test_vm.py::test_virtual_machine_ip_timeout",
+        "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+        "test/unit/test_config.py::test_read"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/unit/test_config.py:100",
+          "message_fingerprint": "9993d09e53f51307dc231f6b9f9384be8d3912adbc5dc139e9d35636cdbd056b"
+        }
+      },
+      "wall_ms": 2154,
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0"
+    },
+    {
+      "index": 5,
+      "order": [
+        "test/unit/test_vm.py::test_virtual_machine_ip_timeout",
+        "test/unit/test_config.py::test_read"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1875,
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0"
+    },
+    {
+      "index": 6,
+      "order": [
+        "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+        "test/unit/test_config.py::test_read"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/unit/test_config.py:100",
+          "message_fingerprint": "9993d09e53f51307dc231f6b9f9384be8d3912adbc5dc139e9d35636cdbd056b"
+        }
+      },
+      "wall_ms": 973,
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

@@ -1,0 +1,194 @@
+{
+  "victim": "tests/test_concurrency.py::test_multiexception_pickling",
+  "target": {
+    "phase": "call",
+    "exception_type": "_queue.Empty",
+    "location": "tests/test_concurrency.py:170",
+    "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "captured": [
+    "tests/test_exceptions.py::test_pickle_texception",
+    "tests/test_sync.py::test_synchronization_coordinator_exception_in_collect_and_call_once",
+    "tests/test_typed_struct.py::test_typed_struct_repr",
+    "test_package.py::test_package[_multithreading_init]",
+    "tests/test_misc.py::test_tokens",
+    "tests/test_signals.py::test_simple_signal_object_identifier",
+    "tests/test_lockstep.py::test_lockstep_step_util_wrong_order",
+    "tests/test_sync.py::test_synchronization_coordinator_timeout",
+    "tests/test_collections.py::test_collection_sample_unique3",
+    "tests/test_sync.py::test_logged_condition_exception",
+    "tests/test_sync.py::test_synchronization_coordinator_abandon",
+    "tests/test_collections.py::test_filters_order",
+    "test_package.py::test_package[units]",
+    "tests/test_concurrency.py::test_multiexception_pickling"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "test_package.py::test_package[_multithreading_init]"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_exceptions.py::test_pickle_texception",
+        "tests/test_sync.py::test_synchronization_coordinator_exception_in_collect_and_call_once",
+        "tests/test_typed_struct.py::test_typed_struct_repr",
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_misc.py::test_tokens",
+        "tests/test_signals.py::test_simple_signal_object_identifier",
+        "tests/test_lockstep.py::test_lockstep_step_util_wrong_order",
+        "tests/test_sync.py::test_synchronization_coordinator_timeout",
+        "tests/test_collections.py::test_collection_sample_unique3",
+        "tests/test_sync.py::test_logged_condition_exception",
+        "tests/test_sync.py::test_synchronization_coordinator_abandon",
+        "tests/test_collections.py::test_filters_order",
+        "test_package.py::test_package[units]",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wall_ms": 2023,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 661,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_exceptions.py::test_pickle_texception",
+        "tests/test_sync.py::test_synchronization_coordinator_exception_in_collect_and_call_once",
+        "tests/test_typed_struct.py::test_typed_struct_repr",
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_misc.py::test_tokens",
+        "tests/test_signals.py::test_simple_signal_object_identifier",
+        "tests/test_lockstep.py::test_lockstep_step_util_wrong_order",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wall_ms": 1265,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_exceptions.py::test_pickle_texception",
+        "tests/test_sync.py::test_synchronization_coordinator_exception_in_collect_and_call_once",
+        "tests/test_typed_struct.py::test_typed_struct_repr",
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wall_ms": 826,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test_exceptions.py::test_pickle_texception",
+        "tests/test_sync.py::test_synchronization_coordinator_exception_in_collect_and_call_once",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 709,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/test_typed_struct.py::test_typed_struct_repr",
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wall_ms": 771,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/test_typed_struct.py::test_typed_struct_repr",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 527,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    },
+    {
+      "index": 7,
+      "order": [
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wall_ms": 597,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

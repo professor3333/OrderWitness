@@ -1,0 +1,122 @@
+{
+  "polluter": "test_package.py::test_package[_multithreading_init]",
+  "victim": "tests/test_concurrency.py::test_multiexception_pickling",
+  "target": {
+    "phase": "call",
+    "exception_type": "_queue.Empty",
+    "location": "tests/test_concurrency.py:170",
+    "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "wall_ms": 796,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "wall_ms": 475,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "wall_ms": 490,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "wall_ms": 792,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "wall_ms": 564,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_queue.Empty",
+          "location": "tests/test_concurrency.py:170",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "test_package.py::test_package[_multithreading_init]",
+        "tests/test_concurrency.py::test_multiexception_pickling"
+      ],
+      "wall_ms": 508,
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "intervention_changed": null
+    }
+  ]
+}

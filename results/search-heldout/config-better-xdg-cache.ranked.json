@@ -1,0 +1,299 @@
+{
+  "victim": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test___init__.py:124",
+    "message_fingerprint": "ee00702ab2b0797c0dc7b33a147518af8cf7a63a24ff4a2af4667d4d93fbcfab"
+  },
+  "captured": [
+    "tests/test___init__.py::TestRmdirs::test_windows_edgecase_rmdir",
+    "tests/test___init__.py::TestMacNoXDG::test_noxdg_config",
+    "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config",
+    "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data",
+    "tests/test___init__.py::TestMacForceUnix::test_noxdg_config",
+    "tests/test___init__.py::TestRmdirs::test_cache_rmdir",
+    "tests/test___init__.py::TestRmdirs::test_config_rmdir",
+    "tests/test___init__.py::TestXDG::test_xdg_cache",
+    "tests/test___init__.py::TestMakedirs::test_cache_dir",
+    "tests/test___init__.py::TestMakedirs::test_config_dir",
+    "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+    "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+    "tests/test___init__.py::TestXDG::test_xdg_data",
+    "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test___init__.py::TestXDG::test_xdg_data"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test___init__.py::TestRmdirs::test_windows_edgecase_rmdir",
+        "tests/test___init__.py::TestMacNoXDG::test_noxdg_config",
+        "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data",
+        "tests/test___init__.py::TestMacForceUnix::test_noxdg_config",
+        "tests/test___init__.py::TestRmdirs::test_cache_rmdir",
+        "tests/test___init__.py::TestRmdirs::test_config_rmdir",
+        "tests/test___init__.py::TestXDG::test_xdg_cache",
+        "tests/test___init__.py::TestMakedirs::test_cache_dir",
+        "tests/test___init__.py::TestMakedirs::test_config_dir",
+        "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+        "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+        "tests/test___init__.py::TestXDG::test_xdg_data",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test___init__.py:124",
+          "message_fingerprint": "41a8107faaa6488e64e64489fc4449a56279717613def840044157ee841ebf8a"
+        }
+      },
+      "wall_ms": 502,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 512,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test___init__.py::TestRmdirs::test_windows_edgecase_rmdir",
+        "tests/test___init__.py::TestMacNoXDG::test_noxdg_config",
+        "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data",
+        "tests/test___init__.py::TestMacForceUnix::test_noxdg_config",
+        "tests/test___init__.py::TestRmdirs::test_cache_rmdir",
+        "tests/test___init__.py::TestRmdirs::test_config_rmdir",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 404,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test___init__.py::TestXDG::test_xdg_cache",
+        "tests/test___init__.py::TestMakedirs::test_cache_dir",
+        "tests/test___init__.py::TestMakedirs::test_config_dir",
+        "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+        "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+        "tests/test___init__.py::TestXDG::test_xdg_data",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test___init__.py:124",
+          "message_fingerprint": "f645b3bd4c7fbd680146a402c45f39f5247330c299bea837fd9128150a12754b"
+        }
+      },
+      "wall_ms": 393,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test___init__.py::TestXDG::test_xdg_cache",
+        "tests/test___init__.py::TestMakedirs::test_cache_dir",
+        "tests/test___init__.py::TestMakedirs::test_config_dir",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 358,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+        "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+        "tests/test___init__.py::TestXDG::test_xdg_data",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test___init__.py:124",
+          "message_fingerprint": "b1aacaf27d5ff249ab9d40e6972909417e6a6bb6d79e1edb4a6e3c948cbea0ee"
+        }
+      },
+      "wall_ms": 399,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+        "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 352,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    },
+    {
+      "index": 7,
+      "order": [
+        "tests/test___init__.py::TestXDG::test_xdg_data",
+        "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_cache"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test___init__.py:124",
+          "message_fingerprint": "f3a1d7e06bcffcdaef8bd8a77acdd2e4fa414de220f4fe3a89f2b02fa8fcdbfa"
+        }
+      },
+      "wall_ms": 378,
+      "image": "sha256:27cedf76451ee0235036f3485685f0b627ef094775933453c979272d1e124bdb"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/test___init__.py::TestRmdirs::test_windows_edgecase_rmdir",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestMacNoXDG::test_noxdg_config",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestWindowsNoXDG::test_noxdg_config",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestLinuxNoXDG::test_noxdg_data",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestMacForceUnix::test_noxdg_config",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestRmdirs::test_cache_rmdir",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestRmdirs::test_config_rmdir",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestXDG::test_xdg_cache",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestMakedirs::test_cache_dir",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestMakedirs::test_config_dir",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestMacNoXDG::test_noxdg_cache",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestRmdirs::test_data_rmdir",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test___init__.py::TestXDG::test_xdg_data",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

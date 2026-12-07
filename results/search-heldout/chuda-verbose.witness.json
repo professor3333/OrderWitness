@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_app.py::test_verbose[argv0]",
+  "victim": "tests/test_app.py::test_output[argv0]",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_app.py:35",
+    "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 489,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 701,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 820,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "actual_order": [
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 515,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "actual_order": [
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 569,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "actual_order": [
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 580,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    }
+  ]
+}

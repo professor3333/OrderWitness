@@ -1,0 +1,299 @@
+{
+  "victim": "test/test_ljson_disk.py::test_delete",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.ValueError",
+    "location": "ljson/base/disk.py:112",
+    "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+  },
+  "captured": [
+    "test/test_ljson_disk.py::test_speedup_edit",
+    "test/test_slapdash_disk.py::test_read",
+    "test/test_slapdash_mem.py::test_read",
+    "test/test_ljson_mem.py::test_unique_check",
+    "test/test_ljson_mem.py::test_construct",
+    "test/test_ljson_mem.py::test_contains",
+    "test/test_ljson_disk.py::test_speedup_selection_iter",
+    "test/test_slapdash_mem.py::test_delete",
+    "test/test_ljson_disk.py::test_save",
+    "test/test_slapdash_disk.py::test_edit",
+    "test/test_slapdash_disk.py::test_construct",
+    "test/test_ljson_disk.py::test_open",
+    "test/test_ljson_disk.py::test_edit2",
+    "test/test_ljson_disk.py::test_delete"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "test/test_ljson_mem.py::test_unique_check"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "test/test_ljson_disk.py::test_speedup_edit",
+        "test/test_slapdash_disk.py::test_read",
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_mem.py::test_construct",
+        "test/test_ljson_mem.py::test_contains",
+        "test/test_ljson_disk.py::test_speedup_selection_iter",
+        "test/test_slapdash_mem.py::test_delete",
+        "test/test_ljson_disk.py::test_save",
+        "test/test_slapdash_disk.py::test_edit",
+        "test/test_slapdash_disk.py::test_construct",
+        "test/test_ljson_disk.py::test_open",
+        "test/test_ljson_disk.py::test_edit2",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "wall_ms": 3073,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    },
+    {
+      "index": 1,
+      "order": [
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 620,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    },
+    {
+      "index": 2,
+      "order": [
+        "test/test_ljson_disk.py::test_speedup_edit",
+        "test/test_slapdash_disk.py::test_read",
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_mem.py::test_construct",
+        "test/test_ljson_mem.py::test_contains",
+        "test/test_ljson_disk.py::test_speedup_selection_iter",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "wall_ms": 2449,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    },
+    {
+      "index": 3,
+      "order": [
+        "test/test_ljson_disk.py::test_speedup_edit",
+        "test/test_slapdash_disk.py::test_read",
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "wall_ms": 2427,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    },
+    {
+      "index": 4,
+      "order": [
+        "test/test_ljson_disk.py::test_speedup_edit",
+        "test/test_slapdash_disk.py::test_read",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1959,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    },
+    {
+      "index": 5,
+      "order": [
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "wall_ms": 563,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    },
+    {
+      "index": 6,
+      "order": [
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 714,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    },
+    {
+      "index": 7,
+      "order": [
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "wall_ms": 950,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "test/test_ljson_disk.py::test_speedup_edit",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_slapdash_disk.py::test_read",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_slapdash_mem.py::test_read",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_ljson_mem.py::test_unique_check",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_ljson_mem.py::test_construct",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_ljson_mem.py::test_contains",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_ljson_disk.py::test_speedup_selection_iter",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_slapdash_mem.py::test_delete",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_ljson_disk.py::test_save",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_slapdash_disk.py::test_edit",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_slapdash_disk.py::test_construct",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_ljson_disk.py::test_open",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test/test_ljson_disk.py::test_edit2",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

@@ -1,0 +1,285 @@
+{
+  "victim": "tests/test_app.py::test_output[argv0]",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_app.py:35",
+    "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+  },
+  "captured": [
+    "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+    "tests/test_signals.py::test_signal[argv0]",
+    "tests/test_app.py::test_verbose[argv0]",
+    "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+    "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+    "tests/test_command.py::test_arguments_command[argv0]",
+    "tests/test_arguments.py::test_basic_arguments[argv3]",
+    "tests/test_command.py::test_arguments_command[argv1]",
+    "tests/test_command.py::test_command[argv0]",
+    "tests/test_arguments.py::test_type_params[param0]",
+    "tests/test_app.py::test_no_default_args[argv0]",
+    "tests/test_shell.py::test_blocking_raise_exception[send-args1]",
+    "tests/test_arguments.py::test_get_default_name[option_names4-test]",
+    "tests/test_app.py::test_output[argv0]"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_app.py::test_verbose[argv0]"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+        "tests/test_signals.py::test_signal[argv0]",
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+        "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+        "tests/test_command.py::test_arguments_command[argv0]",
+        "tests/test_arguments.py::test_basic_arguments[argv3]",
+        "tests/test_command.py::test_arguments_command[argv1]",
+        "tests/test_command.py::test_command[argv0]",
+        "tests/test_arguments.py::test_type_params[param0]",
+        "tests/test_app.py::test_no_default_args[argv0]",
+        "tests/test_shell.py::test_blocking_raise_exception[send-args1]",
+        "tests/test_arguments.py::test_get_default_name[option_names4-test]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "wall_ms": 558,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 416,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+        "tests/test_signals.py::test_signal[argv0]",
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+        "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+        "tests/test_command.py::test_arguments_command[argv0]",
+        "tests/test_arguments.py::test_basic_arguments[argv3]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "wall_ms": 412,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+        "tests/test_signals.py::test_signal[argv0]",
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "wall_ms": 437,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+        "tests/test_signals.py::test_signal[argv0]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 414,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "wall_ms": 396,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "wall_ms": 355,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_signals.py::test_signal[argv0]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_app.py::test_verbose[argv0]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_command.py::test_arguments_command[argv0]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_arguments.py::test_basic_arguments[argv3]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_command.py::test_arguments_command[argv1]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_command.py::test_command[argv0]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_arguments.py::test_type_params[param0]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_app.py::test_no_default_args[argv0]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_shell.py::test_blocking_raise_exception[send-args1]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_arguments.py::test_get_default_name[option_names4-test]",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}
