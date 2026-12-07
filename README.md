@@ -367,7 +367,9 @@ OW_GUEST_PYTHON=/path/to/python3.8 uv run pytest tests/integration -m "not conta
 ### Reproducing the published evidence
 
 `make reproduce` downloads and verifies every upstream source, rebuilds the guest images and replays every published
-bundle with the published verifier key pinned. It exits 0 only if every signed verdict is reproduced. Guides:
+bundle with the published verifier key pinned. It exits 0 only if every signed verdict is reproduced. Without a
+second computer, the hand-started `reproduce` workflow runs the same command on a fresh GitHub-hosted runner
+([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
 [reproducing on a second machine](docs/operations/second-machine.md) and
 [running the verifier under its own account](docs/operations/verifier-account.md).
 
@@ -387,7 +389,8 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 
 CI runs lint, strict type-checking and the full suite on every push and pull request. The suite includes the container
 boundary probes, and CI requires a container engine so they can never silently skip. The integration suites run
-again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys and no model weights.
+again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys and no model weights. CI never downloads
+upstream projects. Only the separate `reproduce` workflow does, and only when started by hand.
 
 ## Design decisions
 
@@ -402,6 +405,7 @@ again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys an
 | [0007](docs/decisions/0007-ranked-polluter-search.md) | Ranked search tests static suspects first, and stays opt-in until evaluated |
 | [0008](docs/decisions/0008-pre-registered-screening.md) | Dataset candidates are screened in a pre-registered order, and every outcome is recorded |
 | [0009](docs/decisions/0009-scratch-copy-workspace.md) | Tests can run in a writable scratch copy while the source stays read-only |
+| [0010](docs/decisions/0010-hosted-reproduction-runner.md) | A hand-started GitHub-hosted runner reproduces the published evidence |
 
 ## Data and attribution
 

@@ -12,4 +12,5 @@ outcome.
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
 the two mechanisms and the two partial verdicts, in about two minutes. It is a dress rehearsal, not independent
 reproduction: it ran on the machine that produced the verdicts. **A second, clean machine is still to be run**, and
-its summary will be added here.
+its summary will be added here. Without a second computer, the hand-started GitHub-hosted runner
+([ADR 0010](../../docs/decisions/0010-hosted-reproduction-runner.md)) provides one.

@@ -16,6 +16,33 @@ reproduces them is a release gate: it shows the results do not depend on that ma
 Four bundles are published: two mechanisms supported and two order-witness-only controls (partial verdicts). The
 release gate asks for at least three, including a partial one.
 
+## No second computer? Use a GitHub-hosted runner
+
+The `reproduce` workflow runs `make reproduce` on a fresh x86_64 Linux runner that GitHub creates for the job and
+discards afterwards ([ADR 0010](../decisions/0010-hosted-reproduction-runner.md)). It runs only when started by hand.
+
+**When to run it:**
+- before tagging a release (required for v1);
+- after any change to `recipes/`, `results/bundles/`, `results/signed/`, the guest image or the replay code;
+- after GitHub announces a new runner image, if you want to know the evidence survives it.
+
+**How to run it**, from the GitHub website: open the repository's **Actions** tab, choose **reproduce**, press
+**Run workflow**, keep the branch on `main` and confirm. Or from a terminal:
+
+```bash
+gh workflow run reproduce.yml --ref main      # start a run on main
+gh run list --workflow reproduce.yml -L 1     # find its ID
+gh run watch <run-id>                         # follow it until it ends
+gh run download <run-id> -n reproduction -D reproduce-hosted   # summary.json and replay reports
+```
+
+A green run means every bundle reproduced. The result table is on the run's summary page. Publish the run by
+copying its `summary.json`, unchanged, into [`results/reproduction/`](../../results/reproduction/) as
+`<date>-github-hosted.json`. It already records the run URL, commit and runner image.
+
+The run is started from the owner's account, so it is a clean machine, not an outside reviewer. The steps below are
+for anyone who can run it on their own computer.
+
 ## Requirements
 
 - macOS or Linux, with about 10 GB of free disk.
