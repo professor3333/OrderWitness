@@ -292,10 +292,11 @@ def _summary(outcomes: Sequence[Outcome]) -> dict[str, object]:
 
 
 def table(outcomes: Sequence[Outcome]) -> str:
-    lines = [f"{'bundle':<45}{'signed':<22}{'replayed':<22}status"]
+    width = max([len("bundle"), *(len(o.bundle) for o in outcomes)]) + 2
+    lines = [f"{'bundle':<{width}}{'signed':<22}{'replayed':<22}status"]
     for o in outcomes:
         note = " (rebuilt image)" if o.same_image is False else ""
-        lines.append(f"{o.bundle:<45}{o.signed:<22}{o.replayed or '-':<22}{o.status}{note}")
+        lines.append(f"{o.bundle:<{width}}{o.signed:<22}{o.replayed or '-':<22}{o.status}{note}")
         if o.detail:
             lines.append(f"    {o.detail}")
     reproduced = sum(o.status == ReplayStatus.REPRODUCED.value for o in outcomes)

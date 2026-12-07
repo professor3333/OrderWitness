@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from orderwitness.reproduce import (
+    Outcome,
     Recipe,
     ReproduceError,
     fetch_source,
@@ -149,3 +150,10 @@ def test_a_github_hosted_run_is_named_and_nothing_else_is() -> None:
     }
     assert hosted_run({}) is None
     assert hosted_run({"GITHUB_ACTIONS": "false"}) is None
+
+
+def test_the_table_keeps_long_bundle_names_apart_from_the_verdicts() -> None:
+    name = "django-hug-claim-djhug.settings-Settings._Settings__shared_state"
+    row = table([Outcome(name, "mechanism_supported", "mechanism_supported", "reproduced", True)])
+    line = next(line for line in row.splitlines() if line.startswith(name))
+    assert line[len(name) :].startswith("  mechanism_supported")
