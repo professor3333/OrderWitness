@@ -1,0 +1,2 @@
+# config-better c14638d: no install requirements; the tests import only the standard library. pytest 7.0.1 (unpinned); pytest-cov, codecov and wheel left out
+pytest==7.0.1

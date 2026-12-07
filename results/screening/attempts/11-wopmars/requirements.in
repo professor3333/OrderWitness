@@ -1,0 +1,8 @@
+# wopmars 33680f9: requirements.txt (the install requirements, pinned) and pytest 7.0.1 (unpinned; CI runs unittest); coverage and the optional pygraphviz extra left out
+PyYAML==5.3.1
+SQLAlchemy==1.3.16
+docopt==0.6.2
+networkx==2.4
+schema>=0.7.2
+termcolor>=1.1.0
+pytest==7.0.1

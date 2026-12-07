@@ -1,0 +1,3 @@
+# ljson 1d3dc13: no install requirements. The test requirements from CI: pytest 7.0.1 (unpinned) and pytest-benchmark (four tests use its fixture); pytest-cov and the Sphinx docs tools left out (no test uses them)
+pytest==7.0.1
+pytest-benchmark

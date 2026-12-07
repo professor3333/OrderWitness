@@ -1,0 +1,4 @@
+# easypy 9501c3e: no install requirements. The test requirements from .travis.yml: gevent, PyYaml and pytest 7.0.1 (unpinned); pytest-random-order (it would reorder the controlled order), sphinx and ghp-import left out. CI's TZ=Asia/Jerusalem is passed to the runs; GEVENT is left unset (CI's GEVENT=false variant)
+gevent
+PyYaml
+pytest==7.0.1

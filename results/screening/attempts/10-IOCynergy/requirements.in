@@ -1,0 +1,2 @@
+# IOCynergy 1821423: no install requirements; the tests import only pytest and the standard library. pytest 7.0.1 (unpinned)
+pytest==7.0.1
