@@ -1,0 +1,88 @@
+{
+  "incident": "vcdriver-config.json",
+  "polluter": "test/unit/test_vm.py::test_virtual_machine_create",
+  "victim": "test/unit/test_config.py::test_read",
+  "handle": "attr:vcdriver.config:_config",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/unit/test_config.py::test_read",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/unit/test_config.py::test_read",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/unit/test_config.py::test_read",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/unit/test_vm.py::test_virtual_machine_create",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/unit/test_vm.py::test_virtual_machine_create",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/unit/test_vm.py::test_virtual_machine_create",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

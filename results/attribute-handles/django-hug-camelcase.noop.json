@@ -1,0 +1,88 @@
+{
+  "incident": "django-hug-camelcase.json",
+  "polluter": "tests/test_settings.py::test_camelcased_response_data_ok",
+  "victim": "tests/test_api.py::test_simple_post_ok",
+  "handle": "attr:djhug.settings:Settings._Settings__shared_state",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_api.py::test_simple_post_ok",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_api.py::test_simple_post_ok",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_api.py::test_simple_post_ok",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_settings.py::test_camelcased_response_data_ok",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_settings.py::test_camelcased_response_data_ok",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_settings.py::test_camelcased_response_data_ok",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "incident": "ljson-delete.json",
+  "polluter": "test/test_ljson_mem.py::test_unique_check",
+  "victim": "test/test_ljson_disk.py::test_delete",
+  "handle": "attr:test.data:header_descriptor",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/test_ljson_disk.py::test_delete",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/test_ljson_disk.py::test_delete",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/test_ljson_disk.py::test_delete",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/test_ljson_mem.py::test_unique_check",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/test_ljson_mem.py::test_unique_check",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "test/test_ljson_mem.py::test_unique_check",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
