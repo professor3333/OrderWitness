@@ -26,13 +26,14 @@ fresh container from a locally built image, with:
 - only an explicit environment. The host environment reaches the `docker` client, never the container;
 - `--pull=never`: guest images are built once from a digest-pinned base and a hash-locked requirements file
   installed with `--no-deps`, and replays never fetch anything;
-- on timeout the container is killed by name, because killing the client does not stop it, and it is always
-  removed.
+- the container is created with its own bounded engine call before the timed run starts (`docker create`, then
+  `docker start --attach`). On timeout it is killed by name, because killing the client does not stop it, and it
+  is always removed (see the amendment below).
 
 The boundary is verified from inside the guest. A probe project holds one test per boundary, each attempting what the
 boundary forbids or reading the kernel's view of a limit. A negative control runs the same probes without isolation
 and asserts that they fail. CI runs these tests and fails rather than skips when no engine is available. Unit tests
-pin every flag of the `docker run` command line.
+pin every flag of the `docker create` command line.
 
 ## Consequences
 
@@ -55,3 +56,15 @@ pin every flag of the `docker run` command line.
   Linux host is part of the setup.
 - **Rootless Podman.** Drop-in through the `docker`-compatible CLI. Deferred, not rejected.
 - **Keep the local runner only.** Rejected for third-party code: it provides freshness, not isolation.
+
+## Amendments
+
+- **2026-12-07: create the container before the timed run.** Replays first used one timed `docker run`. When a
+  timeout fired while the engine was still creating the container (slow under amd64 emulation and right after
+  image builds), the kill and the removal found nothing, and the engine then finished creating a container that
+  nobody removed. It never started, so nothing ran, but it leaked, and it surfaced as a failing "no container left
+  behind" test after a screening session. Twelve runs with startup-length timeouts on an emulated image reproduced
+  it once. The runner now creates the container in a separate bounded call, so the engine knows it before the
+  timeout clock starts, and times only `docker start --attach`. The same twelve runs leave nothing behind. A
+  container that never starts and writes no events is reported as an infrastructure error. `--rm` is gone: the
+  runner removes every container itself, after reading whether it started.
