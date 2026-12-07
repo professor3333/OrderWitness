@@ -28,9 +28,9 @@ as an environment variable or a module-level value, and the green retry threw th
 responsible. Every claim is backed by fresh-process trials that anyone can rerun.
 
 > [!NOTE]
-> **Early development.** The full five-arm verification protocol works today, in isolated containers, on fixture
-> projects and on two real repositories. Automatic polluter search and a separate, signing verifier are next.
-> Anything marked *planned* below is design, not a feature.
+> **Early development.** Polluter search, the five-arm verification protocol and an independent signing verifier
+> work today, in isolated containers, on fixture projects and on three real repositories. The job ledger, the local
+> model and the GitHub check are next. Anything marked *planned* below is design, not a feature.
 
 ## Results on real repositories
 
@@ -42,16 +42,19 @@ unanimous results over three fresh trials per arm:
 |:--|:--|:--:|:--|:--|:--|:--|
 | [`naorlivne/parse_it`](docs/case-studies/parse_it.md) @ `886d7de` | Python 3.8 · pytest 6.2 | 1 | ✅ 7 replays; 3 ranked | established | **supported**: `TEST_ENV` | ✅ claim and control |
 | [`identixone/identixone-python`](docs/case-studies/identixone-python.md) @ `232e5df` | Python 3.6 · pytest 5.2 | 3 | ✅ all 3, 7–8 replays each; 3 ranked | established in all 3 | **supported**: `IDENTIXONE_VERSION`; 2 refused by the credential policy | ✅ claim and control |
+| [`kade-robertson/config-better`](results/bundles/config-better-claim-XDG_CACHE_HOME/report.md) @ `c14638d` | Python 3.8 · pytest 7.0 | 1 | not run yet | established | **supported**: `XDG_CACHE_HOME` | ✅ claim and control |
 
 Search sees only each incident's captured order, never the dataset's labels, yet it named a recorded polluter every
 time. [Ranked search](results/search-ranked/) found the same polluters in 3 replays each, from a static reading of
-the tests; these are development cases, so it stays opt-in. Each mechanism also has a near-miss control that correctly ends as *order witness only*: the lowercase
-`test_env` and the unprefixed `VERSION`. Both claims and both controls were then replayed from scratch by the
-independent verifier, with seeds it chose, and signed. The [verdicts and public key](results/signed/) are
-published, and each one also ships as an [evidence bundle](results/bundles/) with a reviewer's report. Replayed
-offline, all four bundles reproduced their verdicts, on the development machine and on a
-[fresh GitHub-hosted runner](results/reproduction/) (Linux, x86_64). The test suite checks every verdict and bundle on
-each commit.
+the tests; these are development cases, so it stays opt-in. parse_it and identixone-python were chosen by hand;
+config-better came out of the [pre-registered screening](results/screening/), so it is the first mechanism on a case
+nobody picked. Each mechanism also has a near-miss control that correctly ends as *order witness only*: the
+lowercase `test_env`, the unprefixed `VERSION`, and `XDG_CONFIG_HOME`, which the same polluter sets but this victim
+never reads. All three claims and all three controls were replayed from scratch by the independent verifier, with
+seeds it chose, and signed. The [verdicts and public key](results/signed/) are published, and each one also ships as
+an [evidence bundle](results/bundles/) with a reviewer's report. Replayed offline, all six bundles reproduced their
+verdicts. The first four also reproduced on a [fresh GitHub-hosted runner](results/reproduction/) (Linux, x86_64).
+The test suite checks every verdict and bundle on each commit.
 
 ### How often do recorded pairs reproduce?
 
@@ -327,7 +330,7 @@ trusted projects only.
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported on two repositories; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported and signed on three repositories, one from the pre-registered sample; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-scalar handles next |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
