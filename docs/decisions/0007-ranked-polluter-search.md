@@ -78,6 +78,26 @@ repositories cannot support a superiority claim. The ties show the next gap: sta
 code under test, which a reading of the test's own source cannot see. Plain narrowing stays the default
 ([`results/search-heldout/`](../../results/search-heldout/)).
 
+### Held-out update, 2026-12-07
+
+Six more held-out incidents, from the second screening batch: one win (vcdriver, 6 replays against 7, from visible
+`vcdriver_*` writes) and five ties. Across nine held-out incidents: two wins, seven ties, no loss. Four of the ties
+are library or module state. The fifth, config-better, is a miss in the reading itself: its polluter writes three
+`XDG_*` variables in `setUpClass`, through `configbetter.os.environ`.
+
+## Amendment, 2026-12-07: read implicit setup and `pkg.os.environ`
+
+The reader now also reads the setup that runs before a test without the test calling it: the module's
+`setUpModule` or `setup_module`, and the class's (or an inherited) `setUpClass`, `setup_class`, `setUp`,
+`setup_method` and `setup`. Their writes are labelled with the setup's name. It also recognises the environment
+reached through an imported module that imported `os` (`pkg.os.environ`, `pkg.os.putenv`). A class's setup counts
+for every test in the class, although `setUpClass` runs only before the first; the findings stay hints for ordering
+suspects.
+
+**The nine held-out incidents informed this change, so they are development cases from now on.** Their results above
+stay as measured. An evaluation of the revised reading needs incidents it has not seen, from the screening ledger's
+next positions.
+
 ## Consequences
 
 - When a predecessor visibly writes the state, confirming it takes three replays: the captured order, the victim
@@ -86,9 +106,9 @@ code under test, which a reading of the test's own source cannot see. Plain narr
 - **These four incidents favour ranking.** They were selected for environment-variable mechanisms, which the ranking
   looks for first, and each has one obvious writer among unrelated tests. They are disclosed development cases with
   HIGH contamination grades, not a held-out evaluation. That is why plain narrowing remains the default.
-- **What static reading cannot see:** fixtures and `conftest.py`, `setUp` shared with the victim, imports resolved at
-  run time, writes more than one call away, and state changed inside the code under test. Those tests score 0 and
-  are found only by the fallback.
+- **What static reading cannot see:** fixtures and `conftest.py`, imports resolved at run time, writes more than one
+  call away, and state changed inside the code under test. Those tests score 0 and are found only by the fallback.
+  Implicit setup methods are read since the 2026-12-07 amendment.
 - **Not yet implemented** from the blueprint's D1: runtime-aware splits (no per-test runtimes are recorded yet),
   lexical overlap between test names, fixture links, and ranking from history.
 
