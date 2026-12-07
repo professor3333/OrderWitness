@@ -1,0 +1,8 @@
+# django-hug 778b16f: requirements.txt; from requirements-dev.txt, pytest 7.0.1 (unpinned) and pytest-django (the tests use its client fixture); black, coveralls, django-stubs, mypy, pytest-cov, pytest-env (no env configured) and pytest-mypy left out
+Django>=2.0
+dataclasses;python_version<'3.7'
+pydantic
+wrapt
+
+pytest==7.0.1
+pytest-django

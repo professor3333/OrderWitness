@@ -1,0 +1,174 @@
+{
+  "incident_digest": "cc92ebf45d0755c359afea387e52ebbf1d06111d758f5440b464d699240b4273",
+  "victim": "tests/test_app.py::test_output[argv0]",
+  "order": [
+    "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+    "tests/test_signals.py::test_signal[argv0]",
+    "tests/test_app.py::test_verbose[argv0]",
+    "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+    "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+    "tests/test_command.py::test_arguments_command[argv0]",
+    "tests/test_arguments.py::test_basic_arguments[argv3]",
+    "tests/test_command.py::test_arguments_command[argv1]",
+    "tests/test_command.py::test_command[argv0]",
+    "tests/test_arguments.py::test_type_params[param0]",
+    "tests/test_app.py::test_no_default_args[argv0]",
+    "tests/test_shell.py::test_blocking_raise_exception[send-args1]",
+    "tests/test_arguments.py::test_get_default_name[option_names4-test]",
+    "tests/test_app.py::test_output[argv0]"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_app.py:35",
+    "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 5769,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 4075,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 1876,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "actual_order": [
+        "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+        "tests/test_signals.py::test_signal[argv0]",
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+        "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+        "tests/test_command.py::test_arguments_command[argv0]",
+        "tests/test_arguments.py::test_basic_arguments[argv3]",
+        "tests/test_command.py::test_arguments_command[argv1]",
+        "tests/test_command.py::test_command[argv0]",
+        "tests/test_arguments.py::test_type_params[param0]",
+        "tests/test_app.py::test_no_default_args[argv0]",
+        "tests/test_shell.py::test_blocking_raise_exception[send-args1]",
+        "tests/test_arguments.py::test_get_default_name[option_names4-test]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 3128,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "actual_order": [
+        "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+        "tests/test_signals.py::test_signal[argv0]",
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+        "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+        "tests/test_command.py::test_arguments_command[argv0]",
+        "tests/test_arguments.py::test_basic_arguments[argv3]",
+        "tests/test_command.py::test_arguments_command[argv1]",
+        "tests/test_command.py::test_command[argv0]",
+        "tests/test_arguments.py::test_type_params[param0]",
+        "tests/test_app.py::test_no_default_args[argv0]",
+        "tests/test_shell.py::test_blocking_raise_exception[send-args1]",
+        "tests/test_arguments.py::test_get_default_name[option_names4-test]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 1038,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:35",
+          "message_fingerprint": "0134538bf69a8982a8338914580d80fd290eb85fe3748783566b6a99b38cce5b"
+        }
+      },
+      "actual_order": [
+        "tests/test_config.py::test_config[argv0-ini-./tests/data/test_config.ini]",
+        "tests/test_signals.py::test_signal[argv0]",
+        "tests/test_app.py::test_verbose[argv0]",
+        "tests/test_arguments.py::test_get_default_name[option_names5-test]",
+        "tests/test_arguments.py::test_get_default_name[option_names0-test]",
+        "tests/test_command.py::test_arguments_command[argv0]",
+        "tests/test_arguments.py::test_basic_arguments[argv3]",
+        "tests/test_command.py::test_arguments_command[argv1]",
+        "tests/test_command.py::test_command[argv0]",
+        "tests/test_arguments.py::test_type_params[param0]",
+        "tests/test_app.py::test_no_default_args[argv0]",
+        "tests/test_shell.py::test_blocking_raise_exception[send-args1]",
+        "tests/test_arguments.py::test_get_default_name[option_names4-test]",
+        "tests/test_app.py::test_output[argv0]"
+      ],
+      "wall_ms": 3211,
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "intervention_changed": null
+    }
+  ]
+}

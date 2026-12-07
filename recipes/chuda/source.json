@@ -1,0 +1,45 @@
+{
+  "repository": "https://github.com/Varkal/chuda",
+  "revision": "bd4d30c0f809d5349752ab2f322f30b01ab6b4a4",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Varkal/chuda/tar.gz/bd4d30c0f809d5349752ab2f322f30b01ab6b4a4",
+    "sha256": "5913a4d3be10548d9da9c678447b7fa705543f2404ad720cea05b9fcdf2b1f3c"
+  },
+  "tree": {
+    "files": 48,
+    "sha256": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/chuda/requirements.txt",
+    "tag": "orderwitness-guest:chuda-bd4d30c"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "delegator.py",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "cached-property",
+    "pylint",
+    "rope",
+    "autopep8",
+    "doc8",
+    "pygments",
+    "pytest-cov",
+    "codecov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

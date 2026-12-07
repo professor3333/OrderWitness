@@ -1,0 +1,174 @@
+{
+  "incident_digest": "44dd69a014d9ed7e2768398a204eeb1f569c28dda18811009dba2e6c96e1f0a6",
+  "victim": "test/test_ljson_disk.py::test_delete",
+  "order": [
+    "test/test_ljson_disk.py::test_speedup_edit",
+    "test/test_slapdash_disk.py::test_read",
+    "test/test_slapdash_mem.py::test_read",
+    "test/test_ljson_mem.py::test_unique_check",
+    "test/test_ljson_mem.py::test_construct",
+    "test/test_ljson_mem.py::test_contains",
+    "test/test_ljson_disk.py::test_speedup_selection_iter",
+    "test/test_slapdash_mem.py::test_delete",
+    "test/test_ljson_disk.py::test_save",
+    "test/test_slapdash_disk.py::test_edit",
+    "test/test_slapdash_disk.py::test_construct",
+    "test/test_ljson_disk.py::test_open",
+    "test/test_ljson_disk.py::test_edit2",
+    "test/test_ljson_disk.py::test_delete"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.ValueError",
+    "location": "ljson/base/disk.py:112",
+    "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "wall_ms": 6600,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "wall_ms": 2578,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "wall_ms": 5823,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "actual_order": [
+        "test/test_ljson_disk.py::test_speedup_edit",
+        "test/test_slapdash_disk.py::test_read",
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_mem.py::test_construct",
+        "test/test_ljson_mem.py::test_contains",
+        "test/test_ljson_disk.py::test_speedup_selection_iter",
+        "test/test_slapdash_mem.py::test_delete",
+        "test/test_ljson_disk.py::test_save",
+        "test/test_slapdash_disk.py::test_edit",
+        "test/test_slapdash_disk.py::test_construct",
+        "test/test_ljson_disk.py::test_open",
+        "test/test_ljson_disk.py::test_edit2",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "wall_ms": 5631,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "actual_order": [
+        "test/test_ljson_disk.py::test_speedup_edit",
+        "test/test_slapdash_disk.py::test_read",
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_mem.py::test_construct",
+        "test/test_ljson_mem.py::test_contains",
+        "test/test_ljson_disk.py::test_speedup_selection_iter",
+        "test/test_slapdash_mem.py::test_delete",
+        "test/test_ljson_disk.py::test_save",
+        "test/test_slapdash_disk.py::test_edit",
+        "test/test_slapdash_disk.py::test_construct",
+        "test/test_ljson_disk.py::test_open",
+        "test/test_ljson_disk.py::test_edit2",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "wall_ms": 4797,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.ValueError",
+          "location": "ljson/base/disk.py:112",
+          "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+        }
+      },
+      "actual_order": [
+        "test/test_ljson_disk.py::test_speedup_edit",
+        "test/test_slapdash_disk.py::test_read",
+        "test/test_slapdash_mem.py::test_read",
+        "test/test_ljson_mem.py::test_unique_check",
+        "test/test_ljson_mem.py::test_construct",
+        "test/test_ljson_mem.py::test_contains",
+        "test/test_ljson_disk.py::test_speedup_selection_iter",
+        "test/test_slapdash_mem.py::test_delete",
+        "test/test_ljson_disk.py::test_save",
+        "test/test_slapdash_disk.py::test_edit",
+        "test/test_slapdash_disk.py::test_construct",
+        "test/test_ljson_disk.py::test_open",
+        "test/test_ljson_disk.py::test_edit2",
+        "test/test_ljson_disk.py::test_delete"
+      ],
+      "wall_ms": 4256,
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "intervention_changed": null
+    }
+  ]
+}

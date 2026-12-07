@@ -1,0 +1,18 @@
+# vcdriver 2f311df: requirements.txt (pinned) without the Python 2 backports enum34, ipaddress and ordereddict, which neither the tests nor vcdriver import; test_requirements.txt: pytest 7.0.1 (unpinned) and mock; pytest-cov left out
+cffi==1.11.5
+colorama==0.4.0
+cryptography==2.4.1
+Fabric3==1.14.post1
+idna==2.7
+ntlm-auth==1.2.0
+paramiko==2.4.2
+pyasn1==0.4.4
+pycparser==2.19
+pyvmomi==6.7.1
+pywinrm2==0.0.0
+requests==2.20.1
+requests-ntlm==1.1.0
+six==1.11.0
+xmltodict==0.11.0
+pytest==7.0.1
+mock

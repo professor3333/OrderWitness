@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Osirium/vcdriver",
+  "revision": "2f311df9a73c82b5837d01bac16a10eb4db955eb",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "test/unit/test_vm.py::test_virtual_machine_ip_timeout",
+    "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+    "test/unit/test_vm.py::test_set_autostart",
+    "test/unit/test_vm.py::test_virtual_machine_ssh_download_fail",
+    "test/unit/test_helpers.py::test_wait_for_vcenter_task_timeout",
+    "test/unit/test_vm.py::test_virtual_machine_create_not_enough_disk_space",
+    "test/unit/test_helpers.py::test_get_vcenter_object_by_name",
+    "test/unit/test_session.py::test_session",
+    "test/unit/test_vm.py::test_virtual_machine_create",
+    "test/unit/test_vm.py::test_virtual_machine_create_snapshot",
+    "test/unit/test_helpers.py::test_timeout_loop_success",
+    "test/unit/test_config.py::test_configurable_and_reset",
+    "test/unit/test_vm.py::test_virtual_machine_ssh_download_success",
+    "test/unit/test_config.py::test_read"
+  ],
+  "victim": "test/unit/test_config.py::test_read",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/unit/test_config.py:100",
+    "message_fingerprint": "b9072fe08030769a478f7727eaec35b7fd616ed52d052cf4da83b4052b434455"
+  },
+  "provenance": "reconstructed"
+}

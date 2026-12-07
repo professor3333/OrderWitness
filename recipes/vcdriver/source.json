@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/Osirium/vcdriver",
+  "revision": "2f311df9a73c82b5837d01bac16a10eb4db955eb",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Osirium/vcdriver/tar.gz/2f311df9a73c82b5837d01bac16a10eb4db955eb",
+    "sha256": "f5b46ecd3b101b9deff8ecb772b8bd9118ff8c33b3bed1f48b5b9d5865486dbc"
+  },
+  "tree": {
+    "files": 26,
+    "sha256": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "platform": "linux/amd64",
+    "lock": "recipes/vcdriver/requirements.txt",
+    "tag": "orderwitness-guest:vcdriver-2f311df"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "enum34",
+    "ipaddress",
+    "ordereddict",
+    "pytest-cov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

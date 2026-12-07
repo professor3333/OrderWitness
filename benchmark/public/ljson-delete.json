@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/daknuett/ljson",
+  "revision": "1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "test/test_ljson_disk.py::test_speedup_edit",
+    "test/test_slapdash_disk.py::test_read",
+    "test/test_slapdash_mem.py::test_read",
+    "test/test_ljson_mem.py::test_unique_check",
+    "test/test_ljson_mem.py::test_construct",
+    "test/test_ljson_mem.py::test_contains",
+    "test/test_ljson_disk.py::test_speedup_selection_iter",
+    "test/test_slapdash_mem.py::test_delete",
+    "test/test_ljson_disk.py::test_save",
+    "test/test_slapdash_disk.py::test_edit",
+    "test/test_slapdash_disk.py::test_construct",
+    "test/test_ljson_disk.py::test_open",
+    "test/test_ljson_disk.py::test_edit2",
+    "test/test_ljson_disk.py::test_delete"
+  ],
+  "victim": "test/test_ljson_disk.py::test_delete",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.ValueError",
+    "location": "ljson/base/disk.py:112",
+    "message_fingerprint": "980c705ec79e243c7b6fc97814f579c430f4809565348ccfc44a5fb2edf1ed43"
+  },
+  "provenance": "reconstructed"
+}

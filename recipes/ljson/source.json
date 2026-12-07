@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/daknuett/ljson",
+  "revision": "1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+  "license": "AGPL-3.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/daknuett/ljson/tar.gz/1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e",
+    "sha256": "eed483ff7b56b0ebc71a6d1c11b66ff4167da9ece35c41cd3454de9286fada4f"
+  },
+  "tree": {
+    "files": 133,
+    "sha256": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 7
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/ljson/requirements.txt",
+    "tag": "orderwitness-guest:ljson-1d3dc13"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "sphinx",
+    "alabaster"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/jounderwood/django-hug",
+  "revision": "778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/jounderwood/django-hug/tar.gz/778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7",
+    "sha256": "150be44109b23cf10b194de58869814b233ac922abbd24b4b02a88ec4c795bf0"
+  },
+  "tree": {
+    "files": 46,
+    "sha256": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/django-hug/requirements.txt",
+    "tag": "orderwitness-guest:django-hug-778b16f"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "black",
+    "coveralls",
+    "django-stubs",
+    "mypy",
+    "pytest-cov",
+    "pytest-env",
+    "pytest-mypy"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
