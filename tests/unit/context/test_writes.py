@@ -108,6 +108,23 @@ class TestChild(Base):
 @pytest.mark.parametrize("n", [1, 2])
 def test_parametrized(n):
     os.environ["PARAM"] = "1"
+
+
+class TestWithSetup:
+    @classmethod
+    def setup_class(cls):
+        os.environ["CLASS_SETUP"] = "1"
+
+    def setup_method(self):
+        settings.os.environ["THROUGH_MODULE"] = "1"
+
+    def test_relies_on_setup(self):
+        assert True
+
+
+class TestInheritsSetup(TestWithSetup):
+    def test_inherited_setup(self):
+        assert True
 """
 
 
@@ -188,6 +205,33 @@ def test_one_hop_into_helpers_and_inherited_methods(reader: SourceReader) -> Non
     assert "NAMED_BY_VICTIM" in result.strings
     inherited = reader.read("tests/test_state.py::TestChild::test_inherited")
     assert [(w.target, w.via) for w in inherited.writes] == [("METHOD_HELPER", "_method_helper")]
+
+
+def test_setup_that_runs_before_the_test_is_read_too(reader: SourceReader) -> None:
+    for name in ("TestWithSetup::test_relies_on_setup", "TestInheritsSetup::test_inherited_setup"):
+        result = reader.read(f"tests/test_state.py::{name}")
+        assert [(w.kind, w.target, w.via) for w in result.writes] == [
+            (WriteKind.ENV_KEY, "CLASS_SETUP", "setup_class"),
+            (WriteKind.ENV_KEY, "THROUGH_MODULE", "setup_method"),
+        ]
+
+
+def test_module_setup_counts_for_every_test_in_the_module(reader: SourceReader) -> None:
+    (reader.project / "tests" / "test_module_setup.py").write_text(
+        textwrap.dedent(
+            """
+            import os
+
+            def setUpModule():
+                os.environ["MODULE_SETUP"] = "1"
+
+            def test_plain():
+                pass
+            """
+        )
+    )
+    result = reader.read("tests/test_module_setup.py::test_plain")
+    assert [(w.target, w.via) for w in result.writes] == [("MODULE_SETUP", "setUpModule")]
 
 
 def test_nested_classes_and_parametrized_ids(reader: SourceReader) -> None:

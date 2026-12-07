@@ -86,8 +86,13 @@ class SourceReader:
         if located is None:
             return TestSource(found=False, note="definition not found")
         function, owner = located
-        writes = list(_writes(module, function, via=None))
-        strings = set(_strings(function))
+        writes: list[StateWrite] = []
+        strings: set[str] = set()
+        for setup_name, setup in _implicit_setup(module, owner):
+            writes.extend(_writes(module, setup, via=setup_name))
+            strings.update(_strings(setup))
+        writes.extend(_writes(module, function, via=None))
+        strings.update(_strings(function))
         for helper_name, helper in _helpers(module, function, owner):
             writes.extend(_writes(module, helper, via=helper_name))
             strings.update(_strings(helper))
@@ -193,6 +198,32 @@ def _method(cls: ast.ClassDef, name: str) -> ast.FunctionDef | ast.AsyncFunction
         ),
         None,
     )
+
+
+_MODULE_SETUP = ("setUpModule", "setup_module")
+_CLASS_SETUP = ("setUpClass", "setup_class", "setUp", "setup_method", "setup")
+
+
+def _implicit_setup(
+    module: _Module, owner: ast.ClassDef | None
+) -> Iterator[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef]]:
+    """Setup that runs before the test without the test calling it: the module's, then the class's.
+
+    A class's setup counts for every test in it, although ``setUpClass`` runs only before the
+    first one; like every finding here, it is a hint for ordering suspects, not evidence.
+    """
+    for name in _MODULE_SETUP:
+        function = module.functions.get(name)
+        if function is not None:
+            yield name, function
+    if owner is None:
+        return
+    for name in _CLASS_SETUP:
+        for cls in _class_and_bases(module, owner, depth=5):
+            method = _method(cls, name)
+            if method is not None:
+                yield name, method
+                break
 
 
 def _helpers(
@@ -392,12 +423,7 @@ def _computed(line: int, via: str | None) -> StateWrite:
 def _is_environ(module: _Module, node: ast.expr) -> bool:
     if isinstance(node, ast.Name):
         return node.id in module.environ_names
-    return (
-        isinstance(node, ast.Attribute)
-        and node.attr == "environ"
-        and isinstance(node.value, ast.Name)
-        and node.value.id in module.os_names
-    )
+    return isinstance(node, ast.Attribute) and node.attr == "environ" and _is_os(module, node.value)
 
 
 def _is_env_function(module: _Module, func: ast.expr) -> bool:
@@ -406,8 +432,19 @@ def _is_env_function(module: _Module, func: ast.expr) -> bool:
     return (
         isinstance(func, ast.Attribute)
         and func.attr in _ENV_FUNCTIONS
-        and isinstance(func.value, ast.Name)
-        and func.value.id in module.os_names
+        and _is_os(module, func.value)
+    )
+
+
+def _is_os(module: _Module, node: ast.expr) -> bool:
+    """``os`` itself, or ``pkg.os``: the os module reached through an imported module."""
+    if isinstance(node, ast.Name):
+        return node.id in module.os_names
+    return (
+        isinstance(node, ast.Attribute)
+        and node.attr == "os"
+        and isinstance(node.value, ast.Name)
+        and node.value.id in module.imported
     )
 
 
