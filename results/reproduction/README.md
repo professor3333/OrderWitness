@@ -8,6 +8,7 @@ outcome.
 |:--|:--|:--:|:--|
 | [`2026-12-06-development-machine.json`](2026-12-06-development-machine.json) | macOS, arm64, engine 29.8.2 | **4 of 4** | no: same machine, fresh download and rebuild |
 | [`2026-12-07-github-hosted.json`](2026-12-07-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **4 of 4** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-07-github-hosted-2.json`](2026-12-07-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **4 of 4** | yes: a fresh GitHub-hosted runner, started by the owner |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -20,6 +21,12 @@ the two partial verdicts, in about a minute ([run](https://github.com/professor3
 except this repository: a different operating system and architecture, no caches, and images rebuilt from the
 recipes. It was the first native amd64 build of the parse_it and identixone-python recipes. The file is the run's
 `summary.json`, unchanged; it names the run, the commit and the runner image.
+
+[ACTUAL RESULT, 2026-12-07] A second hosted run, started by the owner at commit `0cfa506`, reproduced all four again
+([run](https://github.com/professor3333/OrderWitness/actions/runs/47749045788)). It was the first clean-machine run
+after the runner began creating each container before the timed run
+([ADR 0002 amendment](../../docs/decisions/0002-container-isolation-for-replays.md#amendments)), so the replays
+went through the changed runner.
 
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner
