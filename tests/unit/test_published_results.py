@@ -44,7 +44,9 @@ def test_published_verdict_is_authentic_and_matches_its_role(candidate_path: Pat
     statement = check_verdict(verdict_path.read_text(), public, candidate=candidate).statement
     role = next(role for role in EXPECTED_BY_ROLE if f"-{role}-" in candidate_path.name)
     assert statement.verdict is EXPECTED_BY_ROLE[role]
-    assert candidate_path.name.endswith(f"-{candidate.handle.name}.candidate.json")
+    # File names write an attribute handle's MODULE:QUALNAME colon as "-".
+    label = candidate.handle.name.replace(":", "-")
+    assert candidate_path.name.endswith(f"-{label}.candidate.json")
 
 
 def test_no_two_tracked_files_differ_only_by_case() -> None:

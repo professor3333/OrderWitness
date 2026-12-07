@@ -12,6 +12,8 @@ verifier's image and with the verifier's seed. See [ADR 0006](../../docs/decisio
 | [`identixone-python-control-VERSION`](identixone-python-control-VERSION/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 | [`config-better-claim-XDG_CACHE_HOME`](config-better-claim-XDG_CACHE_HOME/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
 | [`config-better-control-XDG_CONFIG_HOME`](config-better-control-XDG_CONFIG_HOME/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
+| [`django-hug-claim-djhug.settings-Settings._Settings__shared_state`](django-hug-claim-djhug.settings-Settings._Settings__shared_state/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
+| [`django-hug-control-djhug.settings-Settings.camelcased_response_data`](django-hug-control-djhug.settings-Settings.camelcased_response_data/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 
 Each bundle's `report.md` is the reviewer's report. `<bundle>.replay.json` is the full, unsigned replay report,
 with every trial. Each bundled `verdict.json` is byte-identical to the one in `results/signed/`, and the test suite
@@ -36,6 +38,7 @@ used, and still compares the verdicts.
 ## Limits
 
 - **Weakest form of reproduction.** These replays ran on the machine that produced the verdicts, in the same images,
-  with the same seeds. All six have since reproduced on a fresh GitHub-hosted runner
-  ([`../reproduction/`](../reproduction/)).
+  with the same seeds. The first six have since reproduced on a fresh GitHub-hosted runner
+  ([`../reproduction/`](../reproduction/)); the django-hug bundles were added after that run and go into the next
+  one.
 - **Unsigned.** Replays are the maintainer's own check, not new evidence.

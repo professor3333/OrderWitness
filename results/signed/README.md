@@ -13,6 +13,8 @@ schedule seed, and ran all five arms three times each in fresh containers built 
 | identixone-python @ `232e5df` | `env:VERSION` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1560503790 |
 | config-better @ `c14638d` | `env:XDG_CACHE_HOME` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 2094894073 |
 | config-better @ `c14638d` | `env:XDG_CONFIG_HOME` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 785471611 |
+| django-hug @ `778b16f` | `attr:djhug.settings:Settings._Settings__shared_state` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 395744240 |
+| django-hug @ `778b16f` | `attr:djhug.settings:Settings.camelcased_response_data` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1170035621 |
 
 Each arm shows how many trials gave the expected result: pass for alone and restore, the target failure for pair,
 sham and transfer. For each control, the pair still reproduces, but restoring or transferring the wrong key changes
@@ -21,6 +23,12 @@ nothing, so the cause stays empty.
 The config-better rows (2026-12-07) are the first signed mechanism on an incident from the
 [pre-registered screening](../screening/), not one chosen by hand. Its polluter sets three `XDG_*` variables; the
 victim reads only `XDG_CACHE_HOME`, so `XDG_CONFIG_HOME` is the near-miss control.
+
+The django-hug rows (2026-12-07) are the first signed mechanism that is not an environment variable. The handle is a
+module attribute ([ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)): `djhug.settings.Settings` keeps
+its values in a class-level dict that every instance uses as its `__dict__`, restored in place. The near-miss control
+is the class attribute with the setting's own name, which the polluter never changes. File names write the handle's
+`MODULE:QUALNAME` colon as `-`.
 
 ## Files
 

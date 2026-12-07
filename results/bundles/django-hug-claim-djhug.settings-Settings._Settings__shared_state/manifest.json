@@ -1,0 +1,159 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "django-hug-claim-djhug.settings-Settings._Settings__shared_state",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "mechanism_supported",
+  "candidate_digest": "a6e6bd72e96f7508af1c0c61d37019471106d742812d14481892228c429884f2",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "b239d46485761d8b07b5ea1e927c6d1ebb843a7d4baad06302af7f3418b597c6",
+      "size": 13471
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "2ed03e08468c750da3f500ea2948cbb46d4bc8ff27d85f33bc5f9e0ac7493e64",
+      "size": 2028
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "d6ba241a53790cdcd20b28460541d5e7c13db08d12cfcd6072ed3f19f3333ad2",
+      "size": 2989
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/jounderwood/django-hug",
+    "revision": "778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7",
+    "image": "sha256:ddef50e8da0758111281a66e911a910c72c0159cac6352ed225c8d4c46631856",
+    "project_tree": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a",
+    "runner": {
+      "python_version": "3.7",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "seed": 395744240,
+    "trials_per_arm": 3,
+    "schedule": [
+      "sham",
+      "transfer",
+      "alone",
+      "alone",
+      "transfer",
+      "restore",
+      "alone",
+      "restore",
+      "transfer",
+      "pair",
+      "restore",
+      "sham",
+      "pair",
+      "pair",
+      "sham"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_api.py::test_simple_post_ok"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_settings.py::test_camelcased_response_data_ok",
+              "tests/test_api.py::test_simple_post_ok"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_settings.py::test_camelcased_response_data_ok",
+              "tests/test_api.py::test_simple_post_ok"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "djhug.settings:Settings._Settings__shared_state"
+            },
+            "at": "tests/test_api.py::test_simple_post_ok"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_settings.py::test_camelcased_response_data_ok",
+              "tests/test_api.py::test_simple_post_ok"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "ow_recorder:OW_SHAM_PLACEBO"
+            },
+            "at": "tests/test_api.py::test_simple_post_ok"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_settings.py::test_camelcased_response_data_ok"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "attr",
+              "name": "djhug.settings:Settings._Settings__shared_state"
+            },
+            "at": "tests/test_settings.py::test_camelcased_response_data_ok"
+          },
+          {
+            "order": [
+              "tests/test_api.py::test_simple_post_ok"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "attr",
+              "name": "djhug.settings:Settings._Settings__shared_state"
+            },
+            "at": "tests/test_api.py::test_simple_post_ok"
+          }
+        ]
+      }
+    ]
+  }
+}

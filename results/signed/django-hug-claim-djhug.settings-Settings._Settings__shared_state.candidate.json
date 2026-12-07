@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/jounderwood/django-hug",
+    "revision": "778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.7",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "tests/test_settings.py::test_response_additional_headers_ok",
+      "tests/test_settings.py::test_camelcased_response_data_ok",
+      "tests/test_view_with_extra_decorators.py::test_wrapped_decorators_ok[/2/]",
+      "tests/test_view_options.py::test_options_contribute_decorator_call",
+      "tests/test_api.py::test_args_kwargs_ok",
+      "tests/test_view_with_extra_decorators.py::test_wrapped_decorators_ok[/1/]",
+      "tests/test_route_register.py::test_only_one_simple_route_per_view",
+      "tests/test_route_register.py::test_register_django_simple_url",
+      "tests/test_api.py::test_routes_prefix[/api-test/]",
+      "tests/test_api.py::test_custom_headers",
+      "tests/test_api.py::test_routes_prefix[api-/test/]",
+      "tests/test_decorators.py::test_req_resp_view_decorators",
+      "tests/test_api.py::test_simple_validation_errors_ok",
+      "tests/test_api.py::test_simple_post_ok"
+    ],
+    "victim": "tests/test_api.py::test_simple_post_ok",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_api.py:56",
+      "message_fingerprint": "7d55edc98ae15a04b365769bcaf56bf4330a9bd596b901d7a4f16fd56e909856"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "tests/test_settings.py::test_camelcased_response_data_ok",
+  "handle": {
+    "kind": "attr",
+    "name": "djhug.settings:Settings._Settings__shared_state"
+  },
+  "project_tree": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a",
+  "image": "sha256:ddef50e8da0758111281a66e911a910c72c0159cac6352ed225c8d4c46631856"
+}

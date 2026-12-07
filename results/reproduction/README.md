@@ -32,7 +32,8 @@ went through the changed runner.
 [ACTUAL RESULT, 2026-12-07] After the config-better bundles were published, a third hosted run at commit `a342605`
 reproduced all six signed verdicts, three mechanisms and three partial verdicts
 ([run](https://github.com/professor3333/OrderWitness/actions/runs/47754271823)). The earlier runs list four bundles
-because only four existed then.
+because only four existed then. The django-hug bundles were published after the third run; the next run replays all
+eight.
 
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner
