@@ -104,3 +104,16 @@ These are not rule changes. They record how the rules were carried out.
 - **Locks are published with local path comments removed**, so `# via -r` lines name `requirements.in`.
 - **`efe/zula`.** Its rows name sixteen unrelated projects in all, seven of them among the filtered victims. The
   sample's exclusion reason counts the seven.
+- **Python 2 backports.** A pinned requirements file can carry backports such as `enum34`, `ipaddress` and
+  `ordereddict`. When neither the tests nor the package import them, they are left out like any other unused
+  package, and recorded. `enum34` would also break the standard library's `enum` on Python 3 (position 13).
+- **Plugins that reorder tests,** such as `pytest-random-order`, are left out: the runner controls the order
+  (position 14).
+- **Variables the project's CI sets for its tests,** such as `TZ`, are passed with `ow-curate draft --env` and
+  recorded in the incident (position 14).
+- **Lock files count as the project's pins.** A `Pipfile.lock` that pins pytest sets the pytest version (position
+  16).
+- **Run timeouts.** Drafts of slow or emulated suites use a 60-second run timeout. Confirmations always use the
+  default 15 seconds.
+- **Timed-out confirmations.** A confirmation whose trials hit the replay limit is invalid evidence, not a negative
+  outcome. It gets one clean retry, and the timed-out attempt is published next to the result.
