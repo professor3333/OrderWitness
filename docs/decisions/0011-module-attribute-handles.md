@@ -1,6 +1,6 @@
 # ADR 0011: Module-attribute state handles with JSON values, restored in place
 
-- **Status:** Accepted (by the owner, 2026-12-07), stage 1 implemented
+- **Status:** Accepted (by the owner, 2026-12-07); stages 1 to 3 done
 - **Date:** 2026-12-07
 
 ## Context
@@ -76,8 +76,13 @@ The owner accepted this on the condition that it is built in stages, each stoppi
    attribute or an unimported module gives invalid arms. The same tests pass under Python 3.8 with pytest 4.6 and
    6.2, and inside the container runner.
 2. **Five-arm checks on `vcdriver`, `ljson` and `django-hug`**, controller-side, after a no-op instrumentation
-   check shows the attribute machinery does not change each pair's outcome.
-3. **Signed verdicts and bundles** for what passes.
+   check shows the attribute machinery does not change each pair's outcome (done,
+   [`results/attribute-handles/`](../../results/attribute-handles/)). Every no-op check left the outcome unchanged.
+   django-hug's shared-state dict is a **supported mechanism**, and its near-miss control is order witness only.
+   ljson is an interaction of two attributes, neither of which explains the failure alone, and vcdriver's config is
+   sufficient but not the whole cause, because environment variables stay set. Both are order witness only.
+3. **Signed verdicts and bundles** for what passes (done): django-hug's claim and control are signed and bundled
+   ([`results/signed/`](../../results/signed/)), and both bundles reproduced offline.
 
 If none of the three is supported in stage 2, the code stays, the order witnesses are published, and adapters are
 not extended further. The three incidents are development cases for this adapter; a claim that it generalises needs
