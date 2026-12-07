@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -22,7 +23,7 @@ import sys
 import tarfile
 import time
 import urllib.request
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -258,8 +259,22 @@ def reproduce(
     return outcomes
 
 
-def _summary(outcomes: Sequence[Outcome]) -> dict[str, object]:
+def hosted_run(environ: Mapping[str, str]) -> dict[str, str] | None:
+    """The GitHub Actions run, so a published summary can be traced back to it; None elsewhere."""
+    if environ.get("GITHUB_ACTIONS") != "true":
+        return None
+    server = environ.get("GITHUB_SERVER_URL", "https://github.com")
+    repository = environ.get("GITHUB_REPOSITORY", "")
     return {
+        "provider": "github-actions",
+        "image": f"{environ.get('ImageOS', 'unknown')} {environ.get('ImageVersion', 'unknown')}",
+        "commit": environ.get("GITHUB_SHA", ""),
+        "run": f"{server}/{repository}/actions/runs/{environ.get('GITHUB_RUN_ID', '')}",
+    }
+
+
+def _summary(outcomes: Sequence[Outcome]) -> dict[str, object]:
+    summary: dict[str, object] = {
         "orderwitness": __version__,
         "machine": {
             "system": platform.system(),
@@ -270,6 +285,10 @@ def _summary(outcomes: Sequence[Outcome]) -> dict[str, object]:
         "reproduced": sum(o.status == ReplayStatus.REPRODUCED.value for o in outcomes),
         "bundles": [o.__dict__ for o in outcomes],
     }
+    hosted = hosted_run(os.environ)
+    if hosted is not None:
+        summary["hosted_run"] = hosted
+    return summary
 
 
 def table(outcomes: Sequence[Outcome]) -> str:

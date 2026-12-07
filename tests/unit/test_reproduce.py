@@ -11,6 +11,7 @@ from orderwitness.reproduce import (
     Recipe,
     ReproduceError,
     fetch_source,
+    hosted_run,
     load_recipes,
     reproduce,
     table,
@@ -125,3 +126,23 @@ def test_unprepared_sources_are_reported_and_nothing_is_replayed(tmp_path: Path)
     rendered = table(outcomes)
     assert "reproduced 0 of 4 bundles" in rendered
     assert "no recipe for this repository" in rendered
+
+
+def test_a_github_hosted_run_is_named_and_nothing_else_is() -> None:
+    environ = {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_SERVER_URL": "https://github.com",
+        "GITHUB_REPOSITORY": "owner/OrderWitness",
+        "GITHUB_RUN_ID": "123",
+        "GITHUB_SHA": "a" * 40,
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261201.1",
+    }
+    assert hosted_run(environ) == {
+        "provider": "github-actions",
+        "image": "ubuntu24 20261201.1",
+        "commit": "a" * 40,
+        "run": "https://github.com/owner/OrderWitness/actions/runs/123",
+    }
+    assert hosted_run({}) is None
+    assert hosted_run({"GITHUB_ACTIONS": "false"}) is None

@@ -171,3 +171,9 @@ def test_published_reproduction_runs_cover_every_bundle_and_name_no_one() -> Non
         assert {b["bundle"] for b in summary["bundles"]} == bundles
         assert summary["reproduced"] == sum(b["status"] == "reproduced" for b in summary["bundles"])
         assert set(summary["machine"]) == {"system", "machine", "python", "engine"}
+        hosted = summary.get("hosted_run")
+        if hosted is not None:
+            assert hosted["run"].startswith(
+                "https://github.com/professor3333/OrderWitness/actions/runs/"
+            )
+            assert len(hosted["commit"]) == 40
