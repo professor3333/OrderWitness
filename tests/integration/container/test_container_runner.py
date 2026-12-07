@@ -6,7 +6,14 @@ import pytest
 from orderwitness.models import Outcome, StateHandle
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, Intervention
 from tests.integration.container.conftest import leftover_containers
-from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
+from tests.integration.projects import (
+    ATTR_POLLUTER,
+    ATTR_VICTIM,
+    POLLUTER,
+    UNRELATED,
+    VICTIM,
+    VICTIM_LOCATION,
+)
 
 pytestmark = pytest.mark.container
 
@@ -113,5 +120,24 @@ def test_restore_and_transfer_run_inside_containers(
     assert state.present
     receiver = container_runner.run(
         env_polluter, [VICTIM], Intervention("transfer", flag, VICTIM, state)
+    )
+    assert receiver.exit_code == 1
+
+
+def test_an_attribute_is_restored_in_place_and_transferred_inside_containers(
+    container_runner: ContainerRunner, attr_polluter: Path
+) -> None:
+    settings = StateHandle.parse("attr:shared:SETTINGS")
+    restored = container_runner.run(
+        attr_polluter, [ATTR_POLLUTER, ATTR_VICTIM], Intervention("restore", settings, ATTR_VICTIM)
+    )
+    assert restored.exit_code == 0, restored.output_tail
+    assert [(e.kind, e.changed) for e in restored.interventions] == [("attr", True)]
+    donor, state = container_runner.capture(attr_polluter, [ATTR_POLLUTER], settings, ATTR_POLLUTER)
+    assert donor.exit_code == 0
+    assert state is not None
+    assert state.present
+    receiver = container_runner.run(
+        attr_polluter, [ATTR_VICTIM], Intervention("transfer", settings, ATTR_VICTIM, state)
     )
     assert receiver.exit_code == 1

@@ -40,6 +40,12 @@ def two_channels(tmp_path: Path) -> Iterator[Path]:
 
 
 @pytest.fixture
+def attr_polluter(tmp_path: Path) -> Iterator[Path]:
+    """A read-only copy of the attr_polluter fixture project."""
+    yield from _read_only_copy("attr_polluter", tmp_path)
+
+
+@pytest.fixture
 def runner(guest: GuestInterpreter) -> LocalRunner:
     return LocalRunner(python=guest.python)
 

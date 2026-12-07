@@ -13,3 +13,8 @@ VICTIM_LOCATION = "test_settings.py:16"
 TWO_POLLUTER = "test_channels.py::test_turns_both_channels_on"
 TWO_VICTIM = "test_channels.py::test_tolerates_one_channel"
 TWO_VICTIM_LOCATION = "test_channels.py:14"
+
+# attr_polluter: the victim reads a module dict through `from shared import SETTINGS`.
+ATTR_POLLUTER = "test_shared.py::test_switches_to_strict_mode"
+ATTR_VICTIM = "test_shared.py::test_expects_default_mode"
+ATTR_VICTIM_LOCATION = "test_shared.py:13"

@@ -19,11 +19,14 @@ options, so a separate ``PATH`` argument would be mistaken for a test path and
 shift every node ID.
 """
 
+import copy
 import hashlib
+import inspect
 import json
 import os
 import platform
 import re
+import sys
 import traceback
 from types import TracebackType
 from typing import IO, Any, Dict, Generator, List, Optional, Set, Tuple
@@ -35,8 +38,17 @@ MAX_MESSAGE_CHARS = 4096
 _HEX_ADDRESS = re.compile(r"0x[0-9a-fA-F]+")
 _THIRD_PARTY_DIRS = ("site-packages", "dist-packages")
 _ENV_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,127}")
+_DOTTED = r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*"
+_ATTR_NAME = re.compile(_DOTTED + ":" + _DOTTED)
+_MAX_ATTR_NAME = 256
+_MAX_VALUE_BYTES = 64 * 1024
+_MAX_DEPTH = 32
 _BOUNDARY_MODES = ("restore", "transfer")
 _MODES = ("restore", "transfer", "capture")
+_MISSING = object()
+
+OW_SHAM_PLACEBO = {}  # type: Dict[str, Any]
+"""The sham arm's inert attribute: nothing in a project uses it, so restoring it changes nothing."""
 
 
 def pytest_addoption(parser: "pytest.Parser") -> None:
@@ -79,10 +91,13 @@ class Recorder:
         self._stream: IO[str] = open(path, "a", encoding="utf-8")  # noqa: SIM115
         self._seq = 0
         self._intervention = _read_intervention(config.getoption("ow_intervention"))
-        # The clean state, taken before any test runs, is what a restore puts back.
+        # The clean state, taken before any test runs, is what a restore puts back. An
+        # environment key is read now; an attribute waits until collection has imported the
+        # project's modules in pytest's own order (see pytest_collection_finish).
         self._snapshot: Optional[Dict[str, Any]] = None
-        if self._intervention is not None and self._intervention["mode"] in ("restore", "capture"):
-            self._snapshot = _env_state(self._intervention["name"])
+        spec = self._intervention
+        if spec is not None and spec["mode"] in ("restore", "capture") and spec["kind"] == "env":
+            self._snapshot = _env_state(spec["name"])
         self._emit(
             "session_start",
             recorder_version=RECORDER_VERSION,
@@ -107,19 +122,33 @@ class Recorder:
         if spec is None or spec["mode"] not in _BOUNDARY_MODES or item.nodeid != spec["node"]:
             return
         name = spec["name"]
-        before = _env_state(name)
         state = self._snapshot if spec["mode"] == "restore" else _read_state(spec["state_path"])
-        if state is None:  # pragma: no cover - a restore always has its snapshot
-            raise RuntimeError("ow-recorder: no state to apply")
-        _apply_env(name, state)
+        if spec["kind"] == "env":
+            before = _env_state(name)
+            if state is None:  # pragma: no cover - a restore always has its snapshot
+                raise RuntimeError("ow-recorder: no state to apply")
+            _apply_env(name, state)
+            changed = before != state
+        else:
+            # Anything unresolvable or not plain data is left alone and recorded as nothing:
+            # without an intervention event the controller treats the trial as invalid.
+            target = _resolve(name)
+            if state is None or target is None or not _is_json_state(state):
+                return
+            # Copy the current state first: restoring in place changes the very object read.
+            kind, current = _read_attr(*target)
+            previous = None if kind == "unrepresentable" else _attr_state_of(kind, current)
+            if not _apply_attr(target[0], target[1], state):
+                return
+            changed = previous != state
         # Only whether the state changed is recorded; the value never leaves the guest.
         self._emit(
             "intervention",
             mode=spec["mode"],
-            kind="env",
+            kind=spec["kind"],
             name=name,
             node=item.nodeid,
-            changed=before != state,
+            changed=changed,
         )
 
     def pytest_runtest_logreport(self, report: "pytest.TestReport") -> None:
@@ -129,16 +158,26 @@ class Recorder:
             return
         if report.nodeid != spec["node"] or report.when != "teardown":
             return
-        state = _env_state(spec["name"])
+        name = spec["name"]
+        state = _env_state(name) if spec["kind"] == "env" else _attr_state(name)
+        if state is None:
+            return  # nothing writable was captured, so the donor counts as invalid
         _write_state(spec["state_path"], state)
         self._emit(
             "intervention",
             mode="capture",
-            kind="env",
+            kind=spec["kind"],
             name=spec["name"],
             node=report.nodeid,
             changed=state != self._snapshot,
         )
+
+    def pytest_collection_finish(self, session: "pytest.Session") -> None:
+        """Snapshot an attribute handle once collection has imported the project's modules."""
+        spec = self._intervention
+        if spec is None or spec["kind"] != "attr" or spec["mode"] not in ("restore", "capture"):
+            return
+        self._snapshot = _attr_state(spec["name"])
 
     def pytest_collectreport(self, report: "pytest.CollectReport") -> None:
         if report.failed:
@@ -220,12 +259,18 @@ def _read_intervention(path: Optional[str]) -> Optional[Dict[str, Any]]:
         spec = json.load(handle)
     if not isinstance(spec, dict):
         pytest.exit("ow-recorder: invalid intervention spec", returncode=4)
-    mode, name = spec.get("mode"), spec.get("name")
+    mode, name, kind = spec.get("mode"), spec.get("name"), spec.get("kind")
     valid = (
         mode in _MODES
-        and spec.get("kind") == "env"
         and isinstance(name, str)
-        and _ENV_NAME.fullmatch(name) is not None
+        and (
+            (kind == "env" and _ENV_NAME.fullmatch(name) is not None)
+            or (
+                kind == "attr"
+                and len(name) <= _MAX_ATTR_NAME
+                and _ATTR_NAME.fullmatch(name) is not None
+            )
+        )
         and isinstance(spec.get("node"), str)
         and (mode == "restore" or isinstance(spec.get("state_path"), str))
     )
@@ -244,6 +289,97 @@ def _apply_env(name: str, state: Dict[str, Any]) -> None:
         os.environ[name] = str(state["value"])
     else:
         os.environ.pop(name, None)
+
+
+def _resolve(name: str) -> "Optional[Tuple[Any, str]]":
+    """The object holding an attribute handle's attribute, and the attribute's name.
+
+    The module must already be imported: the recorder never imports one, because an early
+    import can change the behaviour under test. Every step is a static lookup, so no
+    property, descriptor or ``__getattr__`` runs.
+    """
+    module_name, qualname = name.split(":", 1)
+    owner = sys.modules.get(module_name)
+    if owner is None:
+        return None
+    parts = qualname.split(".")
+    for part in parts[:-1]:
+        owner = inspect.getattr_static(owner, part, _MISSING)
+        if owner is _MISSING:
+            return None
+    return owner, parts[-1]
+
+
+def _read_attr(owner: Any, attr: str) -> "Tuple[str, Any]":
+    """``("ok", value)``, ``("missing", None)``, or ``("unrepresentable", None)``."""
+    value = inspect.getattr_static(owner, attr, _MISSING)
+    if value is _MISSING:
+        return "missing", None
+    if not _is_json_data(value, 0):
+        return "unrepresentable", None
+    if len(json.dumps(value)) > _MAX_VALUE_BYTES:
+        return "unrepresentable", None
+    return "ok", value
+
+
+def _attr_state_of(kind: str, value: Any) -> Dict[str, Any]:
+    if kind == "missing":
+        return {"present": False, "value": None}
+    return {"present": True, "value": copy.deepcopy(value)}
+
+
+def _attr_state(name: str) -> "Optional[Dict[str, Any]]":
+    """A detached copy of an attribute's state, or None when it cannot be read as plain data."""
+    target = _resolve(name)
+    if target is None:
+        return None
+    kind, value = _read_attr(*target)
+    if kind == "unrepresentable":
+        return None
+    return _attr_state_of(kind, value)
+
+
+def _apply_attr(owner: Any, attr: str, state: Dict[str, Any]) -> bool:
+    """Put ``state`` back in place, so every name bound to the object sees it (ADR 0011)."""
+    current = inspect.getattr_static(owner, attr, _MISSING)
+    try:
+        if not state["present"]:
+            if current is not _MISSING:
+                delattr(owner, attr)
+            return True
+        value = copy.deepcopy(state["value"])
+        if type(current) is dict and type(value) is dict:
+            current.clear()
+            current.update(value)
+        elif type(current) is list and type(value) is list:
+            current[:] = value
+        else:
+            setattr(owner, attr, value)
+    except (AttributeError, TypeError):
+        return False
+    return True
+
+
+def _is_json_state(state: Dict[str, Any]) -> bool:
+    return isinstance(state.get("present"), bool) and _is_json_data(state.get("value"), 0)
+
+
+def _is_json_data(value: Any, depth: int) -> bool:
+    """Plain JSON data of exact builtin types, so a JSON round trip gives the same value back."""
+    if depth > _MAX_DEPTH:
+        return False
+    kind = type(value)
+    if value is None or kind in (bool, int, str):
+        return True
+    if kind is float:
+        return value == value and value not in (float("inf"), float("-inf"))
+    if kind is list:
+        return all(_is_json_data(item, depth + 1) for item in value)
+    if kind is dict:
+        return all(
+            type(key) is str and _is_json_data(item, depth + 1) for key, item in value.items()
+        )
+    return False
 
 
 def _write_state(path: str, state: Dict[str, Any]) -> None:
