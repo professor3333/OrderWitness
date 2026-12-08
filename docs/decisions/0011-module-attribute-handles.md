@@ -94,7 +94,8 @@ are supported mechanisms: terrascan's findings dict and pyMeterBus's debug flag.
 that epsagon-python's polluter also sets is order witness only, and coinbase-commerce-python's registry of classes
 fails closed with invalid arms ([`results/attribute-handles/`](../../results/attribute-handles/)). Both
 positives were then signed by the verifier, each with a near-miss control that ended as order witness only
-([`results/signed/`](../../results/signed/)).
+([`results/signed/`](../../results/signed/)). On the following batch (positions 30–39), crom's factory attribute
+is the one incident in reach, and it is also a supported mechanism, with its declared near-miss order witness only.
 
 ## Expected reach
 

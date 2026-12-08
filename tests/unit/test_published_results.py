@@ -226,6 +226,20 @@ def test_held_out_attribute_checks_match_what_was_declared() -> None:
     assert (ATTR_HELDOUT / "DECLARED.md").read_text().startswith("Declared 2026-12-08T03:04:15Z")
 
 
+def test_the_fourth_batch_attribute_checks_match_what_was_declared() -> None:
+    def report(name: str) -> MechanismReport:
+        return MechanismReport.model_validate_json((ATTR_HELDOUT / name).read_text())
+
+    claim = report("crom-auto-id.auto-id-type.verify.json")
+    assert claim.verdict is Verdict.MECHANISM_SUPPORTED
+    near_miss = report("crom-auto-id.auto-assign-id.verify.json")
+    assert near_miss.verdict is Verdict.ORDER_WITNESS_ONLY
+    assert not near_miss.holds(Recipe.RESTORE)
+    assert not near_miss.holds(Recipe.TRANSFER)
+    declared = (ATTR_HELDOUT / "DECLARED-batch-4.md").read_text()
+    assert declared.startswith("Declared 2026-12-08T10:40:44Z")
+
+
 def test_published_reproduction_runs_cover_published_bundles_and_name_no_one() -> None:
     # A run covers the bundles published when it ran; bundles added later appear in later runs.
     bundles = {p.name for p in (REPO / "results" / "bundles").iterdir() if p.is_dir()}

@@ -1,0 +1,88 @@
+{
+  "incident": "crom-auto-id.json",
+  "polluter": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+  "victim": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+  "handle": "attr:cromulent.model:factory.auto_id_type",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

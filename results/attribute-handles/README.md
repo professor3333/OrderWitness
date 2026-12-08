@@ -87,9 +87,26 @@ positives and two negatives are a check that the adapter carries over
 to incidents it was not built on, not an estimate of how often it works. Four of the six held-out incidents keep
 their state where neither adapter reaches.
 
+### Fourth batch
+
+[ACTUAL RESULT, 2026-12-08] The same procedure on positions 30–39, declared beforehand
+([`heldout/DECLARED-batch-4.md`](heldout/DECLARED-batch-4.md)). One of the four incidents keeps state an attribute
+handle can name; the others are a mock, a logging handler and a cached client, and were not checked.
+
+| Incident | Handle, declared beforehand | No-op check | alone · pair · restore · sham · transfer | Verdict |
+|:--|:--|:--|:--|:--|
+| `crom-auto-id` | `attr:cromulent.model:factory.auto_id_type` | unchanged, 6/6 | pass · target · **pass** · target · **target** | **mechanism supported** |
+| `crom-auto-id` | `attr:cromulent.model:factory.auto_assign_id` (near-miss) | as above | pass · target · target · target · pass | order witness only, as declared |
+
+`cromulent.model.factory` is a module-level instance, and `auto_id_type` a string in its `__dict__`. The polluter
+also assigns `auto_assign_id`, but to `True`, the value it already had, so every near-miss trial reports no change.
+Across both held-out batches, all three incidents within the adapter's reach are supported mechanisms, and none of
+the three declared negatives passed.
+
 ## Files
 
 - `<incident>.noop.json`: the instrumentation check, every trial with its intervention events.
 - `<incident>.<handle>.verify.json`: the full five-arm report, every trial. Only whether a state changed is recorded,
   never a value.
-- [`heldout/`](heldout/): the same files for the held-out check, and `DECLARED.md`, written before it ran.
+- [`heldout/`](heldout/): the same files for the held-out checks, with `DECLARED.md` (third batch) and
+  `DECLARED-batch-4.md`, each written before its checks ran.
