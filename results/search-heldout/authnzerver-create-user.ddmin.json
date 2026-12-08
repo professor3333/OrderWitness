@@ -1,0 +1,194 @@
+{
+  "victim": "authnzerver/tests/test_auth_creation.py::test_create_user",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "authnzerver/tests/test_auth_creation.py:137",
+    "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+  },
+  "captured": [
+    "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_dataset[access12-target12-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access37-target37-False]",
+    "authnzerver/tests/test_permissions_superuser.py::test_superuser_access_to_sessions[access0-target0-False]",
+    "authnzerver/tests/test_auth_login.py::test_login",
+    "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_apikeys[access10-target10-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_collection[access11-target11-True]",
+    "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_users[access38-target38-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_sessions[access40-target40-False]",
+    "authnzerver/tests/test_permissions_authenticated.py::test_check_authenticated_access_to_dataset[access47-target47-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_apikeys[access25-target25-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access27-target27-False]",
+    "authnzerver/tests/test_permissions_authenticated.py::test_check_authenticated_access_to_object[access36-target36-False]",
+    "authnzerver/tests/test_permissions_anonymous.py::test_check_anonymous_access_to_sessions[access3-target3-False]",
+    "authnzerver/tests/test_auth_creation.py::test_create_user"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "authnzerver/tests/test_auth_login.py::test_login"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_dataset[access12-target12-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access37-target37-False]",
+        "authnzerver/tests/test_permissions_superuser.py::test_superuser_access_to_sessions[access0-target0-False]",
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_apikeys[access10-target10-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_collection[access11-target11-True]",
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_users[access38-target38-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_sessions[access40-target40-False]",
+        "authnzerver/tests/test_permissions_authenticated.py::test_check_authenticated_access_to_dataset[access47-target47-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_apikeys[access25-target25-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access27-target27-False]",
+        "authnzerver/tests/test_permissions_authenticated.py::test_check_authenticated_access_to_object[access36-target36-False]",
+        "authnzerver/tests/test_permissions_anonymous.py::test_check_anonymous_access_to_sessions[access3-target3-False]",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "wall_ms": 3505,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    },
+    {
+      "index": 1,
+      "order": [
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1451,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    },
+    {
+      "index": 2,
+      "order": [
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_dataset[access12-target12-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access37-target37-False]",
+        "authnzerver/tests/test_permissions_superuser.py::test_superuser_access_to_sessions[access0-target0-False]",
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_apikeys[access10-target10-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_collection[access11-target11-True]",
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_users[access38-target38-False]",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "wall_ms": 2587,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    },
+    {
+      "index": 3,
+      "order": [
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_dataset[access12-target12-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access37-target37-False]",
+        "authnzerver/tests/test_permissions_superuser.py::test_superuser_access_to_sessions[access0-target0-False]",
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "wall_ms": 3302,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    },
+    {
+      "index": 4,
+      "order": [
+        "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_dataset[access12-target12-False]",
+        "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access37-target37-False]",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 2027,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    },
+    {
+      "index": 5,
+      "order": [
+        "authnzerver/tests/test_permissions_superuser.py::test_superuser_access_to_sessions[access0-target0-False]",
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "wall_ms": 2643,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    },
+    {
+      "index": 6,
+      "order": [
+        "authnzerver/tests/test_permissions_superuser.py::test_superuser_access_to_sessions[access0-target0-False]",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 2328,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    },
+    {
+      "index": 7,
+      "order": [
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "wall_ms": 2312,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

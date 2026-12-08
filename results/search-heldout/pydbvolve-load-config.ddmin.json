@@ -1,0 +1,181 @@
+{
+  "victim": "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unittests/test_00_initialization.py:107",
+    "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+  },
+  "captured": [
+    "tests/unittests/test_01_migration_table.py::test_04_check_migration_table_bad_current",
+    "tests/unittests/test_00_initialization.py::test_14_load_config",
+    "tests/unittests/test_03_migration_jobs.py::test_01_run_sql_migration",
+    "tests/unittests/test_03_migration_jobs.py::test_12_run_migration_bad_config",
+    "tests/unittests/test_03_migration_jobs.py::test_19_upgrade_downgrade_without_baseline",
+    "tests/unittests/test_01_migration_table.py::test_10_add_migration_record",
+    "tests/unittests/test_02_migration_files.py::test_02_get_migration_filename_info",
+    "tests/unittests/test_01_migration_table.py::test_08_get_current",
+    "tests/unittests/test_03_migration_jobs.py::test_02_run_python_migration",
+    "tests/unittests/test_00_initialization.py::test_17_get_db_credentials",
+    "tests/unittests/test_03_migration_jobs.py::test_03_run_migration_job_not_serial",
+    "tests/unittests/test_03_migration_jobs.py::test_00_local_module",
+    "tests/unittests/test_00_initialization.py::test_18_get_database_user",
+    "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/unittests/test_03_migration_jobs.py::test_19_upgrade_downgrade_without_baseline"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/unittests/test_01_migration_table.py::test_04_check_migration_table_bad_current",
+        "tests/unittests/test_00_initialization.py::test_14_load_config",
+        "tests/unittests/test_03_migration_jobs.py::test_01_run_sql_migration",
+        "tests/unittests/test_03_migration_jobs.py::test_12_run_migration_bad_config",
+        "tests/unittests/test_03_migration_jobs.py::test_19_upgrade_downgrade_without_baseline",
+        "tests/unittests/test_01_migration_table.py::test_10_add_migration_record",
+        "tests/unittests/test_02_migration_files.py::test_02_get_migration_filename_info",
+        "tests/unittests/test_01_migration_table.py::test_08_get_current",
+        "tests/unittests/test_03_migration_jobs.py::test_02_run_python_migration",
+        "tests/unittests/test_00_initialization.py::test_17_get_db_credentials",
+        "tests/unittests/test_03_migration_jobs.py::test_03_run_migration_job_not_serial",
+        "tests/unittests/test_03_migration_jobs.py::test_00_local_module",
+        "tests/unittests/test_00_initialization.py::test_18_get_database_user",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "wall_ms": 1307,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 410,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/unittests/test_01_migration_table.py::test_04_check_migration_table_bad_current",
+        "tests/unittests/test_00_initialization.py::test_14_load_config",
+        "tests/unittests/test_03_migration_jobs.py::test_01_run_sql_migration",
+        "tests/unittests/test_03_migration_jobs.py::test_12_run_migration_bad_config",
+        "tests/unittests/test_03_migration_jobs.py::test_19_upgrade_downgrade_without_baseline",
+        "tests/unittests/test_01_migration_table.py::test_10_add_migration_record",
+        "tests/unittests/test_02_migration_files.py::test_02_get_migration_filename_info",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "wall_ms": 888,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/unittests/test_01_migration_table.py::test_04_check_migration_table_bad_current",
+        "tests/unittests/test_00_initialization.py::test_14_load_config",
+        "tests/unittests/test_03_migration_jobs.py::test_01_run_sql_migration",
+        "tests/unittests/test_03_migration_jobs.py::test_12_run_migration_bad_config",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 592,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/unittests/test_03_migration_jobs.py::test_19_upgrade_downgrade_without_baseline",
+        "tests/unittests/test_01_migration_table.py::test_10_add_migration_record",
+        "tests/unittests/test_02_migration_files.py::test_02_get_migration_filename_info",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "wall_ms": 871,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/unittests/test_03_migration_jobs.py::test_19_upgrade_downgrade_without_baseline",
+        "tests/unittests/test_01_migration_table.py::test_10_add_migration_record",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "wall_ms": 894,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/unittests/test_03_migration_jobs.py::test_19_upgrade_downgrade_without_baseline",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "wall_ms": 903,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

@@ -192,7 +192,7 @@ def test_held_out_ranked_search_tally_is_published_as_measured() -> None:
         plain, ranked = _held_out_pair(plain_path)
         difference = len(plain.probes) - len(ranked.probes)
         tally["win" if difference > 0 else "loss" if difference < 0 else "tie"] += 1
-    assert tally == {"win": 2, "tie": 7}
+    assert tally == {"win": 3, "tie": 11, "loss": 1}
 
 
 def test_the_held_out_single_key_check_stays_a_partial_verdict() -> None:

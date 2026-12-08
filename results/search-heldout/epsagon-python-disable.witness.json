@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+  "victim": "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.TypeError",
+    "location": "tests/wrappers/test_python_function.py:32",
+    "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1717,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1408,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1366,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1286,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1314,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1468,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "victim": "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/api_resources/base/test_create_api_resource.py:19",
+    "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+  },
+  "captured": [
+    "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+    "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+    "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+    "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+    "tests/test_webhook.py::TestWebhook::test_event_construct",
+    "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+    "tests/test_api_client.py::TestApiClient::test_validation_error",
+    "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+    "tests/test_utils.py::TestUtils::test_register_resource_cls",
+    "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+    "tests/test_auth.py::TestAuth::test_auth_call",
+    "tests/test_api_client.py::TestApiClient::test_response_class",
+    "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+    "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_utils.py::TestUtils::test_register_resource_cls"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+        "tests/test_webhook.py::TestWebhook::test_event_construct",
+        "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+        "tests/test_api_client.py::TestApiClient::test_validation_error",
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+        "tests/test_auth.py::TestAuth::test_auth_call",
+        "tests/test_api_client.py::TestApiClient::test_response_class",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "wall_ms": 644,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 443,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_api_client.py::TestApiClient::test_validation_error",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 737,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+        "tests/test_webhook.py::TestWebhook::test_event_construct",
+        "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+        "tests/test_api_client.py::TestApiClient::test_validation_error",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 460,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+        "tests/test_auth.py::TestAuth::test_auth_call",
+        "tests/test_api_client.py::TestApiClient::test_response_class",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "wall_ms": 804,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "wall_ms": 607,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "wall_ms": 513,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 7,
+      "order": [
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 615,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    },
+    {
+      "index": 8,
+      "order": [
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "wall_ms": 506,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_webhook.py::TestWebhook::test_event_construct",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_api_client.py::TestApiClient::test_validation_error",
+      "score": 1,
+      "reasons": [
+        "assigns mock.MagicMock.content (line 157)",
+        "assigns mock.MagicMock.ok (line 156)"
+      ],
+      "writes": [
+        {
+          "kind": "imported_attribute",
+          "target": "mock.MagicMock.ok",
+          "line": 156,
+          "via": null
+        },
+        {
+          "kind": "imported_attribute",
+          "target": "mock.MagicMock.content",
+          "line": 157,
+          "via": null
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_utils.py::TestUtils::test_register_resource_cls",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_auth.py::TestAuth::test_auth_call",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_api_client.py::TestApiClient::test_response_class",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": [
+    {
+      "threshold": 1,
+      "suspects": [
+        "tests/test_api_client.py::TestApiClient::test_validation_error"
+      ],
+      "probe": 2,
+      "held": false
+    }
+  ]
+}

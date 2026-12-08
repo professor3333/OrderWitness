@@ -1,0 +1,194 @@
+{
+  "victim": "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.TypeError",
+    "location": "tests/wrappers/test_python_function.py:32",
+    "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+  },
+  "captured": [
+    "tests/test_trace.py::test_init_split_on_send",
+    "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_before_request",
+    "tests/wrappers/test_lambda_wrapper.py::test_lambda_wrapper_with_alias_arn",
+    "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+    "tests/test_trace.py::test_send_with_sample_rate_no_error",
+    "tests/test_trace.py::test_init_sample_rate_init",
+    "tests/test_trace.py::test_send_on_error_only_no_error",
+    "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_teardown_exception",
+    "tests/test_trace.py::test_send_traces_sanity",
+    "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_multiple_requests",
+    "tests/wrappers/test_flask_wrapper.py::test",
+    "tests/test_trace.py::test_send_big_trace",
+    "tests/test_trace.py::test_load_from_dict_with_exceptions",
+    "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_trace.py::test_init_split_on_send",
+        "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_before_request",
+        "tests/wrappers/test_lambda_wrapper.py::test_lambda_wrapper_with_alias_arn",
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/test_trace.py::test_send_with_sample_rate_no_error",
+        "tests/test_trace.py::test_init_sample_rate_init",
+        "tests/test_trace.py::test_send_on_error_only_no_error",
+        "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_teardown_exception",
+        "tests/test_trace.py::test_send_traces_sanity",
+        "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_multiple_requests",
+        "tests/wrappers/test_flask_wrapper.py::test",
+        "tests/test_trace.py::test_send_big_trace",
+        "tests/test_trace.py::test_load_from_dict_with_exceptions",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "wall_ms": 2020,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1224,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_trace.py::test_init_split_on_send",
+        "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_before_request",
+        "tests/wrappers/test_lambda_wrapper.py::test_lambda_wrapper_with_alias_arn",
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/test_trace.py::test_send_with_sample_rate_no_error",
+        "tests/test_trace.py::test_init_sample_rate_init",
+        "tests/test_trace.py::test_send_on_error_only_no_error",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "wall_ms": 1505,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_trace.py::test_init_split_on_send",
+        "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_before_request",
+        "tests/wrappers/test_lambda_wrapper.py::test_lambda_wrapper_with_alias_arn",
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "wall_ms": 1919,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test_trace.py::test_init_split_on_send",
+        "tests/wrappers/test_flask_wrapper.py::test_flask_wrapper_before_request",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 2097,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/wrappers/test_lambda_wrapper.py::test_lambda_wrapper_with_alias_arn",
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "wall_ms": 1762,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/wrappers/test_lambda_wrapper.py::test_lambda_wrapper_with_alias_arn",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1173,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    },
+    {
+      "index": 7,
+      "order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "wall_ms": 1073,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

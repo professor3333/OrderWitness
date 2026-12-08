@@ -1,0 +1,122 @@
+{
+  "polluter": "authnzerver/tests/test_auth_login.py::test_login",
+  "victim": "authnzerver/tests/test_auth_creation.py::test_create_user",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "authnzerver/tests/test_auth_creation.py:137",
+    "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "wall_ms": 1642,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "wall_ms": 1216,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "wall_ms": 1141,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "actual_order": [
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "wall_ms": 2079,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "actual_order": [
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "wall_ms": 2193,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "authnzerver/tests/test_auth_creation.py:137",
+          "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+        }
+      },
+      "actual_order": [
+        "authnzerver/tests/test_auth_login.py::test_login",
+        "authnzerver/tests/test_auth_creation.py::test_create_user"
+      ],
+      "wall_ms": 2309,
+      "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+      "intervention_changed": null
+    }
+  ]
+}

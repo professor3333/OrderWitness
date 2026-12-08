@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/unittests/test_03_migration_jobs.py::test_03_run_migration_job_not_serial",
+  "victim": "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unittests/test_00_initialization.py:107",
+    "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "wall_ms": 504,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "wall_ms": 387,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "wall_ms": 359,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "actual_order": [
+        "tests/unittests/test_03_migration_jobs.py::test_03_run_migration_job_not_serial",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "wall_ms": 452,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "actual_order": [
+        "tests/unittests/test_03_migration_jobs.py::test_03_run_migration_job_not_serial",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "wall_ms": 476,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unittests/test_00_initialization.py:107",
+          "message_fingerprint": "e9c1822180997e67f3be0c710050c98a9920447c2cbc243d0b548751736f4591"
+        }
+      },
+      "actual_order": [
+        "tests/unittests/test_03_migration_jobs.py::test_03_run_migration_job_not_serial",
+        "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema"
+      ],
+      "wall_ms": 416,
+      "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87",
+      "intervention_changed": null
+    }
+  ]
+}

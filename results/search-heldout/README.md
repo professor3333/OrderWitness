@@ -1,13 +1,14 @@
 # Ranked search on held-out incidents
 
-[ACTUAL RESULT, 2026-12-06 and 2026-12-07] The incidents from the pre-registered screening
-([`../screening/`](../screening/)) were not used to develop ranked search
-([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md)). They are its held-out cases. Both strategies ran
-in containers on each project's recipe image.
+[ACTUAL RESULT, 2026-12-06 to 2026-12-08] Incidents from the pre-registered screening
+([`../screening/`](../screening/)), each batch held out from ranked search
+([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md)) when it ran. Both strategies ran in containers on
+each project's recipe image, with the default budget of 24 replays.
 
-**Across nine held-out incidents from nine repositories: two wins, seven ties, no loss.** Both strategies named the
-same polluter every time, and every polluter was then confirmed by a three-trial order witness and is among the
-dataset's recorded polluters for that victim. Search never sees those labels.
+**Original ranking, nine held-out incidents from nine repositories: two wins, seven ties, no loss. Revised ranking,
+six fresh incidents from six more repositories: one win, four ties, one loss.** Every polluter either strategy named
+was confirmed by a three-trial order witness and is among the dataset's recorded polluters for that victim. Search
+never sees those labels.
 
 ### First batch (2026-12-06)
 
@@ -42,6 +43,33 @@ only the test function and the helpers it calls, and recognises only `os.environ
 Fixing them now means these incidents have informed the ranker, so a fair evaluation of the revised ranking needs
 incidents it has not seen.
 
+### Third batch, after the reader was revised (2026-12-08)
+
+The first nine incidents led to two changes in the static reading: implicit setup (`setUpClass`, `setUp`,
+`setup_method`, `setUpModule` and the rest) and `os.environ` reached through an imported package
+([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), amendment). Those nine became development cases.
+These six were screened afterwards (positions 20–29), and nothing in the ranking changed after seeing them, so they
+are the revised ranking's first held-out cases.
+
+| Incident | Kind of state | Plain narrowing | Ranked | Ranking | Polluter found |
+|:--|:--|:--:|:--:|:--|:--|
+| `authnzerver-create-user` | a database engine cached on the process object | 8 replays | 8 replays | no visible write | `test_login` |
+| `pydbvolve-load-config` | module functions replaced by an executed configuration file | 7 replays | **5 replays** | two tests assign `pydbvolve` module functions (score 1); that hypothesis held | plain: `test_19_upgrade_downgrade_without_baseline`; ranked: `test_03_run_migration_job_not_serial` |
+| `epsagon-python-disable` | module functions rebound by a reload, and an environment variable | 8 replays | 8 replays | one test writes a module global, `CONTEXT_STUB` (score 1); that hypothesis failed, but narrowing later needed the same two-test order and reused its outcome | `test_epsagon_disable_epsagon_and_disable_patch` |
+| `terrascan-failures` | a module-level dict | 4 replays | 4 replays | no visible write: the dict changes inside `terrascan.main` | `test_fail` |
+| `coinbase-commerce-python-resource-map` | a module-level registry of classes | 8 replays | 9 replays (**loss**) | one test assigns `ok` and `content` on the `mock.MagicMock` class (score 1); that hypothesis failed and cost a replay | `test_register_resource_cls` |
+| `pyMeterBus-debug` | a class attribute | 8 replays | 8 replays | no visible write: the flag is set inside `meterbus.debug` | `test_debug_set_true` |
+
+- **The loss is a decoy, not a misreading.** `test_validation_error` really does change shared state: it sets
+  properties on the `MagicMock` class itself, which every later mock in the process inherits. The victim depends on
+  a different registry, so testing that suspect first was one replay wasted.
+- **The win came from a visible write again.** pydbvolve's tests reassign the module's functions directly, which the
+  reading sees. The two strategies named different polluters; pydbvolve records forty polluters for this victim,
+  both are among them, and each was witnessed 3/3 (`*.witness-ddmin.json`, `*.witness-ranked.json`).
+- **Three ties are state changed inside the code under test,** as before: `terrascan.main` fills its dict,
+  `meterbus.debug` sets its flag, and authnzerver caches its engine. The polluters call those functions; the reading
+  does not follow calls into the package.
+
 ## A partial verdict: one key cannot explain four
 
 The wcraas_common polluter writes four environment variables (`COTTONTAIL_HOST`, `PORT`, `USER` and `PASS`), and the
@@ -61,13 +89,16 @@ cannot claim this mechanism, and the verifier correctly declines to.
 
 ## How to read this
 
-- **Wins come from visible environment writes.** Where the polluter writes state its own source names, ranking cut
-  the replays (3 against 6, 6 against 7). Where the state changes inside library calls (cornice's registry,
-  scikit-hep's datasets, ljson's shared dict, easypy's modules, chuda's loggers, django-hug's settings), the static
-  reading sees nothing, and ranking costs nothing: without hypotheses it is plain narrowing.
-- **Nine cases are not an evaluation.** With the four development cases, ranked search has never cost more than
-  plain narrowing, but thirteen incidents cannot support a superiority claim, and the savings are small when the
-  captured orders are only 14 tests long. Plain narrowing stays the default. The ties show what the ranking still
-  misses: state that changes through calls into the code under test, and setup the reading does not follow.
+- **Wins come from visible writes.** Where the polluter writes state its own source names, ranking cut the replays
+  (3 against 6, 6 against 7, 5 against 7). Where the state changes inside library calls (cornice's registry,
+  scikit-hep's datasets, ljson's shared dict, easypy's modules, chuda's loggers, django-hug's settings, and in the
+  third batch terrascan's findings, pyMeterBus's flag and authnzerver's engine), the static reading sees nothing, and
+  ranking costs nothing: without hypotheses it is plain narrowing. A suspect that does write shared state, but not
+  the victim's, costs a replay (coinbase).
+- **Fifteen held-out cases are not an evaluation.** Over the fifteen, ranked search won three times, tied eleven
+  times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
+  the captured orders are only 14 tests long. Plain narrowing stays the default. The ties show what the ranking still
+  misses: state that changes through calls into the code under test. The loss shows the cost of a real but
+  irrelevant write.
 - **Wall times are not comparable here.** The cornice runs overlapped with CI load on the same machine. Replay
   counts are the measure.

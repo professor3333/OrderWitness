@@ -1,0 +1,107 @@
+{
+  "victim": "tests/test_terrascan.py::test_success",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_terrascan.py:26",
+    "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+  },
+  "captured": [
+    "tests/test_terrascan.py::test_with_empty_args",
+    "tests/test_terrascan.py::test_fail",
+    "tests/test_terrascan.py::test_success"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_terrascan.py::test_fail"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_terrascan.py::test_with_empty_args",
+        "tests/test_terrascan.py::test_fail",
+        "tests/test_terrascan.py::test_success"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_terrascan.py:26",
+          "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+        }
+      },
+      "wall_ms": 899,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_terrascan.py::test_success"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 593,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_terrascan.py::test_with_empty_args",
+        "tests/test_terrascan.py::test_success"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 632,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_terrascan.py::test_fail",
+        "tests/test_terrascan.py::test_success"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_terrascan.py:26",
+          "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+        }
+      },
+      "wall_ms": 870,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/test_terrascan.py::test_with_empty_args",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_terrascan.py::test_fail",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}
