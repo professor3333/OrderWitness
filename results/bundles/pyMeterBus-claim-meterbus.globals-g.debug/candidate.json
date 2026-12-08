@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/ganehag/pyMeterBus",
+    "revision": "bc853aa38ac6b10301bdf97f13ac25b36985316f",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.7",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "tests/test_hyd.py::TestSequenceFunctions::test_record6_unit",
+      "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_value",
+      "tests/test_weptech.py::TestSequenceFunctions::test_record6_unit",
+      "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+      "tests/test_short_frame.py::TestSequenceFunctions::test_frame_crc",
+      "tests/test_unknown_pl.py::TestSequenceFunctions::test_record12_value",
+      "tests/test_serial.py::TestSequenceFunctions::test_invalid_multi_req_frame_address",
+      "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record1",
+      "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record5_value",
+      "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record5",
+      "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_unit",
+      "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record8_unit",
+      "tests/test_dib.py::TestSequenceFunctions::test_dib0_has_extension_bit",
+      "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+    ],
+    "victim": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_globals.py:19",
+      "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+  "handle": {
+    "kind": "attr",
+    "name": "meterbus.globals:g.debug"
+  },
+  "project_tree": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71",
+  "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52"
+}

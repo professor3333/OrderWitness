@@ -1,6 +1,6 @@
 # Signed verdicts on real repositories
 
-[ACTUAL RESULT, 2026-12-05 and 2026-12-07] Each claim was frozen by the controller (`ow freeze`), then replayed and
+[ACTUAL RESULT, 2026-12-05 to 2026-12-08] Each claim was frozen by the controller (`ow freeze`), then replayed and
 signed by the independent verifier (`ow-verifier verify`). The verifier re-checked the source tree, drew its own
 schedule seed, and ran all five arms three times each in fresh containers built from the candidate's image. See
 [ADR 0005](../../docs/decisions/0005-independent-signing-verifier.md).
@@ -15,6 +15,10 @@ schedule seed, and ran all five arms three times each in fresh containers built 
 | config-better @ `c14638d` | `env:XDG_CONFIG_HOME` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 785471611 |
 | django-hug @ `778b16f` | `attr:djhug.settings:Settings._Settings__shared_state` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 395744240 |
 | django-hug @ `778b16f` | `attr:djhug.settings:Settings.camelcased_response_data` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1170035621 |
+| terrascan @ `fd4ca9d` | `attr:terrascan.terrascan:jsonOutput` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 638671896 |
+| terrascan @ `fd4ca9d` | `attr:terrascan.terrascan:Rules.rules` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1255326286 |
+| pyMeterBus @ `bc853aa` | `attr:meterbus.globals:g.debug` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 285624986 |
+| pyMeterBus @ `bc853aa` | `attr:meterbus.globals:g._field_defaults` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 775044101 |
 
 Each arm shows how many trials gave the expected result: pass for alone and restore, the target failure for pair,
 sham and transfer. For each control, the pair still reproduces, but restoring or transferring the wrong key changes
@@ -29,6 +33,17 @@ module attribute ([ADR 0011](../../docs/decisions/0011-module-attribute-handles.
 its values in a class-level dict that every instance uses as its `__dict__`, restored in place. The near-miss control
 is the class attribute with the setting's own name, which the polluter never changes. File names write the handle's
 `MODULE:QUALNAME` colon as `-`.
+
+The terrascan and pyMeterBus rows (2026-12-08) are the first signed mechanisms on incidents the attribute adapter was
+not developed on: the held-out check of the third screening batch
+([`../attribute-handles/`](../attribute-handles/)). The claims and controls were written down before anything was
+frozen ([`heldout-declared.md`](heldout-declared.md)).
+- **terrascan's control is a real write the victim does not need.** The polluter appends rule names to the
+  class-level list `Rules.rules`, and every control trial reports that the list had changed. But terrascan's exit
+  code depends only on `jsonOutput`, so restoring the list leaves the failure and transferring it reproduces nothing.
+- **pyMeterBus's control sits on the same class as the cause.** `g._field_defaults` is an empty dict on the
+  namedtuple class that holds `debug`, and nothing touches it.
+- pyMeterBus's image is built for linux/amd64, so on the development machine its trials ran under emulation.
 
 ## Files
 

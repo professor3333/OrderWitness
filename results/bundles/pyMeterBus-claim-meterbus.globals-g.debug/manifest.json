@@ -1,0 +1,159 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "pyMeterBus-claim-meterbus.globals-g.debug",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "mechanism_supported",
+  "candidate_digest": "e0cb8cf9110cdbb166fbd4e5a67d409d6ce2f8fb9ef5f6a48e4e255ccd45622c",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "b9049ce6256b08d318b15156df441c6604c5e1a6dfe4e2b57823c495f24c10b1",
+      "size": 14298
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "51dbd51b1556921afb715e9d1924b60d4a041b1a514e794f6ceec536d953ce17",
+      "size": 2236
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "5ee79bc0688d10445d6f7a992bdd7e8924d4636b876b5815151619a36ec10d34",
+      "size": 2892
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/ganehag/pyMeterBus",
+    "revision": "bc853aa38ac6b10301bdf97f13ac25b36985316f",
+    "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+    "project_tree": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71",
+    "runner": {
+      "python_version": "3.7",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "seed": 285624986,
+    "trials_per_arm": 3,
+    "schedule": [
+      "transfer",
+      "pair",
+      "sham",
+      "sham",
+      "restore",
+      "alone",
+      "transfer",
+      "sham",
+      "restore",
+      "transfer",
+      "pair",
+      "alone",
+      "alone",
+      "restore",
+      "pair"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "meterbus.globals:g.debug"
+            },
+            "at": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "ow_recorder:OW_SHAM_PLACEBO"
+            },
+            "at": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "attr",
+              "name": "meterbus.globals:g.debug"
+            },
+            "at": "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true"
+          },
+          {
+            "order": [
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "attr",
+              "name": "meterbus.globals:g.debug"
+            },
+            "at": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          }
+        ]
+      }
+    ]
+  }
+}

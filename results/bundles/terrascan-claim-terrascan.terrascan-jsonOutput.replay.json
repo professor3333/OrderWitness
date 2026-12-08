@@ -1,0 +1,382 @@
+{
+  "bundle": "terrascan-claim-terrascan.terrascan-jsonOutput",
+  "candidate_digest": "96ca6fdef4d7bccb59a21c24af4f0b853cfd2edafda12db01dc68895e5a81fcf",
+  "signed_verdict": "mechanism_supported",
+  "status": "reproduced",
+  "project_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+  "replayed_verdict": "mechanism_supported",
+  "seed": 638671896,
+  "images": [
+    "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961"
+  ],
+  "same_image": true,
+  "arms": [
+    {
+      "arm": "alone",
+      "expected": "pass",
+      "signed": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "replayed": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    {
+      "arm": "pair",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    },
+    {
+      "arm": "restore",
+      "expected": "pass",
+      "signed": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "replayed": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    {
+      "arm": "sham",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    },
+    {
+      "arm": "transfer",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    }
+  ],
+  "report": {
+    "polluter": "tests/test_terrascan.py::test_fail",
+    "victim": "tests/test_terrascan.py::test_success",
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_terrascan.py:26",
+      "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+    },
+    "handle": {
+      "kind": "attr",
+      "name": "terrascan.terrascan:jsonOutput"
+    },
+    "seed": 638671896,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 1494,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "transfer",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 1775,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": true
+      },
+      {
+        "index": 2,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 840,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "restore",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 811,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": true
+      },
+      {
+        "index": 4,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 790,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 634,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": null
+      },
+      {
+        "index": 6,
+        "recipe": "restore",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 915,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": true
+      },
+      {
+        "index": 7,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 568,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": null
+      },
+      {
+        "index": 8,
+        "recipe": "transfer",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 1473,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": true
+      },
+      {
+        "index": 9,
+        "recipe": "restore",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 839,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": true
+      },
+      {
+        "index": 10,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 825,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": false
+      },
+      {
+        "index": 11,
+        "recipe": "transfer",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 1192,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": true
+      },
+      {
+        "index": 12,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 865,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": false
+      },
+      {
+        "index": 13,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_terrascan.py:26",
+            "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+          }
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_fail",
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 831,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": false
+      },
+      {
+        "index": 14,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_terrascan.py::test_success"
+        ],
+        "wall_ms": 564,
+        "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

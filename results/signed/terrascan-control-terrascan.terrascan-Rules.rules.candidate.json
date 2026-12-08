@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/cesar-rodriguez/terrascan",
+    "revision": "fd4ca9d23e694185fd5cb9ddf357b52b15adc6ca",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "6.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "tests/test_terrascan.py::test_with_empty_args",
+      "tests/test_terrascan.py::test_fail",
+      "tests/test_terrascan.py::test_success"
+    ],
+    "victim": "tests/test_terrascan.py::test_success",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_terrascan.py:26",
+      "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "tests/test_terrascan.py::test_fail",
+  "handle": {
+    "kind": "attr",
+    "name": "terrascan.terrascan:Rules.rules"
+  },
+  "project_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+  "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961"
+}

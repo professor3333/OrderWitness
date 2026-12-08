@@ -1,0 +1,362 @@
+{
+  "statement": {
+    "schema_version": 1,
+    "candidate": {
+      "schema_version": 1,
+      "incident": {
+        "schema_version": 1,
+        "repository": "https://github.com/ganehag/pyMeterBus",
+        "revision": "bc853aa38ac6b10301bdf97f13ac25b36985316f",
+        "image_digest": null,
+        "runner": {
+          "python_version": "3.7",
+          "pytest_version": "7.0.1",
+          "disabled_plugins": [],
+          "hash_seed": "0",
+          "environment": {},
+          "workspace": "scratch_copy"
+        },
+        "order": [
+          "tests/test_hyd.py::TestSequenceFunctions::test_record6_unit",
+          "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_value",
+          "tests/test_weptech.py::TestSequenceFunctions::test_record6_unit",
+          "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+          "tests/test_short_frame.py::TestSequenceFunctions::test_frame_crc",
+          "tests/test_unknown_pl.py::TestSequenceFunctions::test_record12_value",
+          "tests/test_serial.py::TestSequenceFunctions::test_invalid_multi_req_frame_address",
+          "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record1",
+          "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record5_value",
+          "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record5",
+          "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_unit",
+          "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record8_unit",
+          "tests/test_dib.py::TestSequenceFunctions::test_dib0_has_extension_bit",
+          "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+        ],
+        "victim": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+        "signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_globals.py:19",
+          "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+        },
+        "provenance": "reconstructed"
+      },
+      "polluter": "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+      "handle": {
+        "kind": "attr",
+        "name": "meterbus.globals:g.debug"
+      },
+      "project_tree": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71",
+      "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52"
+    },
+    "candidate_digest": "e0cb8cf9110cdbb166fbd4e5a67d409d6ce2f8fb9ef5f6a48e4e255ccd45622c",
+    "verdict": "mechanism_supported",
+    "stale_reasons": [],
+    "project_tree_before": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71",
+    "project_tree_after": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71",
+    "report": {
+      "polluter": "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+      "victim": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+      "target": {
+        "phase": "call",
+        "exception_type": "builtins.AssertionError",
+        "location": "tests/test_globals.py:19",
+        "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+      },
+      "handle": {
+        "kind": "attr",
+        "name": "meterbus.globals:g.debug"
+      },
+      "seed": 285624986,
+      "trials_per_arm": 3,
+      "trials": [
+        {
+          "index": 0,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 1786,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": true
+        },
+        {
+          "index": 1,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 699,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": null
+        },
+        {
+          "index": 2,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 749,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": false
+        },
+        {
+          "index": 3,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 877,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": false
+        },
+        {
+          "index": 4,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 892,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": true
+        },
+        {
+          "index": 5,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 868,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": null
+        },
+        {
+          "index": 6,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 2343,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": true
+        },
+        {
+          "index": 7,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 748,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": false
+        },
+        {
+          "index": 8,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 910,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": true
+        },
+        {
+          "index": 9,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 1431,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": true
+        },
+        {
+          "index": 10,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 691,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": null
+        },
+        {
+          "index": 11,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 674,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": null
+        },
+        {
+          "index": 12,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 642,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": null
+        },
+        {
+          "index": 13,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 1041,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": true
+        },
+        {
+          "index": 14,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_globals.py:19",
+              "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+            }
+          },
+          "actual_order": [
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+            "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+          ],
+          "wall_ms": 707,
+          "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+          "intervention_changed": null
+        }
+      ]
+    },
+    "verifier": {
+      "key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+      "software": "orderwitness 0.0.1",
+      "os_uid": 501
+    },
+    "issued_at": "2026-12-08T03:49:10Z"
+  },
+  "signature": "PVy4rtwsriXcMd/B0Mpr/Ecx3dNeO63hy637d2O4Av7cX2tmJTIsBqNgk0crxU2DBJ4h2PjMNXWUD56/id9XBA=="
+}

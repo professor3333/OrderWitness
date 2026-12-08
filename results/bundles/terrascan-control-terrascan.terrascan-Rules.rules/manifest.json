@@ -1,0 +1,159 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "terrascan-control-terrascan.terrascan-Rules.rules",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "order_witness_only",
+  "candidate_digest": "77809a63e12394a756cbaf0a073dd0f1e2d4fbee925ccc9d3d11f371bb22e4b0",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "b4b748ae4ba7edbe4befb1d2e7cf26ca654aab8e5b59cb1c8fb4ce75fc0dd208",
+      "size": 12444
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "740df0929a82b78528e2384375a892915e5e242ebec396e568f23bd994c1cb7d",
+      "size": 1233
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "9d3ab31e94f8c755dfea8e225429c26422e8c5ff0388c512df9b691e8b5b0143",
+      "size": 3102
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/cesar-rodriguez/terrascan",
+    "revision": "fd4ca9d23e694185fd5cb9ddf357b52b15adc6ca",
+    "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+    "project_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "6.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "seed": 1255326286,
+    "trials_per_arm": 3,
+    "schedule": [
+      "transfer",
+      "sham",
+      "alone",
+      "transfer",
+      "sham",
+      "pair",
+      "restore",
+      "pair",
+      "pair",
+      "sham",
+      "transfer",
+      "restore",
+      "alone",
+      "restore",
+      "alone"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_terrascan.py::test_success"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_terrascan.py::test_fail",
+              "tests/test_terrascan.py::test_success"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_terrascan.py::test_fail",
+              "tests/test_terrascan.py::test_success"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "terrascan.terrascan:Rules.rules"
+            },
+            "at": "tests/test_terrascan.py::test_success"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_terrascan.py::test_fail",
+              "tests/test_terrascan.py::test_success"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "ow_recorder:OW_SHAM_PLACEBO"
+            },
+            "at": "tests/test_terrascan.py::test_success"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_terrascan.py::test_fail"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "attr",
+              "name": "terrascan.terrascan:Rules.rules"
+            },
+            "at": "tests/test_terrascan.py::test_fail"
+          },
+          {
+            "order": [
+              "tests/test_terrascan.py::test_success"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "attr",
+              "name": "terrascan.terrascan:Rules.rules"
+            },
+            "at": "tests/test_terrascan.py::test_success"
+          }
+        ]
+      }
+    ]
+  }
+}
