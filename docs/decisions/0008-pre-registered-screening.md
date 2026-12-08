@@ -117,3 +117,11 @@ These are not rule changes. They record how the rules were carried out.
   default 15 seconds.
 - **Timed-out confirmations.** A confirmation whose trials hit the replay limit is invalid evidence, not a negative
   outcome. It gets one clean retry, and the timed-out attempt is published next to the result.
+- **Collection follows the project's CI.** When the CI runs one test directory, `ow-curate draft --path` limits
+  collection to it, so unrelated tests are drawn from the suite the project itself runs. This was first used at
+  position 21 and applies to 21, 24 and 26. Earlier drafts collected the whole tree.
+- **A polluter that fails alone.** If the recorded polluter does not pass on its own, every pair run is invalid
+  (`predecessor_not_clean`). The repository is recorded as an invalid run, and the environment is not tuned to make
+  the polluter pass (position 24).
+- **Lock headers.** uv's header comment names the local interpreter path. Published locks leave it out, as if
+  compiled with `--no-header`; no requirement changes.
