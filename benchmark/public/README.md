@@ -9,9 +9,15 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `identixone-version.json` | `identixone/identixone-python` @ `232e5df` | reconstructed | public demo | HIGH |
 | `identixone-token.json` | `identixone/identixone-python` @ `232e5df` | reconstructed | public demo | HIGH |
 | `identixone-environ.json` | `identixone/identixone-python` @ `232e5df` | reconstructed | public demo | HIGH |
-| `wcraas_common-env.json` | `WCraaS/wcraas_common` @ `af209ab` | reconstructed | screened, held out from ranked search | HIGH |
-| `cornice.ext.swagger-spec.json` | `Cornices/cornice.ext.swagger` @ `17a63e8` | reconstructed | screened, held out from ranked search | HIGH |
-| `scikit-hep-numpydataset.json` | `scikit-hep/scikit-hep` @ `e78234d` | reconstructed, scratch-copy workspace | screened (secondary), held out from ranked search | HIGH |
+| `wcraas_common-env.json` | `WCraaS/wcraas_common` @ `af209ab` | reconstructed | screened; development case for ranked search | HIGH |
+| `cornice.ext.swagger-spec.json` | `Cornices/cornice.ext.swagger` @ `17a63e8` | reconstructed | screened; development case for ranked search | HIGH |
+| `scikit-hep-numpydataset.json` | `scikit-hep/scikit-hep` @ `e78234d` | reconstructed, scratch-copy workspace | screened (secondary); development case for ranked search | HIGH |
+| `ljson-delete.json` | `daknuett/ljson` @ `1d3dc13` | reconstructed, scratch-copy workspace | screened; development case for ranked search and attribute handles | HIGH |
+| `vcdriver-config.json` | `Osirium/vcdriver` @ `2f311df` | reconstructed, scratch-copy workspace | screened; development case for ranked search and attribute handles | HIGH |
+| `easypy-multiexception.json` | `weka-io/easypy` @ `9501c3e` | reconstructed, scratch-copy workspace | screened; development case for ranked search | HIGH |
+| `config-better-xdg-cache.json` | `kade-robertson/config-better` @ `c14638d` | reconstructed, scratch-copy workspace | screened; development case for ranked search | HIGH |
+| `chuda-verbose.json` | `Varkal/chuda` @ `bd4d30c` | reconstructed, scratch-copy workspace | screened; development case for ranked search | HIGH |
+| `django-hug-camelcase.json` | `jounderwood/django-hug` @ `778b16f` | reconstructed, scratch-copy workspace | screened; development case for ranked search and attribute handles | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
@@ -20,7 +26,9 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 - **Screened incidents** come from the pre-registered screening sample
   ([ADR 0008](../../docs/decisions/0008-pre-registered-screening.md), [`results/screening/`](../../results/screening/)).
   Their orders were drafted with `ow-curate draft`, which replays the order and drops unrelated tests that do not pass.
-  They were not used to develop ranked search, so they are its first held-out cases.
+  The first nine were held out from ranked search until they informed its revision, and three of them were used to
+  develop attribute handles, so all nine are now development cases
+  ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), [ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)).
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two
