@@ -1,0 +1,5 @@
+# odinweb 1984241: requirements.txt (typing and enum34 are for Python 2.7 only); from requirements-dev.txt, pytest 7.0.1 (unpinned) and pytest-mock (the tests use its mocker fixture); pytest-cov and mock left out (never imported). Python 3.6 (Travis's newest)
+odin>=1.4.0
+
+pytest==7.0.1
+pytest-mock

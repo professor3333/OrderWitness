@@ -1,0 +1,13 @@
+# epsagon-python b985d84: requirements.txt; from requirements-dev.txt, the packages the tests import (mock, Flask, django, requests) and pytest 7.0.1 (unpinned); boto3, tox and pylint-quotes left out (never imported)
+wrapt>=1.11.0
+autowrapt==1.0
+urllib3
+simplejson
+six
+future
+mock
+Flask
+django
+requests
+
+pytest==7.0.1

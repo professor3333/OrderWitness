@@ -1,12 +1,12 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 and 2026-12-07] The first twenty repositories of the pre-registered screening order,
-screened in order with none skipped, in two batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-08] The first thirty repositories of the pre-registered screening order,
+screened in order with none skipped, in three batches of ten, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments.
 
 ## Primary result
 
-**8 of 20 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**14 of 30 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -14,11 +14,12 @@ fresh trial.
 |:--|--:|--:|
 | 0–9 (2026-12-06) | 10 | 2 |
 | 10–19 (2026-12-07), with scratch copies | 10 | 6 |
-| **All** | **20** | **8** |
+| 20–29 (2026-12-08), with scratch copies | 10 | 6 |
+| **All** | **30** | **14** |
 
-The second batch ran under the scratch-copy amendment, adopted after the first batch and before the second began.
-The batches differ in their repositories too, so the difference between 2 and 6 does not measure the amendment, and
-whether any of the second batch's six needed a scratch copy was not tested.
+The second and third batches ran under the scratch-copy amendment, adopted after the first batch and before the
+second began. The batches differ in their repositories too, so the difference between 2 and 6 does not measure the
+amendment, and whether any of the later batches' twelve needed a scratch copy was not tested.
 
 ### First batch, positions 0–9
 
@@ -50,6 +51,21 @@ whether any of the second batch's six needed a scratch copy was not tested.
 | 18 | `isnok/data-pypes` | unsupported Python | declares only Python 2.7, 3.4 and 3.5 |
 | 19 | `MiCHiLU/fanstatic-tools` | unsupported Python | declares only Python 2.6, 2.7, 3.2 and 3.3 |
 
+### Third batch, positions 20–29
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 20 | `waqasbhatti/authnzerver` | **reproduced** | both victims confirmed |
+| 21 | `Teamworksapp/pydbvolve` | **reproduced** | both victims confirmed with the first of forty recorded polluters |
+| 22 | `dreid/yunomi` | unsupported Python | declares only Python 2.6, 2.7 and 3.3 |
+| 23 | `epsagon/epsagon-python` | **reproduced** | all three victims confirmed; built for amd64: `backports-zoneinfo` 0.2.1 has no arm64 wheel |
+| 24 | `python-odin/odinweb` | invalid run | the only recorded polluter fails even alone, so no pair run has a clean predecessor |
+| 25 | `cesar-rodriguez/terrascan` | **reproduced** | with the project's pytest pin, 6.0.1; the suite has three tests |
+| 26 | `coinbase/coinbase-commerce-python` | **reproduced** | all three victims confirmed |
+| 27 | `ganehag/pyMeterBus` | **reproduced** | built for amd64: `pycryptodome` 3.7.3 has no arm64 wheel |
+| 28 | `chaosmail/python-fs` | unsupported Python | declares only Python 2.6 to 3.5 |
+| 29 | `stateya/m3u-dump` | source unavailable | the repository no longer exists on GitHub |
+
 The full reasons, environments, image IDs and every pair's outcome are in [`records.jsonl`](records.jsonl). Each
 attempt's dependency input and hash-locked resolution are in [`attempts/`](attempts/).
 
@@ -57,15 +73,17 @@ attempt's dependency input and hash-locked resolution are in [`attempts/`](attem
 
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
-| Upstream gone | 1 | nothing: the source is lost (#0) |
-| Runner and recorder limits | 5 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19); dropping `--rootdir` for old pytest (#5) |
+| Upstream gone | 2 | nothing: the source is lost (#0, #29) |
+| Runner and recorder limits | 7 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28); dropping `--rootdir` for old pytest (#5) |
 | Out of scope by design | 1 | nothing: external services need a different evidence contract (#2) |
 | Reconstructed order | 5 | choosing unrelated tests that neither fail nor clean the state (#6, #7, #9, #10, #11); the drafter drops tests that fail from #7 on, but a test that cleans the state still breaks the order |
-| Reproduced | 8 | |
+| Environment | 1 | perhaps an older dependency than the protocol resolves: the recorded polluter fails alone (#24); not tried, because the rules fix the environment |
+| Reproduced | 14 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
-alone and failed right after the polluter) in 5 of the first ten repositories and 8 of the second ten. Five of those
-13 did not survive as incidents, because a random reconstructed order brought in tests that fail or clean the state.
+alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten and 6 of the third
+ten. Five of those 19, all in the first two batches, did not survive as incidents, because a random reconstructed
+order brought in tests that fail or clean the state.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
 
 ### What state the incidents share
@@ -82,10 +100,19 @@ Read from the source of each polluter and victim, **not yet tested by the mechan
 | `config-better` | environment variables: `XDG_DATA_HOME`, `XDG_CONFIG_HOME` and `XDG_CACHE_HOME`, one read by each victim |
 | `chuda` | the process-wide logging registry: a `--verbose` run configures a named logger |
 | `django-hug` | a class-level shared-state dict that keeps a setting after `override_settings` ends |
+| `authnzerver` | a database engine cached on the process object (`multiprocessing.current_process().authdb_engine`): the victim's actions keep using the database the polluter opened |
+| `pydbvolve` | module functions: `load_config` executes the test configuration into the module's globals, replacing `get_migration_table_schema` and others |
+| `epsagon-python` | module functions and an environment variable: reloading `epsagon` with tracing disabled binds `python_wrapper` to a no-op and sets `DISABLE_EPSAGON_PATCH` |
+| `terrascan` | a module-level dict of plain data, `jsonOutput`, whose `failures` list is never cleared between runs |
+| `coinbase-commerce-python` | a module-level registry of resource classes, `RESOURCE_MAP`, which the polluter clears and refills with its test classes |
+| `pyMeterBus` | a boolean class attribute, `meterbus.globals.g.debug` |
 
-The mechanism check supports single environment keys today, which fit two of the eight directly. The blueprint's
-next adapter covers plain module scalars; most of the state above is dicts, registries and module objects, which
-neither adapter covers.
+When the second batch was published, the mechanism check tested only single environment keys. Module-attribute
+handles for plain JSON data followed ([ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)), developed
+on `vcdriver`, `ljson` and `django-hug`. Of the third batch, `terrascan`'s dict and `pyMeterBus`'s flag are plain
+data that an attribute handle can name. `epsagon-python`'s environment variable fits an environment handle, but the
+victim fails on the reloaded functions, which no adapter restores. Database engines, functions and classes are
+outside both adapters.
 
 ### Secondary analysis after the scratch copy, 2026-12-06
 
@@ -113,10 +140,20 @@ recipe ([`confirmations/`](confirmations/)):
 | [`config-better-xdg-cache.json`](../../benchmark/public/config-better-xdg-cache.json) | [`recipes/config-better`](../../recipes/config-better/) | `AssertionError` at `tests/test___init__.py:124` |
 | [`chuda-verbose.json`](../../benchmark/public/chuda-verbose.json) | [`recipes/chuda`](../../recipes/chuda/) | `AssertionError` at `tests/test_app.py:35` |
 | [`django-hug-camelcase.json`](../../benchmark/public/django-hug-camelcase.json) | [`recipes/django-hug`](../../recipes/django-hug/) | `AssertionError` at `tests/test_api.py:56` |
+| [`authnzerver-create-user.json`](../../benchmark/public/authnzerver-create-user.json) | [`recipes/authnzerver`](../../recipes/authnzerver/) | `AssertionError` at `authnzerver/tests/test_auth_creation.py:137` |
+| [`pydbvolve-load-config.json`](../../benchmark/public/pydbvolve-load-config.json) | [`recipes/pydbvolve`](../../recipes/pydbvolve/) | `AssertionError` at `tests/unittests/test_00_initialization.py:107` |
+| [`epsagon-python-disable.json`](../../benchmark/public/epsagon-python-disable.json) | [`recipes/epsagon-python`](../../recipes/epsagon-python/) | `TypeError` at `tests/wrappers/test_python_function.py:32` |
+| [`terrascan-failures.json`](../../benchmark/public/terrascan-failures.json) | [`recipes/terrascan`](../../recipes/terrascan/) | `AssertionError` at `tests/test_terrascan.py:26` |
+| [`coinbase-commerce-python-resource-map.json`](../../benchmark/public/coinbase-commerce-python-resource-map.json) | [`recipes/coinbase-commerce-python`](../../recipes/coinbase-commerce-python/) | `AssertionError` at `tests/api_resources/base/test_create_api_resource.py:19` |
+| [`pyMeterBus-debug.json`](../../benchmark/public/pyMeterBus-debug.json) | [`recipes/pyMeterBus`](../../recipes/pyMeterBus/) | `AssertionError` at `tests/test_globals.py:19` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
-does not count several times. The ledger records every pair's outcome. None of these incidents was used to develop
-ranked search, so they are its held-out cases.
+does not count several times. The ledger records every pair's outcome.
+
+**Which incidents are still held out.** The first nine were held out from ranked search, then informed its revision,
+so they are now development cases ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), amendment).
+The third batch's six have informed no change to ranked search or to attribute handles. They are the next held-out
+set for both.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,
@@ -126,14 +163,16 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **Twenty repositories is a rough estimate.** Eight of twenty is consistent with a wide range of true rates. The
-  ledger continues in the same order.
+- **Thirty repositories is a rough estimate.** Fourteen of thirty is consistent with a wide range of true rates.
+  The ledger continues in the same order.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
-- **Builds ran on arm64,** with two amd64 builds under emulation (#1, #13).
+- **Builds ran on arm64,** with four amd64 builds under emulation (#1, #13, #23, #27).
 - **Image IDs** in the ledger are those of the original screening builds. The published locks had local path
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
-  reproduced repositories' images were rebuilt from their recipes and re-confirmed.
+  reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost
+  uv's header instead, a comment naming the local interpreter path, with the same effect; all six re-confirmed on
+  the first attempt.
 - **Contamination:** these are public historical pairs, graded HIGH.
 
 ## Files
