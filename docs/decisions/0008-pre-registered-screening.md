@@ -125,3 +125,16 @@ These are not rule changes. They record how the rules were carried out.
   the polluter pass (position 24).
 - **Lock headers.** uv's header comment names the local interpreter path. Published locks leave it out, as if
   compiled with `--no-header`; no requirement changes.
+- **Freezes and other lock files.** A `requirements.txt` that pins every package is a lock, like a `Pipfile.lock`
+  or `poetry.lock`: its pins are used for what the code and tests use, including its pytest pin (positions 30, 33,
+  34, 36 and 39). A frozen package that is no longer on PyPI resolves like any unpinned one; at position 30 that
+  was `atomicwrites`, under its existing exception.
+- **An unversioned Python 3.** A CI matrix entry such as `3.x` names no version, so it counts as nothing declared:
+  Python 3.8 (position 38, whose own tests run on Python 2.7).
+- **Old pins against the cutoff.** A pin older than the cutoff can meet dependencies the cutoff resolves and fail:
+  pytest 3.4.2 cannot start with attrs 21.4 (position 31), and a source distribution that needs a setuptools feature
+  removed before the cutoff cannot be built (position 35). These are recorded as they fail. Pinning their
+  dependencies back in time would be tuning.
+- **Slow suites.** A draft may use the 60-second limit, but confirmations keep 15 seconds. A suite whose
+  reconstructed order runs for 15 seconds or more cannot confirm, even with the one retry (position 32), and a pair
+  run over the draft limit is an invalid run (position 33).
