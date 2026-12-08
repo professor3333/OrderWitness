@@ -12,6 +12,7 @@ outcome.
 | [`2026-12-07-github-hosted-3.json`](2026-12-07-github-hosted-3.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **6 of 6** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-07-github-hosted-4.json`](2026-12-07-github-hosted-4.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **8 of 8** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-08-github-hosted.json`](2026-12-08-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **12 of 12** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-08-github-hosted-2.json`](2026-12-08-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **14 of 14** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -45,6 +46,10 @@ including the first mechanism with a module-attribute handle.
 ([run](https://github.com/professor3333/OrderWitness/actions/runs/47984330687)). It includes the two held-out
 attribute mechanisms and the first native amd64 replay of the pyMeterBus recipe, which runs under emulation on the
 development machine.
+
+[ACTUAL RESULT, 2026-12-08] After the crom bundles were published, a sixth hosted run at commit `16f168b` reproduced
+all fourteen signed verdicts, seven mechanisms and seven partial verdicts
+([run](https://github.com/professor3333/OrderWitness/actions/runs/48064812214)).
 
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner
