@@ -101,7 +101,8 @@ handle can name; the others are a mock, a logging handler and a cached client, a
 `cromulent.model.factory` is a module-level instance, and `auto_id_type` a string in its `__dict__`. The polluter
 also assigns `auto_assign_id`, but to `True`, the value it already had, so every near-miss trial reports no change.
 Across both held-out batches, all three incidents within the adapter's reach are supported mechanisms, and none of
-the three declared negatives passed.
+the three declared negatives passed. crom's claim and its near-miss were then signed by the independent verifier
+with the same outcomes ([`../signed/`](../signed/)).
 
 ## Files
 
