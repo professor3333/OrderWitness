@@ -63,8 +63,7 @@ a list the polluter also changes but the exit code ignores, and an untouched att
 All six claims and all six controls were replayed from scratch by the independent verifier, with seeds it chose, and
 signed. The [verdicts and public key](results/signed/) are published, and each one also ships as an
 [evidence bundle](results/bundles/) with a reviewer's report. Replayed offline, all twelve bundles reproduced their
-verdicts on the development machine, and the first eight also on a [fresh GitHub-hosted runner](results/reproduction/)
-(Linux, x86_64).
+verdicts, on the development machine and on a [fresh GitHub-hosted runner](results/reproduction/) (Linux, x86_64).
 The test suite checks every verdict and bundle on each commit.
 
 ### How often do recorded pairs reproduce?
@@ -351,7 +350,7 @@ trusted projects only.
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
-| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction done on a GitHub-hosted runner (8 of 8 bundles); documentation and demo not done |
+| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction done on a GitHub-hosted runner (12 of 12 bundles); documentation and demo not done |
 
 <details>
 <summary><b>Project layout</b></summary>

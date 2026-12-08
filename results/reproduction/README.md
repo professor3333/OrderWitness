@@ -11,6 +11,7 @@ outcome.
 | [`2026-12-07-github-hosted-2.json`](2026-12-07-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **4 of 4** | yes: a fresh GitHub-hosted runner, started by the owner |
 | [`2026-12-07-github-hosted-3.json`](2026-12-07-github-hosted-3.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **6 of 6** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-07-github-hosted-4.json`](2026-12-07-github-hosted-4.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **8 of 8** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-08-github-hosted.json`](2026-12-08-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **12 of 12** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -38,6 +39,12 @@ because only four existed then.
 [ACTUAL RESULT, 2026-12-07] After the django-hug bundles were published, a fourth hosted run at commit `4c8b806`
 reproduced all eight signed verdicts ([run](https://github.com/professor3333/OrderWitness/actions/runs/47805105721)),
 including the first mechanism with a module-attribute handle.
+
+[ACTUAL RESULT, 2026-12-08] After the terrascan and pyMeterBus bundles were published, a fifth hosted run at commit
+`81bb9b1` reproduced all twelve signed verdicts, six mechanisms and six partial verdicts
+([run](https://github.com/professor3333/OrderWitness/actions/runs/47984330687)). It includes the two held-out
+attribute mechanisms and the first native amd64 replay of the pyMeterBus recipe, which runs under emulation on the
+development machine.
 
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner
