@@ -1,0 +1,362 @@
+{
+  "statement": {
+    "schema_version": 1,
+    "candidate": {
+      "schema_version": 1,
+      "incident": {
+        "schema_version": 1,
+        "repository": "https://github.com/thegetty/crom",
+        "revision": "98bb6be4e32b4c81eb7e0b5e841a915b015abaf0",
+        "image_digest": null,
+        "runner": {
+          "python_version": "3.8",
+          "pytest_version": "7.0.1",
+          "disabled_plugins": [],
+          "hash_seed": "0",
+          "environment": {},
+          "workspace": "scratch_copy"
+        },
+        "order": [
+          "tests/test_model.py::TestBaseResource::test_list_all_props",
+          "tests/test_vocab.py::TestClassBuilder::test_multitype",
+          "tests/test_model.py::TestObjectEquality::test_eq_ident",
+          "tests/test_reader.py::TestReader::test_attrib_assign",
+          "tests/test_model.py::TestMagicMethods::test_validate_multiplicity",
+          "tests/test_model.py::TestFactorySerialization::test_toJSON",
+          "tests/test_model.py::TestFactorySerialization::test_toJSON_normal",
+          "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+          "tests/test_model.py::TestFactorySetup::test_default_lang",
+          "tests/test_model.py::TestFactorySerialization::test_toJSON_fast",
+          "tests/test_model.py::TestObjectEquality::test_in_value",
+          "tests/test_model.py::TestFactorySetup::test_load_context",
+          "tests/test_dimensions.py::TestDimensionExtraction::test_parse_simple_dimensions",
+          "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+        ],
+        "victim": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+        "signature": {
+          "phase": "call",
+          "exception_type": "cromulent.model.ConfigurationError",
+          "location": "cromulent/model.py:281",
+          "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+        },
+        "provenance": "reconstructed"
+      },
+      "polluter": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+      "handle": {
+        "kind": "attr",
+        "name": "cromulent.model:factory.auto_assign_id"
+      },
+      "project_tree": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104",
+      "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d"
+    },
+    "candidate_digest": "b5edc25d0b14423ab32924d5cb4f4aaec99e52f1b18ac46f7e4b0bd30120cad8",
+    "verdict": "order_witness_only",
+    "stale_reasons": [],
+    "project_tree_before": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104",
+    "project_tree_after": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104",
+    "report": {
+      "polluter": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+      "victim": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+      "target": {
+        "phase": "call",
+        "exception_type": "cromulent.model.ConfigurationError",
+        "location": "cromulent/model.py:281",
+        "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+      },
+      "handle": {
+        "kind": "attr",
+        "name": "cromulent.model:factory.auto_assign_id"
+      },
+      "seed": 1433834626,
+      "trials_per_arm": 3,
+      "trials": [
+        {
+          "index": 0,
+          "recipe": "transfer",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 1404,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 1,
+          "recipe": "restore",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 885,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 2,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 533,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": null
+        },
+        {
+          "index": 3,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 792,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": null
+        },
+        {
+          "index": 4,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 665,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": null
+        },
+        {
+          "index": 5,
+          "recipe": "transfer",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 1992,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 6,
+          "recipe": "restore",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 960,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 7,
+          "recipe": "restore",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 1045,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 8,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 948,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": null
+        },
+        {
+          "index": 9,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 759,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": null
+        },
+        {
+          "index": 10,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 716,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 11,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 812,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 12,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "cromulent.model.ConfigurationError",
+              "location": "cromulent/model.py:281",
+              "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+            }
+          },
+          "actual_order": [
+            "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 549,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 13,
+          "recipe": "transfer",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 833,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": false
+        },
+        {
+          "index": 14,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          ],
+          "wall_ms": 470,
+          "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+          "intervention_changed": null
+        }
+      ]
+    },
+    "verifier": {
+      "key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+      "software": "orderwitness 0.0.1",
+      "os_uid": 501
+    },
+    "issued_at": "2026-12-08T12:36:49Z"
+  },
+  "signature": "FUJfcToRL3USLT2sbTmDfbbX+NZ8KvapHnc9m7To7rztdxLuWykh5Od2nTaSeAS9GndwirIwiqAFGoeHFTBPDQ=="
+}

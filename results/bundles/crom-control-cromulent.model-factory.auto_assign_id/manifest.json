@@ -1,0 +1,159 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "crom-control-cromulent.model-factory.auto_assign_id",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "order_witness_only",
+  "candidate_digest": "b5edc25d0b14423ab32924d5cb4f4aaec99e52f1b18ac46f7e4b0bd30120cad8",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "8ba3de3157bbde596653dac79e03737a328c00ea19908a9e0d5f64b7497ee7bc",
+      "size": 14396
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "a99fd77e16738d311fd27c37d792077a955a32f13ac778991d3088f68388c3e1",
+      "size": 2145
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "e1813d6d20e7caf9b2a8ee2733b2b2b4d22c9d5a17f42fe52ae54bcec3ccad95",
+      "size": 3183
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/thegetty/crom",
+    "revision": "98bb6be4e32b4c81eb7e0b5e841a915b015abaf0",
+    "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+    "project_tree": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104",
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "seed": 1433834626,
+    "trials_per_arm": 3,
+    "schedule": [
+      "transfer",
+      "restore",
+      "alone",
+      "pair",
+      "pair",
+      "transfer",
+      "restore",
+      "restore",
+      "alone",
+      "pair",
+      "sham",
+      "sham",
+      "sham",
+      "transfer",
+      "alone"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "cromulent.model:factory.auto_assign_id"
+            },
+            "at": "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "ow_recorder:OW_SHAM_PLACEBO"
+            },
+            "at": "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "attr",
+              "name": "cromulent.model:factory.auto_assign_id"
+            },
+            "at": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid"
+          },
+          {
+            "order": [
+              "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "attr",
+              "name": "cromulent.model:factory.auto_assign_id"
+            },
+            "at": "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+          }
+        ]
+      }
+    ]
+  }
+}

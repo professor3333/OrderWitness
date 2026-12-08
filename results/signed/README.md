@@ -19,6 +19,8 @@ schedule seed, and ran all five arms three times each in fresh containers built 
 | terrascan @ `fd4ca9d` | `attr:terrascan.terrascan:Rules.rules` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1255326286 |
 | pyMeterBus @ `bc853aa` | `attr:meterbus.globals:g.debug` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 285624986 |
 | pyMeterBus @ `bc853aa` | `attr:meterbus.globals:g._field_defaults` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 775044101 |
+| crom @ `98bb6be` | `attr:cromulent.model:factory.auto_id_type` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 1977069801 |
+| crom @ `98bb6be` | `attr:cromulent.model:factory.auto_assign_id` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1433834626 |
 
 Each arm shows how many trials gave the expected result: pass for alone and restore, the target failure for pair,
 sham and transfer. For each control, the pair still reproduces, but restoring or transferring the wrong key changes
@@ -44,6 +46,12 @@ frozen ([`heldout-declared.md`](heldout-declared.md)).
 - **pyMeterBus's control sits on the same class as the cause.** `g._field_defaults` is an empty dict on the
   namedtuple class that holds `debug`, and nothing touches it.
 - pyMeterBus's image is built for linux/amd64, so on the development machine its trials ran under emulation.
+
+The crom rows (2026-12-08) come from the next held-out batch, declared the same way
+([`heldout-declared-batch-4.md`](heldout-declared-batch-4.md)). The cause is a string on the module-level factory
+instance, `cromulent.model.factory.auto_id_type`, which the polluter sets to `"broken"`. The control is the
+factory's `auto_assign_id`, which the polluter also assigns, but to the value it already had, so no control trial
+saw it change.
 
 ## Files
 

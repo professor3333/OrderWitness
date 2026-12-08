@@ -18,6 +18,8 @@ verifier's image and with the verifier's seed. See [ADR 0006](../../docs/decisio
 | [`terrascan-control-terrascan.terrascan-Rules.rules`](terrascan-control-terrascan.terrascan-Rules.rules/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 | [`pyMeterBus-claim-meterbus.globals-g.debug`](pyMeterBus-claim-meterbus.globals-g.debug/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
 | [`pyMeterBus-control-meterbus.globals-g._field_defaults`](pyMeterBus-control-meterbus.globals-g._field_defaults/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
+| [`crom-claim-cromulent.model-factory.auto_id_type`](crom-claim-cromulent.model-factory.auto_id_type/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
+| [`crom-control-cromulent.model-factory.auto_assign_id`](crom-control-cromulent.model-factory.auto_assign_id/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 
 Each bundle's `report.md` is the reviewer's report. `<bundle>.replay.json` is the full, unsigned replay report,
 with every trial. Each bundled `verdict.json` is byte-identical to the one in `results/signed/`, and the test suite
@@ -42,6 +44,6 @@ used, and still compares the verdicts.
 ## Limits
 
 - **Weakest form of reproduction.** These replays ran on the machine that produced the verdicts, in the same images,
-  with the same seeds. All twelve have since reproduced on a fresh GitHub-hosted runner
-  ([`../reproduction/`](../reproduction/)).
+  with the same seeds. The first twelve have since reproduced on a fresh GitHub-hosted runner
+  ([`../reproduction/`](../reproduction/)); the crom bundles (2026-12-08) join the next hosted run.
 - **Unsigned.** Replays are the maintainer's own check, not new evidence.
