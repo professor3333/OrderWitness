@@ -68,32 +68,36 @@ The test suite checks every verdict and bundle on each commit.
 
 ### How often do recorded pairs reproduce?
 
-Both repositories above were chosen by hand. To measure the rate without choosing, the first thirty repositories of a
+Both repositories above were chosen by hand. To measure the rate without choosing, the first forty repositories of a
 [pre-registered, seeded screening order](results/screening/) were screened in order, none skipped, under fixed
 environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
 
-| Positions | Reproduced | Not confirmed | Invalid run | Victim fails alone | Collection failed | Unsupported Python | Source gone |
-|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 0–9 | **2** | 3 | 0 | 2 | 1 | 1 | 1 |
-| 10–19, with scratch copies | **6** | 2 | 0 | 0 | 0 | 2 | 0 |
-| 20–29, with scratch copies | **6** | 0 | 1 | 0 | 0 | 2 | 1 |
-| **All 30** | **14** | 5 | 1 | 2 | 1 | 5 | 2 |
+| Positions | Reproduced | Not confirmed | Invalid run | Victim fails alone | Collection failed | Build failed | Unsupported Python | Source gone |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 0–9 | **2** | 3 | 0 | 2 | 1 | 0 | 1 | 1 |
+| 10–19, with scratch copies | **6** | 2 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 20–29, with scratch copies | **6** | 0 | 1 | 0 | 0 | 0 | 2 | 1 |
+| 30–39, with scratch copies | **4** | 1 | 3 | 0 | 1 | 1 | 0 | 0 |
+| **All 40** | **18** | 6 | 4 | 2 | 2 | 1 | 5 | 2 |
 
-**14 of 30** became confirmed incidents: `wcraas_common` and `cornice.ext.swagger` in the first batch; `ljson`,
-`vcdriver`, `easypy`, `config-better`, `chuda` and `django-hug` in the second; and `authnzerver`, `pydbvolve`,
-`epsagon-python`, `terrascan`, `coinbase-commerce-python` and `pyMeterBus` in the third. The later batches ran with a
+**18 of 40** became confirmed incidents: `wcraas_common` and `cornice.ext.swagger` in the first batch; `ljson`,
+`vcdriver`, `easypy`, `config-better`, `chuda` and `django-hug` in the second; `authnzerver`, `pydbvolve`,
+`epsagon-python`, `terrascan`, `coinbase-commerce-python` and `pyMeterBus` in the third; and `metcli`, `logx`, `crom`
+and `sqs-polling` in the fourth. The later batches ran with a
 [writable scratch copy](docs/decisions/0009-scratch-copy-workspace.md) of the source, adopted after the first batch
-showed tests writing into their working directory; whether any of their twelve needed it was not tested.
+showed tests writing into their working directory; whether any of their sixteen needed it was not tested.
 
-Of the sixteen that did not reproduce, five reproduced a pair in isolation but not inside a randomly reconstructed
-order, because a test placed between polluter and victim cleaned the state, failed, or polluted as well. Six hit
-interpreter or runner limits (five declare only Python 3.5 or older; one pins a pytest too old for the runner), two
-need what a guest cannot give (a live service, and a writable working directory before scratch copies), one has a
-recorded polluter that fails alone in the protocol's environment, and two are gone. Only two of the fourteen
-incidents are driven purely by environment variables (`wcraas_common`, `config-better`); the others share state
-through module globals and functions, class attributes, registries, cached database engines, the logging registry,
-`sys.modules` and library internals. The third batch's six have not been used to develop anything, so they are the
-next held-out set for ranked search and attribute handles. Thirty repositories is still a rough estimate.
+Of the twenty-two that did not reproduce, six reproduced a pair in isolation but not as an incident: in five, a test
+placed between polluter and victim cleaned the state, failed, or polluted as well, and one suite's orders run at the
+confirmation time limit. Seven hit interpreter or runner limits (five declare only Python 3.5 or older; one pins a
+pytest too old for the runner; one runs each pair for over a minute), two need what a guest cannot give (a live
+service, and a writable working directory before scratch copies), five fail in the protocol's fixed environment
+(three recorded polluters fail alone, one old pytest pin cannot start with the cutoff's dependencies, and one
+dependency cannot be built), and two are gone. Only two of the eighteen incidents are driven purely by environment
+variables (`wcraas_common`, `config-better`); the others share state through module globals and functions, class and
+instance attributes, registries, cached clients and database engines, logging handlers, `sys.modules` and library
+internals. The fourth batch's four have not been used to develop anything, so they are the next held-out set for
+ranked search and attribute handles. Forty repositories is still a rough estimate.
 
 ### parse_it in detail
 
@@ -441,9 +445,9 @@ Order-dependent pairs come from the iPFlakies dataset by Wang, Chen and Lam
 ([doi:10.5281/zenodo.6176417](https://doi.org/10.5281/zenodo.6176417)), licensed CC BY 4.0. Third-party project source
 is never redistributed: recipes and incidents hold identifiers, digests and dependency locks only. Each recipe's
 `source.json` names the upstream license at its revision: LGPL-3.0 (parse_it), AGPL-3.0 (ljson), Apache-2.0
-(cornice.ext.swagger, terrascan, coinbase-commerce-python), BSD-3-Clause (scikit-hep, easypy, pyMeterBus) and MIT
+(cornice.ext.swagger, terrascan, coinbase-commerce-python, crom), BSD-3-Clause (scikit-hep, easypy, pyMeterBus), MIT
 (identixone-python, wcraas_common, vcdriver, config-better, chuda, django-hug, authnzerver, pydbvolve,
-epsagon-python).
+epsagon-python, metcli, sqs-polling) and the Unlicense, declared in logx's `pyproject.toml`.
 
 ## Security
 
