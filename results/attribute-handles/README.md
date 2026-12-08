@@ -1,4 +1,4 @@
-# Attribute handles on real repositories: stage 2
+# Attribute handles on real repositories
 
 [ACTUAL RESULT, 2026-12-07] Stage 2 of [ADR 0011](../../docs/decisions/0011-module-attribute-handles.md): five-arm
 checks with module-attribute handles on the three screened incidents whose state is plain data in a module or class
@@ -45,8 +45,49 @@ Every cell is three of three trials.
 **One supported mechanism out of three** meets ADR 0011's condition for continuing. The three incidents are development
 cases for this adapter; a claim that it generalises needs incidents it has not seen.
 
+## Held out: the third screening batch
+
+[ACTUAL RESULT, 2026-12-08] After stage 3 the adapter was left unchanged and run on incidents it had never seen:
+the six from positions 20–29 of the screening ([`../screening/`](../screening/)). Before any check ran, the handles,
+the procedure and what each result would mean were written down ([`heldout/DECLARED.md`](heldout/DECLARED.md)).
+The procedure is stage 2's: a no-op check of three trials per condition, then `ow verify` with seed 301, five arms of
+three trials, on each recipe image, with the polluter the incident was drafted with.
+
+Read from the source, two of the six hold state an attribute handle can name. Of the other four, epsagon-python's
+polluter also sets an environment variable, which was declared as a near-miss, and coinbase-commerce-python's
+registry holds classes, which was declared to show what happens outside the adapter. pydbvolve's replaced functions
+and authnzerver's cached database engine were not checked: no adapter can name them.
+
+| Incident | Handle, declared beforehand | No-op check | alone · pair · restore · sham · transfer | Verdict |
+|:--|:--|:--|:--|:--|
+| `terrascan-failures` | `attr:terrascan.terrascan:jsonOutput` | unchanged, 6/6 | pass · target · **pass** · target · **target** | **mechanism supported** |
+| `pyMeterBus-debug` | `attr:meterbus.globals:g.debug` | unchanged, 6/6 | pass · target · **pass** · target · **target** | **mechanism supported** |
+| `epsagon-python-disable` | `env:DISABLE_EPSAGON_PATCH` (near-miss) | unchanged, 6/6 | pass · target · target · target · pass | order witness only, as declared |
+| `coinbase-commerce-python-resource-map` | `attr:coinbase_commerce.util:RESOURCE_MAP` (outside the adapter) | no event in 6/6 | pass · target · invalid · target · invalid | order witness only, as declared |
+
+Every cell is three of three trials.
+
+- **terrascan.** `terrascan.terrascan.jsonOutput` is a module-level dict whose `failures` list `main` appends to
+  and never clears. Restoring the snapshot in place rescues the victim. Transferring a donor's dict into a clean
+  victim makes `main` exit with code 4 instead of 0, so the victim fails exactly as after the polluter.
+- **pyMeterBus.** `meterbus.globals.g.debug` is a boolean on a class the whole package shares. It is rebound with
+  `setattr`. A single boolean is the closest of all the cases to the blueprint's original scalar-only adapter.
+- **epsagon-python, a handle the polluter changes but the victim does not need.** The polluter sets
+  `DISABLE_EPSAGON_PATCH` while it reloads `epsagon`, but the victim fails because the reload rebound
+  `python_wrapper` to a no-op. Restoring the variable leaves the failure, and transferring it reproduces nothing.
+  The verifier declines the handle.
+- **coinbase-commerce-python, failing closed.** `RESOURCE_MAP` maps names to classes, which are not JSON data. The
+  recorder emitted no intervention event, so every restore and transfer trial is invalid (`intervention_missing`,
+  `donor_invalid`), and no cause is claimed.
+
+**Both incidents in the adapter's reach are supported mechanisms, and neither declared negative passed.** These are
+controller-side runs, not signed verdicts. Two positives and two negatives are a check that the adapter carries over
+to incidents it was not built on, not an estimate of how often it works. Four of the six held-out incidents keep
+their state where neither adapter reaches.
+
 ## Files
 
 - `<incident>.noop.json`: the instrumentation check, every trial with its intervention events.
 - `<incident>.<handle>.verify.json`: the full five-arm report, every trial. Only whether a state changed is recorded,
   never a value.
+- [`heldout/`](heldout/): the same files for the held-out check, and `DECLARED.md`, written before it ran.

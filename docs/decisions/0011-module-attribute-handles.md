@@ -1,6 +1,6 @@
 # ADR 0011: Module-attribute state handles with JSON values, restored in place
 
-- **Status:** Accepted (by the owner, 2026-12-07); stages 1 to 3 done
+- **Status:** Accepted (by the owner, 2026-12-07); stages 1 to 3 done; held-out check 2026-12-08
 - **Date:** 2026-12-07
 
 ## Context
@@ -87,6 +87,13 @@ The owner accepted this on the condition that it is built in stages, each stoppi
 If none of the three is supported in stage 2, the code stays, the order witnesses are published, and adapters are
 not extended further. The three incidents are development cases for this adapter; a claim that it generalises needs
 incidents from the screening ledger's next positions.
+
+**Held-out check (2026-12-08).** With the adapter unchanged, the handles for the next screening batch (positions
+20–29) were declared before any arm ran. Two of its six incidents keep state an attribute handle can name, and both
+are supported mechanisms: terrascan's findings dict and pyMeterBus's debug flag. A near-miss environment variable
+that epsagon-python's polluter also sets is order witness only, and coinbase-commerce-python's registry of classes
+fails closed with invalid arms ([`results/attribute-handles/`](../../results/attribute-handles/)). Both
+positives are controller-side runs, not yet signed.
 
 ## Expected reach
 

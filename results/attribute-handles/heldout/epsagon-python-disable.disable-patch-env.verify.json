@@ -1,0 +1,297 @@
+{
+  "polluter": "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+  "victim": "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.TypeError",
+    "location": "tests/wrappers/test_python_function.py:32",
+    "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+  },
+  "handle": {
+    "kind": "env",
+    "name": "DISABLE_EPSAGON_PATCH"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1707,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "transfer",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 2867,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": true
+    },
+    {
+      "index": 2,
+      "recipe": "transfer",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 2639,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": true
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1300,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "sham",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1110,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": false
+    },
+    {
+      "index": 5,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1189,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 6,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1111,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 7,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1157,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 8,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1358,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": null
+    },
+    {
+      "index": 9,
+      "recipe": "sham",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1339,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": false
+    },
+    {
+      "index": 10,
+      "recipe": "restore",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1361,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": true
+    },
+    {
+      "index": 11,
+      "recipe": "restore",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1553,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": true
+    },
+    {
+      "index": 12,
+      "recipe": "transfer",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 3041,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": true
+    },
+    {
+      "index": 13,
+      "recipe": "sham",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1678,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": false
+    },
+    {
+      "index": 14,
+      "recipe": "restore",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/wrappers/test_python_function.py:32",
+          "message_fingerprint": "c11db00f2ec871edbb3941e94efa65097e660d40ed937f1b19e640ca0a0aaa04"
+        }
+      },
+      "actual_order": [
+        "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+        "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception"
+      ],
+      "wall_ms": 1832,
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "intervention_changed": true
+    }
+  ]
+}

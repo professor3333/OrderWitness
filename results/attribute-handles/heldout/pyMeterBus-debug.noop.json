@@ -1,0 +1,88 @@
+{
+  "incident": "pyMeterBus-debug.json",
+  "polluter": "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+  "victim": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+  "handle": "attr:meterbus.globals:g.debug",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

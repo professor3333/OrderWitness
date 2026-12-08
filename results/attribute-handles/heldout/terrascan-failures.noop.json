@@ -1,0 +1,88 @@
+{
+  "incident": "terrascan-failures.json",
+  "polluter": "tests/test_terrascan.py::test_fail",
+  "victim": "tests/test_terrascan.py::test_success",
+  "handle": "attr:terrascan.terrascan:jsonOutput",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_terrascan.py::test_success",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_terrascan.py::test_success",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_terrascan.py::test_success",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_terrascan.py::test_fail",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_terrascan.py::test_fail",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "attr",
+              "tests/test_terrascan.py::test_fail",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

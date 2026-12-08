@@ -1,0 +1,52 @@
+{
+  "incident": "coinbase-commerce-python-resource-map.json",
+  "polluter": "tests/test_utils.py::TestUtils::test_register_resource_cls",
+  "victim": "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create",
+  "handle": "attr:coinbase_commerce.util:RESOURCE_MAP",
+  "trials_per_check": 3,
+  "ok": false,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": false,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": []
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": []
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": []
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": false,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": []
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": []
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": []
+        }
+      ]
+    }
+  }
+}

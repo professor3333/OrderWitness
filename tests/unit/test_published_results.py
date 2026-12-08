@@ -14,6 +14,7 @@ from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
 from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
+from orderwitness.models.enums import ProbeResult
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.mechanism import MechanismReport
@@ -202,6 +203,26 @@ def test_the_held_out_single_key_check_stays_a_partial_verdict() -> None:
     assert report.verdict is Verdict.ORDER_WITNESS_ONLY
     assert report.holds(Recipe.TRANSFER)
     assert not report.holds(Recipe.RESTORE)
+
+
+ATTR_HELDOUT = REPO / "results" / "attribute-handles" / "heldout"
+
+
+def test_held_out_attribute_checks_match_what_was_declared() -> None:
+    def report(name: str) -> MechanismReport:
+        return MechanismReport.model_validate_json((ATTR_HELDOUT / name).read_text())
+
+    for name in ("terrascan-failures.json-output", "pyMeterBus-debug.debug-flag"):
+        assert report(f"{name}.verify.json").verdict is Verdict.MECHANISM_SUPPORTED
+    near_miss = report("epsagon-python-disable.disable-patch-env.verify.json")
+    assert near_miss.verdict is Verdict.ORDER_WITNESS_ONLY
+    assert not near_miss.holds(Recipe.RESTORE)
+    assert not near_miss.holds(Recipe.TRANSFER)
+    outside = report("coinbase-commerce-python-resource-map.resource-map.verify.json")
+    assert outside.verdict is Verdict.ORDER_WITNESS_ONLY
+    for recipe in (Recipe.RESTORE, Recipe.TRANSFER):
+        assert set(outside.results(recipe)) == {ProbeResult.INVALID}
+    assert (ATTR_HELDOUT / "DECLARED.md").read_text().startswith("Declared 2026-12-08T03:04:15Z")
 
 
 def test_published_reproduction_runs_cover_published_bundles_and_name_no_one() -> None:

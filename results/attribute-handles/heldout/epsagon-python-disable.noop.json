@@ -1,0 +1,88 @@
+{
+  "incident": "epsagon-python-disable.json",
+  "polluter": "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+  "victim": "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+  "handle": "env:DISABLE_EPSAGON_PATCH",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
