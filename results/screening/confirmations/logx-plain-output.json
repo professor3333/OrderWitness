@@ -1,0 +1,142 @@
+{
+  "incident_digest": "0d5cf40a8049b5e8b6af99ed35eb737a8e3681c30cba114be43e49c346627980",
+  "victim": "tests/test_logx.py::test_plain_output",
+  "order": [
+    "tests/test_logxutil.py::test_env_file_not_found",
+    "tests/test_logx.py::test_formatted_output",
+    "tests/test_logxutil.py::test_env",
+    "tests/test_logx.py::test_null_handler",
+    "tests/test_logx.py::test_level_change_output",
+    "tests/test_logx.py::test_plain_output"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_logx.py:29",
+    "message_fingerprint": "ae26bb888b1873418e14d244b61780681e775318194160d83aab482251b8118d"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_logx.py::test_plain_output"
+      ],
+      "wall_ms": 501,
+      "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_logx.py::test_plain_output"
+      ],
+      "wall_ms": 714,
+      "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_logx.py::test_plain_output"
+      ],
+      "wall_ms": 492,
+      "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_logx.py:29",
+          "message_fingerprint": "4791eb4346838e464f9f4845e6120462113d4bc29774a796c5545efb56a6cce5"
+        }
+      },
+      "actual_order": [
+        "tests/test_logxutil.py::test_env_file_not_found",
+        "tests/test_logx.py::test_formatted_output",
+        "tests/test_logxutil.py::test_env",
+        "tests/test_logx.py::test_null_handler",
+        "tests/test_logx.py::test_level_change_output",
+        "tests/test_logx.py::test_plain_output"
+      ],
+      "wall_ms": 402,
+      "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_logx.py:29",
+          "message_fingerprint": "4791eb4346838e464f9f4845e6120462113d4bc29774a796c5545efb56a6cce5"
+        }
+      },
+      "actual_order": [
+        "tests/test_logxutil.py::test_env_file_not_found",
+        "tests/test_logx.py::test_formatted_output",
+        "tests/test_logxutil.py::test_env",
+        "tests/test_logx.py::test_null_handler",
+        "tests/test_logx.py::test_level_change_output",
+        "tests/test_logx.py::test_plain_output"
+      ],
+      "wall_ms": 440,
+      "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_logx.py:29",
+          "message_fingerprint": "4791eb4346838e464f9f4845e6120462113d4bc29774a796c5545efb56a6cce5"
+        }
+      },
+      "actual_order": [
+        "tests/test_logxutil.py::test_env_file_not_found",
+        "tests/test_logx.py::test_formatted_output",
+        "tests/test_logxutil.py::test_env",
+        "tests/test_logx.py::test_null_handler",
+        "tests/test_logx.py::test_level_change_output",
+        "tests/test_logx.py::test_plain_output"
+      ],
+      "wall_ms": 401,
+      "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+      "intervention_changed": null
+    }
+  ]
+}

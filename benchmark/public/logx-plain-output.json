@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/djrobstep/logx",
+  "revision": "c53fabbc160fb8d70fa878684ea36f0c22fd5caa",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "5.3.2",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_logxutil.py::test_env_file_not_found",
+    "tests/test_logx.py::test_formatted_output",
+    "tests/test_logxutil.py::test_env",
+    "tests/test_logx.py::test_null_handler",
+    "tests/test_logx.py::test_level_change_output",
+    "tests/test_logx.py::test_plain_output"
+  ],
+  "victim": "tests/test_logx.py::test_plain_output",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_logx.py:29",
+    "message_fingerprint": "ae26bb888b1873418e14d244b61780681e775318194160d83aab482251b8118d"
+  },
+  "provenance": "reconstructed"
+}

@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/ohke/sqs-polling",
+  "revision": "34d1375cf73e05211c73cd43bdd120ce076181c8",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/ohke/sqs-polling/tar.gz/34d1375cf73e05211c73cd43bdd120ce076181c8",
+    "sha256": "7cc2a2c5c04c6ecc5835960132fd7d3b7655538585b3107fecc4ce32105691ee"
+  },
+  "tree": {
+    "files": 15,
+    "sha256": "bf880920bf5955f25dd8095b98c3194a804d0dc735a637139599fac7d5f6dfc9",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 3
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/sqs-polling/requirements.txt",
+    "tag": "orderwitness-guest:sqs-polling-34d1375"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "flake8"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/ozzywalsh/metcli",
+  "revision": "4658176034cea68955849bf488494c8ce3ffcbcd",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/ozzywalsh/metcli/tar.gz/4658176034cea68955849bf488494c8ce3ffcbcd",
+    "sha256": "02a3606c84a67814c2a675602b8d28dd7ff236b407189c7781cbf27a9b325242"
+  },
+  "tree": {
+    "files": 12,
+    "sha256": "f90907a1c0e3e995d10f1fcfd21d7265a7496b91d4996869079e98b260dadf03",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/metcli/requirements.txt",
+    "tag": "orderwitness-guest:metcli-4658176"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "twine",
+    "bleach",
+    "docutils",
+    "pkginfo",
+    "Pygments",
+    "readme-renderer",
+    "requests-toolbelt",
+    "tqdm",
+    "webencodings"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

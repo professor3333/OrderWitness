@@ -1,0 +1,5 @@
+# logx c53fabb: the poetry.lock pins for Python 3.8 of what the code and tests use: pyyaml and logging-tree (the dependencies) and pytest 5.3.2 (the lock's pin); sqlbag, pytest-cov, pytest-xdist (the runner controls the order), tox, flake8, twine, wheel, isort and black left out. Python 3.8 (CircleCI's image; tox lists 3.6)
+pyyaml==5.3
+logging-tree==1.8
+
+pytest==5.3.2

@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/thegetty/crom",
+  "revision": "98bb6be4e32b4c81eb7e0b5e841a915b015abaf0",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/thegetty/crom/tar.gz/98bb6be4e32b4c81eb7e0b5e841a915b015abaf0",
+    "sha256": "0cb893f1af2d2f5cfa69d8caaa987caef3830c19d5742a6c3f109ac4f42d975c"
+  },
+  "tree": {
+    "files": 48,
+    "sha256": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 37
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/crom/requirements.txt",
+    "tag": "orderwitness-guest:crom-98bb6be"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "ordereddict",
+    "coveralls"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

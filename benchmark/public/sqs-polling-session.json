@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/ohke/sqs-polling",
+  "revision": "34d1375cf73e05211c73cd43bdd120ce076181c8",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "5.2.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_args",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_2_messages",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_no_messages",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_1_message",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_kwargs",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_callback_returns_not_bool",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_not_delete",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+  ],
+  "victim": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "sqs_polling/tests/test_sqs_polling.py:83",
+    "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+  },
+  "provenance": "reconstructed"
+}

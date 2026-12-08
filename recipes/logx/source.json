@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/djrobstep/logx",
+  "revision": "c53fabbc160fb8d70fa878684ea36f0c22fd5caa",
+  "license": "Unlicense",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/djrobstep/logx/tar.gz/c53fabbc160fb8d70fa878684ea36f0c22fd5caa",
+    "sha256": "efd9d4a2db3350a5e85f75aa3550811beffb41ba865ff01d5d0c441cdfbc57c7"
+  },
+  "tree": {
+    "files": 18,
+    "sha256": "16b6208d8121b304772bbb2b63144575a400a5df5e042b8fcc80151d0296b508",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 5
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/logx/requirements.txt",
+    "tag": "orderwitness-guest:logx-c53fabb"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "sqlbag",
+    "pytest-cov",
+    "pytest-xdist",
+    "tox",
+    "flake8",
+    "twine",
+    "wheel",
+    "isort",
+    "black"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

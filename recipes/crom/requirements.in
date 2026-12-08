@@ -1,0 +1,2 @@
+# crom 98bb6be: no install requirements on Python 3 (ordereddict and future apply only to Python 2; ordereddict in requirements.txt is a Python 2 fallback import); pytest 7.0.1 (unpinned; the project runs setup.py test); coveralls left out. Python 3.8 (Travis and CircleCI)
+pytest==7.0.1

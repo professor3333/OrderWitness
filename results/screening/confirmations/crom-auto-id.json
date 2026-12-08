@@ -1,0 +1,174 @@
+{
+  "incident_digest": "0a761ec6ab97e013c3c6ce9811f0c2eec60db210389ab176139553d8bb8577a6",
+  "victim": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+  "order": [
+    "tests/test_model.py::TestBaseResource::test_list_all_props",
+    "tests/test_vocab.py::TestClassBuilder::test_multitype",
+    "tests/test_model.py::TestObjectEquality::test_eq_ident",
+    "tests/test_reader.py::TestReader::test_attrib_assign",
+    "tests/test_model.py::TestMagicMethods::test_validate_multiplicity",
+    "tests/test_model.py::TestFactorySerialization::test_toJSON",
+    "tests/test_model.py::TestFactorySerialization::test_toJSON_normal",
+    "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+    "tests/test_model.py::TestFactorySetup::test_default_lang",
+    "tests/test_model.py::TestFactorySerialization::test_toJSON_fast",
+    "tests/test_model.py::TestObjectEquality::test_in_value",
+    "tests/test_model.py::TestFactorySetup::test_load_context",
+    "tests/test_dimensions.py::TestDimensionExtraction::test_parse_simple_dimensions",
+    "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "cromulent.model.ConfigurationError",
+    "location": "cromulent/model.py:281",
+    "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+      ],
+      "wall_ms": 690,
+      "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+      ],
+      "wall_ms": 417,
+      "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+      ],
+      "wall_ms": 365,
+      "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cromulent.model.ConfigurationError",
+          "location": "cromulent/model.py:281",
+          "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+        }
+      },
+      "actual_order": [
+        "tests/test_model.py::TestBaseResource::test_list_all_props",
+        "tests/test_vocab.py::TestClassBuilder::test_multitype",
+        "tests/test_model.py::TestObjectEquality::test_eq_ident",
+        "tests/test_reader.py::TestReader::test_attrib_assign",
+        "tests/test_model.py::TestMagicMethods::test_validate_multiplicity",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON_normal",
+        "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+        "tests/test_model.py::TestFactorySetup::test_default_lang",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON_fast",
+        "tests/test_model.py::TestObjectEquality::test_in_value",
+        "tests/test_model.py::TestFactorySetup::test_load_context",
+        "tests/test_dimensions.py::TestDimensionExtraction::test_parse_simple_dimensions",
+        "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+      ],
+      "wall_ms": 567,
+      "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cromulent.model.ConfigurationError",
+          "location": "cromulent/model.py:281",
+          "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+        }
+      },
+      "actual_order": [
+        "tests/test_model.py::TestBaseResource::test_list_all_props",
+        "tests/test_vocab.py::TestClassBuilder::test_multitype",
+        "tests/test_model.py::TestObjectEquality::test_eq_ident",
+        "tests/test_reader.py::TestReader::test_attrib_assign",
+        "tests/test_model.py::TestMagicMethods::test_validate_multiplicity",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON_normal",
+        "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+        "tests/test_model.py::TestFactorySetup::test_default_lang",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON_fast",
+        "tests/test_model.py::TestObjectEquality::test_in_value",
+        "tests/test_model.py::TestFactorySetup::test_load_context",
+        "tests/test_dimensions.py::TestDimensionExtraction::test_parse_simple_dimensions",
+        "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+      ],
+      "wall_ms": 521,
+      "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "cromulent.model.ConfigurationError",
+          "location": "cromulent/model.py:281",
+          "message_fingerprint": "0d176d6896976ff41e24324102b6182bb5ee18ae9d41ed4555e45e342eb96eb1"
+        }
+      },
+      "actual_order": [
+        "tests/test_model.py::TestBaseResource::test_list_all_props",
+        "tests/test_vocab.py::TestClassBuilder::test_multitype",
+        "tests/test_model.py::TestObjectEquality::test_eq_ident",
+        "tests/test_reader.py::TestReader::test_attrib_assign",
+        "tests/test_model.py::TestMagicMethods::test_validate_multiplicity",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON_normal",
+        "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+        "tests/test_model.py::TestFactorySetup::test_default_lang",
+        "tests/test_model.py::TestFactorySerialization::test_toJSON_fast",
+        "tests/test_model.py::TestObjectEquality::test_in_value",
+        "tests/test_model.py::TestFactorySetup::test_load_context",
+        "tests/test_dimensions.py::TestDimensionExtraction::test_parse_simple_dimensions",
+        "tests/test_add_classification.py::TestAddClassification::test_add_classification"
+      ],
+      "wall_ms": 456,
+      "image": "sha256:cc8c89e81dfe3dc3e7198bebf0b71077b7e1e7e2c052ff4e358e608d392daf0d",
+      "intervention_changed": null
+    }
+  ]
+}

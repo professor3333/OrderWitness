@@ -1,0 +1,130 @@
+{
+  "incident_digest": "f611ed4ab5845283a15d4c77f11057c4c0a2c00430d8e7b97cad4ab5d94881d7",
+  "victim": "metcli/test_metcli.py::test_met_request_should_handle_connection_problem",
+  "order": [
+    "metcli/test_metcli.py::test_met_request_should_return_dict",
+    "metcli/test_metcli.py::test_get_national",
+    "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.Failed",
+    "location": "metcli/test_metcli.py:28",
+    "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 814,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 507,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 551,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_return_dict",
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 560,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_return_dict",
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 492,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_return_dict",
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 729,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    }
+  ]
+}

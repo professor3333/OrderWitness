@@ -24,6 +24,10 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `terrascan-failures.json` | `cesar-rodriguez/terrascan` @ `fd4ca9d` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `coinbase-commerce-python-resource-map.json` | `coinbase/coinbase-commerce-python` @ `d306fc5` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `pyMeterBus-debug.json` | `ganehag/pyMeterBus` @ `bc853aa` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `metcli-met-request.json` | `ozzywalsh/metcli` @ `4658176` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `logx-plain-output.json` | `djrobstep/logx` @ `c53fabb` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `crom-auto-id.json` | `thegetty/crom` @ `98bb6be` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `sqs-polling-session.json` | `ohke/sqs-polling` @ `34d1375` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
@@ -35,7 +39,8 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   The first nine were held out from ranked search until they informed its revision, and three of them were used to
   develop attribute handles, so all nine are now development cases
   ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), [ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)).
-  The six from the third batch have informed nothing yet: *held out* means for both.
+  The third batch's six were then used as held-out cases for both, and nothing changed after seeing them; the fourth
+  batch's four have not been used yet. *Held out* means for both.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two
