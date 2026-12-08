@@ -93,7 +93,8 @@ incidents from the screening ledger's next positions.
 are supported mechanisms: terrascan's findings dict and pyMeterBus's debug flag. A near-miss environment variable
 that epsagon-python's polluter also sets is order witness only, and coinbase-commerce-python's registry of classes
 fails closed with invalid arms ([`results/attribute-handles/`](../../results/attribute-handles/)). Both
-positives are controller-side runs, not yet signed.
+positives were then signed by the verifier, each with a near-miss control that ended as order witness only
+([`results/signed/`](../../results/signed/)).
 
 ## Expected reach
 

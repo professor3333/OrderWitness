@@ -81,7 +81,9 @@ Every cell is three of three trials.
   `donor_invalid`), and no cause is claimed.
 
 **Both incidents in the adapter's reach are supported mechanisms, and neither declared negative passed.** These are
-controller-side runs, not signed verdicts. Two positives and two negatives are a check that the adapter carries over
+controller-side runs. Both mechanisms were then signed by the independent verifier with seeds it chose, each with a
+near-miss control declared beforehand that correctly ended as order witness only ([`../signed/`](../signed/)). Two
+positives and two negatives are a check that the adapter carries over
 to incidents it was not built on, not an estimate of how often it works. Four of the six held-out incidents keep
 their state where neither adapter reaches.
 

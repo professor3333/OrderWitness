@@ -44,21 +44,27 @@ unanimous results over three fresh trials per arm:
 | [`identixone/identixone-python`](docs/case-studies/identixone-python.md) @ `232e5df` | Python 3.6 · pytest 5.2 | 3 | ✅ all 3, 7–8 replays each; 3 ranked | established in all 3 | **supported**: `IDENTIXONE_VERSION`; 2 refused by the credential policy | ✅ claim and control |
 | [`kade-robertson/config-better`](results/bundles/config-better-claim-XDG_CACHE_HOME/report.md) @ `c14638d` | Python 3.8 · pytest 7.0 | 1 | ✅ 8 replays | established | **supported**: `XDG_CACHE_HOME` | ✅ claim and control |
 | [`jounderwood/django-hug`](results/bundles/django-hug-claim-djhug.settings-Settings._Settings__shared_state/report.md) @ `778b16f` | Python 3.7 · pytest 7.0 | 1 | ✅ 7 replays | established | **supported**: a class-level shared-state dict, `attr:djhug.settings:Settings._Settings__shared_state` | ✅ claim and control |
+| [`cesar-rodriguez/terrascan`](results/bundles/terrascan-claim-terrascan.terrascan-jsonOutput/report.md) @ `fd4ca9d` | Python 3.8 · pytest 6.0 | 1 | ✅ 4 replays | established | **supported**: a module-level findings dict, `attr:terrascan.terrascan:jsonOutput` (held out) | ✅ claim and control |
+| [`ganehag/pyMeterBus`](results/bundles/pyMeterBus-claim-meterbus.globals-g.debug/report.md) @ `bc853aa` | Python 3.7 · pytest 7.0 (amd64) | 1 | ✅ 8 replays | established | **supported**: a class flag, `attr:meterbus.globals:g.debug` (held out) | ✅ claim and control |
 
 Search sees only each incident's captured order, never the dataset's labels, yet it named a recorded polluter every
 time. [Ranked search](results/search-ranked/) found the same polluters in 3 replays each, from a static reading of
 the tests; these are development cases, so it stays opt-in. parse_it and identixone-python were chosen by hand;
-config-better and django-hug came out of the [pre-registered screening](results/screening/), so nobody picked them.
+the other four came out of the [pre-registered screening](results/screening/), so nobody picked them.
 django-hug's state is not an environment variable but a class-level dict, tested with a
 [module-attribute handle](docs/decisions/0011-module-attribute-handles.md) restored in place; of the three screened
 incidents with such state, it is the one whose single handle explains the failure
-([stage 2](results/attribute-handles/)). Each mechanism also has a near-miss control that correctly ends as *order
-witness only*: the lowercase `test_env`, the unprefixed `VERSION`, `XDG_CONFIG_HOME`, which the same polluter sets but
-this victim never reads, and django-hug's class default with the setting's own name. All four claims and all four
-controls were replayed from scratch by the independent verifier, with seeds it chose, and signed. The
-[verdicts and public key](results/signed/) are published, and each one also ships as an
-[evidence bundle](results/bundles/) with a reviewer's report. Replayed offline, all eight bundles reproduced their
-verdicts, on the development machine and on a [fresh GitHub-hosted runner](results/reproduction/) (Linux, x86_64).
+([stage 2](results/attribute-handles/)). terrascan and pyMeterBus are held out: the attribute adapter was not
+developed on them, and their handles and controls were written down before anything ran
+([held-out check](results/attribute-handles/)). Each mechanism also has a near-miss control that correctly ends as
+*order witness only*: the lowercase `test_env`, the unprefixed `VERSION`, `XDG_CONFIG_HOME`, which the same polluter
+sets but this victim never reads, django-hug's class default with the setting's own name, terrascan's `Rules.rules`,
+a list the polluter also changes but the exit code ignores, and an untouched attribute on pyMeterBus's flag class.
+All six claims and all six controls were replayed from scratch by the independent verifier, with seeds it chose, and
+signed. The [verdicts and public key](results/signed/) are published, and each one also ships as an
+[evidence bundle](results/bundles/) with a reviewer's report. Replayed offline, all twelve bundles reproduced their
+verdicts on the development machine, and the first eight also on a [fresh GitHub-hosted runner](results/reproduction/)
+(Linux, x86_64).
 The test suite checks every verdict and bundle on each commit.
 
 ### How often do recorded pairs reproduce?
@@ -319,7 +325,7 @@ trusted projects only.
 | **Polluter search** | Order-preserving delta debugging over the captured order: chunks, complements, refining granularity, with a cache and a replay budget. Copes with cleaners, reports interactions, and is 1-minimal when it finishes. |
 | **Ranked search** | A static `ast` reading of each earlier test (never imported or run) finds environment writes, imported attributes and module globals it changes, one hop into helpers. Predecessors are scored, and the strongest suspect sets are tested first, as recorded hypotheses, before narrowing. On four development incidents it needed 3 replays where plain narrowing needed 7–8. On nine held-out incidents it won twice (3 against 6, 6 against 7) and tied seven times; those nine then informed a revision of the reading. On six fresh held-out incidents the revised ranking won once (5 against 7), tied four times and lost once, by one replay, to a suspect that really writes shared state the victim does not use. Ties are state changed inside the code under test. Opt-in: fifteen held-out cases cannot show it is better. |
 | **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
-| **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. Handles are environment variables (`env:NAME`) or, since [ADR 0011](docs/decisions/0011-module-attribute-handles.md), module attributes holding plain JSON data (`attr:MODULE:QUALNAME`), restored in place. On real repositories, one attribute mechanism is supported and signed (django-hug), and two are order witnesses. On held-out incidents declared in advance, both whose state the adapter can name are supported (terrascan's findings dict, pyMeterBus's debug flag; not yet signed), a near-miss environment variable is order witness only, and a registry of classes fails closed. |
+| **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. Handles are environment variables (`env:NAME`) or, since [ADR 0011](docs/decisions/0011-module-attribute-handles.md), module attributes holding plain JSON data (`attr:MODULE:QUALNAME`), restored in place. On real repositories, three attribute mechanisms are supported and signed: django-hug, and on held-out incidents declared in advance, terrascan's findings dict and pyMeterBus's debug flag. Two development cases are order witnesses; on the held-out set a near-miss environment variable is order witness only, and a registry of classes fails closed. |
 | **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
 | **Evidence bundles** | `ow export` packages a signed verdict with a deterministic Markdown report and a declarative replay recipe. Loading proves every file against its digest and re-derives the report and recipe from the signed verdict, so an edited report or doctored recipe is caught. `ow replay` repeats the arms offline with the verdict's own seed and reports whether it reproduced; `ow review` keeps an append-only log of the owner's decisions. |
 | **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
@@ -341,7 +347,7 @@ trusted projects only.
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported and signed on four repositories, two from the pre-registered sample; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
-| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-attribute handles (ADR 0011) with one signed mechanism on a real repository and two supported on held-out incidents |
+| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-attribute handles (ADR 0011) with three signed mechanisms on real repositories, two of them held out |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
