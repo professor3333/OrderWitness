@@ -1,0 +1,109 @@
+{
+  "victim": "metcli/test_metcli.py::test_met_request_should_handle_connection_problem",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.Failed",
+    "location": "metcli/test_metcli.py:28",
+    "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+  },
+  "captured": [
+    "metcli/test_metcli.py::test_met_request_should_return_dict",
+    "metcli/test_metcli.py::test_get_national",
+    "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "metcli/test_metcli.py::test_get_national"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "metcli/test_metcli.py::test_met_request_should_return_dict",
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "wall_ms": 621,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12"
+    },
+    {
+      "index": 1,
+      "order": [
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 450,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12"
+    },
+    {
+      "index": 2,
+      "order": [
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "wall_ms": 442,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "metcli/test_metcli.py::test_met_request_should_return_dict",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "metcli/test_metcli.py::test_get_national",
+      "score": 1,
+      "reasons": [
+        "assigns metcli.met_request (line 34)"
+      ],
+      "writes": [
+        {
+          "kind": "imported_attribute",
+          "target": "metcli.met_request",
+          "line": 34,
+          "via": null
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "threshold": 1,
+      "suspects": [
+        "metcli/test_metcli.py::test_get_national"
+      ],
+      "probe": 2,
+      "held": true
+    }
+  ]
+}

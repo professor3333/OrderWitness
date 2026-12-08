@@ -1,0 +1,122 @@
+{
+  "polluter": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+  "victim": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "sqs_polling/tests/test_sqs_polling.py:83",
+    "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "wall_ms": 473,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "wall_ms": 497,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "wall_ms": 793,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "sqs_polling/tests/test_sqs_polling.py:83",
+          "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+        }
+      },
+      "actual_order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "wall_ms": 663,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "sqs_polling/tests/test_sqs_polling.py:83",
+          "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+        }
+      },
+      "actual_order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "wall_ms": 885,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "sqs_polling/tests/test_sqs_polling.py:83",
+          "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+        }
+      },
+      "actual_order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "wall_ms": 752,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+      "intervention_changed": null
+    }
+  ]
+}

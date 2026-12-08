@@ -6,7 +6,7 @@
 each project's recipe image, with the default budget of 24 replays.
 
 **Original ranking, nine held-out incidents from nine repositories: two wins, seven ties, no loss. Revised ranking,
-six fresh incidents from six more repositories: one win, four ties, one loss.** Every polluter either strategy named
+ten fresh incidents from ten more repositories: three wins, six ties, one loss.** Every polluter either strategy named
 was confirmed by a three-trial order witness and is among the dataset's recorded polluters for that victim. Search
 never sees those labels.
 
@@ -70,6 +70,22 @@ are the revised ranking's first held-out cases.
   `meterbus.debug` sets its flag, and authnzerver caches its engine. The polluters call those functions; the reading
   does not follow calls into the package.
 
+### Fourth batch (2026-12-08)
+
+Positions 30–39 of the screening, run with the same revised ranking and procedure. Nothing changed in the ranking
+between the third and fourth batches.
+
+| Incident | Kind of state | Plain narrowing | Ranked | Ranking | Polluter found |
+|:--|:--|:--:|:--:|:--|:--|
+| `metcli-met-request` | a module function replaced by a mock | 4 replays | **3 replays** | the polluter assigns `metcli.met_request` (score 1); that hypothesis held | `test_get_national` |
+| `logx-plain-output` | a logging handler's formatter | 6 replays | 6 replays | no visible write: the formatter changes inside `log.set_default_format` | `test_formatted_output` |
+| `crom-auto-id` | a string attribute on a module-level factory | 7 replays | **6 replays** | six tests assign `model.factory` attributes (score 1); that hypothesis held | `test_bad_autoid` |
+| `sqs-polling-session` | a module global caching a client | 5 replays | 5 replays | no visible write: the global is set inside the module's own `_get_session` | `test_execute_with_whole` |
+
+Both wins came from assignments the polluter's own source makes. sqs-polling's search named a different recorded
+polluter from the one the incident was drafted with; each of the three recorded polluters reaches `_get_session`
+and caches its mock. Every polluter found was witnessed 3/3.
+
 ## A partial verdict: one key cannot explain four
 
 The wcraas_common polluter writes four environment variables (`COTTONTAIL_HOST`, `PORT`, `USER` and `PASS`), and the
@@ -95,7 +111,7 @@ cannot claim this mechanism, and the verifier correctly declines to.
   third batch terrascan's findings, pyMeterBus's flag and authnzerver's engine), the static reading sees nothing, and
   ranking costs nothing: without hypotheses it is plain narrowing. A suspect that does write shared state, but not
   the victim's, costs a replay (coinbase).
-- **Fifteen held-out cases are not an evaluation.** Over the fifteen, ranked search won three times, tied eleven
+- **Nineteen held-out cases are not an evaluation.** Over the nineteen, ranked search won five times, tied thirteen
   times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
   the captured orders are only 14 tests long. Plain narrowing stays the default. The ties show what the ranking still
   misses: state that changes through calls into the code under test. The loss shows the cost of a real but

@@ -1,0 +1,195 @@
+{
+  "victim": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "sqs_polling/tests/test_sqs_polling.py:83",
+    "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+  },
+  "captured": [
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_args",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_2_messages",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_no_messages",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_1_message",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_kwargs",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_callback_returns_not_bool",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_not_delete",
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_args",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_2_messages",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_no_messages",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_1_message",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_kwargs",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_callback_returns_not_bool",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_not_delete",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "sqs_polling/tests/test_sqs_polling.py:83",
+          "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+        }
+      },
+      "wall_ms": 492,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e"
+    },
+    {
+      "index": 1,
+      "order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 424,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e"
+    },
+    {
+      "index": 2,
+      "order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_args",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_2_messages",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_no_messages",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "sqs_polling/tests/test_sqs_polling.py:83",
+          "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+        }
+      },
+      "wall_ms": 540,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e"
+    },
+    {
+      "index": 3,
+      "order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_args",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "sqs_polling/tests/test_sqs_polling.py:83",
+          "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+        }
+      },
+      "wall_ms": 483,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e"
+    },
+    {
+      "index": 4,
+      "order": [
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+        "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "sqs_polling/tests/test_sqs_polling.py:83",
+          "message_fingerprint": "0bd4c853805596bd70f6fcc7db21559145433c0b1586a9363b8f77f9613b5b03"
+        }
+      },
+      "wall_ms": 457,
+      "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_args",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_2_messages",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_no_messages",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_receive_1_message",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_kwargs",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_callback_returns_not_bool",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_not_delete",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

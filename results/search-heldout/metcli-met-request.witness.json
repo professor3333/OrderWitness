@@ -1,0 +1,122 @@
+{
+  "polluter": "metcli/test_metcli.py::test_get_national",
+  "victim": "metcli/test_metcli.py::test_met_request_should_handle_connection_problem",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.Failed",
+    "location": "metcli/test_metcli.py:28",
+    "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 773,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 473,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 447,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 477,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 494,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "metcli/test_metcli.py:28",
+          "message_fingerprint": "c8de80a9376b0289e61ec68e26f1be5be5685e3ed871522f2993df0626d46947"
+        }
+      },
+      "actual_order": [
+        "metcli/test_metcli.py::test_get_national",
+        "metcli/test_metcli.py::test_met_request_should_handle_connection_problem"
+      ],
+      "wall_ms": 608,
+      "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+      "intervention_changed": null
+    }
+  ]
+}
