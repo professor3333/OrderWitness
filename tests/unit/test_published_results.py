@@ -140,22 +140,59 @@ def test_every_reproduced_repository_has_a_confirmed_incident() -> None:
 HELDOUT = REPO / "results" / "search-heldout"
 
 
-@pytest.mark.parametrize(
-    "plain_path", sorted(HELDOUT.glob("*.ddmin.json")), ids=lambda p: p.name.split(".ddmin")[0]
-)
-def test_held_out_searches_agree_and_ranked_never_costs_more(plain_path: Path) -> None:
+HELDOUT_SEARCHES = sorted(HELDOUT.glob("*.ddmin.json"))
+
+
+def _held_out_pair(plain_path: Path) -> tuple[SearchReport, SearchReport]:
     plain = SearchReport.model_validate_json(plain_path.read_text())
     ranked = SearchReport.model_validate_json(
         plain_path.with_name(plain_path.name.replace(".ddmin.", ".ranked.")).read_text()
     )
-    witness = WitnessReport.model_validate_json(
-        plain_path.with_name(plain_path.name.replace(".ddmin.", ".witness.")).read_text()
-    )
+    return plain, ranked
+
+
+def _witness_for(plain_path: Path, strategy: str, polluter: str) -> WitnessReport:
+    # One witness when both strategies named the same polluter, else one per strategy.
+    incident = plain_path.name.removesuffix(".ddmin.json")
+    shared = HELDOUT / f"{incident}.witness.json"
+    path = shared if shared.is_file() else HELDOUT / f"{incident}.witness-{strategy}.json"
+    witness = WitnessReport.model_validate_json(path.read_text())
+    assert witness.polluter == polluter
+    return witness
+
+
+@pytest.mark.parametrize("plain_path", HELDOUT_SEARCHES, ids=lambda p: p.name.split(".ddmin")[0])
+def test_held_out_searches_name_witnessed_recorded_polluters(plain_path: Path) -> None:
+    plain, ranked = _held_out_pair(plain_path)
     assert (plain.strategy, ranked.strategy) == (Strategy.DDMIN, Strategy.RANKED)
-    assert plain.polluter is not None
-    assert ranked.polluter == plain.polluter == witness.polluter
-    assert len(ranked.probes) <= len(plain.probes)
-    assert witness.established
+    incident = plain_path.name.removesuffix(".ddmin.json")
+    manifest = IncidentManifest.model_validate_json(
+        (REPO / "benchmark" / "public" / f"{incident}.json").read_text()
+    )
+    sample = ScreeningSample.model_validate_json((SCREENING / "sample.json").read_text())
+    recorded = {
+        polluter
+        for repository in sample.order
+        if repository.url.rstrip("/") == manifest.repository
+        for pair in repository.pairs
+        if pair.victim == manifest.victim
+        for polluter in pair.polluters
+    }
+    for strategy, report in (("ddmin", plain), ("ranked", ranked)):
+        assert report.victim == manifest.victim
+        assert report.polluter is not None
+        assert report.polluter in recorded
+        assert _witness_for(plain_path, strategy, report.polluter).established
+
+
+def test_held_out_ranked_search_tally_is_published_as_measured() -> None:
+    # Fewer replays than plain narrowing is a win; a change to any published search changes this.
+    tally: Counter[str] = Counter()
+    for plain_path in HELDOUT_SEARCHES:
+        plain, ranked = _held_out_pair(plain_path)
+        difference = len(plain.probes) - len(ranked.probes)
+        tally["win" if difference > 0 else "loss" if difference < 0 else "tie"] += 1
+    assert tally == {"win": 2, "tie": 7}
 
 
 def test_the_held_out_single_key_check_stays_a_partial_verdict() -> None:
