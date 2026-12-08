@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/coinbase/coinbase-commerce-python",
+  "revision": "d306fc562309edb909c8ace501c63327a7635975",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/coinbase/coinbase-commerce-python/tar.gz/d306fc562309edb909c8ace501c63327a7635975",
+    "sha256": "b9dfd45234ae9075fce8f776227f052e446a10af45f75f4ac23fe5af672a7d13"
+  },
+  "tree": {
+    "files": 56,
+    "sha256": "b5a10b24714a0359cd31ae15880f075f102129fc0eca6da61179c0ba326dc7cd",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 11
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/coinbase-commerce-python/requirements.txt",
+    "tag": "orderwitness-guest:coinbase-commerce-python-d306fc5"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "coverage",
+    "unittest2",
+    "nose",
+    "flake8"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

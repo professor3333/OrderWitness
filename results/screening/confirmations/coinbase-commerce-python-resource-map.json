@@ -1,0 +1,174 @@
+{
+  "incident_digest": "dd6fee477d4ed69274e361d0e9c72fff2ff63ef7bcf7029fa4e720ab62179af2",
+  "victim": "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create",
+  "order": [
+    "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+    "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+    "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+    "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+    "tests/test_webhook.py::TestWebhook::test_event_construct",
+    "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+    "tests/test_api_client.py::TestApiClient::test_validation_error",
+    "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+    "tests/test_utils.py::TestUtils::test_register_resource_cls",
+    "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+    "tests/test_auth.py::TestAuth::test_auth_call",
+    "tests/test_api_client.py::TestApiClient::test_response_class",
+    "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+    "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/api_resources/base/test_create_api_resource.py:19",
+    "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "wall_ms": 727,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "wall_ms": 583,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "wall_ms": 623,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "actual_order": [
+        "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+        "tests/test_webhook.py::TestWebhook::test_event_construct",
+        "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+        "tests/test_api_client.py::TestApiClient::test_validation_error",
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+        "tests/test_auth.py::TestAuth::test_auth_call",
+        "tests/test_api_client.py::TestApiClient::test_response_class",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "wall_ms": 739,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "actual_order": [
+        "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+        "tests/test_webhook.py::TestWebhook::test_event_construct",
+        "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+        "tests/test_api_client.py::TestApiClient::test_validation_error",
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+        "tests/test_auth.py::TestAuth::test_auth_call",
+        "tests/test_api_client.py::TestApiClient::test_response_class",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "wall_ms": 557,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/api_resources/base/test_create_api_resource.py:19",
+          "message_fingerprint": "7f0b2ceb1e846a1864ec67233c5fc87ee99277e11e06d3be7b3a2c07ac96e285"
+        }
+      },
+      "actual_order": [
+        "tests/api_resources/test_event.py::TestEvent::test_list_iter",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_serialize",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_subclasses",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_new_api_object_guesses_based_on_resource_field",
+        "tests/test_webhook.py::TestWebhook::test_event_construct",
+        "tests/test_webhook.py::TestWebhook::test_invalid_payload_no_event",
+        "tests/test_api_client.py::TestApiClient::test_validation_error",
+        "tests/test_webhook.py::TestWebhook::test_fail_signature_verification",
+        "tests/test_utils.py::TestUtils::test_register_resource_cls",
+        "tests/api_resources/base/test_api_resource.py::TestAPIResource::test_refresh",
+        "tests/test_auth.py::TestAuth::test_auth_call",
+        "tests/test_api_client.py::TestApiClient::test_response_class",
+        "tests/api_resources/base/test_api_object.py::TestApiObject::test_json_serialization",
+        "tests/api_resources/base/test_create_api_resource.py::TestCreateAPIResource::test_create"
+      ],
+      "wall_ms": 623,
+      "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f",
+      "intervention_changed": null
+    }
+  ]
+}

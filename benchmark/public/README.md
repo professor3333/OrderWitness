@@ -18,6 +18,12 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `config-better-xdg-cache.json` | `kade-robertson/config-better` @ `c14638d` | reconstructed, scratch-copy workspace | screened; development case for ranked search | HIGH |
 | `chuda-verbose.json` | `Varkal/chuda` @ `bd4d30c` | reconstructed, scratch-copy workspace | screened; development case for ranked search | HIGH |
 | `django-hug-camelcase.json` | `jounderwood/django-hug` @ `778b16f` | reconstructed, scratch-copy workspace | screened; development case for ranked search and attribute handles | HIGH |
+| `authnzerver-create-user.json` | `waqasbhatti/authnzerver` @ `bc735a1` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `pydbvolve-load-config.json` | `Teamworksapp/pydbvolve` @ `e18bb8c` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `epsagon-python-disable.json` | `epsagon/epsagon-python` @ `b985d84` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `terrascan-failures.json` | `cesar-rodriguez/terrascan` @ `fd4ca9d` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `coinbase-commerce-python-resource-map.json` | `coinbase/coinbase-commerce-python` @ `d306fc5` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `pyMeterBus-debug.json` | `ganehag/pyMeterBus` @ `bc853aa` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
@@ -29,6 +35,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   The first nine were held out from ranked search until they informed its revision, and three of them were used to
   develop attribute handles, so all nine are now development cases
   ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), [ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)).
+  The six from the third batch have informed nothing yet: *held out* means for both.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two

@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/Teamworksapp/pydbvolve",
+  "revision": "e18bb8cf98997c52de0cf30a8e106c480ba0bb57",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Teamworksapp/pydbvolve/tar.gz/e18bb8cf98997c52de0cf30a8e106c480ba0bb57",
+    "sha256": "50333b8ff0f7d9cda498a6539393295a903cac8c33e57222e2a7d1b84e75964b"
+  },
+  "tree": {
+    "files": 29,
+    "sha256": "29486ec354d63094b298962543e7d77d23ef6a9b5067e602139cc7c674dc4796",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 80
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/pydbvolve/requirements.txt",
+    "tag": "orderwitness-guest:pydbvolve-e18bb8c"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

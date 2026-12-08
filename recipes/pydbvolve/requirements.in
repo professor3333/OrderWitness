@@ -1,0 +1,4 @@
+# pydbvolve e18bb8c: no install requirements; Travis installs bcrypt, which a test imports. Python 3.6 (Travis's newest), pytest 7.0.1 (unpinned)
+bcrypt
+
+pytest==7.0.1

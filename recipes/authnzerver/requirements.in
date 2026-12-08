@@ -1,0 +1,13 @@
+# authnzerver bc735a1: requirements.txt (install_requires); from test-requirements.txt, pytest 7.0.1 (">=5.0", not a pin) and aiosmtpd (the email tests import it); requests-mock left out (never imported)
+tornado>=5.1
+cryptography>=2.3
+SQLAlchemy>=1.2.11
+argon2-cffi>=18.3.0
+diskcache>=3.0.6
+uvloop>=0.11.0
+confusable_homoglyphs>=3.2.0
+requests>=2.22
+sortedcontainers>=2.2.2
+aiosmtpd>=1.2
+
+pytest==7.0.1

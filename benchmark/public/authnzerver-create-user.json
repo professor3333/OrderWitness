@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/waqasbhatti/authnzerver",
+  "revision": "bc735a1c9e1c084c40854a539a000d69a50ed486",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_dataset[access12-target12-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access37-target37-False]",
+    "authnzerver/tests/test_permissions_superuser.py::test_superuser_access_to_sessions[access0-target0-False]",
+    "authnzerver/tests/test_auth_login.py::test_login",
+    "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_apikeys[access10-target10-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_collection[access11-target11-True]",
+    "authnzerver/tests/test_permissions_locked.py::test_check_locked_access_to_users[access38-target38-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_sessions[access40-target40-False]",
+    "authnzerver/tests/test_permissions_authenticated.py::test_check_authenticated_access_to_dataset[access47-target47-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_apikeys[access25-target25-False]",
+    "authnzerver/tests/test_permissions_staff.py::test_staff_access_to_users[access27-target27-False]",
+    "authnzerver/tests/test_permissions_authenticated.py::test_check_authenticated_access_to_object[access36-target36-False]",
+    "authnzerver/tests/test_permissions_anonymous.py::test_check_anonymous_access_to_sessions[access3-target3-False]",
+    "authnzerver/tests/test_auth_creation.py::test_create_user"
+  ],
+  "victim": "authnzerver/tests/test_auth_creation.py::test_create_user",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "authnzerver/tests/test_auth_creation.py:137",
+    "message_fingerprint": "bd948b7881264de96d38f084d1267078833e35ad546fdcc0cb229b9c8aed036c"
+  },
+  "provenance": "reconstructed"
+}

@@ -1,0 +1,174 @@
+{
+  "incident_digest": "f1ad23f948140379ac8c44e53434361c04e9ca32da6042722270397f40592856",
+  "victim": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+  "order": [
+    "tests/test_hyd.py::TestSequenceFunctions::test_record6_unit",
+    "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_value",
+    "tests/test_weptech.py::TestSequenceFunctions::test_record6_unit",
+    "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+    "tests/test_short_frame.py::TestSequenceFunctions::test_frame_crc",
+    "tests/test_unknown_pl.py::TestSequenceFunctions::test_record12_value",
+    "tests/test_serial.py::TestSequenceFunctions::test_invalid_multi_req_frame_address",
+    "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record1",
+    "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record5_value",
+    "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record5",
+    "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_unit",
+    "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record8_unit",
+    "tests/test_dib.py::TestSequenceFunctions::test_dib0_has_extension_bit",
+    "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_globals.py:19",
+    "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+      ],
+      "wall_ms": 1053,
+      "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+      ],
+      "wall_ms": 696,
+      "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+      ],
+      "wall_ms": 689,
+      "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_globals.py:19",
+          "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+        }
+      },
+      "actual_order": [
+        "tests/test_hyd.py::TestSequenceFunctions::test_record6_unit",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_value",
+        "tests/test_weptech.py::TestSequenceFunctions::test_record6_unit",
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+        "tests/test_short_frame.py::TestSequenceFunctions::test_frame_crc",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record12_value",
+        "tests/test_serial.py::TestSequenceFunctions::test_invalid_multi_req_frame_address",
+        "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record1",
+        "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record5_value",
+        "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record5",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_unit",
+        "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record8_unit",
+        "tests/test_dib.py::TestSequenceFunctions::test_dib0_has_extension_bit",
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+      ],
+      "wall_ms": 881,
+      "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_globals.py:19",
+          "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+        }
+      },
+      "actual_order": [
+        "tests/test_hyd.py::TestSequenceFunctions::test_record6_unit",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_value",
+        "tests/test_weptech.py::TestSequenceFunctions::test_record6_unit",
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+        "tests/test_short_frame.py::TestSequenceFunctions::test_frame_crc",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record12_value",
+        "tests/test_serial.py::TestSequenceFunctions::test_invalid_multi_req_frame_address",
+        "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record1",
+        "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record5_value",
+        "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record5",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_unit",
+        "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record8_unit",
+        "tests/test_dib.py::TestSequenceFunctions::test_dib0_has_extension_bit",
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+      ],
+      "wall_ms": 794,
+      "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_globals.py:19",
+          "message_fingerprint": "65b57bd3607bd4999f9194e86a6f578276ee3679a027f04628a980874befa5ee"
+        }
+      },
+      "actual_order": [
+        "tests/test_hyd.py::TestSequenceFunctions::test_record6_unit",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_value",
+        "tests/test_weptech.py::TestSequenceFunctions::test_record6_unit",
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+        "tests/test_short_frame.py::TestSequenceFunctions::test_frame_crc",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record12_value",
+        "tests/test_serial.py::TestSequenceFunctions::test_invalid_multi_req_frame_address",
+        "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record1",
+        "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record5_value",
+        "tests/test_variable_data_record.py::TestSequenceFunctions::test_json_record5",
+        "tests/test_unknown_pl.py::TestSequenceFunctions::test_record8_unit",
+        "tests/test_elvaco_cma10.py::TestSequenceFunctions::test_record8_unit",
+        "tests/test_dib.py::TestSequenceFunctions::test_dib0_has_extension_bit",
+        "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value"
+      ],
+      "wall_ms": 955,
+      "image": "sha256:594727fc4023f0137f4ea5614363314df842d896149dc49176105628cb671b52",
+      "intervention_changed": null
+    }
+  ]
+}

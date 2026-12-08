@@ -1,0 +1,6 @@
+# coinbase-commerce-python d306fc5: install_requires; from tests_require, mock (the tests import it); pytest 7.0.1 (the project runs nose and pins no pytest); coverage, unittest2, nose and flake8 left out (never imported). Python 3.7 (the newest classifier)
+requests>=2.14.0,<3
+six>=1.9,<2
+mock>=2.0.0,<3
+
+pytest==7.0.1

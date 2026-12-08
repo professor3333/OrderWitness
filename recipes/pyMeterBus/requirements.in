@@ -1,0 +1,8 @@
+# pyMeterBus bc853aa: requirements.txt's pins (enum34 and future apply only to old Pythons); pytest 7.0.1 (unpinned); codecov and pytest-cov left out (never imported). Python 3.7 (Travis's newest)
+pyaml==18.11.0
+pycryptodome==3.7.3
+pyserial==3.4
+pyyaml>=4.2b4
+simplejson==3.16.0
+
+pytest==7.0.1

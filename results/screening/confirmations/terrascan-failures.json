@@ -1,0 +1,130 @@
+{
+  "incident_digest": "caaff5cd6a9eeeba5226129ae7b2d68c48fca4707b0d1edb546c6c0f9fe01e3e",
+  "victim": "tests/test_terrascan.py::test_success",
+  "order": [
+    "tests/test_terrascan.py::test_with_empty_args",
+    "tests/test_terrascan.py::test_fail",
+    "tests/test_terrascan.py::test_success"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_terrascan.py:26",
+    "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_terrascan.py::test_success"
+      ],
+      "wall_ms": 1086,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_terrascan.py::test_success"
+      ],
+      "wall_ms": 1021,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_terrascan.py::test_success"
+      ],
+      "wall_ms": 689,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_terrascan.py:26",
+          "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+        }
+      },
+      "actual_order": [
+        "tests/test_terrascan.py::test_with_empty_args",
+        "tests/test_terrascan.py::test_fail",
+        "tests/test_terrascan.py::test_success"
+      ],
+      "wall_ms": 1102,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_terrascan.py:26",
+          "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+        }
+      },
+      "actual_order": [
+        "tests/test_terrascan.py::test_with_empty_args",
+        "tests/test_terrascan.py::test_fail",
+        "tests/test_terrascan.py::test_success"
+      ],
+      "wall_ms": 971,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_terrascan.py:26",
+          "message_fingerprint": "ca6459bc9017021d994079f0d7fb3a9fcba5841f32a5775c2bb8c0958f3a5775"
+        }
+      },
+      "actual_order": [
+        "tests/test_terrascan.py::test_with_empty_args",
+        "tests/test_terrascan.py::test_fail",
+        "tests/test_terrascan.py::test_success"
+      ],
+      "wall_ms": 1138,
+      "image": "sha256:82aa9503482bf60fb2d2ad5c9c4691c38ca075db564b5dd88273a24265792961",
+      "intervention_changed": null
+    }
+  ]
+}

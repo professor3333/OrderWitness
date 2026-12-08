@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/ganehag/pyMeterBus",
+  "revision": "bc853aa38ac6b10301bdf97f13ac25b36985316f",
+  "license": "BSD-3-Clause",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/ganehag/pyMeterBus/tar.gz/bc853aa38ac6b10301bdf97f13ac25b36985316f",
+    "sha256": "0377174b5a6a179185934d4d5adfa898db759f84ae8ac1918204e7f4f13070fb"
+  },
+  "tree": {
+    "files": 101,
+    "sha256": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "platform": "linux/amd64",
+    "lock": "recipes/pyMeterBus/requirements.txt",
+    "tag": "orderwitness-guest:pyMeterBus-bc853aa"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "codecov",
+    "pytest-cov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
