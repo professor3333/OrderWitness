@@ -1,0 +1,16 @@
+# metcli 4658176: the pins in requirements.txt (a full freeze) for what the code and tests use: requests and its dependencies, termcolor, requests-mock (the tests import it) and pytest 4.1.1 (the project's pin) with its dependencies. atomicwrites 1.2.1 was deleted from PyPI, so atomicwrites resolves under the protocol's 2022-07-09 exception. twine and its packaging tools (bleach, docutils, pkginfo, Pygments, readme-renderer, requests-toolbelt, tqdm, webencodings) left out (never imported)
+requests==2.21.0
+certifi==2018.11.29
+chardet==3.0.4
+idna==2.8
+urllib3==1.24.1
+termcolor==1.1.0
+requests-mock==1.5.2
+six==1.12.0
+
+pytest==4.1.1
+attrs==18.2.0
+more-itertools==5.0.0
+pluggy==0.8.1
+py==1.7.0
+atomicwrites

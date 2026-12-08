@@ -1,0 +1,11 @@
+# eppy 98e5858: requirements.txt for Python 3 (pydot and pyparsing apply only to Python 2); pytest 3.4.2, the project's pin in requirements_dev.txt; the rest of requirements_dev.txt (bumpversion, wheel, watchdog, flake8, tox, coverage, Sphinx, twine, pytest-runner) left out (never imported). Python 3.7 (Travis's newest)
+munch>=2.0.2
+beautifulsoup4>=4.4.1
+pydot3k
+tinynumpy>=1.2.1
+six>=1.10.0
+decorator>=4.0.10
+lxml>=3.8.0
+future
+
+pytest==3.4.2

@@ -1,0 +1,13 @@
+# skipper dde3194: requirements.txt (the install requirements, with click 6.7 and requests-bearer 0.5.1 pinned); from dev-requirements.txt, mock (the tests import it) and pytest 7.0.1 (unpinned); pep8, pylint and pytest-cov left out. Python 3.8: the GitHub workflow installs on an unversioned 3.x, and no source names a Python 3 version
+PyYAML>=3.11
+click==6.7
+requests>=2.6.0
+tabulate>=0.7.5
+six>=1.10.0
+urllib3>=1.22
+pbr>=5.4
+requests-bearer==0.5.1
+retry
+mock
+
+pytest==7.0.1

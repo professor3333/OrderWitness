@@ -1,0 +1,11 @@
+# aiotasks ec485c8: requirements.txt (install_requires); from requirements-dev.txt, pytest 7.0.1 (unpinned), pytest-asyncio (the tests use its event_loop fixture), and redis and redislite (a conftest imports them). pytest-xdist left out because the runner controls the order; pytest-coverage, pytest-pylint, flake8 and codecov left out (never imported); the performance extras (ujson, uvloop, umsgpack) are optional imports and not installed. Python 3.6 (the newest classifier)
+click
+aioredis
+colorlog
+booby-ng
+msgpack-python
+
+pytest==7.0.1
+pytest-asyncio
+redis
+redislite

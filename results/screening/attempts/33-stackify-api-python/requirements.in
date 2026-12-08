@@ -1,0 +1,8 @@
+# stackify-api-python c2625f5: the pins in requirements.txt for what the code and tests use: protobuf, requests, requests-unixsocket and retrying (install requirements), mock (the tests import it) and pytest 4.3.0 (the project's pin); flake8 and pytest-cov left out. Python 3.8 (the newest classifier)
+protobuf==3.9.1
+requests==2.21.0
+requests-unixsocket==0.2.0
+retrying==1.3.3
+mock==2.0.0
+
+pytest==4.3.0
