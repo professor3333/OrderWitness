@@ -1,0 +1,174 @@
+{
+  "incident_digest": "8f2630d65122ab8a7c09f396f5ca4cf85944003221155b6befe64202bcbbc2e3",
+  "victim": "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port",
+  "order": [
+    "tests/test_handler.py::TestMixinHandler::test_get_redirect_url",
+    "tests/test_utils.py::TestUitls::test_is_valid_hostname",
+    "tests/test_main.py::TestMain::test_app_listen",
+    "tests/test_policy.py::TestPolicy::test_missing_host_key",
+    "tests/test_handler.py::TestPrivateKey::test_get_pkey_obj_with_plain_ed25519_key",
+    "tests/test_utils.py::TestUitls::test_parse_origin_from_url",
+    "tests/test_app.py::TestAppWithLargeBuffer::test_app_for_sending_message_with_large_size",
+    "tests/test_utils.py::TestUitls::test_to_int",
+    "tests/test_app.py::TestAppWithTooManyConnections::test_app_with_too_many_connections",
+    "tests/test_utils.py::TestUitls::test_is_same_primary_domain",
+    "tests/test_app.py::TestAppWithBadHostKey::test_app_with_bad_host_key",
+    "tests/test_app.py::TestAppBasic::test_app_with_invalid_form_for_invalid_value",
+    "tests/test_app.py::TestAppWithRejectPolicy::test_app_with_hostname_not_in_hostkeys",
+    "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_app.py:55",
+    "message_fingerprint": "0a95f3fcc78be1d69f18de71d2c328c548d098ec1cad90655079ab4522bd35d6"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+      ],
+      "wall_ms": 2195,
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+      ],
+      "wall_ms": 1265,
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+      ],
+      "wall_ms": 1443,
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:55",
+          "message_fingerprint": "0a95f3fcc78be1d69f18de71d2c328c548d098ec1cad90655079ab4522bd35d6"
+        }
+      },
+      "actual_order": [
+        "tests/test_handler.py::TestMixinHandler::test_get_redirect_url",
+        "tests/test_utils.py::TestUitls::test_is_valid_hostname",
+        "tests/test_main.py::TestMain::test_app_listen",
+        "tests/test_policy.py::TestPolicy::test_missing_host_key",
+        "tests/test_handler.py::TestPrivateKey::test_get_pkey_obj_with_plain_ed25519_key",
+        "tests/test_utils.py::TestUitls::test_parse_origin_from_url",
+        "tests/test_app.py::TestAppWithLargeBuffer::test_app_for_sending_message_with_large_size",
+        "tests/test_utils.py::TestUitls::test_to_int",
+        "tests/test_app.py::TestAppWithTooManyConnections::test_app_with_too_many_connections",
+        "tests/test_utils.py::TestUitls::test_is_same_primary_domain",
+        "tests/test_app.py::TestAppWithBadHostKey::test_app_with_bad_host_key",
+        "tests/test_app.py::TestAppBasic::test_app_with_invalid_form_for_invalid_value",
+        "tests/test_app.py::TestAppWithRejectPolicy::test_app_with_hostname_not_in_hostkeys",
+        "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+      ],
+      "wall_ms": 2061,
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:55",
+          "message_fingerprint": "0a95f3fcc78be1d69f18de71d2c328c548d098ec1cad90655079ab4522bd35d6"
+        }
+      },
+      "actual_order": [
+        "tests/test_handler.py::TestMixinHandler::test_get_redirect_url",
+        "tests/test_utils.py::TestUitls::test_is_valid_hostname",
+        "tests/test_main.py::TestMain::test_app_listen",
+        "tests/test_policy.py::TestPolicy::test_missing_host_key",
+        "tests/test_handler.py::TestPrivateKey::test_get_pkey_obj_with_plain_ed25519_key",
+        "tests/test_utils.py::TestUitls::test_parse_origin_from_url",
+        "tests/test_app.py::TestAppWithLargeBuffer::test_app_for_sending_message_with_large_size",
+        "tests/test_utils.py::TestUitls::test_to_int",
+        "tests/test_app.py::TestAppWithTooManyConnections::test_app_with_too_many_connections",
+        "tests/test_utils.py::TestUitls::test_is_same_primary_domain",
+        "tests/test_app.py::TestAppWithBadHostKey::test_app_with_bad_host_key",
+        "tests/test_app.py::TestAppBasic::test_app_with_invalid_form_for_invalid_value",
+        "tests/test_app.py::TestAppWithRejectPolicy::test_app_with_hostname_not_in_hostkeys",
+        "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+      ],
+      "wall_ms": 1321,
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_app.py:55",
+          "message_fingerprint": "0a95f3fcc78be1d69f18de71d2c328c548d098ec1cad90655079ab4522bd35d6"
+        }
+      },
+      "actual_order": [
+        "tests/test_handler.py::TestMixinHandler::test_get_redirect_url",
+        "tests/test_utils.py::TestUitls::test_is_valid_hostname",
+        "tests/test_main.py::TestMain::test_app_listen",
+        "tests/test_policy.py::TestPolicy::test_missing_host_key",
+        "tests/test_handler.py::TestPrivateKey::test_get_pkey_obj_with_plain_ed25519_key",
+        "tests/test_utils.py::TestUitls::test_parse_origin_from_url",
+        "tests/test_app.py::TestAppWithLargeBuffer::test_app_for_sending_message_with_large_size",
+        "tests/test_utils.py::TestUitls::test_to_int",
+        "tests/test_app.py::TestAppWithTooManyConnections::test_app_with_too_many_connections",
+        "tests/test_utils.py::TestUitls::test_is_same_primary_domain",
+        "tests/test_app.py::TestAppWithBadHostKey::test_app_with_bad_host_key",
+        "tests/test_app.py::TestAppBasic::test_app_with_invalid_form_for_invalid_value",
+        "tests/test_app.py::TestAppWithRejectPolicy::test_app_with_hostname_not_in_hostkeys",
+        "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+      ],
+      "wall_ms": 1362,
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "intervention_changed": null
+    }
+  ]
+}

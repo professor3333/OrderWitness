@@ -1,0 +1,46 @@
+{
+  "repository": "https://github.com/sjoerdk/anonapi",
+  "revision": "5e70dfd9fcb7dcc4e2345a6a153d9530f4886e73",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/sjoerdk/anonapi/tar.gz/5e70dfd9fcb7dcc4e2345a6a153d9530f4886e73",
+    "sha256": "f3918fadadde476bd02ebb67f4818d7b1fa763a6a5851bb07e5b4237063ebb14"
+  },
+  "tree": {
+    "files": 140,
+    "sha256": "9ed521265a17b8ba41b346f79a013b09a54c5e4dda732a679f073d4b0b493507",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/anonapi/requirements.txt",
+    "tag": "orderwitness-guest:anonapi-5e70dfd"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "bumpversion",
+    "coverage",
+    "pip",
+    "flake8",
+    "pytest-runner",
+    "sphinx_rtd_theme",
+    "Sphinx",
+    "sphinx-autodoc-typehints",
+    "tox",
+    "twine",
+    "watchdog",
+    "wheel"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

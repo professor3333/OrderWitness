@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/huashengdun/webssh",
+  "revision": "51d527fe75a62aed239126a6697749a30baecb30",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_handler.py::TestMixinHandler::test_get_redirect_url",
+    "tests/test_utils.py::TestUitls::test_is_valid_hostname",
+    "tests/test_main.py::TestMain::test_app_listen",
+    "tests/test_policy.py::TestPolicy::test_missing_host_key",
+    "tests/test_handler.py::TestPrivateKey::test_get_pkey_obj_with_plain_ed25519_key",
+    "tests/test_utils.py::TestUitls::test_parse_origin_from_url",
+    "tests/test_app.py::TestAppWithLargeBuffer::test_app_for_sending_message_with_large_size",
+    "tests/test_utils.py::TestUitls::test_to_int",
+    "tests/test_app.py::TestAppWithTooManyConnections::test_app_with_too_many_connections",
+    "tests/test_utils.py::TestUitls::test_is_same_primary_domain",
+    "tests/test_app.py::TestAppWithBadHostKey::test_app_with_bad_host_key",
+    "tests/test_app.py::TestAppBasic::test_app_with_invalid_form_for_invalid_value",
+    "tests/test_app.py::TestAppWithRejectPolicy::test_app_with_hostname_not_in_hostkeys",
+    "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port"
+  ],
+  "victim": "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_app.py:55",
+    "message_fingerprint": "0a95f3fcc78be1d69f18de71d2c328c548d098ec1cad90655079ab4522bd35d6"
+  },
+  "provenance": "reconstructed"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/sjoerdk/anonapi",
+  "revision": "5e70dfd9fcb7dcc4e2345a6a153d9530f4886e73",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "5.4.3",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_mapper.py::test_open_file",
+    "tests/test_settings.py::test_anon_client_settings_init_with_no_servers",
+    "tests/test_responses.py::test_jobs_response",
+    "tests/test_cli_map.py::test_cli_map_edit",
+    "tests/test_cli_select.py::test_select_add_exclude",
+    "tests/test_cli.py::test_cli_batch_status_extended",
+    "tests/test_cli_select.py::test_select_delete",
+    "tests/test_cli.py::test_cli_batch_reset",
+    "tests/test_cli.py::test_client_tool_exception_response[server status-ConnectionError-is not responding properly1]",
+    "tests/test_paths.py::test_unc_path[\\\\\\\\server]",
+    "tests/test_cli_create.py::test_job_parameter_set_validate",
+    "tests/test_client.py::test_wrong_inputs",
+    "tests/test_cli.py::test_command_line_tool_job_info",
+    "tests/test_cli_create.py::test_job_parameter_set"
+  ],
+  "victim": "tests/test_cli_create.py::test_job_parameter_set",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_cli_create.py:197",
+    "message_fingerprint": "5876d2d24e272818a53242ddba6f7b9933370db7cdd2c6df53a9a954d1b0c6e1"
+  },
+  "provenance": "reconstructed"
+}

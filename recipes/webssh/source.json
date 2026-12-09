@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/huashengdun/webssh",
+  "revision": "51d527fe75a62aed239126a6697749a30baecb30",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/huashengdun/webssh/tar.gz/51d527fe75a62aed239126a6697749a30baecb30",
+    "sha256": "30dadae21d5d088396bbf1936d35d6253f26418d35e4b3373a371c9805fe95c6"
+  },
+  "tree": {
+    "files": 60,
+    "sha256": "446a9ac0af26bb267a5d9111f67c2a300e21170707c4b8647a3a9625b9fd10f6",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 9
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/webssh/requirements.txt",
+    "tag": "orderwitness-guest:webssh-51d527f"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "codecov",
+    "flake8",
+    "mock"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

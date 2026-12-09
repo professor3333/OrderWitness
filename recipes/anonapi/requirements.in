@@ -1,0 +1,11 @@
+# anonapi 5e70dfd: install_requires from setup.py, with the versions requirements_dev.txt pins for them (Click, tqdm, fileselection, pydicom, tabulate, factory-boy); pyyaml and requests are not pinned there; pytest 5.4.3, the project's pin in requirements_dev.txt; bumpversion, coverage, pip, flake8, pytest-runner, Sphinx and its theme and plugin, tox, twine, watchdog and wheel left out. Python 3.7 (the newest classifier)
+pyyaml
+Click==7.1.2
+tqdm==4.46.1
+fileselection==0.3.2
+pydicom==2.0.0
+tabulate==0.8.7
+requests
+factory-boy==2.12
+
+pytest==5.4.3

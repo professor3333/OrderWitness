@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/dowjones/tokendito",
+  "revision": "f5d8e5171ddcca0c62925263ddb80535f51aded3",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/unit_test.py::test_check_integer[-1-False0]",
+    "tests/unit_test.py::test_collect_integer[00-0]",
+    "tests/unit_test.py::test_process_arguments",
+    "tests/unit_test.py::test_check_integer[3.7-False0]",
+    "tests/unit_test.py::test_check_integer[0xff-False]",
+    "tests/unit_test.py::test_check_integer[0-True1]",
+    "tests/unit_test.py::test_collect_integer[01-1]",
+    "tests/unit_test.py::test_validate_okta_aws_app_url[http://acme.org/-False]",
+    "tests/unit_test.py::test_get_input",
+    "tests/unit_test.py::test_validate_okta_aws_app_url[https://acme.okta.org/app/UserHome-False]",
+    "tests/unit_test.py::test_import_location",
+    "tests/unit_test.py::test_process_environment",
+    "tests/unit_test.py::test_check_integer[seven-False]",
+    "tests/unit_test.py::test_set_okta_password"
+  ],
+  "victim": "tests/unit_test.py::test_set_okta_password",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unit_test.py:103",
+    "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+  },
+  "provenance": "reconstructed"
+}

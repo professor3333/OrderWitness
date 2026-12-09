@@ -1,0 +1,13 @@
+# fissa 2077a8c: requirements.txt (install_requires, Python 3 entries); from requirements-dev.txt, imageio (a test imports it) and pytest 7.0.1 (it asks for >=3.5.0, not a pin); pytest-cov, pytest-flake8, flake8 and nbsmoke left out, as are the plotting and documentation extras (ipython, jupyter, matplotlib, holoviews, panel, Sphinx). Python 3.8 (the newest declared)
+numpy>=1.13.0
+scipy>=0.19.0
+future>=0.16.0
+scikit-learn>=0.17.0
+scikit-image>=0.13.0
+shapely>=1.5.17
+tifffile>=0.10.0
+Pillow>=3.0.0
+read-roi>=1.5.0
+imageio>=2.5.0
+
+pytest==7.0.1

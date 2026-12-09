@@ -1,0 +1,174 @@
+{
+  "incident_digest": "854c4e8f69dfe6dbed91e180aeb5b77c003cd08bffea9b85304b2c41b0542a76",
+  "victim": "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip",
+  "order": [
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+    "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+    "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_top_offscreen",
+    "fissa/tests/test_datahandler.py::TestRois2Masks::test_rois_not_list",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_rectangle",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_left_offscreen",
+    "fissa/tests/test_datahandler_framebyframe.py::TestImage2Array::test_actual_tiff",
+    "fissa/tests/test_core.py::TestExperimentA::test_ncores_preparation_2",
+    "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "fissa/core.py:325",
+    "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 4907,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 3384,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 4231,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "actual_order": [
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_top_offscreen",
+        "fissa/tests/test_datahandler.py::TestRois2Masks::test_rois_not_list",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_rectangle",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_left_offscreen",
+        "fissa/tests/test_datahandler_framebyframe.py::TestImage2Array::test_actual_tiff",
+        "fissa/tests/test_core.py::TestExperimentA::test_ncores_preparation_2",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 4462,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "actual_order": [
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_top_offscreen",
+        "fissa/tests/test_datahandler.py::TestRois2Masks::test_rois_not_list",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_rectangle",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_left_offscreen",
+        "fissa/tests/test_datahandler_framebyframe.py::TestImage2Array::test_actual_tiff",
+        "fissa/tests/test_core.py::TestExperimentA::test_ncores_preparation_2",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 4922,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "actual_order": [
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_top_offscreen",
+        "fissa/tests/test_datahandler.py::TestRois2Masks::test_rois_not_list",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_rectangle",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_left_offscreen",
+        "fissa/tests/test_datahandler_framebyframe.py::TestImage2Array::test_actual_tiff",
+        "fissa/tests/test_core.py::TestExperimentA::test_ncores_preparation_2",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 6107,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    }
+  ]
+}
