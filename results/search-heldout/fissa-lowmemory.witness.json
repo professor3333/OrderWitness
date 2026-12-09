@@ -1,0 +1,122 @@
+{
+  "polluter": "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+  "victim": "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "fissa/core.py:325",
+    "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 3609,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 2931,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 2420,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 2927,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 2831,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "actual_order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "wall_ms": 3118,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+      "intervention_changed": null
+    }
+  ]
+}

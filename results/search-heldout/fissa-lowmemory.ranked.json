@@ -1,0 +1,299 @@
+{
+  "victim": "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "fissa/core.py:325",
+    "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+  },
+  "captured": [
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+    "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+    "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_top_offscreen",
+    "fissa/tests/test_datahandler.py::TestRois2Masks::test_rois_not_list",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_rectangle",
+    "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_left_offscreen",
+    "fissa/tests/test_datahandler_framebyframe.py::TestImage2Array::test_actual_tiff",
+    "fissa/tests/test_core.py::TestExperimentA::test_ncores_preparation_2",
+    "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_top_offscreen",
+        "fissa/tests/test_datahandler.py::TestRois2Masks::test_rois_not_list",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_rectangle",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_left_offscreen",
+        "fissa/tests/test_datahandler_framebyframe.py::TestImage2Array::test_actual_tiff",
+        "fissa/tests/test_core.py::TestExperimentA::test_ncores_preparation_2",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "wall_ms": 2763,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    },
+    {
+      "index": 1,
+      "order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 2292,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    },
+    {
+      "index": 2,
+      "order": [
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "wall_ms": 2681,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    },
+    {
+      "index": 3,
+      "order": [
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "wall_ms": 2877,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    },
+    {
+      "index": 4,
+      "order": [
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+        "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 2631,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    },
+    {
+      "index": 5,
+      "order": [
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "wall_ms": 2871,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    },
+    {
+      "index": 6,
+      "order": [
+        "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 2382,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    },
+    {
+      "index": 7,
+      "order": [
+        "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+        "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "fissa/core.py:325",
+          "message_fingerprint": "e1440d7a1202e9661fcad6789122ca0c2a36f118d3848b616e1e157ca3500080"
+        }
+      },
+      "wall_ms": 2450,
+      "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_right",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_roitools.py::TestSplitNpil::test_bottom2",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_multipoint",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_oval_left",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_ellipse_tiny",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_top_offscreen",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_datahandler.py::TestRois2Masks::test_rois_not_list",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_rectangle",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_readimagejrois.py::TestReadImageJRois::test_polygon_left_offscreen",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_datahandler_framebyframe.py::TestImage2Array::test_actual_tiff",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "fissa/tests/test_core.py::TestExperimentA::test_ncores_preparation_2",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

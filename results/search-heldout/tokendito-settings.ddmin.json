@@ -1,0 +1,180 @@
+{
+  "victim": "tests/unit_test.py::test_set_okta_password",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unit_test.py:103",
+    "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+  },
+  "captured": [
+    "tests/unit_test.py::test_check_integer[-1-False0]",
+    "tests/unit_test.py::test_collect_integer[00-0]",
+    "tests/unit_test.py::test_process_arguments",
+    "tests/unit_test.py::test_check_integer[3.7-False0]",
+    "tests/unit_test.py::test_check_integer[0xff-False]",
+    "tests/unit_test.py::test_check_integer[0-True1]",
+    "tests/unit_test.py::test_collect_integer[01-1]",
+    "tests/unit_test.py::test_validate_okta_aws_app_url[http://acme.org/-False]",
+    "tests/unit_test.py::test_get_input",
+    "tests/unit_test.py::test_validate_okta_aws_app_url[https://acme.okta.org/app/UserHome-False]",
+    "tests/unit_test.py::test_import_location",
+    "tests/unit_test.py::test_process_environment",
+    "tests/unit_test.py::test_check_integer[seven-False]",
+    "tests/unit_test.py::test_set_okta_password"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/unit_test.py::test_process_arguments"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/unit_test.py::test_check_integer[-1-False0]",
+        "tests/unit_test.py::test_collect_integer[00-0]",
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_check_integer[3.7-False0]",
+        "tests/unit_test.py::test_check_integer[0xff-False]",
+        "tests/unit_test.py::test_check_integer[0-True1]",
+        "tests/unit_test.py::test_collect_integer[01-1]",
+        "tests/unit_test.py::test_validate_okta_aws_app_url[http://acme.org/-False]",
+        "tests/unit_test.py::test_get_input",
+        "tests/unit_test.py::test_validate_okta_aws_app_url[https://acme.okta.org/app/UserHome-False]",
+        "tests/unit_test.py::test_import_location",
+        "tests/unit_test.py::test_process_environment",
+        "tests/unit_test.py::test_check_integer[seven-False]",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "wall_ms": 775,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 455,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/unit_test.py::test_check_integer[-1-False0]",
+        "tests/unit_test.py::test_collect_integer[00-0]",
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_check_integer[3.7-False0]",
+        "tests/unit_test.py::test_check_integer[0xff-False]",
+        "tests/unit_test.py::test_check_integer[0-True1]",
+        "tests/unit_test.py::test_collect_integer[01-1]",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "wall_ms": 518,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/unit_test.py::test_check_integer[-1-False0]",
+        "tests/unit_test.py::test_collect_integer[00-0]",
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_check_integer[3.7-False0]",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "wall_ms": 513,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/unit_test.py::test_check_integer[-1-False0]",
+        "tests/unit_test.py::test_collect_integer[00-0]",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 529,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_check_integer[3.7-False0]",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "wall_ms": 514,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "wall_ms": 487,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

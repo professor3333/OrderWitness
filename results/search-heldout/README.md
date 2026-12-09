@@ -6,7 +6,7 @@
 each project's recipe image, with the default budget of 24 replays.
 
 **Original ranking, nine held-out incidents from nine repositories: two wins, seven ties, no loss. Revised ranking,
-ten fresh incidents from ten more repositories: three wins, six ties, one loss.** Every polluter either strategy named
+fourteen fresh incidents from fourteen more repositories: four wins, nine ties, one loss.** Every polluter either strategy named
 was confirmed by a three-trial order witness and is among the dataset's recorded polluters for that victim. Search
 never sees those labels.
 
@@ -86,6 +86,19 @@ Both wins came from assignments the polluter's own source makes. sqs-polling's s
 polluter from the one the incident was drafted with; each of the three recorded polluters reaches `_get_session`
 and caches its mock. Every polluter found was witnessed 3/3.
 
+### Fifth batch (2026-12-09)
+
+Positions 40–49, with the same ranking and procedure.
+
+| Incident | Kind of state | Plain narrowing | Ranked | Ranking | Polluter found |
+|:--|:--|:--:|:--:|:--|:--|
+| `anonapi-factory-sequence` | a factory_boy sequence counter | 8 replays | 8 replays | no visible write: the counter advances inside factory calls | `test_job_parameter_set_validate` |
+| `webssh-maxconn` | tornado's global options and a worker registry | 8 replays | **5 replays** | two tests assign shared state (score 1), the polluter through `clients[...]`; that hypothesis held | `test_app_with_too_many_connections` |
+| `fissa-lowmemory` | a module global rebound to another module | 8 replays | 8 replays | no visible write: the rebinding happens inside `Experiment.__init__` | `test_lowmemorymode` |
+| `tokendito-settings` | string settings in a module | 7 replays | 7 replays | no visible write: `process_arguments` sets them with `setattr` inside the package | `test_process_arguments` |
+
+Every polluter found is a recorded one and was witnessed 3/3.
+
 ## A partial verdict: one key cannot explain four
 
 The wcraas_common polluter writes four environment variables (`COTTONTAIL_HOST`, `PORT`, `USER` and `PASS`), and the
@@ -111,8 +124,8 @@ cannot claim this mechanism, and the verifier correctly declines to.
   third batch terrascan's findings, pyMeterBus's flag and authnzerver's engine), the static reading sees nothing, and
   ranking costs nothing: without hypotheses it is plain narrowing. A suspect that does write shared state, but not
   the victim's, costs a replay (coinbase).
-- **Nineteen held-out cases are not an evaluation.** Over the nineteen, ranked search won five times, tied thirteen
-  times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
+- **Twenty-three held-out cases are not an evaluation.** Over the twenty-three, ranked search won six times, tied
+  sixteen times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
   the captured orders are only 14 tests long. Plain narrowing stays the default. The ties show what the ranking still
   misses: state that changes through calls into the code under test. The loss shows the cost of a real but
   irrelevant write.

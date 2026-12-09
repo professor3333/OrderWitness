@@ -1,0 +1,199 @@
+{
+  "victim": "tests/test_cli_create.py::test_job_parameter_set",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_cli_create.py:197",
+    "message_fingerprint": "5876d2d24e272818a53242ddba6f7b9933370db7cdd2c6df53a9a954d1b0c6e1"
+  },
+  "captured": [
+    "tests/test_mapper.py::test_open_file",
+    "tests/test_settings.py::test_anon_client_settings_init_with_no_servers",
+    "tests/test_responses.py::test_jobs_response",
+    "tests/test_cli_map.py::test_cli_map_edit",
+    "tests/test_cli_select.py::test_select_add_exclude",
+    "tests/test_cli.py::test_cli_batch_status_extended",
+    "tests/test_cli_select.py::test_select_delete",
+    "tests/test_cli.py::test_cli_batch_reset",
+    "tests/test_cli.py::test_client_tool_exception_response[server status-ConnectionError-is not responding properly1]",
+    "tests/test_paths.py::test_unc_path[\\\\\\\\server]",
+    "tests/test_cli_create.py::test_job_parameter_set_validate",
+    "tests/test_client.py::test_wrong_inputs",
+    "tests/test_cli.py::test_command_line_tool_job_info",
+    "tests/test_cli_create.py::test_job_parameter_set"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_cli_create.py::test_job_parameter_set_validate"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_mapper.py::test_open_file",
+        "tests/test_settings.py::test_anon_client_settings_init_with_no_servers",
+        "tests/test_responses.py::test_jobs_response",
+        "tests/test_cli_map.py::test_cli_map_edit",
+        "tests/test_cli_select.py::test_select_add_exclude",
+        "tests/test_cli.py::test_cli_batch_status_extended",
+        "tests/test_cli_select.py::test_select_delete",
+        "tests/test_cli.py::test_cli_batch_reset",
+        "tests/test_cli.py::test_client_tool_exception_response[server status-ConnectionError-is not responding properly1]",
+        "tests/test_paths.py::test_unc_path[\\\\\\\\server]",
+        "tests/test_cli_create.py::test_job_parameter_set_validate",
+        "tests/test_client.py::test_wrong_inputs",
+        "tests/test_cli.py::test_command_line_tool_job_info",
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_create.py:197",
+          "message_fingerprint": "5876d2d24e272818a53242ddba6f7b9933370db7cdd2c6df53a9a954d1b0c6e1"
+        }
+      },
+      "wall_ms": 2327,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1982,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_mapper.py::test_open_file",
+        "tests/test_settings.py::test_anon_client_settings_init_with_no_servers",
+        "tests/test_responses.py::test_jobs_response",
+        "tests/test_cli_map.py::test_cli_map_edit",
+        "tests/test_cli_select.py::test_select_add_exclude",
+        "tests/test_cli.py::test_cli_batch_status_extended",
+        "tests/test_cli_select.py::test_select_delete",
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1340,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_cli.py::test_cli_batch_reset",
+        "tests/test_cli.py::test_client_tool_exception_response[server status-ConnectionError-is not responding properly1]",
+        "tests/test_paths.py::test_unc_path[\\\\\\\\server]",
+        "tests/test_cli_create.py::test_job_parameter_set_validate",
+        "tests/test_client.py::test_wrong_inputs",
+        "tests/test_cli.py::test_command_line_tool_job_info",
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_create.py:197",
+          "message_fingerprint": "5876d2d24e272818a53242ddba6f7b9933370db7cdd2c6df53a9a954d1b0c6e1"
+        }
+      },
+      "wall_ms": 1108,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/test_cli.py::test_cli_batch_reset",
+        "tests/test_cli.py::test_client_tool_exception_response[server status-ConnectionError-is not responding properly1]",
+        "tests/test_paths.py::test_unc_path[\\\\\\\\server]",
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1291,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/test_cli_create.py::test_job_parameter_set_validate",
+        "tests/test_client.py::test_wrong_inputs",
+        "tests/test_cli.py::test_command_line_tool_job_info",
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_create.py:197",
+          "message_fingerprint": "5876d2d24e272818a53242ddba6f7b9933370db7cdd2c6df53a9a954d1b0c6e1"
+        }
+      },
+      "wall_ms": 1475,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/test_cli_create.py::test_job_parameter_set_validate",
+        "tests/test_client.py::test_wrong_inputs",
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_create.py:197",
+          "message_fingerprint": "5876d2d24e272818a53242ddba6f7b9933370db7cdd2c6df53a9a954d1b0c6e1"
+        }
+      },
+      "wall_ms": 1231,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    },
+    {
+      "index": 7,
+      "order": [
+        "tests/test_cli_create.py::test_job_parameter_set_validate",
+        "tests/test_cli_create.py::test_job_parameter_set"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_create.py:197",
+          "message_fingerprint": "5876d2d24e272818a53242ddba6f7b9933370db7cdd2c6df53a9a954d1b0c6e1"
+        }
+      },
+      "wall_ms": 1206,
+      "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

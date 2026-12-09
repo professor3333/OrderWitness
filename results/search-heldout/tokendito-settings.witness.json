@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/unit_test.py::test_process_arguments",
+  "victim": "tests/unit_test.py::test_set_okta_password",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unit_test.py:103",
+    "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "wall_ms": 716,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "wall_ms": 552,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "wall_ms": 624,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "actual_order": [
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "wall_ms": 636,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "actual_order": [
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "wall_ms": 693,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit_test.py:103",
+          "message_fingerprint": "6ab0fb9c3bf45e4d81da2beb9705afaace0d1e3e7ebbcc95c4bf8153a335f07b"
+        }
+      },
+      "actual_order": [
+        "tests/unit_test.py::test_process_arguments",
+        "tests/unit_test.py::test_set_okta_password"
+      ],
+      "wall_ms": 669,
+      "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6",
+      "intervention_changed": null
+    }
+  ]
+}
