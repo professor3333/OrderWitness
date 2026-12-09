@@ -241,6 +241,19 @@ def test_the_fourth_batch_attribute_checks_match_what_was_declared() -> None:
     assert declared.startswith("Declared 2026-12-08T10:40:44Z")
 
 
+def test_the_sixth_batch_environment_checks_match_what_was_declared() -> None:
+    def report(name: str) -> MechanismReport:
+        return MechanismReport.model_validate_json((ATTR_HELDOUT / name).read_text())
+
+    assert report("clashogram-lang.lang.verify.json").verdict is Verdict.MECHANISM_SUPPORTED
+    near_miss = report("clashogram-lang.language.verify.json")
+    assert near_miss.verdict is Verdict.ORDER_WITNESS_ONLY
+    assert not near_miss.holds(Recipe.RESTORE)
+    assert not near_miss.holds(Recipe.TRANSFER)
+    declared = (ATTR_HELDOUT / "DECLARED-batch-6.md").read_text()
+    assert declared.startswith("Declared 2026-12-09T04:11:19Z")
+
+
 def test_published_reproduction_runs_cover_published_bundles_and_name_no_one() -> None:
     # A run covers the bundles published when it ran; bundles added later appear in later runs.
     bundles = {p.name for p in (REPO / "results" / "bundles").iterdir() if p.is_dir()}

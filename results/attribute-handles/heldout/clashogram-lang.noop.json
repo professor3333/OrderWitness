@@ -1,0 +1,88 @@
+{
+  "incident": "clashogram-lang.json",
+  "polluter": "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+  "victim": "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+  "handle": "env:LANG",
+  "trials_per_check": 3,
+  "ok": true,
+  "checks": {
+    "victim alone, restore at the victim": {
+      "expected": "pass",
+      "ok": true,
+      "trials": [
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "pass",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "polluter then victim, restore before the polluter": {
+      "expected": "target_fail",
+      "ok": true,
+      "trials": [
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+              false
+            ]
+          ]
+        },
+        {
+          "result": "target_fail",
+          "reason": "None",
+          "events": [
+            [
+              "env",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

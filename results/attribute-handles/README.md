@@ -114,10 +114,26 @@ this is a refusal by design and a cost of being conservative, not a test of the 
 keep state no adapter can name: a factory_boy counter, tornado's options object and a module rebound to another
 module.
 
+### Sixth batch
+
+[ACTUAL RESULT, 2026-12-09] Declared beforehand ([`heldout/DECLARED-batch-6.md`](heldout/DECLARED-batch-6.md)).
+One incident keeps state a handle can name, and it is an environment variable, so the environment adapter, not the
+attribute adapter, is what this checks.
+
+| Incident | Handle, declared beforehand | No-op check | alone · pair · restore · sham · transfer | Verdict |
+|:--|:--|:--|:--|:--|
+| `clashogram-lang` | `env:LANG` | unchanged, 6/6 | pass · target · **pass** · target · **target** | **mechanism supported** |
+| `clashogram-lang` | `env:LANGUAGE` (near-miss) | as above | pass · target · target · target · pass | order witness only, as declared |
+
+The declaration's reason for the near-miss was partly wrong: it said the polluter never touches `LANGUAGE`, but the
+test class's `setUp` sets `LANGUAGE` for every test, the polluter included, and every near-miss trial reports a
+change. The expected verdict held anyway, because the victim sets `LANGUAGE` again itself, so restoring or
+transferring it changes nothing. The other four incidents keep state no adapter can name.
+
 ## Files
 
 - `<incident>.noop.json`: the instrumentation check, every trial with its intervention events.
 - `<incident>.<handle>.verify.json`: the full five-arm report, every trial. Only whether a state changed is recorded,
   never a value.
 - [`heldout/`](heldout/): the same files for the held-out checks, with `DECLARED.md` (third batch),
-  `DECLARED-batch-4.md` and `DECLARED-batch-5.md`, each written before its checks ran.
+  `DECLARED-batch-4.md`, `DECLARED-batch-5.md` and `DECLARED-batch-6.md`, each written before its checks ran.
