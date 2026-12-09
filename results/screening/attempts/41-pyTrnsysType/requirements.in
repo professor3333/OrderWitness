@@ -1,0 +1,16 @@
+# pyTrnsysType 6cf552e: requirements.txt (install_requires); from requirements-dev.txt, the packages the code and tests import (mock, networkx) and pytest 7.0.1 (unpinned); pytest-cov, coverage, coveralls and the Sphinx tools left out. environment.yml is a conda export for Windows (Python 3.7.7, vs14 builds) that pip cannot install and CI does not use, so it is not treated as a lock. Python 3.8 (CI creates an unversioned python=3)
+outdated
+lxml
+pint
+beautifulsoup4
+tabulate
+path
+shapely
+numpy
+matplotlib
+pandas
+sympy
+mock
+networkx
+
+pytest==7.0.1

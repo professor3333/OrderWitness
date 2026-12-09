@@ -1,0 +1,10 @@
+# mythx-cli f6b3d20: requirements.txt (install_requires, all pinned); pytest 6.0.1, the project's pin in requirements_dev.txt; the rest of requirements_dev.txt (bumpversion, coverage, coveralls, tox, sphinx, sphinx_rtd_theme, watchdog, twine, black, isort, pytest-runner, pytest-cov) left out (never imported). Python 3.8 (the newest declared)
+Click==7.1.2
+py-solc-x==0.10.1
+pythx==1.6.1
+tabulate==0.8.7
+Jinja2==2.11.2
+htmlmin==0.1.12
+PyYAML==5.3.1
+
+pytest==6.0.1

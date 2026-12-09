@@ -1,0 +1,4 @@
+# Breathe 4600818: requirements.txt (dragonfly2, the install requirement); pytest 7.0.1 (Travis installs it unpinned); pytest-cov and codecov left out. Python 3.7 (Travis's newest)
+dragonfly2
+
+pytest==7.0.1

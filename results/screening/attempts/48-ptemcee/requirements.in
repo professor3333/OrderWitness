@@ -1,0 +1,5 @@
+# ptemcee a411be2: the Pipfile.lock pins of what the code and tests use: numpy 1.15.1 and attrs 18.2.0 (the install requirements) and pytest 3.8.0 (the lock's pin); pytest-xdist left out because the runner controls the order; funcsigs and pathlib2 apply only to old Pythons. Python 3.7 (Travis's newest, 3.7-dev)
+numpy==1.15.1
+attrs==18.2.0
+
+pytest==3.8.0
