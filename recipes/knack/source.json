@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/microsoft/knack",
+  "revision": "dc7b7d857ce3c11b2a3155b81f2470b3b579e7c9",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/microsoft/knack/tar.gz/dc7b7d857ce3c11b2a3155b81f2470b3b579e7c9",
+    "sha256": "2e40553fd8187ebc5a1391c8abcd3732ecec941cb424d63ff0ba501a6343dcdd"
+  },
+  "tree": {
+    "files": 86,
+    "sha256": "109d8e8627bfe40eee0e67b002787dcd076c3cee76f2ec3d83af8efc244ead0e",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 33
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/knack/requirements.txt",
+    "tag": "orderwitness-guest:knack-dc7b7d8"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "flake8",
+    "pylint"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

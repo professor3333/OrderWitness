@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/mehdisadeghi/clashogram",
+  "revision": "5b8cc18adfc92ad381040ee25b750df462122939",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/mehdisadeghi/clashogram/tar.gz/5b8cc18adfc92ad381040ee25b750df462122939",
+    "sha256": "975226f1252f3561f138d60e70abdec72025746bd81e60aef4dce3af33d79192"
+  },
+  "tree": {
+    "files": 22,
+    "sha256": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/clashogram/requirements.txt",
+    "tag": "orderwitness-guest:clashogram-5b8cc18"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "babel"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

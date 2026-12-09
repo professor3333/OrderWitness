@@ -1,0 +1,130 @@
+{
+  "incident_digest": "c22265e0c5aaaf330214b3995d10fa0768c0c9585efbd10515210395a69532a5",
+  "victim": "tests/test_base.py::TestApp::test_announcing_no_tasks",
+  "order": [
+    "tests/test_base.py::TestApp::test_basic",
+    "tests/test_base.py::TestApp::test_custom_task_routing",
+    "tests/test_base.py::TestApp::test_announcing_no_tasks"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_base.py:26",
+    "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 853,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 853,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 717,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_basic",
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 747,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_basic",
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 728,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_basic",
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 793,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    }
+  ]
+}

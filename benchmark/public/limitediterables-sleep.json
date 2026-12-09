@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Poogles/limitediterables",
+  "revision": "3ce3bc28d5c4092db3d5499ad60339c007f4c0e0",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_iterables.py::test_no_limit",
+    "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+  ],
+  "victim": "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_iterables.py:69",
+    "message_fingerprint": "825ee12a8b233e5360084e4a55dc906643252345a65e94d3bd445c162ea9cebf"
+  },
+  "provenance": "reconstructed"
+}

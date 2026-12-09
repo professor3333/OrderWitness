@@ -1,0 +1,174 @@
+{
+  "incident_digest": "6d6dc3d94992d1d2191cf6550190e1ba25afe38628152b169a512995949cb7b4",
+  "victim": "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path",
+  "order": [
+    "tests/test_help.py::TestHelp::test_help_missing_params",
+    "tests/test_preview.py::TestCommandGroupPreview::test_preview_command_group_help_plain",
+    "tests/test_prompting.py::TestPrompting::test_prompt_y_n_question_with_help_string",
+    "tests/test_parser.py::TestParser::test_nargs_parameter",
+    "tests/test_output.py::TestOutput::test_out_json_byte",
+    "tests/test_output.py::TestOutput::test_out_yaml_byte",
+    "tests/test_log.py::TestLoggingLevel::test_determine_log_level_only_show_errors_config",
+    "tests/test_preview.py::TestArgumentPreview::test_preview_arguments_execute_no_color",
+    "tests/test_deprecation.py::TestCommandDeprecation::test_deprecate_command_hidden_execute",
+    "tests/test_prompting.py::TestPrompting::test_prompt_choice_list_question_no_help_string",
+    "tests/test_preview.py::TestCommandPreview::test_preview_command_plain_execute_only_show_error",
+    "tests/test_deprecation.py::TestCommandGroupDeprecation::test_deprecate_command_group_help_hidden",
+    "tests/test_config.py::TestCLIConfig::test_get",
+    "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_cli_scenarios.py:75",
+    "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 563,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 437,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 397,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "actual_order": [
+        "tests/test_help.py::TestHelp::test_help_missing_params",
+        "tests/test_preview.py::TestCommandGroupPreview::test_preview_command_group_help_plain",
+        "tests/test_prompting.py::TestPrompting::test_prompt_y_n_question_with_help_string",
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_output.py::TestOutput::test_out_json_byte",
+        "tests/test_output.py::TestOutput::test_out_yaml_byte",
+        "tests/test_log.py::TestLoggingLevel::test_determine_log_level_only_show_errors_config",
+        "tests/test_preview.py::TestArgumentPreview::test_preview_arguments_execute_no_color",
+        "tests/test_deprecation.py::TestCommandDeprecation::test_deprecate_command_hidden_execute",
+        "tests/test_prompting.py::TestPrompting::test_prompt_choice_list_question_no_help_string",
+        "tests/test_preview.py::TestCommandPreview::test_preview_command_plain_execute_only_show_error",
+        "tests/test_deprecation.py::TestCommandGroupDeprecation::test_deprecate_command_group_help_hidden",
+        "tests/test_config.py::TestCLIConfig::test_get",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 515,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "actual_order": [
+        "tests/test_help.py::TestHelp::test_help_missing_params",
+        "tests/test_preview.py::TestCommandGroupPreview::test_preview_command_group_help_plain",
+        "tests/test_prompting.py::TestPrompting::test_prompt_y_n_question_with_help_string",
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_output.py::TestOutput::test_out_json_byte",
+        "tests/test_output.py::TestOutput::test_out_yaml_byte",
+        "tests/test_log.py::TestLoggingLevel::test_determine_log_level_only_show_errors_config",
+        "tests/test_preview.py::TestArgumentPreview::test_preview_arguments_execute_no_color",
+        "tests/test_deprecation.py::TestCommandDeprecation::test_deprecate_command_hidden_execute",
+        "tests/test_prompting.py::TestPrompting::test_prompt_choice_list_question_no_help_string",
+        "tests/test_preview.py::TestCommandPreview::test_preview_command_plain_execute_only_show_error",
+        "tests/test_deprecation.py::TestCommandGroupDeprecation::test_deprecate_command_group_help_hidden",
+        "tests/test_config.py::TestCLIConfig::test_get",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 460,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "actual_order": [
+        "tests/test_help.py::TestHelp::test_help_missing_params",
+        "tests/test_preview.py::TestCommandGroupPreview::test_preview_command_group_help_plain",
+        "tests/test_prompting.py::TestPrompting::test_prompt_y_n_question_with_help_string",
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_output.py::TestOutput::test_out_json_byte",
+        "tests/test_output.py::TestOutput::test_out_yaml_byte",
+        "tests/test_log.py::TestLoggingLevel::test_determine_log_level_only_show_errors_config",
+        "tests/test_preview.py::TestArgumentPreview::test_preview_arguments_execute_no_color",
+        "tests/test_deprecation.py::TestCommandDeprecation::test_deprecate_command_hidden_execute",
+        "tests/test_prompting.py::TestPrompting::test_prompt_choice_list_question_no_help_string",
+        "tests/test_preview.py::TestCommandPreview::test_preview_command_plain_execute_only_show_error",
+        "tests/test_deprecation.py::TestCommandGroupDeprecation::test_deprecate_command_group_help_hidden",
+        "tests/test_config.py::TestCLIConfig::test_get",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 453,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    }
+  ]
+}

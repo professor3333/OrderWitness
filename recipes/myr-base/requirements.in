@@ -1,0 +1,6 @@
+# myr-base 56e347b: requirements.txt (celery 4.4.7) and test-requirements.txt's pins of what the tests use (mock 4.0.2, pytest-mock 3.2.0, pytest 6.0.1); pytest-cov and codecov left out. Python 3.6 (Travis's newest numbered version; it also runs nightly)
+celery==4.4.7
+mock==4.0.2
+pytest-mock==3.2.0
+
+pytest==6.0.1

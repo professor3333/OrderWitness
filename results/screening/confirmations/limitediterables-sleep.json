@@ -1,0 +1,126 @@
+{
+  "incident_digest": "c4f21f4c5946e1e2b56e0610f80c94f60fd96ad42a87cfe6e540e196d1d796e5",
+  "victim": "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit",
+  "order": [
+    "tests/test_iterables.py::test_no_limit",
+    "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_iterables.py:69",
+    "message_fingerprint": "825ee12a8b233e5360084e4a55dc906643252345a65e94d3bd445c162ea9cebf"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "wall_ms": 3594,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "wall_ms": 3596,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "wall_ms": 3543,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_iterables.py:69",
+          "message_fingerprint": "514920a58c9b2673f7b75c2d1719611e2edc6291e5194b238f365d1fc70a5db9"
+        }
+      },
+      "actual_order": [
+        "tests/test_iterables.py::test_no_limit",
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "wall_ms": 495,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_iterables.py:69",
+          "message_fingerprint": "b3778143a93c88575a7131810f8b94142e8227c3b1dbf714fcd7a71cd06fc15e"
+        }
+      },
+      "actual_order": [
+        "tests/test_iterables.py::test_no_limit",
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "wall_ms": 572,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_iterables.py:69",
+          "message_fingerprint": "73be8523eacf6b2f877b34c7fa2697e08d6d1ee28f14aff0048b97d93778812d"
+        }
+      },
+      "actual_order": [
+        "tests/test_iterables.py::test_no_limit",
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "wall_ms": 710,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4",
+      "intervention_changed": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/sushobhit27/multiindex",
+  "revision": "b631e60bd47558eca9067a0dc87f0e713cddc6f2",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "multiindex/tests/test_multiindex_hashed_non_unique.py::test_modify",
+    "multiindex/tests/test_multiindex.py::test_modify",
+    "multiindex/tests/test_multiindex_hashed_non_unique.py::test_remove",
+    "multiindex/tests/test_multiindex.py::test_get_by",
+    "multiindex/tests/test_multiindex.py::test_insert"
+  ],
+  "victim": "multiindex/tests/test_multiindex.py::test_insert",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "multiindex/tests/test_multiindex.py:39",
+    "message_fingerprint": "5925a89ea59f5a8678a617ba2f447101fe160036de1bb5133f0bb869c41028c8"
+  },
+  "provenance": "reconstructed"
+}

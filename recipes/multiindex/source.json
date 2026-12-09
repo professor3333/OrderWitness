@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/sushobhit27/multiindex",
+  "revision": "b631e60bd47558eca9067a0dc87f0e713cddc6f2",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/sushobhit27/multiindex/tar.gz/b631e60bd47558eca9067a0dc87f0e713cddc6f2",
+    "sha256": "26b786aedbfa9069832722b9f7d8f16cef16b74b75b42d45fa2f63c4602d26b1"
+  },
+  "tree": {
+    "files": 13,
+    "sha256": "2549955ae0bb368816bdd2dce8d4083b0b2a34692776a84a9a7cb78cc259fdb9",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 4
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/multiindex/requirements.txt",
+    "tag": "orderwitness-guest:multiindex-b631e60"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

@@ -1,0 +1,2 @@
+# multiindex b631e60: no install requirements; the tests import only the standard library and the package. Python 3.6 (the newest declared), pytest 7.0.1 (tox installs it unpinned)
+pytest==7.0.1

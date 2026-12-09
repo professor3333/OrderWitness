@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Vnet-as/myr-base",
+  "revision": "56e347b4f4d70f53a6afe55e96c1f9e35f5454eb",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "6.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_base.py::TestApp::test_basic",
+    "tests/test_base.py::TestApp::test_custom_task_routing",
+    "tests/test_base.py::TestApp::test_announcing_no_tasks"
+  ],
+  "victim": "tests/test_base.py::TestApp::test_announcing_no_tasks",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_base.py:26",
+    "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+  },
+  "provenance": "reconstructed"
+}

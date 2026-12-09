@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/Poogles/limitediterables",
+  "revision": "3ce3bc28d5c4092db3d5499ad60339c007f4c0e0",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Poogles/limitediterables/tar.gz/3ce3bc28d5c4092db3d5499ad60339c007f4c0e0",
+    "sha256": "3068fef43bf7e4ecaa3b7765c95d77b36bde3d3ce54a195a59edeb6f3886c281"
+  },
+  "tree": {
+    "files": 9,
+    "sha256": "579af5ab4470ef9d1bbb158375fcebc2c34e8a2b266c77281b49f4983af1ef85",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 3
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/limitediterables/requirements.txt",
+    "tag": "orderwitness-guest:limitediterables-3ce3bc2"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
