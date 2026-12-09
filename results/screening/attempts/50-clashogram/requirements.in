@@ -1,0 +1,8 @@
+# clashogram 5b8cc18: the flit requires (as in requirements.txt); pytest 7.0.1 (the test extra, unpinned); babel (the i18n extra) not installed. Python 3.6 (Travis's only version)
+requests
+jdatetime
+pytz
+python-dateutil
+click
+
+pytest==7.0.1

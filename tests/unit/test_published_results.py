@@ -115,16 +115,16 @@ def test_the_published_screening_ledger_follows_its_sample() -> None:
     counts = {k: v for k, v in summary(sample, records).items() if v}
     assert counts == {
         "sampled": 155,
-        "screened": 50,
+        "screened": 60,
         "source_unavailable": 2,
-        "unsupported_python": 7,
-        "build_failed": 2,
+        "unsupported_python": 8,
+        "build_failed": 3,
         "collection_failed": 3,
         "pair_not_collected": 1,
         "victim_fails_alone": 2,
-        "invalid_run": 4,
-        "not_confirmed": 7,
-        "reproduced": 22,
+        "invalid_run": 5,
+        "not_confirmed": 9,
+        "reproduced": 27,
     }
 
 

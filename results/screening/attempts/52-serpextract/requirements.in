@@ -1,0 +1,8 @@
+# serpextract aec8f2b: install_requires (iso3166, pylru, tldextract, ruamel.yaml) and six from requirements.txt, which the tests import; pytest 7.0.1 (requirements.txt leaves it unpinned); coverage left out. Python 3.8 (Travis's newest)
+iso3166>=0.4
+pylru>=1.0.3
+tldextract>=1.2
+ruamel.yaml
+six
+
+pytest==7.0.1

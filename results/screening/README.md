@@ -1,12 +1,12 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 to 2026-12-09] The first fifty repositories of the pre-registered screening order,
-screened in order with none skipped, in five batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-09] The first sixty repositories of the pre-registered screening order,
+screened in order with none skipped, in six batches of ten, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments.
 
 ## Primary result
 
-**22 of 50 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**27 of 60 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -17,11 +17,12 @@ fresh trial.
 | 20–29 (2026-12-08), with scratch copies | 10 | 6 |
 | 30–39 (2026-12-08), with scratch copies | 10 | 4 |
 | 40–49 (2026-12-09), with scratch copies | 10 | 4 |
-| **All** | **50** | **22** |
+| 50–59 (2026-12-09), with scratch copies | 10 | 5 |
+| **All** | **60** | **27** |
 
 The later batches ran under the scratch-copy amendment, adopted after the first batch and before the second began.
 The batches differ in their repositories too, so the difference between batches does not measure the amendment, and
-whether any of the later batches' twenty needed a scratch copy was not tested.
+whether any of the later batches' twenty-five needed a scratch copy was not tested.
 
 ### First batch, positions 0–9
 
@@ -98,6 +99,21 @@ whether any of the later batches' twenty needed a scratch copy was not tested.
 | 48 | `willvousden/ptemcee` | pair not collected | its pinned pytest 3.8 names the tests `Tests::()::name`, not the recorded `Tests::name` |
 | 49 | `max-k/flask-multi-redis` | unsupported Python | declares only Python 2.6, 2.7, 3.4 and 3.5 |
 
+### Sixth batch, positions 50–59
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 50 | `mehdisadeghi/clashogram` | **reproduced** | the polluter sets the `LANG` environment variable |
+| 51 | `Vnet-as/myr-base` | **reproduced** | with the second polluter; the first fails alone |
+| 52 | `Parsely/serpextract` | invalid run | the only recorded polluter fails alone: it needs a cache another test fills; built for amd64 |
+| 53 | `bmweiner/skillful` | unsupported Python | declares only Python 2.7 and 3.5 |
+| 54 | `mfreeborn/fastapi-sqlalchemy` | not confirmed | both pairs reproduce, but 6 of the 8 sampled tests between polluter and victim rescue the victim |
+| 55 | `Poogles/limitediterables` | **reproduced** | one victim; the other two fail alone on tight timing windows |
+| 56 | `sushobhit27/multiindex` | **reproduced** | all three victims confirmed |
+| 57 | `ivanprjcts/sdklib` | build failed | `lxml` 3.6.0 has no wheel for Python 3.6 and needs a compiler, on arm64 and amd64 |
+| 58 | `Rickecr/PyGraph` | not confirmed | the class's tests share one graph, so drawn orders keep failing unrelated tests; two polluters fail alone |
+| 59 | `microsoft/knack` | **reproduced** | all three victims confirmed, with the project's pytest 5.3.5 |
+
 The full reasons, environments, image IDs and every pair's outcome are in [`records.jsonl`](records.jsonl). Each
 attempt's dependency input and hash-locked resolution are in [`attempts/`](attempts/).
 
@@ -106,18 +122,18 @@ attempt's dependency input and hash-locked resolution are in [`attempts/`](attem
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
 | Upstream gone | 2 | nothing: the source is lost (#0, #29) |
-| Runner and recorder limits | 12 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49); dropping `--rootdir` for old pytest (#5); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48) |
+| Runner and recorder limits | 13 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53); dropping `--rootdir` for old pytest (#5); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48) |
 | Out of scope by design | 1 | nothing: external services need a different evidence contract (#2) |
-| Reconstructed order | 6 | choosing unrelated tests that neither fail nor clean the state (#6, #7, #9, #10, #11, #41); the drafter drops tests that fail from #7 on, but a test that cleans the state still breaks the order |
-| Environment | 6 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, and #38 under Python 3), an old pin cannot start with what the cutoff resolves (#31, #40), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment |
-| Build tools | 1 | a compiler in the build image: a dependency is published only as source that needs one (#42) |
-| Reproduced | 22 | |
+| Reconstructed order | 8 | choosing unrelated tests that neither fail nor clean the state (#6, #7, #9, #10, #11, #41, #54, #58); the drafter drops tests that fail from #7 on, but a test that cleans the state still breaks the order |
+| Environment, or the polluter itself | 7 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, and #38 under Python 3), an old pin cannot start with what the cutoff resolves (#31, #40), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
+| Build tools | 2 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57) |
+| Reproduced | 27 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third
-ten, 5 of the fourth and 5 of the fifth. Seven of those 29 did not survive as incidents: six because a random
-reconstructed order brought in tests that fail or clean the state (five in the first two batches, and #41), and
-rxpy-backpressure (#32), whose orders run at the confirmation time limit.
+ten, 5 of the fourth, 5 of the fifth and 7 of the sixth. Nine of those 36 did not survive as incidents: eight
+because a random reconstructed order brought in tests that fail or clean the state (five in the first two batches,
+#41, #54 and #58), and rxpy-backpressure (#32), whose orders run at the confirmation time limit.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
 
 ### What state the incidents share
@@ -148,6 +164,11 @@ Read from the source of each polluter and victim, **not yet tested by the mechan
 | `webssh` | tornado's global `options.maxconn`, set to 1 by the polluter's test class, and a worker the polluter leaves in `webssh.worker.clients` |
 | `fissa` | a module global, `fissa.core.datahandler`, rebound to the frame-by-frame handler by low-memory mode |
 | `tokendito` | string settings in `tokendito.settings`, such as `okta_username` and `okta_password` |
+| `clashogram` | the `LANG` environment variable |
+| `myr-base` | Celery's registration of tasks, which by default shares a task defined on one app with every app created later |
+| `limitediterables` | the standard library's `time.sleep`, replaced by a `MagicMock` |
+| `multiindex` | session-scoped pytest fixtures: one container and the objects in it |
+| `knack` | a class attribute of knack's parser, `CLICommandParser.error`, replaced by a test helper |
 
 When the second batch was published, the mechanism check tested only single environment keys. Module-attribute
 handles for plain JSON data followed ([ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)), developed
@@ -157,7 +178,9 @@ victim fails on the reloaded functions, which no adapter restores. Database engi
 outside both adapters. Of the fourth batch, `crom`'s `factory.auto_id_type` is a plain string an attribute handle
 can name; the others are a mock, a logging handler and a cached client. Of the fifth batch, `tokendito`'s
 settings are plain strings, but the incident's victim checks `okta_password`, a name the credential policy refuses
-to handle; the others are a factory counter, tornado's options object and a rebound module.
+to handle; the others are a factory counter, tornado's options object and a rebound module. Of the sixth batch,
+`clashogram`'s `LANG` is a single environment variable an environment handle can name; the others are Celery's
+task registry, a replaced standard-library function, pytest fixtures and a replaced method.
 
 ### Secondary analysis after the scratch copy, 2026-12-06
 
@@ -199,6 +222,11 @@ recipe ([`confirmations/`](confirmations/)):
 | [`webssh-maxconn.json`](../../benchmark/public/webssh-maxconn.json) | [`recipes/webssh`](../../recipes/webssh/) | `AssertionError` at `tests/test_app.py:55` |
 | [`fissa-lowmemory.json`](../../benchmark/public/fissa-lowmemory.json) | [`recipes/fissa`](../../recipes/fissa/) | `AttributeError` at `fissa/core.py:325` |
 | [`tokendito-settings.json`](../../benchmark/public/tokendito-settings.json) | [`recipes/tokendito`](../../recipes/tokendito/) | `AssertionError` at `tests/unit_test.py:103` |
+| [`clashogram-lang.json`](../../benchmark/public/clashogram-lang.json) | [`recipes/clashogram`](../../recipes/clashogram/) | `AssertionError` at `test_everything.py:221` |
+| [`myr-base-shared-task.json`](../../benchmark/public/myr-base-shared-task.json) | [`recipes/myr-base`](../../recipes/myr-base/) | `AssertionError` at `tests/test_base.py:26` |
+| [`limitediterables-sleep.json`](../../benchmark/public/limitediterables-sleep.json) | [`recipes/limitediterables`](../../recipes/limitediterables/) | `AssertionError` at `tests/test_iterables.py:69` |
+| [`multiindex-session-fixture.json`](../../benchmark/public/multiindex-session-fixture.json) | [`recipes/multiindex`](../../recipes/multiindex/) | `AssertionError` at `multiindex/tests/test_multiindex.py:39` |
+| [`knack-parser-error.json`](../../benchmark/public/knack-parser-error.json) | [`recipes/knack`](../../recipes/knack/) | `AssertionError` at `tests/test_cli_scenarios.py:75` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
@@ -207,8 +235,8 @@ does not count several times. The ledger records every pair's outcome.
 so they are now development cases ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), amendment).
 The third batch's six were the held-out set for revised ranked search and for attribute handles
 ([`../search-heldout/`](../search-heldout/), [`../attribute-handles/`](../attribute-handles/)); nothing was changed
-after seeing them; the fourth batch's four followed the same way. The fifth batch's four have informed nothing yet
-and are the next held-out set.
+after seeing them; the fourth and fifth batches followed the same way. The sixth batch's five have informed nothing
+yet and are the next held-out set.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,
@@ -218,16 +246,16 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **Fifty repositories is a rough estimate.** Twenty-two of fifty is consistent with a wide range of true rates.
+- **Sixty repositories is a rough estimate.** Twenty-seven of sixty is consistent with a wide range of true rates.
   The ledger continues in the same order.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
-- **Builds ran on arm64,** with eight amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48).
+- **Builds ran on arm64,** with nine amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52).
 - **Image IDs** in the ledger are those of the original screening builds. The published locks had local path
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
   reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost
   uv's header instead, a comment naming the local interpreter path, with the same effect; all six re-confirmed on
-  the first attempt. The fourth and fifth batches' locks were compiled without the header, and their incidents also
+  the first attempt. The fourth to sixth batches' locks were compiled without the header, and their incidents also
   re-confirmed on the first attempt.
 - **Contamination:** these are public historical pairs, graded HIGH.
 

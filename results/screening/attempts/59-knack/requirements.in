@@ -1,0 +1,12 @@
+# knack dc7b7d8: requirements.txt's pins for what the code and tests use: the install requirements (argcomplete, colorama, jmespath, Pygments, PyYAML, six, tabulate), mock and vcrpy (knack.testsdk imports vcr), and pytest 5.3.5 (the project's pin); flake8 and pylint left out. Python 3.8 (the newest declared)
+argcomplete==1.11.1
+colorama==0.4.3
+jmespath==0.9.5
+Pygments==2.5.2
+PyYAML==5.3.1
+six==1.14.0
+tabulate==0.8.6
+mock==4.0.1
+vcrpy==4.0.2
+
+pytest==5.3.5

@@ -1,0 +1,2 @@
+# limitediterables 3ce3bc2: no install requirements; the tests import only the standard library and the package. Python 3.6 (Travis's only version), pytest 7.0.1 (Travis installs it unpinned)
+pytest==7.0.1

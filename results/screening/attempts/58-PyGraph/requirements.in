@@ -1,0 +1,2 @@
+# PyGraph e81c3a0: no runtime dependencies; pytest 6.0.1, the poetry.lock pin; pytest-watch, flake8 and pycodestyle left out. Python 3.8 (pyproject's ^3.8 and Travis)
+pytest==6.0.1
