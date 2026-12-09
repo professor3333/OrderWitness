@@ -104,10 +104,20 @@ Across both held-out batches, all three incidents within the adapter's reach are
 the three declared negatives passed. crom's claim and its near-miss were then signed by the independent verifier
 with the same outcomes ([`../signed/`](../signed/)).
 
+### Fifth batch
+
+[ACTUAL RESULT, 2026-12-09] No attribute check ran on positions 40–49, as declared beforehand
+([`heldout/DECLARED-batch-5.md`](heldout/DECLARED-batch-5.md)). tokendito keeps plain strings in
+`tokendito.settings`, but the credential-name policy refuses every handle in that module, even
+`attr:tokendito.settings:aws_region`, because the module name contains `TOKEN`. The policy denies by substring, so
+this is a refusal by design and a cost of being conservative, not a test of the adapter. The other three incidents
+keep state no adapter can name: a factory_boy counter, tornado's options object and a module rebound to another
+module.
+
 ## Files
 
 - `<incident>.noop.json`: the instrumentation check, every trial with its intervention events.
 - `<incident>.<handle>.verify.json`: the full five-arm report, every trial. Only whether a state changed is recorded,
   never a value.
-- [`heldout/`](heldout/): the same files for the held-out checks, with `DECLARED.md` (third batch) and
-  `DECLARED-batch-4.md`, each written before its checks ran.
+- [`heldout/`](heldout/): the same files for the held-out checks, with `DECLARED.md` (third batch),
+  `DECLARED-batch-4.md` and `DECLARED-batch-5.md`, each written before its checks ran.
