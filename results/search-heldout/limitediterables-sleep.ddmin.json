@@ -1,0 +1,55 @@
+{
+  "victim": "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_iterables.py:69",
+    "message_fingerprint": "825ee12a8b233e5360084e4a55dc906643252345a65e94d3bd445c162ea9cebf"
+  },
+  "captured": [
+    "tests/test_iterables.py::test_no_limit",
+    "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_iterables.py::test_no_limit"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_iterables.py::test_no_limit",
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_iterables.py:69",
+          "message_fingerprint": "5d13c77f7e689fca7d3013bbbf7f1bfc0eb3ca49805c5a76af8251e0c9979bb5"
+        }
+      },
+      "wall_ms": 988,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_iterables.py::test_actual_rate_slower_than_rate_limit"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 3906,
+      "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4"
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

@@ -1,0 +1,219 @@
+{
+  "victim": "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_cli_scenarios.py:75",
+    "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+  },
+  "captured": [
+    "tests/test_help.py::TestHelp::test_help_missing_params",
+    "tests/test_preview.py::TestCommandGroupPreview::test_preview_command_group_help_plain",
+    "tests/test_prompting.py::TestPrompting::test_prompt_y_n_question_with_help_string",
+    "tests/test_parser.py::TestParser::test_nargs_parameter",
+    "tests/test_output.py::TestOutput::test_out_json_byte",
+    "tests/test_output.py::TestOutput::test_out_yaml_byte",
+    "tests/test_log.py::TestLoggingLevel::test_determine_log_level_only_show_errors_config",
+    "tests/test_preview.py::TestArgumentPreview::test_preview_arguments_execute_no_color",
+    "tests/test_deprecation.py::TestCommandDeprecation::test_deprecate_command_hidden_execute",
+    "tests/test_prompting.py::TestPrompting::test_prompt_choice_list_question_no_help_string",
+    "tests/test_preview.py::TestCommandPreview::test_preview_command_plain_execute_only_show_error",
+    "tests/test_deprecation.py::TestCommandGroupDeprecation::test_deprecate_command_group_help_hidden",
+    "tests/test_config.py::TestCLIConfig::test_get",
+    "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_parser.py::TestParser::test_nargs_parameter"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_help.py::TestHelp::test_help_missing_params",
+        "tests/test_preview.py::TestCommandGroupPreview::test_preview_command_group_help_plain",
+        "tests/test_prompting.py::TestPrompting::test_prompt_y_n_question_with_help_string",
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_output.py::TestOutput::test_out_json_byte",
+        "tests/test_output.py::TestOutput::test_out_yaml_byte",
+        "tests/test_log.py::TestLoggingLevel::test_determine_log_level_only_show_errors_config",
+        "tests/test_preview.py::TestArgumentPreview::test_preview_arguments_execute_no_color",
+        "tests/test_deprecation.py::TestCommandDeprecation::test_deprecate_command_hidden_execute",
+        "tests/test_prompting.py::TestPrompting::test_prompt_choice_list_question_no_help_string",
+        "tests/test_preview.py::TestCommandPreview::test_preview_command_plain_execute_only_show_error",
+        "tests/test_deprecation.py::TestCommandGroupDeprecation::test_deprecate_command_group_help_hidden",
+        "tests/test_config.py::TestCLIConfig::test_get",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "wall_ms": 641,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 419,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "wall_ms": 409,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/test_help.py::TestHelp::test_help_missing_params",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_preview.py::TestCommandGroupPreview::test_preview_command_group_help_plain",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_prompting.py::TestPrompting::test_prompt_y_n_question_with_help_string",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_parser.py::TestParser::test_nargs_parameter",
+      "score": 1,
+      "reasons": [
+        "assigns CLICommandParser.error (line 82)"
+      ],
+      "writes": [
+        {
+          "kind": "imported_attribute",
+          "target": "CLICommandParser.error",
+          "line": 82,
+          "via": null
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/test_output.py::TestOutput::test_out_json_byte",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_output.py::TestOutput::test_out_yaml_byte",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_log.py::TestLoggingLevel::test_determine_log_level_only_show_errors_config",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_preview.py::TestArgumentPreview::test_preview_arguments_execute_no_color",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_deprecation.py::TestCommandDeprecation::test_deprecate_command_hidden_execute",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_prompting.py::TestPrompting::test_prompt_choice_list_question_no_help_string",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_preview.py::TestCommandPreview::test_preview_command_plain_execute_only_show_error",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_deprecation.py::TestCommandGroupDeprecation::test_deprecate_command_group_help_hidden",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_config.py::TestCLIConfig::test_get",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": [
+    {
+      "threshold": 1,
+      "suspects": [
+        "tests/test_parser.py::TestParser::test_nargs_parameter"
+      ],
+      "probe": 2,
+      "held": true
+    }
+  ]
+}

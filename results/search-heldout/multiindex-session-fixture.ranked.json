@@ -1,0 +1,147 @@
+{
+  "victim": "multiindex/tests/test_multiindex.py::test_insert",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "multiindex/tests/test_multiindex.py:39",
+    "message_fingerprint": "5925a89ea59f5a8678a617ba2f447101fe160036de1bb5133f0bb869c41028c8"
+  },
+  "captured": [
+    "multiindex/tests/test_multiindex_hashed_non_unique.py::test_modify",
+    "multiindex/tests/test_multiindex.py::test_modify",
+    "multiindex/tests/test_multiindex_hashed_non_unique.py::test_remove",
+    "multiindex/tests/test_multiindex.py::test_get_by",
+    "multiindex/tests/test_multiindex.py::test_insert"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "multiindex/tests/test_multiindex.py::test_modify"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "multiindex/tests/test_multiindex_hashed_non_unique.py::test_modify",
+        "multiindex/tests/test_multiindex.py::test_modify",
+        "multiindex/tests/test_multiindex_hashed_non_unique.py::test_remove",
+        "multiindex/tests/test_multiindex.py::test_get_by",
+        "multiindex/tests/test_multiindex.py::test_insert"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "multiindex/tests/test_multiindex.py:39",
+          "message_fingerprint": "5925a89ea59f5a8678a617ba2f447101fe160036de1bb5133f0bb869c41028c8"
+        }
+      },
+      "wall_ms": 598,
+      "image": "sha256:4c9c60e99c0c21e99e7e178ad9d8dbb0c6c4be2ab7cb00a36c1c8399df79afec"
+    },
+    {
+      "index": 1,
+      "order": [
+        "multiindex/tests/test_multiindex.py::test_insert"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 455,
+      "image": "sha256:4c9c60e99c0c21e99e7e178ad9d8dbb0c6c4be2ab7cb00a36c1c8399df79afec"
+    },
+    {
+      "index": 2,
+      "order": [
+        "multiindex/tests/test_multiindex_hashed_non_unique.py::test_modify",
+        "multiindex/tests/test_multiindex.py::test_modify",
+        "multiindex/tests/test_multiindex.py::test_insert"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "multiindex/tests/test_multiindex.py:39",
+          "message_fingerprint": "5925a89ea59f5a8678a617ba2f447101fe160036de1bb5133f0bb869c41028c8"
+        }
+      },
+      "wall_ms": 416,
+      "image": "sha256:4c9c60e99c0c21e99e7e178ad9d8dbb0c6c4be2ab7cb00a36c1c8399df79afec"
+    },
+    {
+      "index": 3,
+      "order": [
+        "multiindex/tests/test_multiindex_hashed_non_unique.py::test_modify",
+        "multiindex/tests/test_multiindex.py::test_insert"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 402,
+      "image": "sha256:4c9c60e99c0c21e99e7e178ad9d8dbb0c6c4be2ab7cb00a36c1c8399df79afec"
+    },
+    {
+      "index": 4,
+      "order": [
+        "multiindex/tests/test_multiindex.py::test_modify",
+        "multiindex/tests/test_multiindex.py::test_insert"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "multiindex/tests/test_multiindex.py:39",
+          "message_fingerprint": "5925a89ea59f5a8678a617ba2f447101fe160036de1bb5133f0bb869c41028c8"
+        }
+      },
+      "wall_ms": 429,
+      "image": "sha256:4c9c60e99c0c21e99e7e178ad9d8dbb0c6c4be2ab7cb00a36c1c8399df79afec"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "multiindex/tests/test_multiindex_hashed_non_unique.py::test_modify",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "multiindex/tests/test_multiindex.py::test_modify",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "multiindex/tests/test_multiindex_hashed_non_unique.py::test_remove",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "multiindex/tests/test_multiindex.py::test_get_by",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

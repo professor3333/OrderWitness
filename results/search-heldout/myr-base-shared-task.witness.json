@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_base.py::TestApp::test_custom_task_routing",
+  "victim": "tests/test_base.py::TestApp::test_announcing_no_tasks",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_base.py:26",
+    "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 892,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 715,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 664,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 1114,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 1033,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "actual_order": [
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "wall_ms": 946,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+      "intervention_changed": null
+    }
+  ]
+}

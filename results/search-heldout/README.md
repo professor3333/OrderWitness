@@ -6,7 +6,7 @@
 each project's recipe image, with the default budget of 24 replays.
 
 **Original ranking, nine held-out incidents from nine repositories: two wins, seven ties, no loss. Revised ranking,
-fourteen fresh incidents from fourteen more repositories: four wins, nine ties, one loss.** Every polluter either strategy named
+nineteen fresh incidents from nineteen more repositories: six wins, twelve ties, one loss.** Every polluter either strategy named
 was confirmed by a three-trial order witness and is among the dataset's recorded polluters for that victim. Search
 never sees those labels.
 
@@ -99,6 +99,21 @@ Positions 40–49, with the same ranking and procedure.
 
 Every polluter found is a recorded one and was witnessed 3/3.
 
+### Sixth batch (2026-12-09)
+
+Positions 50–59, with the same ranking and procedure.
+
+| Incident | Kind of state | Plain narrowing | Ranked | Ranking | Polluter found |
+|:--|:--|:--:|:--:|:--|:--|
+| `clashogram-lang` | the `LANG` environment variable | 8 replays | **5 replays** | a test writing `LANGUAGE`, which the victim names, scored highest (4) and failed; the test writing `LANG` (3) held | `test_format_time_fa` |
+| `myr-base-shared-task` | Celery's task registry | 4 replays | 4 replays | no visible write: the task registers inside Celery | `test_custom_task_routing` |
+| `limitediterables-sleep` | the standard library's `time.sleep` | 2 replays | 2 replays | the polluter assigns `iterables.time.sleep` (score 1), but the order holds only the pair, so nothing is left to narrow | `test_no_limit` |
+| `multiindex-session-fixture` | session-scoped fixtures | 5 replays | 5 replays | no visible write: the fixture objects change inside the container's methods | `test_modify` |
+| `knack-parser-error` | a method replaced on a class | 8 replays | **3 replays** | the polluter assigns `CLICommandParser.error` (score 1); that hypothesis held | `test_nargs_parameter` |
+
+Every polluter found is a recorded one and was witnessed 3/3. clashogram shows the ranking recover from a wrong
+first hypothesis and still save replays.
+
 ## A partial verdict: one key cannot explain four
 
 The wcraas_common polluter writes four environment variables (`COTTONTAIL_HOST`, `PORT`, `USER` and `PASS`), and the
@@ -124,8 +139,8 @@ cannot claim this mechanism, and the verifier correctly declines to.
   third batch terrascan's findings, pyMeterBus's flag and authnzerver's engine), the static reading sees nothing, and
   ranking costs nothing: without hypotheses it is plain narrowing. A suspect that does write shared state, but not
   the victim's, costs a replay (coinbase).
-- **Twenty-three held-out cases are not an evaluation.** Over the twenty-three, ranked search won six times, tied
-  sixteen times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
+- **Twenty-eight held-out cases are not an evaluation.** Over the twenty-eight, ranked search won eight times,
+  tied nineteen times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
   the captured orders are only 14 tests long. Plain narrowing stays the default. The ties show what the ranking still
   misses: state that changes through calls into the code under test. The loss shows the cost of a real but
   irrelevant write.

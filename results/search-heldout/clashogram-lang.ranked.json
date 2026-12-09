@@ -1,0 +1,269 @@
+{
+  "victim": "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test_everything.py:221",
+    "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+  },
+  "captured": [
+    "test_everything.py::WarStatsTestCase::test_last_attack_stats",
+    "test_everything.py::WarMonitorInWarTestCase::test_is_war_over_msg_sent",
+    "test_everything.py::WarMonitorInWarTestCase::test_send_preparation_msg",
+    "test_everything.py::WarMonitorInWarTestCase::test_get_attack_id",
+    "test_everything.py::WarInfoTestCase::test_player_count",
+    "test_everything.py::WarInfoTestCase::test_start_time",
+    "test_everything.py::WarInfoTestCase::test_get_player_info",
+    "test_everything.py::WarMonitorInWarTestCase::test_send_war_msg",
+    "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+    "test_everything.py::WarInfoTestCase::test_is_clan_member",
+    "test_everything.py::ClanInfoTestCase::test_winstreak",
+    "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR",
+    "test_everything.py::WarInfoTestCase::test_is_win",
+    "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "test_everything.py::MessageFactoryTestCase::test_format_time_fa"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "test_everything.py::WarStatsTestCase::test_last_attack_stats",
+        "test_everything.py::WarMonitorInWarTestCase::test_is_war_over_msg_sent",
+        "test_everything.py::WarMonitorInWarTestCase::test_send_preparation_msg",
+        "test_everything.py::WarMonitorInWarTestCase::test_get_attack_id",
+        "test_everything.py::WarInfoTestCase::test_player_count",
+        "test_everything.py::WarInfoTestCase::test_start_time",
+        "test_everything.py::WarInfoTestCase::test_get_player_info",
+        "test_everything.py::WarMonitorInWarTestCase::test_send_war_msg",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+        "test_everything.py::WarInfoTestCase::test_is_clan_member",
+        "test_everything.py::ClanInfoTestCase::test_winstreak",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR",
+        "test_everything.py::WarInfoTestCase::test_is_win",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_everything.py:221",
+          "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+        }
+      },
+      "wall_ms": 2281,
+      "image": "sha256:2a466576dac939d105528949a74a664b3b45f658100a242b87dbd22433aae524"
+    },
+    {
+      "index": 1,
+      "order": [
+        "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 946,
+      "image": "sha256:2a466576dac939d105528949a74a664b3b45f658100a242b87dbd22433aae524"
+    },
+    {
+      "index": 2,
+      "order": [
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 1283,
+      "image": "sha256:2a466576dac939d105528949a74a664b3b45f658100a242b87dbd22433aae524"
+    },
+    {
+      "index": 3,
+      "order": [
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_everything.py:221",
+          "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+        }
+      },
+      "wall_ms": 1310,
+      "image": "sha256:2a466576dac939d105528949a74a664b3b45f658100a242b87dbd22433aae524"
+    },
+    {
+      "index": 4,
+      "order": [
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_everything.py:221",
+          "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+        }
+      },
+      "wall_ms": 921,
+      "image": "sha256:2a466576dac939d105528949a74a664b3b45f658100a242b87dbd22433aae524"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "test_everything.py::WarStatsTestCase::test_last_attack_stats",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::WarMonitorInWarTestCase::test_is_war_over_msg_sent",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::WarMonitorInWarTestCase::test_send_preparation_msg",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::WarMonitorInWarTestCase::test_get_attack_id",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::WarInfoTestCase::test_player_count",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::WarInfoTestCase::test_start_time",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::WarInfoTestCase::test_get_player_info",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::WarMonitorInWarTestCase::test_send_war_msg",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+      "score": 3,
+      "reasons": [
+        "writes environment variable LANG (line 224)"
+      ],
+      "writes": [
+        {
+          "kind": "env_key",
+          "target": "LANG",
+          "line": 224,
+          "via": null
+        }
+      ]
+    },
+    {
+      "nodeid": "test_everything.py::WarInfoTestCase::test_is_clan_member",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::ClanInfoTestCase::test_winstreak",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR",
+      "score": 4,
+      "reasons": [
+        "writes environment variable LANGUAGE, which the victim names (line 229)"
+      ],
+      "writes": [
+        {
+          "kind": "env_key",
+          "target": "LANGUAGE",
+          "line": 229,
+          "via": null
+        }
+      ]
+    },
+    {
+      "nodeid": "test_everything.py::WarInfoTestCase::test_is_win",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": [
+    {
+      "threshold": 4,
+      "suspects": [
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR"
+      ],
+      "probe": 2,
+      "held": false
+    },
+    {
+      "threshold": 3,
+      "suspects": [
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+        "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR"
+      ],
+      "probe": 3,
+      "held": true
+    }
+  ]
+}

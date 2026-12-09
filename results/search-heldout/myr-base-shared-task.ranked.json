@@ -1,0 +1,107 @@
+{
+  "victim": "tests/test_base.py::TestApp::test_announcing_no_tasks",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_base.py:26",
+    "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+  },
+  "captured": [
+    "tests/test_base.py::TestApp::test_basic",
+    "tests/test_base.py::TestApp::test_custom_task_routing",
+    "tests/test_base.py::TestApp::test_announcing_no_tasks"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_base.py::TestApp::test_custom_task_routing"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/test_base.py::TestApp::test_basic",
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "wall_ms": 883,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88"
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 950,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88"
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/test_base.py::TestApp::test_basic",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 943,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88"
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/test_base.py::TestApp::test_custom_task_routing",
+        "tests/test_base.py::TestApp::test_announcing_no_tasks"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_base.py:26",
+          "message_fingerprint": "824ac188e00262e9beff80e4072df7080d6c11b254f891f2eab3f539c0db3e27"
+        }
+      },
+      "wall_ms": 1096,
+      "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88"
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/test_base.py::TestApp::test_basic",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_base.py::TestApp::test_custom_task_routing",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

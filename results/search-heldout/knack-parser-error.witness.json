@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_parser.py::TestParser::test_nargs_parameter",
+  "victim": "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_cli_scenarios.py:75",
+    "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 623,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 404,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 381,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "actual_order": [
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 418,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "actual_order": [
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 401,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli_scenarios.py:75",
+          "message_fingerprint": "a68d22afe3d27f5638ce0727700bab0a77fd67e119cce57d383c445be7160b03"
+        }
+      },
+      "actual_order": [
+        "tests/test_parser.py::TestParser::test_nargs_parameter",
+        "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path"
+      ],
+      "wall_ms": 426,
+      "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+      "intervention_changed": null
+    }
+  ]
+}
