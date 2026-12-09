@@ -147,6 +147,12 @@ These are not rule changes. They record how the rules were carried out.
 - **Old pytest node IDs.** pytest before 4.0 names class methods `Class::()::method`, while the recorded IDs use
   the newer form, so such a pair is not collected under its recorded name (position 48). Mapping between the two
   forms would need a change to the drafting tool.
+- **Install requirements are installed even when only a script imports them.** At position 52, `ruamel.yaml` is in
+  `install_requires` although only a maintenance script uses it. A first environment left it out by mistake; it
+  was rebuilt with it before anything was recorded, and the outcome was the same in both (the recorded polluter
+  fails alone).
+- **`nightly` is not a version.** A CI entry such as Travis's `nightly` names no release, so the newest numbered
+  version counts (position 51).
 - **Slow suites.** A draft may use the 60-second limit, but confirmations keep 15 seconds. A suite whose
   reconstructed order runs for 15 seconds or more cannot confirm, even with the one retry (position 32), and a pair
   run over the draft limit is an invalid run (position 33).
