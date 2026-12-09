@@ -69,7 +69,7 @@ The test suite checks every verdict and bundle on each commit.
 
 ### How often do recorded pairs reproduce?
 
-Both repositories above were chosen by hand. To measure the rate without choosing, the first fifty repositories of a
+Both repositories above were chosen by hand. To measure the rate without choosing, the first sixty repositories of a
 [pre-registered, seeded screening order](results/screening/) were screened in order, none skipped, under fixed
 environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
 
@@ -80,28 +80,30 @@ environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
 | 20–29, with scratch copies | **6** | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 1 |
 | 30–39, with scratch copies | **4** | 1 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
 | 40–49, with scratch copies | **4** | 1 | 0 | 0 | 1 | 1 | 1 | 2 | 0 |
-| **All 50** | **22** | 7 | 4 | 2 | 1 | 3 | 2 | 7 | 2 |
+| 50–59, with scratch copies | **5** | 2 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| **All 60** | **27** | 9 | 5 | 2 | 1 | 3 | 3 | 8 | 2 |
 
-**22 of 50** became confirmed incidents: `wcraas_common` and `cornice.ext.swagger` in the first batch; `ljson`,
+**27 of 60** became confirmed incidents: `wcraas_common` and `cornice.ext.swagger` in the first batch; `ljson`,
 `vcdriver`, `easypy`, `config-better`, `chuda` and `django-hug` in the second; `authnzerver`, `pydbvolve`,
 `epsagon-python`, `terrascan`, `coinbase-commerce-python` and `pyMeterBus` in the third; `metcli`, `logx`, `crom`
-and `sqs-polling` in the fourth; and `anonapi`, `webssh`, `fissa` and `tokendito` in the fifth. The later batches ran
-with a
+and `sqs-polling` in the fourth; `anonapi`, `webssh`, `fissa` and `tokendito` in the fifth; and `clashogram`,
+`myr-base`, `limitediterables`, `multiindex` and `knack` in the sixth. The later batches ran with a
 [writable scratch copy](docs/decisions/0009-scratch-copy-workspace.md) of the source, adopted after the first batch
-showed tests writing into their working directory; whether any of their twenty needed it was not tested.
+showed tests writing into their working directory; whether any of their twenty-five needed it was not tested.
 
-Of the twenty-eight that did not reproduce, seven reproduced a pair in isolation but not as an incident: in six, a
+Of the thirty-three that did not reproduce, nine reproduced a pair in isolation but not as an incident: in eight, a
 test placed between polluter and victim cleaned the state, failed, or polluted as well, and one suite's orders run at
-the confirmation time limit. Ten hit interpreter or runner limits (seven declare only Python 3.5 or older; one pins a
-pytest too old for the runner; one runs each pair for over a minute; one pins a pytest that names tests in an older
+the confirmation time limit. Eleven hit interpreter or runner limits (eight declare only Python 3.5 or older; one pins
+a pytest too old for the runner; one runs each pair for over a minute; one pins a pytest that names tests in an older
 format), two need what a guest cannot give (a live service, and a writable working directory before scratch copies),
-six fail in the protocol's fixed environment (three recorded polluters fail alone, two old pins cannot work with the
-cutoff's dependencies, and one dependency cannot be built), one needs a compiler the build image lacks, and two are
-gone. Only two of the twenty-two incidents are driven purely by environment variables (`wcraas_common`,
-`config-better`); the others share state through module globals and functions, class and instance attributes,
-registries, factory counters, framework options, cached clients and database engines, logging handlers,
-`sys.modules` and library internals. The fifth batch's four have not been used to develop anything, so they are the
-next held-out set for ranked search and attribute handles. Fifty repositories is still a rough estimate.
+seven fail in the protocol's fixed environment or because the recorded polluter cannot pass alone (four polluters
+fail alone, two old pins cannot work with the cutoff's dependencies, and one dependency cannot be built), two need a
+compiler the build image lacks, and two are gone. Only three of the twenty-seven incidents are driven purely by
+environment variables (`wcraas_common`, `config-better`, `clashogram`); the others share state through module globals
+and functions, class and instance attributes, registries, factory counters, framework options, pytest fixtures,
+cached clients and database engines, logging handlers, `sys.modules` and library internals. The sixth batch's five
+have not been used to develop anything, so they are the next held-out set for ranked search and attribute handles.
+Sixty repositories is still a rough estimate.
 
 ### parse_it in detail
 
@@ -451,8 +453,8 @@ is never redistributed: recipes and incidents hold identifiers, digests and depe
 `source.json` names the upstream license at its revision: LGPL-3.0 (parse_it), AGPL-3.0 (ljson), GPL-3.0 (fissa),
 Apache-2.0 (cornice.ext.swagger, terrascan, coinbase-commerce-python, crom, tokendito), BSD-3-Clause (scikit-hep,
 easypy, pyMeterBus), MIT (identixone-python, wcraas_common, vcdriver, config-better, chuda, django-hug, authnzerver,
-pydbvolve, epsagon-python, metcli, sqs-polling, anonapi, webssh) and the Unlicense, declared in logx's
-`pyproject.toml`.
+pydbvolve, epsagon-python, metcli, sqs-polling, anonapi, webssh, clashogram, myr-base, limitediterables, multiindex,
+knack) and the Unlicense, declared in logx's `pyproject.toml`.
 
 ## Security
 
