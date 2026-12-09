@@ -135,6 +135,18 @@ These are not rule changes. They record how the rules were carried out.
   pytest 3.4.2 cannot start with attrs 21.4 (position 31), and a source distribution that needs a setuptools feature
   removed before the cutoff cannot be built (position 35). These are recorded as they fail. Pinning their
   dependencies back in time would be tuning.
+- **More old pins.** At position 40 the pinned Jinja2 2.11.2 cannot import with MarkupSafe 2.1.0, released two
+  days before the cutoff. It is recorded as it fails, like positions 31 and 35.
+- **Pinned development requirements.** A requirements file that pins some of the install requirements, without
+  being a full freeze, gives their versions (position 43). Install requirements it does not name resolve normally.
+- **Conda environments are not locks.** pip cannot install a conda export. At position 41 it was also built for
+  Windows, and CI did not use it.
+- **A native library missing at run time.** When a dependency has no arm64 wheel and its source build installs
+  but cannot load its native library (shapely without GEOS), the arm64 guest cannot run the tests. The amd64 retry
+  applies as for a failed build (positions 41 and 45).
+- **Old pytest node IDs.** pytest before 4.0 names class methods `Class::()::method`, while the recorded IDs use
+  the newer form, so such a pair is not collected under its recorded name (position 48). Mapping between the two
+  forms would need a change to the drafting tool.
 - **Slow suites.** A draft may use the 60-second limit, but confirmations keep 15 seconds. A suite whose
   reconstructed order runs for 15 seconds or more cannot confirm, even with the one retry (position 32), and a pair
   run over the draft limit is an invalid run (position 33).
