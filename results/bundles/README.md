@@ -46,6 +46,6 @@ used, and still compares the verdicts.
 ## Limits
 
 - **Weakest form of reproduction.** These replays ran on the machine that produced the verdicts, in the same images,
-  with the same seeds. The first fourteen have since reproduced on a fresh GitHub-hosted runner
-  ([`../reproduction/`](../reproduction/)); the clashogram pair has not yet been through a hosted run.
+  with the same seeds. All sixteen have since reproduced on a fresh GitHub-hosted runner
+  ([`../reproduction/`](../reproduction/)).
 - **Unsigned.** Replays are the maintainer's own check, not new evidence.

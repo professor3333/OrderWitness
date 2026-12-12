@@ -75,7 +75,7 @@ The run ends with a table and exits with status 0 only if every bundle reproduce
 bundle                                       signed                replayed              status
 identixone-python-claim-IDENTIXONE_VERSION   mechanism_supported   mechanism_supported   reproduced (rebuilt image)
 ...
-reproduced 14 of 14 bundles
+reproduced 16 of 16 bundles
 ```
 
 - **`reproduced (rebuilt image)`** is the expected result: image IDs are local to the machine that builds them, so a
