@@ -29,8 +29,9 @@ responsible. Every claim is backed by fresh-process trials that anyone can rerun
 
 > [!NOTE]
 > **Early development.** Polluter search, the five-arm verification protocol and an independent signing verifier
-> work today, in isolated containers, on fixture projects and on four real repositories. The job ledger, the local
-> model and the GitHub check are next. Anything marked *planned* below is design, not a feature.
+> work today, in isolated containers, on fixture projects and on real repositories, eight of them with a signed
+> mechanism. The job ledger, the local model and the GitHub check are next. Anything marked *planned* below is
+> design, not a feature.
 
 ## Results on real repositories
 
@@ -47,25 +48,27 @@ unanimous results over three fresh trials per arm:
 | [`cesar-rodriguez/terrascan`](results/bundles/terrascan-claim-terrascan.terrascan-jsonOutput/report.md) @ `fd4ca9d` | Python 3.8 · pytest 6.0 | 1 | ✅ 4 replays | established | **supported**: a module-level findings dict, `attr:terrascan.terrascan:jsonOutput` (held out) | ✅ claim and control |
 | [`ganehag/pyMeterBus`](results/bundles/pyMeterBus-claim-meterbus.globals-g.debug/report.md) @ `bc853aa` | Python 3.7 · pytest 7.0 (amd64) | 1 | ✅ 8 replays | established | **supported**: a class flag, `attr:meterbus.globals:g.debug` (held out) | ✅ claim and control |
 | [`thegetty/crom`](results/bundles/crom-claim-cromulent.model-factory.auto_id_type/report.md) @ `98bb6be` | Python 3.8 · pytest 7.0 | 1 | ✅ 7 replays; 6 ranked | established | **supported**: a setting on a module-level factory, `attr:cromulent.model:factory.auto_id_type` (held out) | ✅ claim and control |
+| [`mehdisadeghi/clashogram`](results/bundles/clashogram-claim-LANG/report.md) @ `5b8cc18` | Python 3.6 · pytest 7.0 | 1 | ✅ 8 replays; 5 ranked | established | **supported**: `LANG` (held out) | ✅ claim and control |
 
 Search sees only each incident's captured order, never the dataset's labels, yet it named a recorded polluter every
-time. [Ranked search](results/search-ranked/) found the same polluters in 3 replays each, from a static reading of
-the tests; these are development cases, so it stays opt-in. parse_it and identixone-python were chosen by hand;
-the other five came out of the [pre-registered screening](results/screening/), so nobody picked them.
-django-hug's state is not an environment variable but a class-level dict, tested with a
-[module-attribute handle](docs/decisions/0011-module-attribute-handles.md) restored in place; of the three screened
-incidents with such state, it is the one whose single handle explains the failure
-([stage 2](results/attribute-handles/)). terrascan, pyMeterBus and crom are held out: the attribute adapter was not
-developed on them, and their handles and controls were written down before anything ran
-([held-out check](results/attribute-handles/)). Each mechanism also has a near-miss control that correctly ends as
-*order witness only*: the lowercase `test_env`, the unprefixed `VERSION`, `XDG_CONFIG_HOME`, which the same polluter
-sets but this victim never reads, django-hug's class default with the setting's own name, terrascan's `Rules.rules`,
-a list the polluter also changes but the exit code ignores, an untouched attribute on pyMeterBus's flag class, and
-a crom factory setting the polluter reassigns to its existing value. All seven claims and all seven controls were
-replayed from scratch by the independent verifier, with seeds it chose, and signed. The [verdicts and public key](results/signed/) are published, and each one also ships as an
-[evidence bundle](results/bundles/) with a reviewer's report. Replayed offline, all fourteen bundles reproduced their
-verdicts, on the development machine and on a [fresh GitHub-hosted runner](results/reproduction/) (Linux, x86_64).
-The test suite checks every verdict and bundle on each commit.
+time. [Ranked search](results/search-ranked/) found the same polluters in 3 replays each, from a static reading of the
+tests; these are development cases, so it stays opt-in. parse_it and identixone-python were chosen by hand; the other
+six came out of the [pre-registered screening](results/screening/), so nobody picked them. django-hug's state is not
+an environment variable but a class-level dict, tested with a [module-attribute
+handle](docs/decisions/0011-module-attribute-handles.md) restored in place; of the three screened incidents with such
+state, it is the one whose single handle explains the failure ([stage 2](results/attribute-handles/)). terrascan,
+pyMeterBus and crom are held out: the attribute adapter was not developed on them, and their handles and controls were
+written down before anything ran ([held-out check](results/attribute-handles/)). clashogram is held out the same way,
+from a later batch. Each mechanism also has a near-miss control that correctly ends as *order witness only*: the
+lowercase `test_env`, the unprefixed `VERSION`, `XDG_CONFIG_HOME`, which the same polluter sets but this victim never
+reads, django-hug's class default with the setting's own name, terrascan's `Rules.rules`, a list the polluter also
+changes but the exit code ignores, an untouched attribute on pyMeterBus's flag class, a crom factory setting the
+polluter reassigns to its existing value, and `LANGUAGE`, which clashogram's victim sets again itself. All eight
+claims and all eight controls were replayed from scratch by the independent verifier, with seeds it chose, and signed.
+The [verdicts and public key](results/signed/) are published, and each one also ships as an [evidence
+bundle](results/bundles/) with a reviewer's report. Replayed offline, all sixteen bundles reproduced their verdicts on
+the development machine, and the first fourteen also on a [fresh GitHub-hosted runner](results/reproduction/) (Linux,
+x86_64). The test suite checks every verdict and bundle on each commit.
 
 ### How often do recorded pairs reproduce?
 
@@ -354,7 +357,7 @@ trusted projects only.
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported and signed on four repositories, two from the pre-registered sample; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported and signed on eight repositories, six from the pre-registered sample; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
 | ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-attribute handles (ADR 0011) with four signed mechanisms on real repositories, three of them held out |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |

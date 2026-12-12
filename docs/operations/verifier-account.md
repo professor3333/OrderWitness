@@ -71,7 +71,7 @@ never exists on the controller's machine. It can be the same machine used for
 
 ## What changes for published results
 
-Verdicts signed by a new key are new verdicts: the four published ones stay signed by the development machine's key
+Verdicts signed by a new key are new verdicts: the published ones stay signed by the development machine's key
 `4f921ebf…`. Once a separated verifier exists, the published candidates can be verified again and its verdicts
 published beside the originals, with its public key. Two independent verifiers that agree are stronger evidence than
 one.

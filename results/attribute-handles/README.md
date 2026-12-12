@@ -128,7 +128,9 @@ attribute adapter, is what this checks.
 The declaration's reason for the near-miss was partly wrong: it said the polluter never touches `LANGUAGE`, but the
 test class's `setUp` sets `LANGUAGE` for every test, the polluter included, and every near-miss trial reports a
 change. The expected verdict held anyway, because the victim sets `LANGUAGE` again itself, so restoring or
-transferring it changes nothing. The other four incidents keep state no adapter can name.
+transferring it changes nothing. The other four incidents keep state no adapter can name. Both handles were then
+signed by the independent verifier with the same outcomes, from a declaration written before anything was frozen
+([`../signed/`](../signed/)).
 
 ## Files
 
