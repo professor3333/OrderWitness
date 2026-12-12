@@ -142,6 +142,44 @@ class AttemptState(StrEnum):
     """Dispatched, but no receipt came back; the worst case is spent."""
 
 
+OPEN_ATTEMPT_STATES = frozenset({AttemptState.RESERVED, AttemptState.DISPATCHED})
+
+RESERVING_PHASES = frozenset({RunPhase.PREPARING, RunPhase.EXPLORING})
+"""Phases in which a worker may spend: confirming the incident, then searching."""
+
+
+def shape_error(kind: AttemptKind, worst: Charge) -> str | None:
+    """Why ``worst`` cannot be the cost of one ``kind`` action, or None if it can."""
+    tokens = worst.input_tokens or worst.output_tokens or worst.api_microusd
+    if kind is AttemptKind.PROBE:
+        ok = worst.executions == 1 and worst.tool_calls == 1 and not worst.decisions and not tokens
+    elif kind is AttemptKind.READ:
+        ok = worst.tool_calls == 1 and not worst.executions and not worst.decisions and not tokens
+    else:
+        ok = worst.decisions == 1 and not worst.executions and not worst.tool_calls
+    return None if ok else f"{worst.model_dump()} is not the cost of one {kind.value}"
+
+
+class Attempt(StrictModel):
+    """One reserved action and how it settled."""
+
+    key: str
+    """The dispatch key: derived from the run, the step and the action, so a retry finds it."""
+    run_id: str
+    kind: AttemptKind
+    action_digest: str
+    state: AttemptState
+    fence: int
+    """The fence it was reserved under."""
+    worst: Charge
+    actual: Charge | None
+    """What it was charged: the receipt's cost if committed, the worst case if lost."""
+    receipt_digest: str | None
+    reserved_ms: int
+    dispatched_ms: int | None
+    settled_ms: int | None
+
+
 class EventKind(StrEnum):
     ADMITTED = "admitted"
     LEASE_CLAIMED = "lease_claimed"

@@ -16,10 +16,12 @@ from pathlib import Path
 from typing import Any, Self
 
 from orderwitness.ledger import schema
-from orderwitness.ledger.budget import DIMENSIONS, Charge
+from orderwitness.ledger.budget import DIMENSIONS, ZERO, Charge
 from orderwitness.ledger.errors import (
     AdmissionConflictError,
     AttemptError,
+    BudgetExceededError,
+    DeadlineExceededError,
     LeaseHeldError,
     LedgerError,
     LedgerIntegrityError,
@@ -32,7 +34,11 @@ from orderwitness.ledger.records import (
     ADVANCES,
     ANYTIME_VERDICTS,
     CLOSING_VERDICTS,
+    RESERVING_PHASES,
     Admission,
+    Attempt,
+    AttemptKind,
+    AttemptState,
     EventKind,
     Lease,
     LedgerEvent,
@@ -40,6 +46,7 @@ from orderwitness.ledger.records import (
     RunState,
     canonical_json,
     digest,
+    shape_error,
 )
 from orderwitness.models.enums import Verdict
 
@@ -59,6 +66,14 @@ _RUN_COLUMNS = (
 )
 _PLACEHOLDERS = ", ".join("?" * (11 + len(DIMENSIONS)))
 _INSERT_RUN = f"INSERT INTO runs ({_RUN_COLUMNS}) VALUES ({_PLACEHOLDERS})"  # noqa: S608 - constant names
+_MOVE = (
+    "UPDATE runs SET "  # noqa: S608 - constant names
+    + ", ".join(
+        f"reserved_{name} = reserved_{name} + ? - ?, spent_{name} = spent_{name} + ?"
+        for name in DIMENSIONS
+    )
+    + " WHERE id = ?"
+)
 
 
 class Ledger:
@@ -275,7 +290,190 @@ class Ledger:
             )
             return self._state(db, lease.run_id)
 
+    # Attempts ----------------------------------------------------------------
+
+    def reserve(
+        self, lease: Lease, *, key: str, kind: AttemptKind, action_digest: str, worst: Charge
+    ) -> Attempt:
+        """Hold one action's worst case before anything runs. The new row is the durable outbox.
+
+        Reserving the same key for the same action again returns the existing attempt, so a
+        worker that derives its next action again after a crash holds one reservation, not two.
+        """
+        problem = shape_error(kind, worst)
+        if problem is not None:
+            raise AttemptError(problem)
+        now = self._clock()
+        with self._write() as db:
+            row = self._held(db, lease, now)
+            found = db.execute("SELECT * FROM attempts WHERE key = ?", (key,)).fetchone()
+            if found is not None:
+                existing = _attempt(found)
+                if (existing.run_id, existing.kind, existing.action_digest, existing.worst) != (
+                    lease.run_id,
+                    kind,
+                    action_digest,
+                    worst,
+                ):
+                    raise AttemptError(f"dispatch key {key} already names another action")
+                return existing
+            phase = RunPhase(row["phase"])
+            if phase not in RESERVING_PHASES:
+                raise PhaseError(f"nothing is reserved while a run is {phase}")
+            if now >= row["search_deadline_ms"]:
+                raise DeadlineExceededError(
+                    "the search deadline has passed; what remains is the verifier's reserve"
+                )
+            remaining = _charge(row, "limit") - _charge(row, "spent") - _charge(row, "reserved")
+            short = remaining.short_of(worst)
+            if short:
+                raise BudgetExceededError(
+                    f"the worst case does not fit in what remains: {', '.join(short)}", short
+                )
+            db.execute(
+                "INSERT INTO attempts (key, run_id, kind, action_digest, state, fence, worst,"
+                " reserved_ms) VALUES (?, ?, ?, ?, 'reserved', ?, ?, ?)",
+                (
+                    key,
+                    lease.run_id,
+                    kind.value,
+                    action_digest,
+                    lease.fence,
+                    canonical_json(worst.model_dump()),
+                    now,
+                ),
+            )
+            self._move(db, lease.run_id, reserve=worst)
+            self._append(
+                db,
+                lease.run_id,
+                EventKind.RESERVED,
+                fence=lease.fence,
+                attempt_key=key,
+                payload={
+                    "kind": kind.value,
+                    "action_digest": action_digest,
+                    "worst": worst.model_dump(),
+                },
+            )
+            return self._attempt(db, key)
+
+    def dispatch(self, lease: Lease, key: str) -> Attempt:
+        """Record that the effect is about to start. Call it before starting anything."""
+        now = self._clock()
+        with self._write() as db:
+            self._held(db, lease, now)
+            attempt = self._open_attempt(db, lease, key, AttemptState.RESERVED)
+            if attempt.fence != lease.fence:
+                raise AttemptError(
+                    f"attempt {key} was reserved under fence {attempt.fence}; release it instead"
+                )
+            db.execute(
+                "UPDATE attempts SET state = 'dispatched', dispatched_ms = ? WHERE key = ?",
+                (now, key),
+            )
+            self._append(
+                db,
+                lease.run_id,
+                EventKind.DISPATCHED,
+                fence=lease.fence,
+                attempt_key=key,
+                payload={},
+            )
+            return self._attempt(db, key)
+
+    def commit(self, lease: Lease, key: str, *, actual: Charge, receipt_digest: str) -> Attempt:
+        """Record the receipt, once, and spend what the action actually cost.
+
+        The current lease holder may commit an attempt dispatched under an earlier fence,
+        which is how a resumed worker accounts for a receipt its predecessor left behind.
+        """
+        now = self._clock()
+        with self._write() as db:
+            self._held(db, lease, now)
+            attempt = self._open_attempt(db, lease, key, AttemptState.DISPATCHED)
+            over = attempt.worst.short_of(actual)
+            if over:
+                raise AttemptError(f"attempt {key} cost more than it reserved: {', '.join(over)}")
+            twin = db.execute(
+                "SELECT key FROM attempts WHERE run_id = ? AND receipt_digest = ?",
+                (lease.run_id, receipt_digest),
+            ).fetchone()
+            if twin is not None:
+                raise AttemptError(f"that receipt is already recorded for attempt {twin['key']}")
+            db.execute(
+                "UPDATE attempts SET state = 'committed', actual = ?, receipt_digest = ?,"
+                " settled_ms = ? WHERE key = ?",
+                (canonical_json(actual.model_dump()), receipt_digest, now, key),
+            )
+            self._move(db, lease.run_id, release=attempt.worst, spend=actual)
+            self._append(
+                db,
+                lease.run_id,
+                EventKind.COMMITTED,
+                fence=lease.fence,
+                attempt_key=key,
+                payload={"actual": actual.model_dump(), "receipt_digest": receipt_digest},
+            )
+            return self._attempt(db, key)
+
+    def release(self, lease: Lease, key: str) -> Attempt:
+        """Return the reservation of an attempt that was never dispatched, so never ran."""
+        now = self._clock()
+        with self._write() as db:
+            self._held(db, lease, now)
+            attempt = self._open_attempt(db, lease, key, AttemptState.RESERVED)
+            db.execute(
+                "UPDATE attempts SET state = 'released', settled_ms = ? WHERE key = ?", (now, key)
+            )
+            self._move(db, lease.run_id, release=attempt.worst)
+            self._append(
+                db,
+                lease.run_id,
+                EventKind.RELEASED,
+                fence=lease.fence,
+                attempt_key=key,
+                payload={"returned": attempt.worst.model_dump()},
+            )
+            return self._attempt(db, key)
+
+    def lose(self, lease: Lease, key: str) -> Attempt:
+        """Settle a dispatched attempt whose receipt never came back: it is charged in full.
+
+        It may have run, and a paid request may have been billed, so the worst case is spent.
+        """
+        now = self._clock()
+        with self._write() as db:
+            self._held(db, lease, now)
+            attempt = self._open_attempt(db, lease, key, AttemptState.DISPATCHED)
+            db.execute(
+                "UPDATE attempts SET state = 'lost', actual = ?, settled_ms = ? WHERE key = ?",
+                (canonical_json(attempt.worst.model_dump()), now, key),
+            )
+            self._move(db, lease.run_id, release=attempt.worst, spend=attempt.worst)
+            self._append(
+                db,
+                lease.run_id,
+                EventKind.LOST,
+                fence=lease.fence,
+                attempt_key=key,
+                payload={"charged": attempt.worst.model_dump()},
+            )
+            return self._attempt(db, key)
+
     # Reading -----------------------------------------------------------------
+
+    def attempt(self, key: str) -> Attempt:
+        return self._attempt(self._db, key)
+
+    def attempts(
+        self, run_id: str, states: frozenset[AttemptState] | None = None
+    ) -> tuple[Attempt, ...]:
+        """The run's attempts in the order they were reserved, optionally only some states."""
+        self._row(self._db, run_id)
+        rows = self._db.execute("SELECT * FROM attempts WHERE run_id = ? ORDER BY rowid", (run_id,))
+        found = (_attempt(row) for row in rows)
+        return tuple(a for a in found if states is None or a.state in states)
 
     def run(self, run_id: str) -> RunState:
         return self._state(self._db, run_id)
@@ -304,6 +502,38 @@ class Ledger:
         )
 
     # Internals ---------------------------------------------------------------
+
+    def _attempt(self, db: sqlite3.Connection, key: str) -> Attempt:
+        row = db.execute("SELECT * FROM attempts WHERE key = ?", (key,)).fetchone()
+        if row is None:
+            raise AttemptError(f"no attempt {key!r} in this ledger")
+        return _attempt(row)
+
+    def _open_attempt(
+        self, db: sqlite3.Connection, lease: Lease, key: str, expected: AttemptState
+    ) -> Attempt:
+        attempt = self._attempt(db, key)
+        if attempt.run_id != lease.run_id:
+            raise AttemptError(f"attempt {key} belongs to run {attempt.run_id}")
+        if attempt.state is not expected:
+            raise AttemptError(f"attempt {key} is {attempt.state}, not {expected}")
+        return attempt
+
+    def _move(
+        self,
+        db: sqlite3.Connection,
+        run_id: str,
+        *,
+        reserve: Charge = ZERO,
+        release: Charge = ZERO,
+        spend: Charge = ZERO,
+    ) -> None:
+        params: list[int | str] = []
+        for held, returned, spent in zip(
+            reserve.amounts(), release.amounts(), spend.amounts(), strict=True
+        ):
+            params += [held, returned, spent]
+        db.execute(_MOVE, (*params, run_id))
 
     def _row(self, db: sqlite3.Connection, run_id: str) -> sqlite3.Row:
         query = db.execute("SELECT * FROM runs WHERE id = ?", (run_id,))
@@ -375,3 +605,20 @@ class Ledger:
 
 def _charge(row: sqlite3.Row, prefix: str) -> Charge:
     return Charge.of([row[f"{prefix}_{name}"] for name in DIMENSIONS])
+
+
+def _attempt(row: sqlite3.Row) -> Attempt:
+    return Attempt(
+        key=row["key"],
+        run_id=row["run_id"],
+        kind=AttemptKind(row["kind"]),
+        action_digest=row["action_digest"],
+        state=AttemptState(row["state"]),
+        fence=row["fence"],
+        worst=Charge.model_validate_json(row["worst"]),
+        actual=Charge.model_validate_json(row["actual"]) if row["actual"] is not None else None,
+        receipt_digest=row["receipt_digest"],
+        reserved_ms=row["reserved_ms"],
+        dispatched_ms=row["dispatched_ms"],
+        settled_ms=row["settled_ms"],
+    )
