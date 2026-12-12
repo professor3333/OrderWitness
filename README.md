@@ -30,9 +30,9 @@ responsible. Every claim is backed by fresh-process trials that anyone can rerun
 > [!NOTE]
 > **Early development.** Polluter search, the five-arm verification protocol and an independent signing verifier
 > work today, in isolated containers, on fixture projects and on real repositories, eight of them with a signed
-> mechanism. A job ledger that reserves every action's worst case now exists, but nothing runs through it yet.
-> Routing search through it, the local model and the GitHub check are next. Anything marked *planned* below is
-> design, not a feature.
+> mechanism. A job ledger that reserves every action's worst case now meters polluter search on request, so a search
+> run again resumes instead of paying twice. The local model and the GitHub check are next. Anything marked *planned*
+> below is design, not a feature.
 
 ## Results on real repositories
 
@@ -275,10 +275,11 @@ uv run ow confirm --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
   --container orderwitness-guest:py312-pytest9.2
 
-# Find the polluter in the captured order, then confirm it.
+# Find the polluter in the captured order, then confirm it. In a ledger, the same search run again resumes
+# and pays only for the replays it is missing.
 uv run ow search --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
-  --container orderwitness-guest:py312-pytest9.2
+  --container orderwitness-guest:py312-pytest9.2 --ledger runs/ledger.db
 
 uv run ow witness --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
@@ -314,7 +315,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 |:--|:--|:--|:--|
 | `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
-| `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first | polluter found | interaction, budget exhausted or not reproducible |
+| `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
 | `ow freeze` | Pins polluter, victim and handle to the source tree digest and the image ID | candidate written | |
@@ -341,7 +342,7 @@ trusted projects only.
 | **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. Handles are environment variables (`env:NAME`) or, since [ADR 0011](docs/decisions/0011-module-attribute-handles.md), module attributes holding plain JSON data (`attr:MODULE:QUALNAME`), restored in place. On real repositories, four attribute mechanisms are supported and signed: django-hug, and on held-out incidents declared in advance, terrascan's findings dict, pyMeterBus's debug flag and crom's factory setting. Two development cases are order witnesses; on the held-out sets, near-misses end as order witness only, and a registry of classes fails closed. |
 | **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
 | **Evidence bundles** | `ow export` packages a signed verdict with a deterministic Markdown report and a declarative replay recipe. Loading proves every file against its digest and re-derives the report and recipe from the signed verdict, so an edited report or doctored recipe is caught. `ow replay` repeats the arms offline with the verdict's own seed and reports whether it reproduced; `ow review` keeps an append-only log of the owner's decisions. |
-| **Job ledger** | A SQLite database in WAL mode that holds every run's budget, lease, attempts and events ([ADR 0012](docs/decisions/0012-job-ledger.md)). Each action's worst case is reserved before it is dispatched, dispatch is recorded before anything starts, and each attempt settles once: committed at its actual cost, released if it never ran, or lost and charged in full. Leases carry fencing tokens, so a worker that lost its lease changes nothing. Events are append-only and numbered without gaps, and the database itself refuses overspending, rewriting history and reopening a closed run. A resumed worker reconciles what was in flight instead of repeating it, so a crash never buys another run; this is tested by killing worker processes mid-run and with a stateful property test. Not yet used by `ow search`. |
+| **Job ledger** | A SQLite database in WAL mode that holds every run's budget, lease, attempts and events ([ADR 0012](docs/decisions/0012-job-ledger.md)). Each action's worst case is reserved before it is dispatched, dispatch is recorded before anything starts, and each attempt settles once: committed at its actual cost, released if it never ran, or lost and charged in full. Leases carry fencing tokens, so a worker that lost its lease changes nothing. Events are append-only and numbered without gaps, and the database itself refuses overspending, rewriting history and reopening a closed run. A resumed worker reconciles what was in flight instead of repeating it, so a crash never buys another run; this is tested by killing worker processes mid-run and with a stateful property test. `ow search --ledger` runs a search as a ledger job: each replay is paid for before it starts and its receipt is kept beside the ledger, so the same search run again pays only for what is missing and labels the probes it reused. The witness and the verifier still run their fresh trials outside it. |
 | **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
 | **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
 
@@ -360,7 +361,7 @@ trusted projects only.
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported and signed on eight repositories, six from the pre-registered sample; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
-| 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | job ledger with worst-case reservations, fenced leases and crash reconciliation done (ADR 0012); search does not use it yet; code index planned |
+| 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | job ledger with worst-case reservations, fenced leases and crash reconciliation done (ADR 0012); polluter search runs through it on request; code index planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-attribute handles (ADR 0011) with four signed mechanisms on real repositories, three of them held out |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |

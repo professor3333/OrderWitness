@@ -92,7 +92,29 @@ conflict. A duplicated submission or webhook delivery therefore maps to one run.
   and writes from stale workers. It checks that spending never exceeds a limit, that reservations equal the open
   attempts' worst cases and spending the settled attempts' charges, that lost attempts cost their worst case, and
   that events stay contiguous with non-decreasing fences.
-- Nothing uses the ledger yet. Wiring search probes and, later, model calls through it comes next; until then
-  `ow search` keeps its in-memory budget of 24.
+- Nothing used the ledger at first. Search came next (see the amendment); model calls follow.
 - Not decided here: artifacts, reviews and webhook deliveries from the blueprint's storage contract. They get their
   tables when their features arrive.
+
+## Amendments
+
+- **2026-12-12: search runs through the ledger, on request.** `ow search --ledger PATH` makes a search one
+  ledger job. The job is the incident on one source tree and image, under one strategy and replay limit: the task
+  hash covers the manifest, the image and the tree, as the blueprint's task IDs do. A rebuilt image, a changed tree,
+  another strategy or a larger limit is a new job; extending a ceiling is a new run.
+  - Each probe is reserved at its worst case (one execution and one tool call), dispatched, replayed, and its
+    receipt written and flushed to disk under `PATH.receipts/` before it is committed with the receipt's SHA-256.
+    Receipts hold guest output, so they stay local. A probe's dispatch key is the run, the probe's position in the
+    search, the digest of its order and, after a loss, a retry number.
+  - Searching the same job again resumes it. Search is deterministic in its probes' outcomes, so it asks for the same
+    probes in the same order. Each one already committed is answered from its receipt, checked against the
+    committed digest, labelled `reused` in the report, and costs nothing. Reuse serves exploration only: the
+    witness and the verifier still run fresh trials, and a stored receipt never counts as a repetition.
+  - A worker that dies after a replay leaves its receipt behind, and the next search commits it. A probe that left
+    no receipt is lost at its worst case, and the search's own limit shrinks by every lost probe, so the ledger's
+    limit holds.
+  - Every search on a machine works as the same worker, so after an interrupt the next search takes the lease back at
+    once. An older process still searching is fenced out at its next write.
+  - A search does not close its run. A polluter is where the witness and the verifier start, and they do not use
+    the ledger yet. Past its deadline, a job still answers from its receipts but buys no more replays.
+  - Without `--ledger`, `ow search` is unchanged.
