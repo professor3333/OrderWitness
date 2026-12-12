@@ -1,0 +1,98 @@
+# ADR 0012: A SQLite job ledger with worst-case reservations and fenced leases
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+
+## Context
+
+Every replay so far was started by a command that ran to completion or died. Nothing recorded what a job had
+already spent, so a crash, a retry or a second worker could quietly buy more replays than the budget allowed. The
+blueprint's runtime milestone makes the execution ledger the authority for a job, and three of its invariants depend
+on it:
+
+- **The ledger is authoritative.** Model messages and console output are views of it. A correction appends an event;
+  it never rewrites one.
+- **A crash must not buy another run.** Worst-case cost is reserved before every execution and every model call. A
+  restart cannot reset spend or wall time. A paid request whose acknowledgement was lost stays charged at its worst
+  case.
+- **Fencing.** A worker whose lease expired cannot amend the ledger, and a unique `(run, seq)` and dispatch key
+  prevent duplicate commits.
+
+The local model is the other item left in the vertical slice, but it cannot come first: its calls must be reserved
+before they are made, so it needs the ledger.
+
+## Decision
+
+**One SQLite database, in WAL mode, written only inside `BEGIN IMMEDIATE` transactions.** The standard library's
+`sqlite3` is enough for one dispatcher per machine: no server, and public-domain storage. Postgres waits until
+writers contend. Tables are `STRICT`, the schema version lives in `user_version`, and a ledger from another version
+is refused rather than migrated silently.
+
+**Budgets are integer vectors.** A charge has six dimensions: model decisions, executions, tool calls, input
+tokens, output tokens and API cost in micro-dollars. Each run stores its limit, what it has spent and what it holds
+reserved, per dimension, as columns, and a `CHECK` constraint makes the database itself refuse
+`spent + reserved > limit`. The defaults are the blueprint's: 12 decisions, 24 executions, 48 tool calls, 32,000
+input and 3,000 output tokens, $0.15, and a 20-minute deadline. Deadlines are stored as absolute wall-clock times at
+admission, so a restart cannot move them. Nothing new is reserved in the last 5 minutes, which are kept for the
+verifier; its 15 launches belong to its own fixed schedule, and the controller has no way to spend them.
+
+**An attempt is reserved, dispatched, then settled.**
+
+| State | Meaning | Charge |
+|:--|:--|:--|
+| `reserved` | written in the same transaction that holds its worst case; this row is the durable outbox | held as reserved |
+| `dispatched` | recorded *before* the effect starts | held as reserved |
+| `committed` | its receipt digest was recorded, once | actual cost spent, reservation returned |
+| `released` | never dispatched, so nothing ran | reservation returned |
+| `lost` | dispatched, but no receipt came back | **worst case spent** |
+
+Because dispatch is recorded before anything runs, a `reserved` attempt is known not to have started and can be
+released, while a `dispatched` one may have run, or been billed, and is charged in full unless its receipt is found.
+An action cannot be committed at more than it reserved, and a receipt digest is recorded for one attempt only. Each
+attempt's kind fixes the shape of its cost: a probe is one execution and one tool call, a read is one tool call, a
+decision is one model call with its tokens. Reservations are made only while a run is preparing or exploring.
+
+The caller derives each attempt's dispatch key from the run, the step and the action's digest. Reserving the same
+key for the same action again returns the existing attempt, so a worker that derives its next action again after a
+crash holds one reservation, not two. A key that already names another action is refused. A retry after a loss is a
+new attempt with a new key, paid from what remains.
+
+**Leases carry a fencing token.** Claiming a run's lease increments its fence, a restarted worker's own claim
+included. Every write names the worker and fence it holds, and the transaction checks both against the run, along
+with the lease's expiry. A worker that lost its lease gets a typed error and changes nothing. Renewing a live lease
+only extends its expiry.
+
+**Events are append-only and contiguous.** Every change to a run's phase, fence, budget or attempts appends one event
+in the same transaction: the next sequence number, the writer's fence, a canonical JSON payload and its SHA-256. A
+run moves queued, preparing, exploring, verifying, review, as in the blueprint's lifecycle, and preparing,
+exploring or verifying may instead become inconclusive. A mechanism or order-witness verdict closes a run only from review, an
+inconclusive or unsupported verdict only from inconclusive, and cancellation, staleness or a policy denial from any
+open phase. A run closes only once every attempt is settled.
+
+**The database refuses what the Python layer must never do.** Constraints and triggers abort: spending past a
+limit; lowering spending or a fence; changing a run's binding, limits or deadline; reopening a closed run; changing
+a settled attempt or an attempt's worst case; skipping or reversing an attempt's states; deleting a run, attempt or
+event; updating an event; and an event number that is not exactly one more than the last.
+
+**Resuming is reconciliation, not repetition.** A resumed worker first compares the run's source SHA, image and
+policy with what it was given and refuses on any difference, before changing anything. It then claims a new lease,
+releases `reserved` attempts, commits `dispatched` attempts whose receipts it can find, and marks the rest `lost` at
+worst case, including any whose receipt the ledger refuses. It reports whether the deadline has passed. Approval
+expiry is not checked yet, because nothing is approved yet.
+
+**Admission is idempotent.** A run is keyed by tenant and job key, a digest of the repository, SHA, incident digest
+and policy version. Admitting the same job again returns the saved run, and the same key bound to other inputs is a
+conflict. A duplicated submission or webhook delivery therefore maps to one run.
+
+## Consequences
+
+- Fault injection is a unit test: a child process claims, reserves or dispatches, and dies with `os._exit`, once in
+  the middle of a transaction. The parent resumes from the database file alone.
+- A stateful property test drives random reservations, dispatches, commits, releases, losses, crashes with resumes,
+  and writes from stale workers. It checks that spending never exceeds a limit, that reservations equal the open
+  attempts' worst cases and spending the settled attempts' charges, that lost attempts cost their worst case, and
+  that events stay contiguous with non-decreasing fences.
+- Nothing uses the ledger yet. Wiring search probes and, later, model calls through it comes next; until then
+  `ow search` keeps its in-memory budget of 24.
+- Not decided here: artifacts, reviews and webhook deliveries from the blueprint's storage contract. They get their
+  tables when their features arrive.

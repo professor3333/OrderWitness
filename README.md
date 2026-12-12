@@ -447,6 +447,7 @@ upstream projects. Only the separate `reproduce` workflow does, and only when st
 | [0009](docs/decisions/0009-scratch-copy-workspace.md) | Tests can run in a writable scratch copy while the source stays read-only |
 | [0010](docs/decisions/0010-hosted-reproduction-runner.md) | A hand-started GitHub-hosted runner reproduces the published evidence |
 | [0011](docs/decisions/0011-module-attribute-handles.md) | Module-attribute state handles with JSON values, restored in place |
+| [0012](docs/decisions/0012-job-ledger.md) | A SQLite job ledger with worst-case reservations and fenced leases |
 
 ## Data and attribution
 
