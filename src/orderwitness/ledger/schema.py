@@ -1,0 +1,169 @@
+"""The ledger's SQLite schema: the blueprint's storage contract, enforced by the database too.
+
+The Python layer checks every rule before it writes. Constraints and triggers check
+the most important ones again, so a bug above cannot overspend, rewrite history or
+reopen a closed run.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from enum import StrEnum
+
+from orderwitness.ledger.budget import DIMENSIONS
+from orderwitness.ledger.records import AttemptKind, AttemptState, EventKind, RunPhase
+from orderwitness.models.enums import Verdict
+
+SCHEMA_VERSION = 1
+"""Stored in SQLite's ``user_version``."""
+
+
+def _one_of(column: str, values: Iterable[StrEnum]) -> str:
+    return f"{column} IN ({', '.join(repr(v.value) for v in values)})"
+
+
+def _runs() -> str:
+    columns = [
+        "id TEXT PRIMARY KEY",
+        "tenant TEXT NOT NULL",
+        "job_key TEXT NOT NULL",
+        "task_hash TEXT NOT NULL",
+        "source_sha TEXT NOT NULL",
+        "image TEXT NOT NULL",
+        "policy_hash TEXT NOT NULL",
+        f"phase TEXT NOT NULL CHECK ({_one_of('phase', RunPhase)})",
+        f"verdict TEXT CHECK (verdict IS NULL OR {_one_of('verdict', Verdict)})",
+        "fence INTEGER NOT NULL DEFAULT 0 CHECK (fence >= 0)",
+        "lease_owner TEXT",
+        "lease_until_ms INTEGER",
+        "admitted_ms INTEGER NOT NULL",
+        "search_deadline_ms INTEGER NOT NULL",
+        "deadline_ms INTEGER NOT NULL",
+    ]
+    constraints = [
+        "UNIQUE (tenant, job_key)",
+        "CHECK (admitted_ms < search_deadline_ms AND search_deadline_ms < deadline_ms)",
+        "CHECK ((phase = 'closed') = (verdict IS NOT NULL))",
+    ]
+    for name in DIMENSIONS:
+        columns += [
+            f"limit_{name} INTEGER NOT NULL CHECK (limit_{name} >= 0)",
+            f"spent_{name} INTEGER NOT NULL DEFAULT 0 CHECK (spent_{name} >= 0)",
+            f"reserved_{name} INTEGER NOT NULL DEFAULT 0 CHECK (reserved_{name} >= 0)",
+        ]
+        constraints.append(f"CHECK (spent_{name} + reserved_{name} <= limit_{name})")
+    return "CREATE TABLE runs (\n  " + ",\n  ".join(columns + constraints) + "\n) STRICT"
+
+
+def _abort(name: str, when: str, message: str) -> str:
+    return f"CREATE TRIGGER {name} {when}\nBEGIN SELECT RAISE(ABORT, '{message}'); END"
+
+
+def _run_triggers() -> list[str]:
+    fixed = ", ".join(
+        [
+            "id",
+            "tenant",
+            "job_key",
+            "task_hash",
+            "source_sha",
+            "image",
+            "policy_hash",
+            "admitted_ms",
+            "search_deadline_ms",
+            "deadline_ms",
+        ]
+        + [f"limit_{name}" for name in DIMENSIONS]
+    )
+    spent_drops = " OR ".join(f"NEW.spent_{name} < OLD.spent_{name}" for name in DIMENSIONS)
+    return [
+        _abort(
+            "runs_binding_is_final",
+            f"BEFORE UPDATE OF {fixed} ON runs",
+            "a run is bound to its inputs, deadline and limits at admission",
+        ),
+        _abort(
+            "runs_spending_never_decreases",
+            f"BEFORE UPDATE ON runs WHEN {spent_drops}",
+            "spending never decreases",
+        ),
+        _abort(
+            "runs_fence_never_decreases",
+            "BEFORE UPDATE OF fence ON runs WHEN NEW.fence < OLD.fence",
+            "a fence never decreases",
+        ),
+        _abort(
+            "runs_closed_are_final",
+            "BEFORE UPDATE ON runs WHEN OLD.phase = 'closed'",
+            "a closed run is final",
+        ),
+        _abort("runs_are_kept", "BEFORE DELETE ON runs", "runs are never deleted"),
+    ]
+
+
+ATTEMPTS = f"""CREATE TABLE attempts (
+  key TEXT PRIMARY KEY,
+  run_id TEXT NOT NULL REFERENCES runs(id),
+  kind TEXT NOT NULL CHECK ({_one_of("kind", AttemptKind)}),
+  action_digest TEXT NOT NULL,
+  state TEXT NOT NULL CHECK ({_one_of("state", AttemptState)}),
+  fence INTEGER NOT NULL CHECK (fence >= 1),
+  worst TEXT NOT NULL CHECK (json_valid(worst)),
+  actual TEXT CHECK (actual IS NULL OR json_valid(actual)),
+  receipt_digest TEXT,
+  reserved_ms INTEGER NOT NULL,
+  dispatched_ms INTEGER,
+  settled_ms INTEGER,
+  UNIQUE (run_id, receipt_digest),
+  CHECK ((state = 'committed') = (receipt_digest IS NOT NULL)),
+  CHECK ((state IN ('committed', 'lost')) = (actual IS NOT NULL))
+) STRICT"""
+
+ATTEMPT_TRIGGERS = [
+    _abort(
+        "attempts_identity_is_final",
+        "BEFORE UPDATE OF key, run_id, kind, action_digest, fence, worst, reserved_ms ON attempts",
+        "an attempt is bound to its action and worst case when reserved",
+    ),
+    _abort(
+        "attempts_settled_are_final",
+        "BEFORE UPDATE ON attempts WHEN OLD.state IN ('committed', 'released', 'lost')",
+        "a settled attempt is immutable",
+    ),
+    _abort(
+        "attempts_move_forward",
+        "BEFORE UPDATE OF state ON attempts WHEN NOT ("
+        "(OLD.state = 'reserved' AND NEW.state IN ('dispatched', 'released')) OR "
+        "(OLD.state = 'dispatched' AND NEW.state IN ('committed', 'lost')))",
+        "an attempt moves reserved, dispatched, then committed or lost; or reserved, released",
+    ),
+    _abort("attempts_are_kept", "BEFORE DELETE ON attempts", "attempts are never deleted"),
+]
+
+EVENTS = f"""CREATE TABLE events (
+  run_id TEXT NOT NULL REFERENCES runs(id),
+  seq INTEGER NOT NULL CHECK (seq >= 1),
+  kind TEXT NOT NULL CHECK ({_one_of("kind", EventKind)}),
+  fence INTEGER NOT NULL CHECK (fence >= 0),
+  attempt_key TEXT REFERENCES attempts(key),
+  payload TEXT NOT NULL CHECK (json_valid(payload)),
+  payload_digest TEXT NOT NULL,
+  at_ms INTEGER NOT NULL,
+  PRIMARY KEY (run_id, seq)
+) STRICT"""
+
+EVENT_TRIGGERS = [
+    _abort(
+        "events_are_contiguous",
+        "BEFORE INSERT ON events WHEN NEW.seq != "
+        "(SELECT COALESCE(MAX(seq), 0) + 1 FROM events WHERE run_id = NEW.run_id)",
+        "event sequence numbers are contiguous",
+    ),
+    _abort("events_are_never_updated", "BEFORE UPDATE ON events", "events are append-only"),
+    _abort("events_are_never_deleted", "BEFORE DELETE ON events", "events are append-only"),
+]
+
+
+def statements() -> list[str]:
+    """Every statement that creates an empty ledger, in order."""
+    return [_runs(), *_run_triggers(), ATTEMPTS, *ATTEMPT_TRIGGERS, EVENTS, *EVENT_TRIGGERS]
