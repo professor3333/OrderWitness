@@ -70,6 +70,8 @@ class Probe(StrictModel):
     observation: Observation
     wall_ms: int
     image: str | None = None
+    reused: bool = False
+    """Answered from a receipt the ledger committed earlier: exploration, never repetition."""
 
 
 class SearchReport(StrictModel):
