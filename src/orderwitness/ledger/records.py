@@ -26,6 +26,27 @@ class RunPhase(StrEnum):
     CLOSED = "closed"
 
 
+ADVANCES: dict[RunPhase, frozenset[RunPhase]] = {
+    RunPhase.QUEUED: frozenset({RunPhase.PREPARING}),
+    RunPhase.PREPARING: frozenset({RunPhase.EXPLORING, RunPhase.INCONCLUSIVE}),
+    RunPhase.EXPLORING: frozenset({RunPhase.VERIFYING, RunPhase.INCONCLUSIVE}),
+    RunPhase.VERIFYING: frozenset({RunPhase.REVIEW, RunPhase.INCONCLUSIVE}),
+    RunPhase.REVIEW: frozenset(),
+    RunPhase.INCONCLUSIVE: frozenset(),
+    RunPhase.CLOSED: frozenset(),
+}
+"""The phase changes a worker may make; closing is separate, because it records a verdict."""
+
+CLOSING_VERDICTS: dict[RunPhase, frozenset[Verdict]] = {
+    RunPhase.REVIEW: frozenset({Verdict.MECHANISM_SUPPORTED, Verdict.ORDER_WITNESS_ONLY}),
+    RunPhase.INCONCLUSIVE: frozenset({Verdict.INCONCLUSIVE, Verdict.UNSUPPORTED}),
+}
+"""Verdicts that close a run from the phase that reached them."""
+
+ANYTIME_VERDICTS = frozenset({Verdict.CANCELLED, Verdict.STALE, Verdict.POLICY_DENIED})
+"""Verdicts that may close a run from any open phase."""
+
+
 def canonical_json(value: Any) -> str:
     """One spelling per value: sorted keys, no spaces, so equal payloads have equal digests."""
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
@@ -84,6 +105,15 @@ class RunState(StrictModel):
     @property
     def remaining(self) -> Charge:
         return self.limits - self.spent - self.reserved
+
+
+class Lease(StrictModel):
+    """A worker's claim on a run. Only the holder of the run's current fence may write."""
+
+    run_id: str
+    worker: str = Field(min_length=1)
+    fence: int = Field(ge=1)
+    until_ms: int
 
 
 class AttemptKind(StrEnum):

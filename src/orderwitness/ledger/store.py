@@ -19,13 +19,22 @@ from orderwitness.ledger import schema
 from orderwitness.ledger.budget import DIMENSIONS, Charge
 from orderwitness.ledger.errors import (
     AdmissionConflictError,
+    AttemptError,
+    LeaseHeldError,
     LedgerError,
     LedgerIntegrityError,
+    PhaseError,
+    RunClosedError,
+    StaleLeaseError,
     UnknownRunError,
 )
 from orderwitness.ledger.records import (
+    ADVANCES,
+    ANYTIME_VERDICTS,
+    CLOSING_VERDICTS,
     Admission,
     EventKind,
+    Lease,
     LedgerEvent,
     RunPhase,
     RunState,
@@ -170,6 +179,102 @@ class Ledger:
             )
             return self._state(db, run_id)
 
+    # Leases and lifecycle ----------------------------------------------------
+
+    def claim(self, run_id: str, worker: str, *, ttl_ms: int) -> Lease:
+        """Take the run's lease under a new fence, unless another worker's lease is still live.
+
+        Every claim increments the fence, a restarted worker's own included, so anything a
+        previous holder still tries to write is refused as stale.
+        """
+        if ttl_ms <= 0:
+            raise ValueError("a lease needs a positive time to live")
+        now = self._clock()
+        with self._write() as db:
+            row = self._row(db, run_id)
+            if row["phase"] == RunPhase.CLOSED:
+                raise RunClosedError(f"run {run_id} is closed")
+            owner, until = row["lease_owner"], row["lease_until_ms"]
+            if owner is not None and owner != worker and until is not None and until > now:
+                raise LeaseHeldError(f"{owner} holds run {run_id} for another {until - now} ms")
+            fence = row["fence"] + 1
+            until = now + ttl_ms
+            db.execute(
+                "UPDATE runs SET fence = ?, lease_owner = ?, lease_until_ms = ? WHERE id = ?",
+                (fence, worker, until, run_id),
+            )
+            self._append(
+                db,
+                run_id,
+                EventKind.LEASE_CLAIMED,
+                fence=fence,
+                payload={"worker": worker, "until_ms": until, "previous_owner": owner},
+            )
+        return Lease(run_id=run_id, worker=worker, fence=fence, until_ms=until)
+
+    def renew(self, lease: Lease, *, ttl_ms: int) -> Lease:
+        """Extend a live lease. The fence stays the same, so renewal is not logged as an event."""
+        if ttl_ms <= 0:
+            raise ValueError("a lease needs a positive time to live")
+        now = self._clock()
+        with self._write() as db:
+            self._held(db, lease, now)
+            until = now + ttl_ms
+            db.execute("UPDATE runs SET lease_until_ms = ? WHERE id = ?", (until, lease.run_id))
+        return lease.model_copy(update={"until_ms": until})
+
+    def advance(self, lease: Lease, phase: RunPhase) -> RunState:
+        """Move the run along its lifecycle; closing is :meth:`conclude`."""
+        now = self._clock()
+        with self._write() as db:
+            current = RunPhase(self._held(db, lease, now)["phase"])
+            if phase not in ADVANCES[current]:
+                raise PhaseError(f"a run cannot go from {current} to {phase}")
+            db.execute("UPDATE runs SET phase = ? WHERE id = ?", (phase.value, lease.run_id))
+            self._append(
+                db,
+                lease.run_id,
+                EventKind.PHASE_CHANGED,
+                fence=lease.fence,
+                payload={"from": current.value, "to": phase.value},
+            )
+            return self._state(db, lease.run_id)
+
+    def conclude(self, lease: Lease, verdict: Verdict, *, reason: str) -> RunState:
+        """Close the run with its verdict. Every attempt must be settled first.
+
+        Evidence verdicts close a run from the phase that reached them; cancellation,
+        staleness and a policy denial may close it from any open phase.
+        """
+        now = self._clock()
+        with self._write() as db:
+            current = RunPhase(self._held(db, lease, now)["phase"])
+            if verdict not in CLOSING_VERDICTS.get(current, frozenset()) | ANYTIME_VERDICTS:
+                raise PhaseError(f"a run in {current} cannot close as {verdict}")
+            open_keys = [
+                row["key"]
+                for row in db.execute(
+                    "SELECT key FROM attempts WHERE run_id = ?"
+                    " AND state IN ('reserved', 'dispatched') ORDER BY reserved_ms, key",
+                    (lease.run_id,),
+                )
+            ]
+            if open_keys:
+                raise AttemptError(f"settle these attempts first: {', '.join(open_keys)}")
+            db.execute(
+                "UPDATE runs SET phase = 'closed', verdict = ?, lease_owner = NULL,"
+                " lease_until_ms = NULL WHERE id = ?",
+                (verdict.value, lease.run_id),
+            )
+            self._append(
+                db,
+                lease.run_id,
+                EventKind.CLOSED,
+                fence=lease.fence,
+                payload={"from": current.value, "verdict": verdict.value, "reason": reason},
+            )
+            return self._state(db, lease.run_id)
+
     # Reading -----------------------------------------------------------------
 
     def run(self, run_id: str) -> RunState:
@@ -205,6 +310,20 @@ class Ledger:
         row: sqlite3.Row | None = query.fetchone()
         if row is None:
             raise UnknownRunError(f"no run {run_id!r} in this ledger")
+        return row
+
+    def _held(self, db: sqlite3.Connection, lease: Lease, now: int) -> sqlite3.Row:
+        """The run's row if ``lease`` is its current, unexpired lease; otherwise a typed refusal."""
+        row = self._row(db, lease.run_id)
+        if row["phase"] == RunPhase.CLOSED:
+            raise RunClosedError(f"run {lease.run_id} is closed")
+        if row["fence"] != lease.fence or row["lease_owner"] != lease.worker:
+            raise StaleLeaseError(
+                f"fence {lease.fence} of {lease.worker} was superseded by fence {row['fence']}"
+                f" of {row['lease_owner']}"
+            )
+        if row["lease_until_ms"] <= now:
+            raise StaleLeaseError(f"the lease of {lease.worker} expired at {row['lease_until_ms']}")
         return row
 
     def _state(self, db: sqlite3.Connection, run_id: str) -> RunState:
