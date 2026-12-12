@@ -30,7 +30,8 @@ responsible. Every claim is backed by fresh-process trials that anyone can rerun
 > [!NOTE]
 > **Early development.** Polluter search, the five-arm verification protocol and an independent signing verifier
 > work today, in isolated containers, on fixture projects and on real repositories, eight of them with a signed
-> mechanism. The job ledger, the local model and the GitHub check are next. Anything marked *planned* below is
+> mechanism. A job ledger that reserves every action's worst case now exists, but nothing runs through it yet.
+> Routing search through it, the local model and the GitHub check are next. Anything marked *planned* below is
 > design, not a feature.
 
 ## Results on real repositories
@@ -340,6 +341,7 @@ trusted projects only.
 | **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. Handles are environment variables (`env:NAME`) or, since [ADR 0011](docs/decisions/0011-module-attribute-handles.md), module attributes holding plain JSON data (`attr:MODULE:QUALNAME`), restored in place. On real repositories, four attribute mechanisms are supported and signed: django-hug, and on held-out incidents declared in advance, terrascan's findings dict, pyMeterBus's debug flag and crom's factory setting. Two development cases are order witnesses; on the held-out sets, near-misses end as order witness only, and a registry of classes fails closed. |
 | **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
 | **Evidence bundles** | `ow export` packages a signed verdict with a deterministic Markdown report and a declarative replay recipe. Loading proves every file against its digest and re-derives the report and recipe from the signed verdict, so an edited report or doctored recipe is caught. `ow replay` repeats the arms offline with the verdict's own seed and reports whether it reproduced; `ow review` keeps an append-only log of the owner's decisions. |
+| **Job ledger** | A SQLite database in WAL mode that holds every run's budget, lease, attempts and events ([ADR 0012](docs/decisions/0012-job-ledger.md)). Each action's worst case is reserved before it is dispatched, dispatch is recorded before anything starts, and each attempt settles once: committed at its actual cost, released if it never ran, or lost and charged in full. Leases carry fencing tokens, so a worker that lost its lease changes nothing. Events are append-only and numbered without gaps, and the database itself refuses overspending, rewriting history and reopening a closed run. A resumed worker reconciles what was in flight instead of repeating it, so a crash never buys another run; this is tested by killing worker processes mid-run and with a stateful property test. Not yet used by `ow search`. |
 | **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
 | **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
 
@@ -358,7 +360,7 @@ trusted projects only.
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported and signed on eight repositories, six from the pre-registered sample; signing verifier and offline-replayable bundles done; a dedicated OS account for the verifier and the local model remain |
-| ⬜ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | planned |
+| 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | job ledger with worst-case reservations, fenced leases and crash reconciliation done (ADR 0012); search does not use it yet; code index planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-attribute handles (ADR 0011) with four signed mechanisms on real repositories, three of them held out |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
@@ -376,6 +378,7 @@ src/orderwitness/
 ├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
 ├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
 ├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log
+├── ledger/          the job ledger: budgets, leases, reserved and settled attempts, resumption
 ├── context/         read-only static facts: the shared state each test writes, predecessor ranking
 ├── curation/        screening dataset candidates: sample, survey, incident drafts, ledger
 ├── tree.py          source-tree digests, identical to the recipes' shell pipeline
