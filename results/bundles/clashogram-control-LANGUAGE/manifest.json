@@ -1,0 +1,159 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "clashogram-control-LANGUAGE",
+  "created_by": "orderwitness 0.0.1",
+  "verdict": "order_witness_only",
+  "candidate_digest": "404e3ca0681ed1a2537363cf41410e9a487d70dfadb6799fb2c0cf6e41789c46",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "2d6385d0606236b481078263025e98781b8925e69efb280fc54994d36ff3d2f4",
+      "size": 14081
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "764473ab55712a146a65ab5f1990bd54a75f41da2efde947fbdd01038cfa9af3",
+      "size": 2098
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "e7da84d60232127712655514d091e20bea9d318e0966f0ce83d018c977033941",
+      "size": 3004
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/mehdisadeghi/clashogram",
+    "revision": "5b8cc18adfc92ad381040ee25b750df462122939",
+    "image": "sha256:2a466576dac939d105528949a74a664b3b45f658100a242b87dbd22433aae524",
+    "project_tree": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4",
+    "runner": {
+      "python_version": "3.6",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "seed": 305069623,
+    "trials_per_arm": 3,
+    "schedule": [
+      "sham",
+      "alone",
+      "transfer",
+      "alone",
+      "restore",
+      "alone",
+      "transfer",
+      "restore",
+      "restore",
+      "sham",
+      "pair",
+      "sham",
+      "transfer",
+      "pair",
+      "pair"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "LANGUAGE"
+            },
+            "at": "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "OW_SHAM_PLACEBO"
+            },
+            "at": "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "test_everything.py::MessageFactoryTestCase::test_format_time_fa"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "env",
+              "name": "LANGUAGE"
+            },
+            "at": "test_everything.py::MessageFactoryTestCase::test_format_time_fa"
+          },
+          {
+            "order": [
+              "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "env",
+              "name": "LANGUAGE"
+            },
+            "at": "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          }
+        ]
+      }
+    ]
+  }
+}

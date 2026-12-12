@@ -1,6 +1,6 @@
 # Signed verdicts on real repositories
 
-[ACTUAL RESULT, 2026-12-05 to 2026-12-08] Each claim was frozen by the controller (`ow freeze`), then replayed and
+[ACTUAL RESULT, 2026-12-05 to 2026-12-12] Each claim was frozen by the controller (`ow freeze`), then replayed and
 signed by the independent verifier (`ow-verifier verify`). The verifier re-checked the source tree, drew its own
 schedule seed, and ran all five arms three times each in fresh containers built from the candidate's image. See
 [ADR 0005](../../docs/decisions/0005-independent-signing-verifier.md).
@@ -21,6 +21,8 @@ schedule seed, and ran all five arms three times each in fresh containers built 
 | pyMeterBus @ `bc853aa` | `attr:meterbus.globals:g._field_defaults` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 775044101 |
 | crom @ `98bb6be` | `attr:cromulent.model:factory.auto_id_type` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 1977069801 |
 | crom @ `98bb6be` | `attr:cromulent.model:factory.auto_assign_id` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1433834626 |
+| clashogram @ `5b8cc18` | `env:LANG` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 938972176 |
+| clashogram @ `5b8cc18` | `env:LANGUAGE` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 305069623 |
 
 Each arm shows how many trials gave the expected result: pass for alone and restore, the target failure for pair,
 sham and transfer. For each control, the pair still reproduces, but restoring or transferring the wrong key changes
@@ -52,6 +54,13 @@ The crom rows (2026-12-08) come from the next held-out batch, declared the same 
 instance, `cromulent.model.factory.auto_id_type`, which the polluter sets to `"broken"`. The control is the
 factory's `auto_assign_id`, which the polluter also assigns, but to the value it already had, so no control trial
 saw it change.
+
+The clashogram rows (2026-12-12) come from the sixth batch's held-out check, declared the same way
+([`heldout-declared-batch-6.md`](heldout-declared-batch-6.md)), and are the first held-out mechanism that is an
+environment variable. The polluter sets `LANG` to `fa` and never restores it; the victim formats a time in whatever
+locale `LANG` names. The control is `LANGUAGE`, which the test class's `setUp` changes for every test, the polluter
+included, so every control trial saw it change. It still explains nothing: the victim sets `LANGUAGE` again itself
+before reading it, so restoring it leaves the failure and transferring it reproduces nothing.
 
 ## Files
 

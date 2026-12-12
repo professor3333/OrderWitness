@@ -1,6 +1,6 @@
 # Evidence bundles for the signed verdicts
 
-[ACTUAL RESULT, 2026-12-05 to 2026-12-08] Each signed verdict in [`../signed/`](../signed/) was packaged with
+[ACTUAL RESULT, 2026-12-05 to 2026-12-12] Each signed verdict in [`../signed/`](../signed/) was packaged with
 `ow export` and then replayed offline with `ow replay` against its repository's exported source tree, in the
 verifier's image and with the verifier's seed. See [ADR 0006](../../docs/decisions/0006-evidence-bundles.md).
 
@@ -20,6 +20,8 @@ verifier's image and with the verifier's seed. See [ADR 0006](../../docs/decisio
 | [`pyMeterBus-control-meterbus.globals-g._field_defaults`](pyMeterBus-control-meterbus.globals-g._field_defaults/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 | [`crom-claim-cromulent.model-factory.auto_id_type`](crom-claim-cromulent.model-factory.auto_id_type/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
 | [`crom-control-cromulent.model-factory.auto_assign_id`](crom-control-cromulent.model-factory.auto_assign_id/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
+| [`clashogram-claim-LANG`](clashogram-claim-LANG/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
+| [`clashogram-control-LANGUAGE`](clashogram-control-LANGUAGE/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 
 Each bundle's `report.md` is the reviewer's report. `<bundle>.replay.json` is the full, unsigned replay report,
 with every trial. Each bundled `verdict.json` is byte-identical to the one in `results/signed/`, and the test suite
@@ -44,6 +46,6 @@ used, and still compares the verdicts.
 ## Limits
 
 - **Weakest form of reproduction.** These replays ran on the machine that produced the verdicts, in the same images,
-  with the same seeds. All fourteen have since reproduced on a fresh GitHub-hosted runner
-  ([`../reproduction/`](../reproduction/)).
+  with the same seeds. The first fourteen have since reproduced on a fresh GitHub-hosted runner
+  ([`../reproduction/`](../reproduction/)); the clashogram pair has not yet been through a hosted run.
 - **Unsigned.** Replays are the maintainer's own check, not new evidence.
