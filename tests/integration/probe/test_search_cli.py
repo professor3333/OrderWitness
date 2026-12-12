@@ -91,3 +91,41 @@ def test_plain_search_names_its_strategy(
     incident = write_incident(tmp_path / "incident.json", [UNRELATED, POLLUTER, VICTIM])
     assert main(search_args(env_polluter, incident, guest)) == 0
     assert "  strategy: ddmin" in capsys.readouterr().out
+
+
+def test_a_search_in_a_ledger_resumes_instead_of_replaying(
+    env_polluter: Path, guest: GuestInterpreter, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    incident = write_incident(tmp_path / "incident.json", [UNRELATED, POLLUTER, VICTIM])
+    ledger = tmp_path / "runs" / "ledger.db"
+    first_path, second_path = tmp_path / "first.json", tmp_path / "second.json"
+    args = search_args(env_polluter, incident, guest, f"--ledger={ledger}")
+    assert main([*args, f"--json={first_path}"]) == 0
+    out = capsys.readouterr().out
+    first = SearchReport.model_validate_json(first_path.read_text())
+    probes = len(first.probes)
+    assert f"  polluter: {POLLUTER}" in out
+    assert "(new) in " in out
+    assert f"    replays paid now: {probes}; reused from receipts: 0" in out
+    assert f"    spent: {probes} of 24 replays" in out
+    assert len(list((tmp_path / "runs" / "ledger.db.receipts").glob("*.json"))) == probes
+
+    assert main([*args, f"--json={second_path}"]) == 0
+    out = capsys.readouterr().out
+    second = SearchReport.model_validate_json(second_path.read_text())
+    assert "(resumed) in " in out
+    assert f"    replays paid now: 0; reused from receipts: {probes}" in out
+    assert f"    spent: {probes} of 24 replays" in out
+    assert second.polluter == POLLUTER
+    assert all(probe.reused for probe in second.probes)
+    assert not any(probe.reused for probe in first.probes)
+
+
+def test_a_file_that_is_not_a_ledger_is_rejected(
+    env_polluter: Path, guest: GuestInterpreter, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    incident = write_incident(tmp_path / "incident.json", [UNRELATED, POLLUTER, VICTIM])
+    ledger = tmp_path / "ledger.db"
+    ledger.write_text("not a database, just some text that is long enough to be read\n" * 20)
+    assert main(search_args(env_polluter, incident, guest, f"--ledger={ledger}")) == 2
+    assert f"cannot open the ledger {ledger}" in capsys.readouterr().err

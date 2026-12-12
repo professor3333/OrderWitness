@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import sqlite3
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -28,7 +29,11 @@ from orderwitness.console import (
     InputError,
     describe,
 )
-from orderwitness.context.rank import TIER_LABELS, rank_predecessors
+from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors
+from orderwitness.ledger.errors import LedgerError
+from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
+from orderwitness.ledger.records import digest
+from orderwitness.ledger.store import Ledger
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
@@ -172,6 +177,15 @@ def _add_search_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
         help=(
             "ddmin narrows the whole prefix; ranked first tests the predecessors that a static "
             "reading of the source says write shared state (default: ddmin)"
+        ),
+    )
+    search.add_argument(
+        "--ledger",
+        type=Path,
+        help=(
+            "run the search as a job in this SQLite ledger: every replay is reserved before it "
+            "starts and its receipt is kept next to the ledger, so the same search run again "
+            "resumes and reuses what was already paid for"
         ),
     )
     search.add_argument("--json", type=Path, help="also write the full report to this file")
@@ -340,6 +354,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     except ContainerRunnerError as error:
         print(f"ow {args.command}: replay infrastructure failed: {error}", file=sys.stderr)
         return EXIT_INFRASTRUCTURE
+    except LedgerError as error:
+        print(f"ow {args.command}: the ledger refused: {error} [{error.code}]", file=sys.stderr)
+        return EXIT_USAGE
 
 
 def _run_collect(args: argparse.Namespace) -> int:
@@ -389,17 +406,53 @@ def _run_search(args: argparse.Namespace) -> int:
     ranking = None
     if args.strategy == Strategy.RANKED.value:
         ranking = rank_predecessors(args.project, manifest.order)
-    report = search_polluter(
-        runner,
-        args.project,
-        manifest.order,
-        manifest.signature,
-        budget=args.budget,
-        ranking=ranking,
-    )
+    metered = None
+    if args.ledger is None:
+        report = search_polluter(
+            runner,
+            args.project,
+            manifest.order,
+            manifest.signature,
+            budget=args.budget,
+            ranking=ranking,
+        )
+    else:
+        metered = _metered_search(args, runner, manifest, ranking)
+        report = metered.report
     _write_report(args.json, report)
-    print(_search_summary(report, args.incident))
+    ledger_lines = [] if metered is None else _ledger_lines(metered, args.ledger)
+    print(_search_summary(report, args.incident, ledger_lines))
     return EXIT_OK if report.status is SearchStatus.POLLUTER_FOUND else EXIT_NEGATIVE
+
+
+def _metered_search(
+    args: argparse.Namespace,
+    runner: AnyRunner,
+    manifest: IncidentManifest,
+    ranking: Sequence[RankedTest] | None,
+) -> MeteredSearch:
+    path: Path = args.ledger
+    if isinstance(runner, ContainerRunner):
+        image = runner.image_id()
+    else:
+        image = "local:" + digest(os.path.abspath(runner.python))
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        ledger = Ledger.open(path)
+    except (OSError, sqlite3.DatabaseError) as error:
+        raise InputError(f"cannot open the ledger {path}: {error}") from error
+    with ledger:
+        return metered_search(
+            ledger,
+            ReceiptStore(path.with_name(path.name + ".receipts")),
+            runner,
+            args.project,
+            manifest,
+            source_tree=tree_digest(args.project).sha256,
+            image=image,
+            budget=args.budget,
+            ranking=ranking,
+        )
 
 
 def _run_witness(args: argparse.Namespace) -> int:
@@ -725,7 +778,7 @@ def _replay_summary(report: ReplayReport, note: str | None) -> str:
     return "\n".join(lines)
 
 
-def _search_summary(report: SearchReport, incident: Path) -> str:
+def _search_summary(report: SearchReport, incident: Path, ledger: Sequence[str] = ()) -> str:
     lines = [
         f"search: {report.status.value.replace('_', ' ').upper()}",
         f"  victim:   {report.victim}",
@@ -753,6 +806,7 @@ def _search_summary(report: SearchReport, incident: Path) -> str:
         f"  probes: {len(report.probes)} of {report.budget}",
         f"  runner: {_runner_label(report.probes)}",
         *_invalid_line(report.probes),
+        *ledger,
     ]
     if report.polluter is not None:
         lines.append(
@@ -760,6 +814,18 @@ def _search_summary(report: SearchReport, incident: Path) -> str:
             f"    ow witness --incident {incident} --polluter {report.polluter} ..."
         )
     return "\n".join(lines)
+
+
+def _ledger_lines(result: MeteredSearch, path: Path) -> list[str]:
+    how = "resumed" if result.resumed else "new"
+    lines = [
+        f"  ledger: run {result.run_id} ({how}) in {path}",
+        f"    replays paid now: {result.paid}; reused from receipts: {result.reused}",
+    ]
+    if result.lost:
+        lines.append(f"    lost earlier and charged in full: {result.lost}")
+    lines.append(f"    spent: {result.spent.executions} of {result.limits.executions} replays")
+    return lines
 
 
 def _verify_summary(report: MechanismReport) -> str:
