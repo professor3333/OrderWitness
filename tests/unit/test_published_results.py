@@ -277,15 +277,19 @@ JOB_LOOP = REPO / "results" / "job-loop"
 JOB_LOOP_SEARCH = REPO / "results" / "job-loop-search"
 JOB_LOOP_POLICY3 = REPO / "results" / "job-loop-policy3"
 JOB_LOOP_HELDOUT = REPO / "results" / "job-loop-heldout"
+JOB_LOOP_POLICY4 = REPO / "results" / "job-loop-policy4"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
     JOB_LOOP_SEARCH: ({"fixed": (3, 10, 0), "model": (2, 11, 0)}, {"fixed": 0, "model": 6}),
     JOB_LOOP_POLICY3: ({"fixed": (3, 10, 0), "model": (2, 11, 0)}, {"fixed": 0, "model": 6}),
     JOB_LOOP_HELDOUT: ({"fixed": (1, 18, 0)}, {"fixed": 0}),
+    JOB_LOOP_POLICY4: ({"fixed": (10, 22, 0)}, {"fixed": 0}),
 }
-SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT]
+SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4]
 """The runs whose policy searches for the polluter first."""
+REFUSED = {(JOB_LOOP_POLICY4, "ljson-delete"): Verdict.ORDER_WITNESS_ONLY}
+"""Job mechanism claims the verifier did not support, and the verdict it signed instead."""
 
 
 def _jobs(results: Path) -> list[dict[str, Any]]:
@@ -357,14 +361,14 @@ def test_the_searching_job_loop_narrows_to_the_ranked_search_polluter(results: P
 )
 def test_the_job_loop_mechanism_claims_were_verified_and_signed(candidate_path: Path) -> None:
     results = candidate_path.parents[1]
+    incident = candidate_path.name.removesuffix(".candidate.json")
     public = load_public_key((SIGNED / "verifier.pub").read_bytes())
     candidate = Candidate.model_validate_json(candidate_path.read_bytes())
     verdict_path = candidate_path.with_name(
         candidate_path.name.replace(".candidate.json", ".verdict.json")
     )
     statement = check_verdict(verdict_path.read_text(), public, candidate=candidate).statement
-    assert statement.verdict is Verdict.MECHANISM_SUPPORTED
-    incident = candidate_path.name.removesuffix(".candidate.json")
+    assert statement.verdict is REFUSED.get((results, incident), Verdict.MECHANISM_SUPPORTED)
     report = _job_report(results, "fixed", incident)
     job = next(j for j in _jobs(results) if (j["arm"], j["incident"]) == ("fixed", incident))
     assert report.submission is not None
@@ -431,3 +435,66 @@ def test_the_held_out_run_covers_exactly_the_declared_incidents_as_expected() ->
         and report.submission.handle is not None
     }
     assert mechanisms == {"clashogram-lang": StateHandle(kind="env", name="LANG")}
+
+
+def test_policy_4_kept_policy_3s_polluters_and_claimed_what_its_restores_rescued() -> None:
+    """DECLARED.md: policy 3's 32 incidents and polluters; claims change only by observing."""
+    before = {
+        job["incident"]: _job_report(results, "fixed", job["incident"])
+        for results in (JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT)
+        for job in _jobs(results)
+        if job["arm"] == "fixed"
+    }
+    jobs = _jobs(JOB_LOOP_POLICY4)
+    assert len(jobs) == 32
+    assert {job["incident"] for job in jobs} == set(before)
+    attributes = {
+        "chuda-verbose": "chuda.utils:DEFAULT_LOGGER_CONFIG",
+        "crom-auto-id": "cromulent.model:factory.auto_id_type",
+        "django-hug-camelcase": "djhug.settings:Settings._Settings__shared_state",
+        "ljson-delete": "test.test_ljson_disk:data",
+        "pyMeterBus-debug": "meterbus.globals:g.debug",
+        "terrascan-failures": "terrascan.terrascan:jsonOutput",
+    }
+    # Replays beyond policy 3's: the observing replay, one per attribute restore, and metcli's
+    # reference, which timed out once and was replayed.
+    extra = {
+        "chuda-verbose": 3,
+        "cornice.ext.swagger-spec": 2,
+        "crom-auto-id": 2,
+        "django-hug-camelcase": 2,
+        "epsagon-python-disable": 6,
+        "ljson-delete": 2,
+        "metcli-met-request": 2,
+        "pyMeterBus-debug": 2,
+        "terrascan-failures": 3,
+        "vcdriver-config": 2,
+        "webssh-maxconn": 7,
+    }
+    for job in jobs:
+        incident = job["incident"]
+        after = _job_report(JOB_LOOP_POLICY4, "fixed", incident)
+        old = before[incident]
+        assert after.submission is not None
+        assert old.submission is not None
+        assert after.submission.polluter == old.submission.polluter
+        claimed = attributes.get(incident)
+        expected = (
+            old.submission.handle if claimed is None else StateHandle(kind="attr", name=claimed)
+        )
+        assert after.submission.handle == expected
+        assert after.probes_paid == old.probes_paid + extra.get(incident, 1)
+    assert (
+        sum(_job_report(JOB_LOOP_POLICY4, "fixed", j["incident"]).probes_paid for j in jobs) == 247
+    )
+
+
+def test_policy_4_jobs_lost_to_an_expired_lease_are_reported_with_their_rerun() -> None:
+    lost = json.loads((JOB_LOOP_POLICY4 / "lost.json").read_text())["lost"]
+    rerun = {job["incident"] for job in _jobs(JOB_LOOP_POLICY4) if job["rerun"]}
+    assert len(lost) == 6
+    assert {entry["incident"] for entry in lost} == rerun
+    for entry in lost:
+        assert entry["exit"] == 2
+        assert entry["message"].endswith("[STALE]")
+        assert entry["stale_attempt"].startswith(f"{entry['run_id']}/probe/")
