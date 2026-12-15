@@ -16,7 +16,7 @@
   <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-2A6DB2">
 </p>
 
-**[Quick start](#quick-start)** · **[Results](#results-at-a-glance)** · **[How it works](#how-it-works)** · **[Status](#project-status)** · **[Evaluation](docs/evaluation.md)** · **[Architecture](docs/architecture.md)** · **[Design decisions](docs/decisions/)**
+**[Quick start](#quick-start)** · **[Results](#results-at-a-glance)** · **[Evidence explorer](https://professor3333.github.io/OrderWitness/)** · **[How it works](#how-it-works)** · **[Status](#project-status)** · **[Evaluation](docs/evaluation.md)** · **[Architecture](docs/architecture.md)** · **[Design decisions](docs/decisions/)**
 
 </div>
 
@@ -87,7 +87,9 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 <sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-15.] All incidents are public, so contamination is graded HIGH. "Development"
 incidents were seen while the policy was built. The [evaluation page](docs/evaluation.md) sets every acceptance gate
 from the design against these numbers, with the source of each, and lists what is not measured yet: above all, the
-paired comparison against strong deterministic baselines.</sub>
+paired comparison against strong deterministic baselines. Every verdict, job, screened repository and reproduction
+behind these numbers is listed in the [evidence explorer](https://professor3333.github.io/OrderWitness/), each linked to
+its record.</sub>
 
 <details>
 <summary><b>The eight signed mechanisms, each with a near-miss control</b></summary>
@@ -325,6 +327,8 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   own receipts
 - [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 7 runs
 - [x] Versioned releases with a manifest and an evidence archive, a changelog and a citation file
+- [x] An [evidence explorer](https://professor3333.github.io/OrderWitness/) that lists every published record, with
+  each verdict's signature checked when it is built
 - [ ] Held-out run of job policy 4 on fresh incidents ([#71](https://github.com/professor3333/OrderWitness/issues/71),
   [#73](https://github.com/professor3333/OrderWitness/issues/73))
 - [ ] The paired comparison against deterministic baselines and flakehound, on a locked set (milestone 5)
@@ -474,6 +478,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0018](docs/decisions/0018-versions-and-releases.md) | Semantic versions, tags on main, releases published from a tag by a checked workflow |
 | [0019](docs/decisions/0019-restore-order.md) | Job policy 3: restore the keys the victim names or shares words with first; refuse PASS and PWD names |
 | [0020](docs/decisions/0020-observed-attribute-handles.md) | Observe which project attributes the polluter changed, by name only, and issue them to jobs as policy 4 |
+| [0021](docs/decisions/0021-evidence-explorer.md) | A static evidence explorer on GitHub Pages, built from the committed results, with every signature checked |
 </details>
 
 ## Limitations
