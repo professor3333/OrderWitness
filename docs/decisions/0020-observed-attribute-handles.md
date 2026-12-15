@@ -1,6 +1,7 @@
 # ADR 0020: Attribute handles observed at run time, issued to jobs
 
-- **Status:** Accepted (by the owner, 2026-12-15). Stage 1 is next; each stage can still stop the work.
+- **Status:** Accepted (by the owner, 2026-12-15). Stage 1 passed; stage 2 is next. Each later stage can still stop
+  the work.
 - **Date:** 2026-12-15
 - **Amends:** [ADR 0011](0011-module-attribute-handles.md), [ADR 0019](0019-restore-order.md)
 
@@ -108,6 +109,21 @@ verifier. A claim still needs the restore to rescue the victim, and the verifier
   are not plain data, and modules imported after collection stay out of reach. chuda, easypy, cornice.ext.swagger
   and coinbase-commerce-python's registry of classes stay order witnesses.
 - **More handles means more restores to choose among,** where a model could help (ADR 0016). That is unmeasured.
+
+## Amendments
+
+- **2026-12-15: stage 1 passed; unloaded modules are counted, not named.** The observation ran on the 32 development
+  pairs, three replays plainly and three observed each, at `10f6d83`
+  ([`results/attribute-observation/stage-1/`](../../results/attribute-observation/stage-1/)). [ACTUAL RESULT,
+  development cases]
+  - Observing changed no pair's outcome: 32 of 32 failed with the target failure 3/3 in both arms.
+  - The slowest snapshot plus comparison took 0.127 s, and no replay timed out.
+  - All four signed handles came back under the exact name that was signed. 10 of the 32 pairs named at least one
+    attribute.
+  - A first run, at `8e95e69`, found that easypy's polluter removes the package's modules from `sys.modules`, so every
+    attribute recorded in them read as changed. An attribute whose module or owner is gone by the boundary is now
+    counted in the event's `unreachable` field and not named, since no restore in place could reach it. Point 2 of
+    the decision reads with that exception. An attribute deleted from a module that is still loaded is still named.
 
 ## Alternatives considered
 

@@ -16,7 +16,8 @@ projects.
   attributes leave the guest, never values. It is built in stages, each with a rule that stops the work ([#71]).
 - Recipes for engfmt, sporco, PyJsonFriendly, l293d and policyuniverse, with one benchmark incident each.
 - Attribute observation, stage 1 of ADR 0020. With `--ow-observe`, the recorder reports which of the project's
-  attributes changed before a node, by name only, and both runners accept `observe=` ([#71]).
+  attributes changed before a node, by name only, and both runners accept `observe=`. Attributes of a module that
+  was unloaded are counted, not named ([#71]).
 
 ### Changed
 
@@ -25,6 +26,9 @@ projects.
 
 ### Results
 
+- **Stage 1 of ADR 0020 passed on the 32 development pairs:** observing changed no outcome (32 of 32 failed 3/3 in
+  both arms), took at most 0.127 s of the 15 s replay limit, and named all four signed attribute handles exactly
+  ([results](results/attribute-observation/stage-1/README.md), [#71]).
 - **Screening batch 7, positions 60–69: 5 of 10 reproduced,** so 32 of 70 screened repositories overall. Two
   recorded polluters fail alone, one project's pytest is too old for the runner, one repository is gone and one needs
   a compiler. The five new incidents are held out for the next job policy ([#73]).
