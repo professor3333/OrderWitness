@@ -1,5 +1,6 @@
 """Search paid for through the ledger: every probe reserved, stored and committed, none twice."""
 
+import json
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,7 @@ from orderwitness.ledger.store import Ledger
 from orderwitness.models import FailureSignature, Outcome, Phase
 from orderwitness.models.handle import PLACEBO, StateHandle
 from orderwitness.probe.search import SearchReport, SearchStatus, search_polluter
+from orderwitness.recorder.events import parse_events
 from orderwitness.sandbox import HandleState, Intervention, RunReceipt
 from tests.unit.ledger.helpers import admission
 from tests.unit.probe.test_classify import clean, phase, receipt, sig
@@ -84,6 +86,59 @@ class ScriptedRunner:
         else:
             phases += clean(VICTIM)
         return receipt(requested, phases)
+
+
+OBSERVED = ("app.cache:entries", "app.config:MODE")
+
+
+def observation(node: str, changed: Sequence[str]) -> dict[str, Any]:
+    """The event an observing replay writes, as the recorder writes it."""
+    return {
+        "event": "observation",
+        "node": node,
+        "changed": list(changed),
+        "report_truncated": False,
+        "observed": 12,
+        "snapshot_truncated": False,
+        "skipped": 0,
+        "withheld": 0,
+        "unreachable": 0,
+        "late_modules": 0,
+        "snapshot_s": 0.002,
+        "compare_s": 0.001,
+        "retained_bytes": 2048,
+    }
+
+
+def observed(made: RunReceipt, node: str, changed: Sequence[str]) -> RunReceipt:
+    """``made`` as an observing replay would have streamed it: the event just before ``node``."""
+    events = [event.model_dump(mode="json") for event in made.events]
+    at = next(i for i, event in enumerate(events) if event.get("nodeid") == node)
+    events.insert(at, observation(node, changed))
+    raw = "".join(json.dumps(dict(e, seq=i)) + "\n" for i, e in enumerate(events, start=1))
+    return made.model_copy(update={"events": parse_events(raw.encode())})
+
+
+class ObservingRunner(ScriptedRunner):
+    """The scripted world, able to observe: the polluter also changes two attributes."""
+
+    def __init__(self, interrupt_at: int | None = None) -> None:
+        super().__init__(interrupt_at)
+        self.observed: list[str | None] = []
+
+    def run(
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None = None,
+        *,
+        observe: str | None = None,
+    ) -> RunReceipt:
+        made = super().run(project, order, intervention)
+        self.observed.append(observe)
+        if observe is None:
+            return made
+        return observed(made, observe, OBSERVED if "t.py::test_polluter" in order[:-1] else ())
 
 
 def started(ledger: Ledger) -> Lease:
@@ -303,3 +358,74 @@ def test_sham_transfer_and_capture_belong_to_the_verifier(
         runner.run(Path("unused"), ("t.py::test_polluter", VICTIM), intervention)
     assert not inner.calls
     assert not ledger.attempts(lease.run_id)
+
+
+PAIR = ("t.py::test_polluter", VICTIM)
+
+
+def test_an_observing_probe_is_paid_for_under_its_own_key(ledger: Ledger, tmp_path: Path) -> None:
+    lease = started(ledger)
+    inner = ObservingRunner()
+    runner = metered(inner, ledger, ReceiptStore(tmp_path), lease, lease.run_id)
+    assert runner.run(Path("unused"), PAIR).observation is None
+    plain = runner.last_key
+    seen = runner.run(Path("unused"), PAIR, observe=VICTIM).observation
+    assert seen is not None
+    assert (seen.node, seen.changed) == (VICTIM, OBSERVED)
+    assert inner.observed == [None, VICTIM]
+    assert runner.last_key == probe_key(lease.run_id, 1, PAIR, observe=VICTIM)
+    assert plain == probe_key(lease.run_id, 0, PAIR) != runner.last_key
+    assert ledger.run(lease.run_id).spent == Charge.probe() + Charge.probe()
+
+
+def test_observing_is_part_of_what_a_stored_receipt_answers(ledger: Ledger, tmp_path: Path) -> None:
+    lease = started(ledger)
+    store = ReceiptStore(tmp_path)
+    metered(ObservingRunner(), ledger, store, lease, lease.run_id).run(
+        Path("unused"), PAIR, observe=VICTIM
+    )
+    again = metered(ObservingRunner(), ledger, store, lease, lease.run_id)
+    assert again.run(Path("unused"), PAIR, observe=VICTIM).observation is not None
+    assert again.reused == [0]
+    other = metered(ObservingRunner(), ledger, store, lease, lease.run_id)
+    assert other.run(Path("unused"), PAIR).observation is None
+    assert other.reused == []
+
+
+def test_a_runner_that_cannot_observe_is_refused_before_anything_is_reserved(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    lease = started(ledger)
+    inner = ScriptedRunner()
+    runner = metered(inner, ledger, ReceiptStore(tmp_path), lease, lease.run_id)
+    with pytest.raises(TypeError, match="cannot observe"):
+        runner.run(Path("unused"), PAIR, observe=VICTIM)
+    assert not inner.calls
+    assert not ledger.attempts(lease.run_id)
+
+
+@pytest.mark.parametrize("order", [PAIR[:1], ()], ids=["not the victim", "no order"])
+def test_a_probe_observes_only_before_its_victim(
+    ledger: Ledger, tmp_path: Path, order: tuple[str, ...]
+) -> None:
+    lease = started(ledger)
+    inner = ObservingRunner()
+    runner = metered(inner, ledger, ReceiptStore(tmp_path), lease, lease.run_id)
+    with pytest.raises(ValueError, match="before its victim"):
+        runner.run(Path("unused"), order, observe=VICTIM)
+    assert not inner.calls
+
+
+def test_a_replay_of_an_observing_probe_needs_no_runner_able_to_observe(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    lease = started(ledger)
+    store = ReceiptStore(tmp_path)
+    metered(ObservingRunner(), ledger, store, lease, lease.run_id).run(
+        Path("unused"), PAIR, observe=VICTIM
+    )
+    inner = ScriptedRunner()
+    replay = metered(inner, ledger, store, None, lease.run_id)
+    assert replay.run(Path("unused"), PAIR, observe=VICTIM).observation is not None
+    assert replay.reused == [0]
+    assert not inner.calls

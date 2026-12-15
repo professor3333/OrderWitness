@@ -17,10 +17,11 @@ an independent repetition, and the witness and verifier always run fresh trials.
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, cast
 
 from orderwitness.context.rank import RankedTest
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget, Charge
@@ -62,6 +63,19 @@ class InterveningRunner(Protocol):
     ) -> RunReceipt: ...
 
 
+class ObservingRunner(InterveningRunner, Protocol):
+    """A runner that can also observe which attributes changed before a node (ADR 0020)."""
+
+    def run(
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None = None,
+        *,
+        observe: str | None = None,
+    ) -> RunReceipt: ...
+
+
 class ReceiptStore(DurableStore[RunReceipt]):
     """The replays' receipts: one file per probe attempt, written durably beside the ledger."""
 
@@ -76,11 +90,22 @@ class ReceiptStore(DurableStore[RunReceipt]):
         return None if stored is None else FoundReceipt(digest=stored[0], actual=Charge.probe())
 
 
-def probe_digest(order: Sequence[str], intervention: Intervention | None = None) -> str:
-    """What one probe runs: the exact order, and the restore it applies, if any."""
-    if intervention is None:
+def probe_digest(
+    order: Sequence[str], intervention: Intervention | None = None, observe: str | None = None
+) -> str:
+    """What one probe runs: the exact order, and the restore and observation, if any.
+
+    A plain probe digests its order alone, and one with a restore adds only that, so every
+    key written before observation existed is unchanged.
+    """
+    if intervention is None and observe is None:
         return digest(canonical_json(list(order)))
-    return digest(canonical_json({"order": list(order), "intervention": intervention.spec(None)}))
+    described: dict[str, object] = {"order": list(order)}
+    if intervention is not None:
+        described["intervention"] = intervention.spec(None)
+    if observe is not None:
+        described["observe"] = observe
+    return digest(canonical_json(described))
 
 
 def probe_key(
@@ -90,9 +115,10 @@ def probe_key(
     attempt: int = 1,
     *,
     intervention: Intervention | None = None,
+    observe: str | None = None,
 ) -> str:
     """The dispatch key of the ``index``-th probe of a run's search, and of its retries."""
-    base = f"{run_id}/probe/{index}/{probe_digest(order, intervention)[:16]}"
+    base = f"{run_id}/probe/{index}/{probe_digest(order, intervention, observe)[:16]}"
     return base if attempt == 1 else f"{base}#{attempt}"
 
 
@@ -130,8 +156,27 @@ class MeteredRunner:
         self._index = 0
 
     def run(
-        self, project: Path, order: Sequence[str], intervention: Intervention | None = None
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None = None,
+        *,
+        observe: str | None = None,
     ) -> RunReceipt:
+        """Answer from the receipt a run committed earlier, or reserve, run and commit one.
+
+        With ``observe``, the observation is part of what the probe runs, so of its key, and
+        a run that may pay must have an inner runner able to observe (ADR 0020): that is
+        checked before anything is reserved. A replay pays for nothing, so never needs one.
+        """
+        if observe is not None and (not order or order[-1] != observe):
+            raise ValueError("a probe observes only before its victim, the last test")
+        if (
+            observe is not None
+            and self.lease is not None
+            and "observe" not in inspect.signature(self.inner.run).parameters
+        ):
+            raise TypeError("this runner cannot observe attributes")
         if intervention is not None and (
             intervention.mode != "restore" or is_placebo(intervention.handle)
         ):
@@ -142,7 +187,9 @@ class MeteredRunner:
         self._index += 1
         attempt = 1
         while True:
-            key = probe_key(self.run_id, index, order, attempt, intervention=intervention)
+            key = probe_key(
+                self.run_id, index, order, attempt, intervention=intervention, observe=observe
+            )
             try:
                 existing = self.ledger.attempt(key)
             except AttemptError:
@@ -156,7 +203,7 @@ class MeteredRunner:
         if self.lease is None:
             raise ReceiptStoreError(f"probe {index} was never committed, and nothing may be spent")
         self.lease = self.ledger.renew(self.lease, ttl_ms=self.ttl_ms)
-        receipt = self._paid(self.lease, project, order, intervention, key)
+        receipt = self._paid(self.lease, project, order, intervention, observe, key)
         self.last_key = key
         return receipt
 
@@ -176,18 +223,23 @@ class MeteredRunner:
         project: Path,
         order: Sequence[str],
         intervention: Intervention | None,
+        observe: str | None,
         key: str,
     ) -> RunReceipt:
         self.ledger.reserve(
             lease,
             key=key,
             kind=AttemptKind.PROBE,
-            action_digest=probe_digest(order, intervention),
+            action_digest=probe_digest(order, intervention, observe),
             worst=Charge.probe(),
         )
         self.ledger.dispatch(lease, key)
         try:
-            receipt = self.inner.run(project, order, intervention)
+            if observe is None:
+                receipt = self.inner.run(project, order, intervention)
+            else:
+                observing = cast(ObservingRunner, self.inner)
+                receipt = observing.run(project, order, intervention, observe=observe)
         except BaseException:
             self.ledger.lose(lease, key)
             raise
