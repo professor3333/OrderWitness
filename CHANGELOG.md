@@ -38,6 +38,9 @@ projects.
 - **Job policy 3 on the 13 development incidents,** with its expected outcomes committed before the run, which it
   matched exactly: the same 3 mechanism claims and 10 order witnesses, config-better's mechanism with one restore
   instead of three, and 83 replays in all instead of 86. The three mechanisms were verified and signed again.
+- **Job policy 3 on 19 held-out incidents,** declared before the run: the same polluter as ranked search on all 19,
+  and one mechanism claim, clashogram's `env:LANG`, verified and signed. The other 18 ended as order witnesses,
+  because only clashogram's polluter writes an environment key the static reading names ([#72]).
 
 ## [0.1.0] - 2026-12-14
 
@@ -193,3 +196,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#66]: https://github.com/professor3333/OrderWitness/pull/66
 [#69]: https://github.com/professor3333/OrderWitness/issues/69
 [#70]: https://github.com/professor3333/OrderWitness/issues/70
+[#72]: https://github.com/professor3333/OrderWitness/issues/72

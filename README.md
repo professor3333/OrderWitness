@@ -134,6 +134,12 @@ config-better's mechanism took one restore instead of three, and the total fell 
 ([results](results/job-loop-policy3/README.md)). The fixed policy stays the default. The first version of the loop,
 which did not search, settled four of the thirteen ([results](results/job-loop/README.md)).
 
+[ACTUAL RESULT, held-out incidents] On the 19 held-out incidents, with the incidents and expected outcomes declared
+before the run, policy 3 found the same polluter as ranked search on all 19. It made one mechanism claim, clashogram's
+`LANG`, and the verifier signed it; the other 18 jobs ended as order witnesses
+([results](results/job-loop-heldout/README.md)). The search transfers to unseen incidents. Explanation does not, yet:
+only one of those polluters writes an environment key the static reading can name.
+
 ### parse_it in detail
 
 The iPFlakies dataset records an order-dependent pair in
@@ -394,7 +400,7 @@ trusted projects only.
 | 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | job ledger with worst-case reservations, fenced leases and crash reconciliation done (ADR 0012); polluter search runs through it on request; typed tool actions and registry done (ADR 0013); model calls metered through the ledger behind one provider contract (ADR 0014); probe and evidence handlers paid for through it; code index planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-attribute handles (ADR 0011) with four signed mechanisms on real repositories, three of them held out |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
-| ⬜ | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | planned |
+| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | first declared held-out run: the fixed job policy on 19 incidents, with its expectations committed before it ran; the paired comparison against baselines is not started |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction done on a GitHub-hosted runner (16 of 16 bundles); versioned pre-releases from v0.1.0 (ADR 0018); documentation and demo not done |
 
