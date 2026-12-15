@@ -17,6 +17,7 @@ projects.
   reports are sent to private vulnerability reporting instead.
 - `ATTRIBUTION.md`: the iPFlakies dataset notice, every replayed project at its revision with its license, and the
   model's source and license. A unit test keeps it in step with the recipes and the model pin.
+- ADR 0019: job policy 3, the order of restores and the credential spellings.
 
 ### Changed
 
@@ -31,6 +32,12 @@ projects.
 - The credential-name policy now denies names containing `PASS` or `PWD`, such as `DB_PASS`, `PASSPHRASE` and
   `DB_PWD`. Before, it matched only `PASSWORD` and `PASSWD`, so a job could issue a handle like `COTTONTAIL_PASS`.
   Values never left the guest ([#69]).
+
+### Results
+
+- **Job policy 3 on the 13 development incidents,** with its expected outcomes committed before the run, which it
+  matched exactly: the same 3 mechanism claims and 10 order witnesses, config-better's mechanism with one restore
+  instead of three, and 83 replays in all instead of 86. The three mechanisms were verified and signed again.
 
 ## [0.1.0] - 2026-12-14
 
