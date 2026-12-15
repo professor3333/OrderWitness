@@ -1,0 +1,362 @@
+{
+  "statement": {
+    "schema_version": 1,
+    "candidate": {
+      "schema_version": 1,
+      "incident": {
+        "schema_version": 1,
+        "repository": "https://github.com/mehdisadeghi/clashogram",
+        "revision": "5b8cc18adfc92ad381040ee25b750df462122939",
+        "image_digest": null,
+        "runner": {
+          "python_version": "3.6",
+          "pytest_version": "7.0.1",
+          "disabled_plugins": [],
+          "hash_seed": "0",
+          "environment": {},
+          "workspace": "scratch_copy"
+        },
+        "order": [
+          "test_everything.py::WarStatsTestCase::test_last_attack_stats",
+          "test_everything.py::WarMonitorInWarTestCase::test_is_war_over_msg_sent",
+          "test_everything.py::WarMonitorInWarTestCase::test_send_preparation_msg",
+          "test_everything.py::WarMonitorInWarTestCase::test_get_attack_id",
+          "test_everything.py::WarInfoTestCase::test_player_count",
+          "test_everything.py::WarInfoTestCase::test_start_time",
+          "test_everything.py::WarInfoTestCase::test_get_player_info",
+          "test_everything.py::WarMonitorInWarTestCase::test_send_war_msg",
+          "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+          "test_everything.py::WarInfoTestCase::test_is_clan_member",
+          "test_everything.py::ClanInfoTestCase::test_winstreak",
+          "test_everything.py::MessageFactoryTestCase::test_format_time_fa_IR",
+          "test_everything.py::WarInfoTestCase::test_is_win",
+          "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+        ],
+        "victim": "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+        "signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_everything.py:221",
+          "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+        },
+        "provenance": "reconstructed"
+      },
+      "polluter": "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+      "handle": {
+        "kind": "env",
+        "name": "LANG"
+      },
+      "project_tree": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4",
+      "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524"
+    },
+    "candidate_digest": "368f2fd79dd9c1e28fe4ad5d8a5d113f3b6889a628701313e84a8a734c09bfa6",
+    "verdict": "mechanism_supported",
+    "stale_reasons": [],
+    "project_tree_before": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4",
+    "project_tree_after": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4",
+    "report": {
+      "polluter": "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+      "victim": "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+      "target": {
+        "phase": "call",
+        "exception_type": "builtins.AssertionError",
+        "location": "test_everything.py:221",
+        "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+      },
+      "handle": {
+        "kind": "env",
+        "name": "LANG"
+      },
+      "seed": 1497528797,
+      "trials_per_arm": 3,
+      "trials": [
+        {
+          "index": 0,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 1415,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": null
+        },
+        {
+          "index": 1,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 1164,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": false
+        },
+        {
+          "index": 2,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 2147,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": true
+        },
+        {
+          "index": 3,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 887,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": true
+        },
+        {
+          "index": 4,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 2066,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": true
+        },
+        {
+          "index": 5,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 1424,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": null
+        },
+        {
+          "index": 6,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 998,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": false
+        },
+        {
+          "index": 7,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 746,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": null
+        },
+        {
+          "index": 8,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 1519,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": false
+        },
+        {
+          "index": 9,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 813,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": null
+        },
+        {
+          "index": 10,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 1093,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": null
+        },
+        {
+          "index": 11,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 921,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": true
+        },
+        {
+          "index": 12,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "test_everything.py:221",
+              "message_fingerprint": "d0030dbf914613ad88d439312a0314881d036ade490bb02b53aee13adeafa3dd"
+            }
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 1416,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": true
+        },
+        {
+          "index": 13,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 620,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": true
+        },
+        {
+          "index": 14,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "test_everything.py::MessageFactoryTestCase::test_format_time_default"
+          ],
+          "wall_ms": 831,
+          "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+          "intervention_changed": null
+        }
+      ]
+    },
+    "verifier": {
+      "key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+      "software": "orderwitness 0.2.0",
+      "os_uid": 501
+    },
+    "issued_at": "2026-12-15T13:12:42Z"
+  },
+  "signature": "SUKMJaUQ0mK/fjEDsuA3f0cbt/MfoBnJ2NE/f6zk1QdKW/d8Ur9DW3510vLnqmzQOm4RPgeC1qKoLqgeLEeZCA=="
+}

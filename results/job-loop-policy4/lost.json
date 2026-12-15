@@ -1,0 +1,58 @@
+{
+  "lost": [
+    {
+      "incident": "crom-auto-id",
+      "exit": 2,
+      "wall_s": 1065,
+      "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797327657809 [STALE]",
+      "run_id": "r30d184f63e3372e2",
+      "stale_attempt": "r30d184f63e3372e2/probe/1/6ae7462892177c2c",
+      "dispatched_ms": 1797327357809
+    },
+    {
+      "incident": "epsagon-python-disable",
+      "exit": 2,
+      "wall_s": 4864,
+      "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797329709921 [STALE]",
+      "run_id": "re1f970c281fe3e61",
+      "stale_attempt": "re1f970c281fe3e61/probe/0/7d709495fa39b57e",
+      "dispatched_ms": 1797329409922
+    },
+    {
+      "incident": "fissa-lowmemory",
+      "exit": 2,
+      "wall_s": 2588,
+      "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797333586149 [STALE]",
+      "run_id": "r72c397ae42ec990a",
+      "stale_attempt": "r72c397ae42ec990a/probe/0/62fbab31423950a4",
+      "dispatched_ms": 1797333286154
+    },
+    {
+      "incident": "limitediterables-sleep",
+      "exit": 2,
+      "wall_s": 1054,
+      "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797336206095 [STALE]",
+      "run_id": "r66427f6dc42405f4",
+      "stale_attempt": "r66427f6dc42405f4/probe/0/3ea44e963b960780",
+      "dispatched_ms": 1797335906101
+    },
+    {
+      "incident": "logx-plain-output",
+      "exit": 2,
+      "wall_s": 1423,
+      "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797338294563 [STALE]",
+      "run_id": "r18f4a664c075e903",
+      "stale_attempt": "r18f4a664c075e903/probe/0/87c50b3bb24dd6c7",
+      "dispatched_ms": 1797337994564
+    },
+    {
+      "incident": "sqs-polling-session",
+      "exit": 2,
+      "wall_s": 806,
+      "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797338851400 [STALE]",
+      "run_id": "r95e757c3ba8d965e",
+      "stale_attempt": "r95e757c3ba8d965e/probe/1/1d4b1792d1c3627a",
+      "dispatched_ms": 1797338551401
+    }
+  ]
+}
