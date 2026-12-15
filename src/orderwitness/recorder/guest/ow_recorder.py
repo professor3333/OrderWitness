@@ -383,13 +383,21 @@ class _Observation:
         self._digests.append((name, digest))
 
     def compare(self) -> Dict[str, Any]:
-        """The event's fields: changed names, sorted, without credential-like ones."""
+        """The event's fields: changed names, sorted, without credential-like ones.
+
+        An attribute whose module left ``sys.modules``, or whose owner is no longer bound, is
+        counted as unreachable rather than named: no restore in place could reach it.
+        """
         started = time.perf_counter()
         changed = []
         withheld = 0
+        unreachable = 0
         for name, digest in self._digests:
             target = _resolve(name)
-            if (_GONE if target is None else _digest(*target)) == digest:
+            if target is None:
+                unreachable += 1
+                continue
+            if _digest(*target) == digest:
                 continue
             if _looks_like_credential(name):
                 withheld += 1
@@ -410,6 +418,7 @@ class _Observation:
             "snapshot_truncated": self._truncated,
             "skipped": self._skipped,
             "withheld": withheld,
+            "unreachable": unreachable,
             "late_modules": late,
             "snapshot_s": round(self._snapshot_s, 6),
             "compare_s": round(time.perf_counter() - started, 6),

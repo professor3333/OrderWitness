@@ -159,6 +159,7 @@ OBSERVATION = {
     "snapshot_truncated": False,
     "skipped": 2,
     "withheld": 1,
+    "unreachable": 0,
     "late_modules": 0,
     "snapshot_s": 0.004,
     "compare_s": 0.001,

@@ -79,6 +79,7 @@ FIELDS = {
     "snapshot_truncated",
     "skipped",
     "withheld",
+    "unreachable",
     "late_modules",
     "snapshot_s",
     "compare_s",
@@ -328,3 +329,34 @@ def test_values_too_large_or_too_long_to_print_are_skipped_quickly(
     assert event.changed == ("store:SMALL",)
     assert (event.observed, event.skipped) == (1, 3)
     assert event.snapshot_s < 1.0
+
+
+UNLOADED = {
+    "gone.py": 'FLAG = 1\nNAMES = {"a": 1}\n',
+    "kept.py": "FLAG = 1\n",
+    "test_gone.py": """
+        import sys
+
+        import gone
+        import kept
+
+        def test_polluter():
+            gone.FLAG = 2
+            kept.FLAG = 2
+            sys.modules.pop("gone")
+
+        def test_victim():
+            assert True
+    """,
+}
+
+
+def test_attributes_of_a_module_dropped_from_sys_modules_are_counted_not_named(
+    run_recorded: RunRecorded, tmp_path: Path
+) -> None:
+    order = ["test_gone.py::test_polluter", "test_gone.py::test_victim"]
+    run = run_observed(run_recorded, tmp_path, UNLOADED, order, "test_gone.py::test_victim")
+
+    event = observation(run)
+    assert event.changed == ("kept:FLAG",)
+    assert event.unreachable == 2

@@ -125,6 +125,8 @@ class ObservationEvent(StrictModel):
     snapshot_truncated: bool
     skipped: NonNegativeInt
     withheld: NonNegativeInt
+    unreachable: NonNegativeInt
+    """Attributes whose module or owner was gone by the boundary: no restore could reach them."""
     late_modules: NonNegativeInt
     snapshot_s: NonNegativeFloat
     compare_s: NonNegativeFloat
