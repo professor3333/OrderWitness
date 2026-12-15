@@ -14,6 +14,13 @@ projects.
 
 - ADR 0020, proposed: attribute handles observed at run time and issued to jobs. Only the names of changed
   attributes would leave the guest, never values. It waits for the owner's decision before any code ([#71]).
+- Recipes for engfmt, sporco, PyJsonFriendly, l293d and policyuniverse, with one benchmark incident each.
+
+### Results
+
+- **Screening batch 7, positions 60–69: 5 of 10 reproduced,** so 32 of 70 screened repositories overall. Two
+  recorded polluters fail alone, one project's pytest is too old for the runner, one repository is gone and one needs
+  a compiler. The five new incidents are held out for the next job policy ([#73]).
 
 ## [0.2.0] - 2026-12-15
 
@@ -210,3 +217,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#70]: https://github.com/professor3333/OrderWitness/issues/70
 [#71]: https://github.com/professor3333/OrderWitness/issues/71
 [#72]: https://github.com/professor3333/OrderWitness/issues/72
+[#73]: https://github.com/professor3333/OrderWitness/issues/73

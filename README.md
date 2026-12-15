@@ -75,7 +75,7 @@ checks every verdict and bundle on each commit.
 
 ### How often do recorded pairs reproduce?
 
-Both repositories above were chosen by hand. To measure the rate without choosing, the first sixty repositories of a
+Both repositories above were chosen by hand. To measure the rate without choosing, the first seventy repositories of a
 [pre-registered, seeded screening order](results/screening/) were screened in order, none skipped, under fixed
 environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
 
@@ -87,29 +87,32 @@ environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
 | 30–39, with scratch copies | **4** | 1 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
 | 40–49, with scratch copies | **4** | 1 | 0 | 0 | 1 | 1 | 1 | 2 | 0 |
 | 50–59, with scratch copies | **5** | 2 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
-| **All 60** | **27** | 9 | 5 | 2 | 1 | 3 | 3 | 8 | 2 |
+| 60–69, with scratch copies | **5** | 0 | 2 | 0 | 0 | 1 | 1 | 0 | 1 |
+| **All 70** | **32** | 9 | 7 | 2 | 1 | 4 | 4 | 8 | 3 |
 
-**27 of 60** became confirmed incidents: `wcraas_common` and `cornice.ext.swagger` in the first batch; `ljson`,
+**32 of 70** became confirmed incidents: `wcraas_common` and `cornice.ext.swagger` in the first batch; `ljson`,
 `vcdriver`, `easypy`, `config-better`, `chuda` and `django-hug` in the second; `authnzerver`, `pydbvolve`,
 `epsagon-python`, `terrascan`, `coinbase-commerce-python` and `pyMeterBus` in the third; `metcli`, `logx`, `crom`
 and `sqs-polling` in the fourth; `anonapi`, `webssh`, `fissa` and `tokendito` in the fifth; and `clashogram`,
-`myr-base`, `limitediterables`, `multiindex` and `knack` in the sixth. The later batches ran with a
+`myr-base`, `limitediterables`, `multiindex` and `knack` in the sixth; and `engfmt`, `sporco`, `PyJsonFriendly`,
+`l293d` and `policyuniverse` in the seventh. The later batches ran with a
 [writable scratch copy](docs/decisions/0009-scratch-copy-workspace.md) of the source, adopted after the first batch
-showed tests writing into their working directory; whether any of their twenty-five needed it was not tested.
+showed tests writing into their working directory; whether any of their thirty needed it was not tested.
 
-Of the thirty-three that did not reproduce, nine reproduced a pair in isolation but not as an incident: in eight, a
+Of the thirty-eight that did not reproduce, nine reproduced a pair in isolation but not as an incident: in eight, a
 test placed between polluter and victim cleaned the state, failed, or polluted as well, and one suite's orders run at
-the confirmation time limit. Eleven hit interpreter or runner limits (eight declare only Python 3.5 or older; one pins
+the confirmation time limit. Twelve hit interpreter or runner limits (eight declare only Python 3.5 or older; two pin
 a pytest too old for the runner; one runs each pair for over a minute; one pins a pytest that names tests in an older
 format), two need what a guest cannot give (a live service, and a writable working directory before scratch copies),
-seven fail in the protocol's fixed environment or because the recorded polluter cannot pass alone (four polluters
-fail alone, two old pins cannot work with the cutoff's dependencies, and one dependency cannot be built), two need a
-compiler the build image lacks, and two are gone. Only three of the twenty-seven incidents are driven purely by
-environment variables (`wcraas_common`, `config-better`, `clashogram`); the others share state through module globals
-and functions, class and instance attributes, registries, factory counters, framework options, pytest fixtures,
-cached clients and database engines, logging handlers, `sys.modules` and library internals. The sixth batch's five
-have not been used to develop anything, so they are the next held-out set for ranked search and attribute handles.
-Sixty repositories is still a rough estimate.
+nine fail in the protocol's fixed environment or because the recorded polluter cannot pass alone (six polluters
+fail alone, two old pins cannot work with the cutoff's dependencies, and one dependency cannot be built), three need a
+compiler the build image lacks, and three are gone. Of the twenty-seven incidents read for their state (the first six
+batches), only three are driven purely by environment variables (`wcraas_common`, `config-better`, `clashogram`);
+the others share state through module globals and functions, class and instance attributes, registries, factory
+counters, framework options, pytest fixtures, cached clients and database engines, logging handlers, `sys.modules`
+and library internals. The seventh batch's five
+have been neither read for their state nor used to develop anything, so they are the next held-out set. Seventy
+repositories is still a rough estimate.
 
 ### Does the agent decide anything yet?
 

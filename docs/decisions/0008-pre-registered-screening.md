@@ -156,3 +156,12 @@ These are not rule changes. They record how the rules were carried out.
 - **Slow suites.** A draft may use the 60-second limit, but confirmations keep 15 seconds. A suite whose
   reconstructed order runs for 15 seconds or more cannot confirm, even with the one retry (position 32), and a pair
   run over the draft limit is an invalid run (position 33).
+- **A project's own package in its requirements.** A requirements file that names the project itself (its PyPI
+  release) would install a copy that competes with the checkout under test, which the runner imports. It is left
+  out and recorded (position 60).
+- **An open Python range.** `python_requires >=3.7` with no other declaration names one version, 3.7, which counts as
+  the newest declared. A conda `environment.yml` is not a lock, but the Python version it names is a declaration
+  (position 67).
+- **A pytest older than `--rootdir`.** The runner passes `--rootdir`, which pytest 3.1.3 rejects. A project pinning
+  such a pytest is recorded as collection failed, like position 5 (position 63). pytest 3.5.0 accepts the option and
+  runs with the recorder (position 68).
