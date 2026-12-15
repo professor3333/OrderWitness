@@ -1,0 +1,122 @@
+# ADR 0020: Attribute handles observed at run time, issued to jobs
+
+- **Status:** Proposed. Waiting for the owner's decision, because it replaces the curator's declaration of attribute
+  handles (ADR 0011) with an automatic one.
+- **Date:** 2026-12-15
+- **Amends:** [ADR 0011](0011-module-attribute-handles.md), [ADR 0019](0019-restore-order.md)
+
+## Context
+
+A job issues only the environment keys that the static reading finds a suspect writing by name (job policies 2 and 3).
+Module-attribute handles (ADR 0011) work in the verifier and back four signed mechanisms: django-hug, terrascan,
+pyMeterBus and crom. No job reaches any of them:
+
+- In `results/job-loop-search/` and `results/job-loop-policy3/`, django-hug ends as an order witness.
+- In the held-out run ([`results/job-loop-heldout/`](../../results/job-loop-heldout/README.md)), terrascan, pyMeterBus and
+  crom do too. One mechanism in 19 is the whole of what the policy explained there.
+
+Issuing attribute handles from the static reading would reach crom alone
+([#71](https://github.com/professor3333/OrderWitness/issues/71)). In the other three, the polluter changes the attribute
+inside a library call, which the reading does not follow:
+
+| Incident | Signed handle | Where it lives |
+|:--|:--|:--|
+| django-hug | `attr:djhug.settings:Settings._Settings__shared_state` | a class attribute |
+| terrascan | `attr:terrascan.terrascan:jsonOutput` | a module global |
+| pyMeterBus | `attr:meterbus.globals:g.debug` | an attribute of a module-level object |
+| crom | `attr:cromulent.model:factory.auto_id_type` | an attribute of a module-level object |
+
+So the proposal is to observe, rather than read, which attributes the polluter changed. Two rules from ADR 0011 stand
+in the way:
+- a curator declares each attribute handle, because a harmless name can hold a secret;
+- a model never names one (invariant 6).
+
+The second still holds. The first is what this ADR proposes to change.
+
+## Decision (proposed)
+
+**The recorder can observe attribute changes, on the broker's request.** A new recorder option, set only by the
+broker (never by a model, never by an incident):
+
+1. **Which attributes it observes.** At the same point as ADR 0011's snapshot, after collection and before the first
+   test, it records the attributes of the project's own modules: modules already in `sys.modules` whose file lies under
+   the project root, test modules included. For each module it records:
+   - its globals;
+   - one level further, the attributes of a class defined in a project module, or of an instance of one.
+
+   Dunder names (`__x__`) are skipped, so module and class machinery is never observed. Only values that are JSON data
+   by ADR 0011's exact-type rule are recorded, each at most 64 KiB. Every lookup is static (`inspect.getattr_static`
+   and `vars`), so no property, descriptor or `__getattr__` runs, and no project code runs while it observes.
+2. **What it reports.** At the intervention boundary (after the polluter's teardown, before the victim's setup), it
+   compares the attributes with the snapshot inside the guest. It emits one event: the sorted names of the attributes
+   whose value changed or disappeared, as `attr:MODULE:QUALNAME`. The event carries no values, digests or types, only
+   names and counts. A digest would leak a low-entropy value such as a flag (invariant 7).
+3. **Bounds.**
+   - At most 4,096 attributes are recorded, and at most 64 names reported.
+   - Each cap that cuts the event short sets a truncation flag.
+   - The event also counts attributes skipped as not plain data, and modules imported after the snapshot, which cannot
+     be observed.
+4. **Credential-like names never leave the guest.** The recorder drops names matching the credential hints before
+   emitting. A unit test keeps its list equal to the controller's (`models/incident.py`).
+
+**A job observes once, on its witnessed pair.**
+- After the search, the explain step runs one more pair replay of `(P, V)`, with observation on. It is paid like any
+  probe.
+- If that replay does not reproduce the target failure, the observation is discarded and no attribute handle is
+  issued. This is ADR 0011's no-op qualification, applied to the observing instrumentation.
+- Otherwise, the broker issues a handle `H<n>` for each observed name that parses as an attribute handle. They come
+  after the environment keys, and the observation's receipt is their evidence.
+
+**Restores follow policy 3's order** across all of the polluter's handles: a name the victim's code names first, then
+word overlap with the victim's node ID, then issue order. An attribute is restored in place, as ADR 0011 does in the
+verifier. A claim still needs the restore to rescue the victim, and the verifier still runs all five arms.
+
+**This makes job policy 4.** A job's identity includes the policy version, so policy 3 jobs are untouched.
+
+## Staged implementation, each stage able to stop the work
+
+1. **Recorder, on fixtures.**
+   - Fixture projects whose polluter changes a module global, a class attribute and an object's attribute inside a
+     helper the static reading does not follow.
+   - A fixture whose values are not plain data, one whose module is imported only after collection, and one with a
+     credential-like attribute name.
+   - The same tests under Python 3.8 with pytest 4.6 and 6.2, and in the container runner.
+   - The time and memory the snapshot adds, measured on the 32 development incidents' images.
+
+   **Stop if** observing changes any pair's outcome, or the snapshot is too slow for the 15 s replay limit.
+2. **Broker and job.** The observing replay, issuing, the restore order and the ledger receipts. Unit tests extend the
+   scripted job suite.
+3. **Development run, declared before it runs.** Policy 4 on the 32 development incidents: the 13 development
+   incidents, plus the 19 held-out incidents, which policy 3's run has now shown to the job loop. The declared
+   expectations are:
+   - the four incidents above become mechanism claims on their signed handles;
+   - nothing else changes, except the one extra replay per witnessed pair.
+
+   Every new mechanism is signed by the verifier. **Stop if** fewer than two of the four are reached; then policy 3
+   stays the default and observation stays off.
+4. **Held-out run.** Fresh incidents from the screening ledger's next positions
+   ([#73](https://github.com/professor3333/OrderWitness/issues/73)), declared before the run, as for policy 3.
+
+## Consequences
+
+- **Attribute handles stop being a curator's choice.** The guard against a secret under a harmless name moves from
+  the curator's judgment to the boundary that already protects environment values: values never leave the guest, or
+  the verifier's memory-only transfer channel. Names leave the guest; values do not.
+- **The recorder grows again.** It must stay dependency-free and run on Python 3.6 guests and pytest 4.1 to 6.2.
+- **Every witnessed pair costs one more replay,** even when nothing explainable changed. On the 19 held-out incidents
+  that would have been 19 replays added to 110.
+- **Reach stays limited.** State in loggers, `sys.modules`, closures, caches, C extensions, `__slots__`, values that
+  are not plain data, and modules imported after collection stay out of reach. chuda, easypy, cornice.ext.swagger
+  and coinbase-commerce-python's registry of classes stay order witnesses.
+- **More handles means more restores to choose among,** where a model could help (ADR 0016). That is unmeasured.
+
+## Alternatives considered
+
+- **Follow library calls in the static reading.** Interprocedural reading of dynamic Python is brittle. It would still
+  miss writes made through `setattr`, configuration loaders and decorators.
+- **Have a curator declare handles per incident.** This is what the verifier does today. It doesn't scale to new
+  incidents, and a job could never explain an incident on its own.
+- **Report value digests, or diffs, to the controller.** Rejected: a digest of a flag or a small integer is
+  recoverable, and a diff is a value (invariant 7).
+- **Observe every loaded module, including libraries.** Rejected for now: it multiplies the snapshot's cost and the
+  names leaving the guest. The four signed handles all live in the project's own modules.

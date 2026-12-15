@@ -543,6 +543,7 @@ upstream projects. Only the separate `reproduce` workflow does, and only when st
 | [0017](docs/decisions/0017-searching-policy.md) | The fixed policy searches for the polluter first; a model only chooses which written key to restore |
 | [0018](docs/decisions/0018-versions-and-releases.md) | Semantic versions, tags on main, 0.x pre-releases published from a tag by a checked workflow |
 | [0019](docs/decisions/0019-restore-order.md) | Job policy 3: restore the keys the victim names or shares words with first; refuse PASS and PWD names |
+| [0020](docs/decisions/0020-observed-attribute-handles.md) | **Proposed:** observe which project attributes the polluter changed, by name only, and issue them to jobs as policy 4 |
 
 ## Data and attribution
 

@@ -10,6 +10,11 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- ADR 0020, proposed: attribute handles observed at run time and issued to jobs. Only the names of changed
+  attributes would leave the guest, never values. It waits for the owner's decision before any code ([#71]).
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
@@ -203,4 +208,5 @@ The first release: everything from the first commit to the searching job loop (p
 [#66]: https://github.com/professor3333/OrderWitness/pull/66
 [#69]: https://github.com/professor3333/OrderWitness/issues/69
 [#70]: https://github.com/professor3333/OrderWitness/issues/70
+[#71]: https://github.com/professor3333/OrderWitness/issues/71
 [#72]: https://github.com/professor3333/OrderWitness/issues/72
