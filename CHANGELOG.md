@@ -11,6 +11,8 @@ projects.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+
 ### Added
 
 - ADR 0020, accepted: attribute handles observed at run time and issued to jobs. Only the names of changed
@@ -199,7 +201,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.3.0
 [0.2.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.2.0
 [0.1.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.1.0
 [#1]: https://github.com/professor3333/OrderWitness/pull/1
