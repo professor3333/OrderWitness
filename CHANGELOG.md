@@ -2,8 +2,9 @@
 
 All notable changes to OrderWitness are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Every 0.x release is a pre-release: the blueprint's
-release gates, which v1.0.0 must pass, are not met yet ([ADR 0018](docs/decisions/0018-versions-and-releases.md)).
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). A 0.x version says the interface can still change: the
+blueprint's release gates, which v1.0.0 must pass, are not met yet
+([ADR 0018](docs/decisions/0018-versions-and-releases.md)). 0.1.0 and 0.2.0 were published as pre-releases.
 
 Results are measured on development or held-out incidents as each linked page says; none is a claim about other
 projects.
