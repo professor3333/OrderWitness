@@ -34,6 +34,9 @@ TAG = re.compile(r"v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
 HEADING = re.compile(r"^## \[(?P<version>[^\]]+)\](?P<rest>.*)$")
 LINK_DEFINITION = re.compile(r"^\[(?P<label>[^\]]+)\]: \S")
 """A Markdown link definition; a changelog keeps them after its last section."""
+RELATIVE_LINK = re.compile(r"\]\((?!https?://|mailto:|#)(?P<target>[^)\s]+)\)")
+"""An inline link to a file in the repository, written relative to the changelog."""
+REPOSITORY = "https://github.com/professor3333/OrderWitness"
 
 
 class ReleaseError(Exception):
@@ -52,7 +55,9 @@ def notes(changelog: str, version: str) -> str:
     """The changelog section for ``version``: everything under its heading, up to the next.
 
     A section also ends where the changelog's link definitions begin. The definitions the
-    section refers to follow it, so its reference links still resolve on their own.
+    section refers to follow it, so its reference links still resolve on their own. A link
+    to a file in the repository is made absolute, to the file at the version's tag: on a
+    release page, a relative link would resolve against the page and lead nowhere.
     """
     lines = changelog.splitlines()
     start = next(
@@ -76,6 +81,8 @@ def notes(changelog: str, version: str) -> str:
     body = "\n".join(lines[start + 1 : end]).strip()
     if not body:
         raise ReleaseError(f"the changelog's section for {version} is empty")
+    ref = f"v{version}" if TAG.fullmatch(f"v{version}") else "main"
+    body = RELATIVE_LINK.sub(lambda m: f"]({REPOSITORY}/blob/{ref}/{m['target']})", body)
     definitions = [
         line
         for line in lines

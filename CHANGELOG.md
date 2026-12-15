@@ -53,6 +53,11 @@ projects.
 - The contributing guide says how to help: outside pull requests are not merged, because one author is accountable
   for every commit; issues are the way in, and the changelog credits the issue that leads to a change.
 
+### Fixed
+
+- Links in the release notes to files in the repository now point at the file at the release's tag. Written relative
+  to the changelog, they resolved against the release page and led nowhere.
+
 ### Results
 
 - **Job policy 4 on the 32 development incidents, declared before it ran: 9 verified mechanisms, up from 4.**

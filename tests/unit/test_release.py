@@ -76,6 +76,18 @@ def test_the_notes_carry_the_link_definitions_they_use() -> None:
     assert "[#7]:" not in notes(changelog, "0.1.0")
 
 
+def test_links_to_repository_files_point_at_the_file_at_the_version_s_tag() -> None:
+    links = "[results](results/x/README.md#totals), [site](https://example.test/a), [up](#top)"
+    changelog = CHANGELOG.replace("- A fix.", f"- A fix ({links}).")
+    blob = "https://github.com/professor3333/OrderWitness/blob/v0.2.0"
+    assert notes(changelog, "0.2.0") == (
+        f"### Fixed\n\n- A fix ([results]({blob}/results/x/README.md#totals), "
+        "[site](https://example.test/a), [up](#top)).\n"
+    )
+    unreleased = CHANGELOG.replace("- Something not released yet.", "- See [it](docs/a.md).")
+    assert "/blob/main/docs/a.md)" in notes(unreleased, "Unreleased")
+
+
 def test_a_version_the_changelog_does_not_describe_is_refused() -> None:
     with pytest.raises(ReleaseError, match=r"no section for 0\.3\.0"):
         notes(CHANGELOG, "0.3.0")
