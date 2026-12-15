@@ -24,6 +24,9 @@ projects.
 
 ### Changed
 
+- Releases are no longer marked as pre-releases, so the repository shows the newest one as its latest release. A 0.x
+  version still says the interface can change, and `v1.0.0` still waits for the release gates. The release notes now
+  end with the pull requests merged since the previous release (ADR 0018, amended).
 - The contributing guide says how to help: outside pull requests are not merged, because one author is accountable
   for every commit; issues are the way in, and the changelog credits the issue that leads to a change.
 

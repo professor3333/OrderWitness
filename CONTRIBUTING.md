@@ -79,7 +79,7 @@ Results are the product, so they follow stricter rules than code:
 
 ## Releases
 
-Versions follow Semantic Versioning, and every 0.x release is a pre-release. A release's version appears in
+Versions follow Semantic Versioning; a 0.x version says the interface can still change. A release's version appears in
 `pyproject.toml`, `uv.lock`, `CITATION.cff`, the changelog and the README's install command, and unit tests fail until
 they agree. How a release is made, and what it
 carries, is in the README's [Releases](README.md#releases) section and

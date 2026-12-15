@@ -414,7 +414,7 @@ trusted projects only.
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | first declared held-out run: the fixed job policy on 19 incidents, with its expectations committed before it ran; the paired comparison against baselines is not started |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
-| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction done on a GitHub-hosted runner (16 of 16 bundles); versioned pre-releases from v0.1.0 (ADR 0018); documentation and demo not done |
+| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction done on a GitHub-hosted runner (16 of 16 bundles); versioned releases from v0.1.0 (ADR 0018); documentation and demo not done |
 
 <details>
 <summary><b>Project layout</b></summary>
@@ -493,8 +493,9 @@ Its notes come from the [changelog](CHANGELOG.md). Each release carries:
 - an archive of every signed verdict and evidence bundle;
 - `SHA256SUMS`.
 
-Every 0.x release is a pre-release; `v1.0.0` waits for the blueprint's release gates
-([ADR 0018](docs/decisions/0018-versions-and-releases.md)). To install the CLI from a release:
+A 0.x version says the interface can still change; `v1.0.0` waits for the blueprint's release gates
+([ADR 0018](docs/decisions/0018-versions-and-releases.md)). The notes end with the pull requests merged since the
+previous release. To install the CLI from a release:
 
 ```bash
 uv tool install https://github.com/professor3333/OrderWitness/releases/download/v0.2.0/orderwitness-0.2.0-py3-none-any.whl
@@ -553,7 +554,7 @@ upstream projects. Only the separate `reproduce` workflow does, and only when st
 | [0015](docs/decisions/0015-local-inference.md) | A pinned local model, served on a private socket, held to a grammar per job |
 | [0016](docs/decisions/0016-job-loop.md) | One job, one ledger run: references, a fixed fast path, then one paid decision at a time |
 | [0017](docs/decisions/0017-searching-policy.md) | The fixed policy searches for the polluter first; a model only chooses which written key to restore |
-| [0018](docs/decisions/0018-versions-and-releases.md) | Semantic versions, tags on main, 0.x pre-releases published from a tag by a checked workflow |
+| [0018](docs/decisions/0018-versions-and-releases.md) | Semantic versions, tags on main, releases published from a tag by a checked workflow |
 | [0019](docs/decisions/0019-restore-order.md) | Job policy 3: restore the keys the victim names or shares words with first; refuse PASS and PWD names |
 | [0020](docs/decisions/0020-observed-attribute-handles.md) | Observe which project attributes the polluter changed, by name only, and issue them to jobs as policy 4 |
 
