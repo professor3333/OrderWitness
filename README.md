@@ -7,16 +7,16 @@
 
 <p>
   <a href="https://github.com/professor3333/OrderWitness/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/professor3333/OrderWitness/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/professor3333/OrderWitness/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/professor3333/OrderWitness?include_prereleases&sort=semver"></a>
+  <a href="https://github.com/professor3333/OrderWitness/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/professor3333/OrderWitness?include_prereleases&sort=semver"></a>
   <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Guests tested: Python 3.6, 3.8 and 3.12" src="https://img.shields.io/badge/guests%20tested-Python%203.6%20%C2%B7%203.8%20%C2%B7%203.12-4B8BBE">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+  <a href="results/signed/README.md"><img alt="Verdicts: signed by an independent verifier" src="https://img.shields.io/badge/verdicts-independently%20signed-2ea44f"></a>
+  <a href="results/reproduction/README.md"><img alt="Evidence: reproduced on a clean runner" src="https://img.shields.io/badge/evidence-reproduced%20on%20a%20clean%20runner-8957e5"></a>
   <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-2A6DB2">
-  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
-  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-orange">
 </p>
 
-**[Quick start](#quick-start)** · **[Results](#results-on-real-repositories)** · **[How it works](#how-it-works)** · **[Isolation](#isolation-tested-from-inside)** · **[Roadmap](#roadmap)** · **[Design decisions](docs/decisions/)**
+**[Quick start](#quick-start)** · **[Results](#results-at-a-glance)** · **[How it works](#how-it-works)** · **[Status](#project-status)** · **[Evaluation](docs/evaluation.md)** · **[Architecture](docs/architecture.md)** · **[Design decisions](docs/decisions/)**
 
 </div>
 
@@ -26,283 +26,108 @@ A test goes red in CI. You rerun it on its own and it passes. Something that ran
 as an environment variable or a module-level value, and the green retry threw that evidence away.
 
 **OrderWitness** replays the failure in disposable, locked-down containers until it can name the earlier test
-responsible. Every claim is backed by fresh-process trials that anyone can rerun.
+responsible. Then it runs a controlled experiment to find which shared value made the difference, and has a separate
+verifier sign the result. Every claim is backed by fresh-process trials that anyone can rerun.
 
-> [!NOTE]
-> **Early development.** Polluter search, the five-arm verification protocol and an independent signing verifier
-> work today, in isolated containers, on fixture projects and on real repositories, eight of them with a signed
-> mechanism. A job ledger that reserves every action's worst case now meters polluter search on request, so a search
-> run again resumes instead of paying twice. Model calls are paid for through the same ledger, and a pinned local
-> model (the 1.5B comparator) now answers through it, held to a grammar narrowed to each job's handles. The agent
-> loop that uses it and the GitHub check are next. Anything marked *planned* below is design, not a feature.
+## Why OrderWitness
 
-## Results on real repositories
+Tools that find the polluting test already exist. Which value it changed is the part a maintainer needs to fix the
+test, and naming a value is easy to get wrong:
 
-Pairs recorded by the iPFlakies dataset, replayed in their **full repositories** on each project's own interpreter,
-inside isolated containers. Search counts single exploratory replays out of a budget of 24. The other columns are
-unanimous results over three fresh trials per arm:
+<table>
+<tr>
+<td width="33%" valign="top">
 
-| Repository | Guest | Fault families | Polluter found by search | Order witness | Mechanism | Signed by the verifier |
-|:--|:--|:--:|:--|:--|:--|:--|
-| [`naorlivne/parse_it`](docs/case-studies/parse_it.md) @ `886d7de` | Python 3.8 · pytest 6.2 | 1 | ✅ 7 replays; 3 ranked | established | **supported**: `TEST_ENV` | ✅ claim and control |
-| [`identixone/identixone-python`](docs/case-studies/identixone-python.md) @ `232e5df` | Python 3.6 · pytest 5.2 | 3 | ✅ all 3, 7–8 replays each; 3 ranked | established in all 3 | **supported**: `IDENTIXONE_VERSION`; 2 refused by the credential policy | ✅ claim and control |
-| [`kade-robertson/config-better`](results/bundles/config-better-claim-XDG_CACHE_HOME/report.md) @ `c14638d` | Python 3.8 · pytest 7.0 | 1 | ✅ 8 replays | established | **supported**: `XDG_CACHE_HOME` | ✅ claim and control |
-| [`jounderwood/django-hug`](results/bundles/django-hug-claim-djhug.settings-Settings._Settings__shared_state/report.md) @ `778b16f` | Python 3.7 · pytest 7.0 | 1 | ✅ 7 replays | established | **supported**: a class-level shared-state dict, `attr:djhug.settings:Settings._Settings__shared_state` | ✅ claim and control |
-| [`cesar-rodriguez/terrascan`](results/bundles/terrascan-claim-terrascan.terrascan-jsonOutput/report.md) @ `fd4ca9d` | Python 3.8 · pytest 6.0 | 1 | ✅ 4 replays | established | **supported**: a module-level findings dict, `attr:terrascan.terrascan:jsonOutput` (held out) | ✅ claim and control |
-| [`ganehag/pyMeterBus`](results/bundles/pyMeterBus-claim-meterbus.globals-g.debug/report.md) @ `bc853aa` | Python 3.7 · pytest 7.0 (amd64) | 1 | ✅ 8 replays | established | **supported**: a class flag, `attr:meterbus.globals:g.debug` (held out) | ✅ claim and control |
-| [`thegetty/crom`](results/bundles/crom-claim-cromulent.model-factory.auto_id_type/report.md) @ `98bb6be` | Python 3.8 · pytest 7.0 | 1 | ✅ 7 replays; 6 ranked | established | **supported**: a setting on a module-level factory, `attr:cromulent.model:factory.auto_id_type` (held out) | ✅ claim and control |
-| [`mehdisadeghi/clashogram`](results/bundles/clashogram-claim-LANG/report.md) @ `5b8cc18` | Python 3.6 · pytest 7.0 | 1 | ✅ 8 replays; 5 ranked | established | **supported**: `LANG` (held out) | ✅ claim and control |
+**Names the earlier test**<br>
+Order-preserving delta debugging narrows the captured failing order to one polluter, one replay at a time, within a
+fixed budget. It copes with tests that clean up the state, and reports interactions.
 
-Search sees only each incident's captured order, never the dataset's labels, yet it named a recorded polluter every
-time. [Ranked search](results/search-ranked/) found the same polluters in 3 replays each, from a static reading of the
-tests; these are development cases, so it stays opt-in. parse_it and identixone-python were chosen by hand; the other
-six came out of the [pre-registered screening](results/screening/), so nobody picked them. django-hug's state is not
-an environment variable but a class-level dict, tested with a [module-attribute
-handle](docs/decisions/0011-module-attribute-handles.md) restored in place; of the three screened incidents with such
-state, it is the one whose single handle explains the failure ([stage 2](results/attribute-handles/)). terrascan,
-pyMeterBus and crom are held out: the attribute adapter was not developed on them, and their handles and controls were
-written down before anything ran ([held-out check](results/attribute-handles/)). clashogram is held out the same way,
-from a later batch. Each mechanism also has a near-miss control that correctly ends as *order witness only*: the
-lowercase `test_env`, the unprefixed `VERSION`, `XDG_CONFIG_HOME`, which the same polluter sets but this victim never
-reads, django-hug's class default with the setting's own name, terrascan's `Rules.rules`, a list the polluter also
-changes but the exit code ignores, an untouched attribute on pyMeterBus's flag class, a crom factory setting the
-polluter reassigns to its existing value, and `LANGUAGE`, which clashogram's victim sets again itself. All eight
-claims and all eight controls were replayed from scratch by the independent verifier, with seeds it chose, and signed.
-The [verdicts and public key](results/signed/) are published, and each one also ships as an [evidence
-bundle](results/bundles/) with a reviewer's report. Replayed offline, all sixteen bundles reproduced their verdicts, on
-the development machine and on a [fresh GitHub-hosted runner](results/reproduction/) (Linux, x86_64). The test suite
-checks every verdict and bundle on each commit.
+</td>
+<td width="33%" valign="top">
 
-### How often do recorded pairs reproduce?
+**Tests the cause, not the coincidence**<br>
+Restoring one value must rescue the victim. A sham restore must not. Transferring only that value into a clean run
+must break it the same way. If any of the three fails, only the ordered pair is reported.
 
-Both repositories above were chosen by hand. To measure the rate without choosing, the first seventy repositories of a
-[pre-registered, seeded screening order](results/screening/) were screened in order, none skipped, under fixed
-environment rules ([ADR 0008](docs/decisions/0008-pre-registered-screening.md)):
+</td>
+<td width="33%" valign="top">
 
-| Positions | Reproduced | Not confirmed | Invalid run | Victim fails alone | Pair not collected | Collection failed | Build failed | Unsupported Python | Source gone |
-|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 0–9 | **2** | 3 | 0 | 2 | 0 | 1 | 0 | 1 | 1 |
-| 10–19, with scratch copies | **6** | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
-| 20–29, with scratch copies | **6** | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 1 |
-| 30–39, with scratch copies | **4** | 1 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
-| 40–49, with scratch copies | **4** | 1 | 0 | 0 | 1 | 1 | 1 | 2 | 0 |
-| 50–59, with scratch copies | **5** | 2 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
-| 60–69, with scratch copies | **5** | 0 | 2 | 0 | 0 | 1 | 1 | 0 | 1 |
-| **All 70** | **32** | 9 | 7 | 2 | 1 | 4 | 4 | 8 | 3 |
+**Evidence someone else accepts**<br>
+The tool that proposes a cause can't accept it. A separate verifier with its own key replays every claim with its own
+seed and signs the verdict. Bundles replay offline, and a fresh machine has reproduced every one.
 
-**32 of 70** became confirmed incidents: `wcraas_common` and `cornice.ext.swagger` in the first batch; `ljson`,
-`vcdriver`, `easypy`, `config-better`, `chuda` and `django-hug` in the second; `authnzerver`, `pydbvolve`,
-`epsagon-python`, `terrascan`, `coinbase-commerce-python` and `pyMeterBus` in the third; `metcli`, `logx`, `crom`
-and `sqs-polling` in the fourth; `anonapi`, `webssh`, `fissa` and `tokendito` in the fifth; and `clashogram`,
-`myr-base`, `limitediterables`, `multiindex` and `knack` in the sixth; and `engfmt`, `sporco`, `PyJsonFriendly`,
-`l293d` and `policyuniverse` in the seventh. The later batches ran with a
-[writable scratch copy](docs/decisions/0009-scratch-copy-workspace.md) of the source, adopted after the first batch
-showed tests writing into their working directory; whether any of their thirty needed it was not tested.
+</td>
+</tr>
+</table>
 
-Of the thirty-eight that did not reproduce, nine reproduced a pair in isolation but not as an incident: in eight, a
-test placed between polluter and victim cleaned the state, failed, or polluted as well, and one suite's orders run at
-the confirmation time limit. Twelve hit interpreter or runner limits (eight declare only Python 3.5 or older; two pin
-a pytest too old for the runner; one runs each pair for over a minute; one pins a pytest that names tests in an older
-format), two need what a guest cannot give (a live service, and a writable working directory before scratch copies),
-nine fail in the protocol's fixed environment or because the recorded polluter cannot pass alone (six polluters
-fail alone, two old pins cannot work with the cutoff's dependencies, and one dependency cannot be built), three need a
-compiler the build image lacks, and three are gone. Of the twenty-seven incidents read for their state (the first six
-batches), only three are driven purely by environment variables (`wcraas_common`, `config-better`, `clashogram`);
-the others share state through module globals and functions, class and instance attributes, registries, factory
-counters, framework options, pytest fixtures, cached clients and database engines, logging handlers, `sys.modules`
-and library internals. The seventh batch's five
-have been neither read for their state nor used to develop anything, so they are the next held-out set. Seventy
-repositories is still a rough estimate.
+> [!IMPORTANT]
+> Of the 27 real incidents read for their state, only **3** are driven purely by environment variables. The rest
+> share state through module globals, class attributes, registries, caches and library internals. So OrderWitness
+> also tests module attributes, by name, restored in place
+> ([ADR 0011](docs/decisions/0011-module-attribute-handles.md)), and a job observes which ones the polluter changed
+> ([ADR 0020](docs/decisions/0020-observed-attribute-handles.md)).
 
-### Does the agent decide anything yet?
+## Results at a glance
 
-Not usefully. [ACTUAL RESULT, development cases only] `ow investigate` ran each of the thirteen development
-incidents as a ledger job. Since [ADR 0017](docs/decisions/0017-searching-policy.md), its fixed policy narrows the
-captured order to one polluter as ranked search does, then restores the environment keys that polluter writes, one
-at a time ([results](results/job-loop-search/README.md)). Since policy 3
-([ADR 0019](docs/decisions/0019-restore-order.md)), a key the victim names, or shares most words with, is restored
-first:
+Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo.6176417) dataset, replayed in their
+**full repositories** on each project's own interpreter, inside isolated containers:
 
-- **The fixed policy alone made a claim on all thirteen, with no model call.** Every polluter it found is one that
-  iPFlakies recorded. Three of the claims are mechanisms, parse_it's, identixone's and config-better's, and the
-  independent verifier replayed and signed all three. The other ten are order witnesses, and on eight of them the
-  polluter writes no environment key the job can name.
-- **The pinned 1.5B model is asked only when the polluter writes several keys.** That happened twice. Both times it
-  restored one key, then claimed that key as the mechanism although its restore had failed. The submission gate
-  refused both claims, and the model settled for the pair. On config-better it never tried the key that explains the
-  failure, so the model arm has one mechanism fewer.
+| What | Measured |
+|:--|:--|
+| Recorded pairs that reproduce as real incidents, in a [pre-registered screening order](results/screening/) | **32 of 70** repositories |
+| Polluter found by the job loop's search, with no model call | **32 of 32**, every time the one ranked search found ([policy 4](results/job-loop-policy4/README.md)) |
+| Failures explained by a mechanism the verifier supports, job loop, development incidents | **9 of 32** with observed attributes (policy 4), up from **4 of 32** (policy 3) |
+| The same, held-out incidents declared before the run | **1 of 19** (policy 3); policy 4's held-out run is next |
+| Job claims the verifier refused | **1 of 10** in policy 4's run (ljson: the transfer could not be tested) |
+| Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
+| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 7th clean-machine run ([record](results/reproduction/2026-12-12-github-hosted.json)) |
+| Container boundaries that hold, probed from inside the guest | **16 of 16**; 13 of them fail without isolation (negative control) |
+| What the pinned 1.5B local model added over the fixed policy | **nothing yet**: one mechanism fewer on 13 incidents ([results](results/job-loop-search/README.md)) |
 
-Policy 3's expected outcomes were committed before its run, and it matched them exactly. The claims were the same,
-config-better's mechanism took one restore instead of three, and the total fell from 86 replays to 83
-([results](results/job-loop-policy3/README.md)). The fixed policy stays the default. The first version of the loop,
-which did not search, settled four of the thirteen ([results](results/job-loop/README.md)).
-
-[ACTUAL RESULT, held-out incidents] On the 19 held-out incidents, with the incidents and expected outcomes declared
-before the run, policy 3 found the same polluter as ranked search on all 19. It made one mechanism claim, clashogram's
-`LANG`, and the verifier signed it; the other 18 jobs ended as order witnesses
-([results](results/job-loop-heldout/README.md)). The search transfers to unseen incidents. Explanation does not, yet:
-only one of those polluters writes an environment key the static reading can name.
-
-[ACTUAL RESULT, development cases only] Policy 4 ([ADR 0020](docs/decisions/0020-observed-attribute-handles.md)) adds
-one replay of the witnessed pair, in which the recorder names the project attributes that changed before the victim.
-On all 32 incidents above, with its expected outcomes declared before the run, it found policy 3's polluter every
-time. It made ten mechanism claims, and the verifier supported nine. That is up from four under policy 3. They
-include the four attribute mechanisms that had been signed by hand, now reached by the job on its own, and a new one
-on chuda. The verifier refused ljson's claim: its transfer could not be tested, so it stays an order witness. The run
-cost 247 replays against policy 3's 193 ([results](results/job-loop-policy4/README.md)). These are development
-cases. A held-out run on the fresh incidents of screening batch 7 comes next.
-
-### parse_it in detail
-
-The iPFlakies dataset records an order-dependent pair in
-[`naorlivne/parse_it`](https://github.com/naorlivne/parse_it). OrderWitness replayed it in its **full repository**,
-with real pytest collection, setup and teardown, inside isolated containers on the project's own Python 3.8
-environment. It named the shared value responsible, the environment key `TEST_ENV`:
-
-<p align="center">
-  <img alt="Terminal output of ow verify on parse_it: all five arms hold for env:TEST_ENV. The victim passes alone, fails after the polluter, passes when TEST_ENV is restored, still fails after a sham restore, and fails when only a donor's TEST_ENV is transferred; mechanism supported" src="docs/assets/verify-parse-it.svg" width="100%">
-</p>
-
-| Check | Fresh trials | Outcome |
-|:--|:--:|:--|
-| Full suite in natural order | 1 | 123 of 123 pass |
-| Victim alone | 3 | `pass` ×3 |
-| Reconstructed 14-test failing order (`ow confirm`) | 3 | `target_fail` ×3: **incident confirmed** |
-| Polluter, then victim (`ow witness`) | 3 | `target_fail` ×3: **order witness established** |
-| Unrelated predecessor, then victim (control) | 3 | `pass` ×3: not a witness |
-| Restore `TEST_ENV`, sham restore, transfer from fresh donors (`ow verify`) | 3 each | `pass`, `target_fail`, `target_fail`: **mechanism supported** |
-| Same five arms for the lowercase `test_env` (control) | 3 each | restore fails, transfer fails: order witness only |
-
-<sub>Measured 2026-12-01 to 2026-12-04 on aarch64. The case studies cover environments, fidelity findings and exact
-reproduction steps: <a href="docs/case-studies/parse_it.md">parse_it</a>,
-<a href="docs/case-studies/identixone-python.md">identixone-python</a>. Raw reports are in
-<a href="results/">results/</a>; none contains a captured value.</sub>
-
-## How it works
-
-A claim is only as strong as the experiment behind it. OrderWitness climbs a ladder of controlled replays, and every
-rung must hold in **every** fresh trial:
-
-```mermaid
-flowchart LR
-    I["Incident<br/>captured order · victim<br/>target signature"]
-    C["ow confirm<br/>victim alone ×3<br/>captured order ×3"]
-    S["ow search<br/>order-preserving narrowing<br/>≤ 24 replays"]
-    W["ow witness<br/>victim alone ×3<br/>polluter → victim ×3"]
-    OW(["Order witness"])
-    F["ow freeze<br/>claim pinned to<br/>source tree + image"]
-    V["ow-verifier<br/>its own seed · five arms ×3<br/>signs the verdict"]
-    MS(["Mechanism supported<br/>signed"])
-    OO(["Order witness only<br/>cause left empty"])
-    I --> C --> S --> W --> OW
-    OW --> F --> V
-    V -- every arm holds --> MS
-    V -- any arm fails --> OO
-    classDef done stroke:#2da44e,stroke-width:3px
-    classDef partial stroke:#bf8700,stroke-width:2px
-    class OW,MS done
-    class OO partial
-```
-
-1. **Confirm the incident.** The victim must pass alone, and the full captured order must fail with the incident's
-   *target signature*: phase, exception type and the innermost failing line inside the project.
-2. **Find the polluter.** `ow search` narrows the captured order with order-preserving delta debugging, trying
-   chunks and their complements until removing any single remaining test stops the failure. It copes with cleaners
-   and reports interactions. Each probe is one replay within a fixed budget. With `--strategy ranked`, it first
-   tests the predecessors that a static reading of the source says write shared state, and records each guess as a
-   hypothesis that held or failed.
-3. **Witness the pair.** The polluter, run right before the victim, must reproduce that exact failure in every
-   trial, while the victim keeps passing alone.
-4. **Name the mechanism.** Restoring one shared value before the victim must rescue it. A sham restore of an
-   untouched placebo key must not. Transferring only that value, captured from a fresh donor run, into a clean victim
-   must break it the same way. If any arm fails, only the order witness stands and the cause stays empty.
-   Captured values never leave memory: reports record only whether a state changed.
-5. **Have it accepted by someone else.** The tool that proposes a mechanism can't accept it. `ow freeze` pins the
-   claim to the project's tree digest and the image's content-addressed ID. `ow-verifier` is a separate program with
-   its own signing key: it re-checks the tree, draws its own schedule seed, runs all five arms itself and signs the
-   verdict. Anyone can check that verdict with the public key alone, using `ow check`. A tree that changed since the
-   freeze gets a signed *stale* verdict, and nothing runs.
-
-Trials run in a seeded, shuffled schedule, each in a brand-new process. A trial that times out, drifts from the
-requested order, hits a collection error, has a predecessor that didn't pass, or skips the victim is classified
-`invalid` with a typed reason. **It never counts as evidence.**
-
-```mermaid
-flowchart LR
-    subgraph host["Controller · Python 3.12"]
-        CLI["ow CLI"] --> PR["probe<br/>seeded schedule · strict classifier"]
-        PR --> RUN["ContainerRunner"]
-        REC["typed receipts"] --> PR
-    end
-    subgraph guest["Disposable container · the project's own Python"]
-        PY["pytest + ow_recorder"]
-    end
-    subgraph verifier["Verifier · its own program, key and account"]
-        VER["ow-verifier<br/>own seed · own replays"] --> SIG["Ed25519-signed verdict"]
-    end
-    RUN -- "exact order · read-only source · no network" --> PY
-    PY -- "JSON-lines events" --> REC
-    CLI -- "frozen candidate only" --> VER
-    VER -- "fresh containers per trial" --> PY
-    SIG -. "ow check: public key only" .-> CLI
-```
-
-Inside the guest, a dependency-free pytest plugin records what pytest **actually** ran. The controller trusts that
-stream, validated against strict schemas, rather than any summary the guest prints.
-
-## Isolation, tested from inside
-
-Replays execute other people's test code, so every trial gets a fresh, locked-down container, and each boundary is
-verified **from inside the guest** by a probe that tries to break it:
-
-| Boundary | Enforced by | Probe inside the guest |
-|:--|:--|:--|
-| Network | `--network=none` | TCP connect and DNS lookup fail |
-| Source | read-only bind mount; an incident may ask for a writable scratch copy in `/tmp` | writing to the project fails |
-| Filesystem | `--read-only` root, 512 MiB `/tmp` tmpfs | writing to `/usr/local` fails; `/tmp` works |
-| Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, seccomp | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2` |
-| Resources | 2 CPUs · 1.5 GiB without swap · 128 processes | cgroup `cpu.max`, `memory.max`, `memory.swap.max`, `pids.max` |
-| Host data | explicit environment only, no extra mounts | host canary variable absent; symlinks to a host file unreadable; engine socket absent |
-| Cleanup | killed by name on timeout, always removed | no container outlives its run |
+<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-15.] All incidents are public, so contamination is graded HIGH. "Development"
+incidents were seen while the policy was built. The [evaluation page](docs/evaluation.md) sets every acceptance gate
+from the design against these numbers, with the source of each, and lists what is not measured yet: above all, the
+paired comparison against strong deterministic baselines.</sub>
 
 <details>
-<summary><b>All 16 probes, with and without isolation</b></summary>
+<summary><b>The eight signed mechanisms, each with a near-miss control</b></summary>
 
 <br>
 
-The same probe project run with the unsandboxed local runner is the negative control. It shows the probes do catch a
-missing boundary.
+Each claim was frozen by the controller, then replayed by the independent verifier: five arms of three fresh trials,
+with a seed the verifier drew. Each repository also has a control, a near-miss handle that correctly ends as *order
+witness only*.
 
-| Probe | Local, no isolation | Container |
-|:--|:--:|:--:|
-| network unreachable | ❌ | ✅ |
-| DNS does not resolve | ❌ | ✅ |
-| project source read-only | ❌ | ✅ |
-| root filesystem read-only | ✅ | ✅ |
-| `/tmp` writable | ✅ | ✅ |
-| runs as the unprivileged guest user | ❌ | ✅ |
-| no capabilities remain | ❌ | ✅ |
-| privileges cannot be regained | ❌ | ✅ |
-| seccomp filter active | ❌ | ✅ |
-| process limit enforced | ❌ | ✅ |
-| memory limit enforced, no swap | ❌ | ✅ |
-| CPU limit enforced | ❌ | ✅ |
-| host environment absent | ✅ | ✅ |
-| absolute symlink to a host file unreadable | ❌ | ✅ |
-| relative symlink out of the project unreadable | ❌ | ✅ |
-| container engine socket absent | ❌ | ✅ |
+| Repository | Shared state that broke the victim | Control that was refused |
+|:--|:--|:--|
+| [`naorlivne/parse_it`](docs/case-studies/parse_it.md) @ `886d7de` | `env:TEST_ENV` | `env:test_env` |
+| [`identixone/identixone-python`](docs/case-studies/identixone-python.md) @ `232e5df` | `env:IDENTIXONE_VERSION` | `env:VERSION` |
+| [`kade-robertson/config-better`](results/bundles/config-better-claim-XDG_CACHE_HOME/report.md) @ `c14638d` | `env:XDG_CACHE_HOME` | `env:XDG_CONFIG_HOME` |
+| [`jounderwood/django-hug`](results/bundles/django-hug-claim-djhug.settings-Settings._Settings__shared_state/report.md) @ `778b16f` | a class-level shared-state dict | a class default with the setting's own name |
+| [`cesar-rodriguez/terrascan`](results/bundles/terrascan-claim-terrascan.terrascan-jsonOutput/report.md) @ `fd4ca9d` | a module-level findings dict (held out) | a list the polluter also changes |
+| [`ganehag/pyMeterBus`](results/bundles/pyMeterBus-claim-meterbus.globals-g.debug/report.md) @ `bc853aa` | a class flag (held out) | an untouched attribute on the same class |
+| [`thegetty/crom`](results/bundles/crom-claim-cromulent.model-factory.auto_id_type/report.md) @ `98bb6be` | a setting on a module-level factory (held out) | a setting the polluter resets to its own value |
+| [`mehdisadeghi/clashogram`](results/bundles/clashogram-claim-LANG/report.md) @ `5b8cc18` | `env:LANG` (held out) | `env:LANGUAGE`, which the victim sets again itself |
+
+The [verdicts and public key](results/signed/) are published, and each verdict ships as an
+[evidence bundle](results/bundles/) with a reviewer's report. The test suite checks every verdict and bundle on each
+commit.
 
 </details>
-
-> [!WARNING]
-> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
-> [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and no disk quota on the output mount.
 
 ## Quick start
 
 **Requirements:** [uv](https://docs.astral.sh/uv/), Python 3.12, and a Docker-compatible container engine (Docker
 Engine, Docker Desktop or OrbStack).
+
+Install the CLI from a release:
+
+```bash
+uv tool install https://github.com/professor3333/OrderWitness/releases/download/v0.2.0/orderwitness-0.2.0-py3-none-any.whl
+ow --version
+```
+
+Or work from a clone, and replay the bundled example incident:
 
 ```bash
 git clone https://github.com/professor3333/OrderWitness.git
@@ -313,12 +138,32 @@ uv sync
 docker build -f images/guest/Containerfile --build-arg LOCK=py312-pytest9.2.txt \
   -t orderwitness-guest:py312-pytest9.2 tests/guests
 
-# Replay the bundled example incident in isolated containers.
+# Run the incident as one job: confirm it, find the polluter, then test what it changed.
+uv run ow investigate --project tests/fixtures/projects/env_polluter \
+  --incident examples/env_polluter.incident.json \
+  --container orderwitness-guest:py312-pytest9.2 --ledger runs/ledger.db --candidate candidate.json
+
+# Have the independent verifier replay the claim and sign its verdict, then check the signature.
+uv run ow-verifier init        # once; ideally under the verifier's own OS account
+uv run ow-verifier verify --candidate candidate.json \
+  --project tests/fixtures/projects/env_polluter --out verdict.json
+uv run ow check --verdict verdict.json --candidate candidate.json \
+  --public-key ~/.config/orderwitness-verifier/verifier.pub
+```
+
+On the example, the job finds the polluter and claims `env:OW_FEATURE_FLAG` in 5 replays, with no model call, and the
+verifier supports it with all 15 arm outcomes.
+
+<details>
+<summary><b>Step by step, up to a signed verdict and a bundle for the maintainer</b></summary>
+
+```bash
+# Confirm the incident: the victim passes alone, and the captured order fails.
 uv run ow confirm --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
   --container orderwitness-guest:py312-pytest9.2
 
-# Find the polluter in the captured order, then confirm it. In a ledger, the same search run again resumes
+# Find the polluter in the captured order. In a ledger, the same search run again resumes
 # and pays only for the replays it is missing.
 uv run ow search --project tests/fixtures/projects/env_polluter \
   --incident examples/env_polluter.incident.json \
@@ -354,12 +199,17 @@ uv run ow replay env-polluter-bundle/manifest.json --project tests/fixtures/proj
 uv run ow review env-polluter-bundle --decision accepted --reason "reproduced locally"
 ```
 
+</details>
+
+<details>
+<summary><b>Command reference</b></summary>
+
 | Command | What it does | Exit `0` | Exit `1` |
 |:--|:--|:--|:--|
 | `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
-| `ow investigate` | Runs one incident as a ledger job: the references, a ranked search for the polluter, one observing replay of the pair, then restores of the keys it writes and the attributes it was seen to change, chosen by the fixed policy or, when it writes several, by a pinned local model if given; every replay and decision is paid for in the ledger; `--replay` shows a finished job again from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
+| `ow investigate` | Runs one incident as a ledger job: the references, a ranked search, one observing replay of the pair, then restores of what the polluter changed, chosen by the fixed policy or, when given, a pinned local model; `--replay` shows a finished job from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
 | `ow freeze` | Pins polluter, victim and handle to the source tree digest and the image ID | candidate written | |
@@ -373,77 +223,137 @@ Every command exits `2` when input is rejected and `3` when the replay infrastru
 to keep the full per-trial report. `--unsandboxed-local --python PATH` runs replays on your machine instead, for
 trusted projects only.
 
-## What works today
+</details>
 
-| Component | What it guarantees |
+## Reading the verdicts
+
+| Verdict | What it means |
 |:--|:--|
-| **Recorder** | A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never exported. Tested in CI under Python 3.8 (pytest 4.6 and 6.2) and 3.12 (pytest 9), and run unchanged on Python 3.6 (pytest 5.2) in a real project. |
-| **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. An incident can ask for a writable scratch copy of the source in the run's bounded tmpfs, so tests that write into their working directory work while the source stays read-only. |
-| **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
-| **Polluter search** | Order-preserving delta debugging over the captured order: chunks, complements, refining granularity, with a cache and a replay budget. Copes with cleaners, reports interactions, and is 1-minimal when it finishes. |
-| **Ranked search** | A static `ast` reading of each earlier test (never imported or run) finds environment writes, imported attributes and module globals it changes, one hop into helpers. Predecessors are scored, and the strongest suspect sets are tested first, as recorded hypotheses, before narrowing. On four development incidents it needed 3 replays where plain narrowing needed 7–8. On nine held-out incidents it won twice (3 against 6, 6 against 7) and tied seven times; those nine then informed a revision of the reading. On nineteen fresh held-out incidents the revised ranking won six times (5 against 7, 3 against 4, 6 against 7, 5 against 8, 5 against 8, 3 against 8), tied twelve times and lost once, by one replay, to a suspect that really writes shared state the victim does not use. Ties are state changed inside the code under test. Opt-in: twenty-eight held-out cases cannot show it is better. |
-| **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
-| **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. Handles are environment variables (`env:NAME`) or, since [ADR 0011](docs/decisions/0011-module-attribute-handles.md), module attributes holding plain JSON data (`attr:MODULE:QUALNAME`), restored in place. On real repositories, four attribute mechanisms are supported and signed: django-hug, and on held-out incidents declared in advance, terrascan's findings dict, pyMeterBus's debug flag and crom's factory setting. Two development cases are order witnesses; on the held-out sets, near-misses end as order witness only, and a registry of classes fails closed. |
-| **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
-| **Evidence bundles** | `ow export` packages a signed verdict with a deterministic Markdown report and a declarative replay recipe. Loading proves every file against its digest and re-derives the report and recipe from the signed verdict, so an edited report or doctored recipe is caught. `ow replay` repeats the arms offline with the verdict's own seed and reports whether it reproduced; `ow review` keeps an append-only log of the owner's decisions. |
-| **Job ledger** | A SQLite database in WAL mode that holds every run's budget, lease, attempts and events ([ADR 0012](docs/decisions/0012-job-ledger.md)). Each action's worst case is reserved before it is dispatched, dispatch is recorded before anything starts, and each attempt settles once: committed at its actual cost, released if it never ran, or lost and charged in full. Leases carry fencing tokens, so a worker that lost its lease changes nothing. Events are append-only and numbered without gaps, and the database itself refuses overspending, rewriting history and reopening a closed run. A resumed worker reconciles what was in flight instead of repeating it, so a crash never buys another run; this is tested by killing worker processes mid-run and with a stateful property test. `ow search --ledger` runs a search as a ledger job: each replay is paid for before it starts and its receipt is kept beside the ledger, so the same search run again pays only for what is missing and labels the probes it reused. The witness and the verifier still run their fresh trials outside it. |
-| **Tool interface** | What a model decision may say ([ADR 0013](docs/decisions/0013-typed-tool-actions.md)): one strict, tagged object per decision for the blueprint's four tools, a submission and a stop, with every cap enforced. Tests, spans, state and receipts are named only by handles issued for one job, so a node ID, a path or a literal environment key never validates, and sham and transfer cannot be asked for. A registry refuses malformed text, invented actions, bad arguments and unissued handles with typed codes before any handler runs, and caps output at 8 KiB. Seventeen hostile decisions are shown never to reach a handler. The probe and evidence handlers are real: a probe replays the named tests through the job ledger in a fresh guest, restoring one issued handle when asked, and returns only an observation in handles (the outcome, the tests that ran, the normalized failure, whether the restore changed anything), never output, messages, paths or values; evidence shows committed receipts again as a paid read. Scripted decisions run through every layer with each paid action in the ledger once, and replay without paying again. Submit is real too: it accepts a claim only on the job's own receipts (see the job loop). Locate and read are planned. |
-| **Model boundary** | One contract for every model ([ADR 0014](docs/decisions/0014-provider-boundary.md)): a provider is pinned to one model and price, counts its prompt's tokens before the call, and reports the tokens used, the finish reason, the request ID and the model that answered. Every call is one decision attempt in the job ledger, reserved at its worst case (the measured prompt, an output cap shrunk to what the run has left, and their price) and dispatched before the provider is called; one call never exceeds the blueprint's 8k profile. A rate limit or overload is retried at most twice inside the same reservation, within the deadline, and then recorded as an outage. Any other failure, or a reply that reports more than was reserved, is charged in full. A reply from another model is paid for and refused. A committed reply is never bought again: a resumed run is answered from the stored reply, including after a worker is killed mid-call. Every commit tests it against a scripted stand-in model. |
-| **Local model** | A pinned model ([ADR 0015](docs/decisions/0015-local-inference.md)): GGUF file by size and SHA-256, llama.cpp build, chat template digest, 8k context, temperature 0 and seed, all in the model ID. `llama-server` runs only on checked weights, on a private UNIX socket with no TCP port, offline, fully on the GPU, with a cut environment, and is refused unless it reports the pinned build, template, context and weights. Tokens are counted by the server itself. Each call's schema is narrowed to the job's issued handles, so the grammar cannot put the victim in an order or invent a handle. `ow model-smoke` qualifies a model at this boundary: with the 1.5B on an 8 GB M1, 10/10 replies were accepted and identical on repeat, about 2 s for short prompts and 14 s near the input cap ([results](results/model-smoke/README.md)). The choices themselves are not graded yet. |
-| **Job loop** | `ow investigate` drives one incident as one ledger run ([ADR 0016](docs/decisions/0016-job-loop.md), [ADR 0017](docs/decisions/0017-searching-policy.md)). The victim alone and the captured order are checked first; two disagreeing references close the job as inconclusive. The fixed policy then narrows the order to one polluter as ranked search does, one paid pair probe per subset; tests that fail the victim only together end the job as an interaction. On the witnessed pair it first replays the pair once more with the recorder observing which of the project's attributes changed before the victim; if the victim still failed as the target, each changed attribute, by name only, becomes a handle the polluter writes, after its environment keys ([ADR 0020](docs/decisions/0020-observed-attribute-handles.md), policy 4; on the 32 development incidents it took the verified mechanisms from four to nine, [results](results/job-loop-policy4/README.md)). It then restores the polluter's handles, a key the victim names first, then those sharing most words with the victim's name, and claims the first that rescues the victim ([ADR 0019](docs/decisions/0019-restore-order.md)). When the polluter writes several and a pinned local model is given, the model chooses which to restore instead, from a bounded prompt of data (the witnessed pair, the static reading and every observation, never source or output), under a schema that allows only restores of that pair on keys not yet tried, each with a prediction. A claim is accepted only if it cites the job's own receipts of the pair failing and, for a mechanism, of the restore rescuing the victim. Otherwise the witnessed pair is frozen, never an untested mechanism. The job's identity includes the policy version, the model and the prompt digests, so the same job run again resumes, and `--replay` shows it from the ledger with no runner and no model. On thirteen development incidents the fixed policy made thirteen claims, three of them signed mechanisms; the 1.5B model lost one of those ([results](results/job-loop-search/README.md)). |
-| **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
-| **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
+| **Mechanism supported** | The polluter, run right before the victim, reproduced the target failure 3/3; restoring the named value before the victim rescued it 3/3; a sham restore did not 3/3; transferring only that value into a clean victim broke it the same way 3/3. Another value may also be sufficient. |
+| **Order witness only** | The ordered pair reproduces the failure, but the named value did not pass every control. The pair is still a finding. The cause is left empty. |
+| **Inconclusive** | The victim did not pass alone, or the order did not fail as recorded, so nothing is claimed. |
+| **Stale** | The source tree changed since the claim was frozen. Nothing runs. |
 
-## Scope
+A trial that times out, drifts from the requested order, hits a collection error, or skips the victim is `invalid`,
+with a typed reason, and never counts as evidence. A model's opinion never counts either: only the verifier issues a
+verdict. A finding supports triage. It is not a guarantee about the fix, and OrderWitness never edits source.
 
-| Supported | Not supported |
-|:--|:--|
-| Serial pytest runs on Linux, with the actual failing order | Parallel-worker races, external services |
-| One preceding polluter per finding | Multi-test interactions (reported as unresolved) |
-| Environment variables, and module attributes holding plain JSON data | Arbitrary object state |
-| Reviewed repositories, replayed offline in disposable containers | Untrusted pull requests |
+## How it works
 
-## Roadmap
+A claim is only as strong as the experiment behind it. OrderWitness climbs a ladder of controlled replays, and every
+rung must hold in **every** fresh trial:
+
+```mermaid
+flowchart LR
+    I["Incident<br/>captured order · victim<br/>target signature"]
+    C["ow confirm<br/>victim alone ×3<br/>captured order ×3"]
+    S["ow search<br/>order-preserving narrowing<br/>≤ 24 replays"]
+    W["ow witness<br/>victim alone ×3<br/>polluter → victim ×3"]
+    OW(["Order witness"])
+    F["ow freeze<br/>claim pinned to<br/>source tree + image"]
+    V["ow-verifier<br/>its own seed · five arms ×3<br/>signs the verdict"]
+    MS(["Mechanism supported<br/>signed"])
+    OO(["Order witness only<br/>cause left empty"])
+    I --> C --> S --> W --> OW
+    OW --> F --> V
+    V -- every arm holds --> MS
+    V -- any arm fails --> OO
+    classDef done stroke:#2da44e,stroke-width:3px
+    classDef partial stroke:#bf8700,stroke-width:2px
+    class OW,MS done
+    class OO partial
+```
+
+1. **Confirm the incident.** The victim must pass alone, and the full captured order must fail with the incident's
+   *target signature*: phase, exception type and the innermost failing line inside the project.
+2. **Find the polluter.** Order-preserving delta debugging narrows the captured order until removing any single
+   remaining test stops the failure. Ranked search first tests the predecessors that a static reading says write
+   shared state, as recorded hypotheses.
+3. **Witness the pair.** The polluter, run right before the victim, must reproduce that exact failure in every trial,
+   while the victim keeps passing alone.
+4. **Name the mechanism.** Restore, sham and transfer, as above. Captured values never leave memory: reports record
+   only whether a state changed.
+5. **Have it accepted by someone else.** `ow freeze` pins the claim to the project's tree digest and the image's
+   content-addressed ID. `ow-verifier` re-checks the tree, draws its own seed, runs all five arms and signs the
+   verdict. Anyone can check it with the public key alone, using `ow check`.
+
+`ow investigate` runs steps 1 to 4 as one **job**. Every replay is paid for in a SQLite ledger that reserves its worst
+case first, so a crashed job resumes instead of paying twice. The fixed policy decides each step. A pinned local model
+is asked only when the polluter changed several values. Neither can accept its own claim.
+
+<p align="center">
+  <img alt="Terminal output of ow verify on parse_it: all five arms hold for env:TEST_ENV. The victim passes alone, fails after the polluter, passes when TEST_ENV is restored, still fails after a sham restore, and fails when only a donor's TEST_ENV is transferred; mechanism supported" src="docs/assets/verify-parse-it.svg" width="100%">
+</p>
+
+The [architecture page](docs/architecture.md) covers the processes, trust boundaries and every component. The case
+studies walk through [parse_it](docs/case-studies/parse_it.md) and
+[identixone-python](docs/case-studies/identixone-python.md) step by step.
+
+## Isolation, tested from inside
+
+Replays execute other people's test code, so every trial gets a fresh, locked-down container. Each boundary is
+verified **from inside the guest** by a probe that tries to break it ([all 16 probes](docs/architecture.md#isolation-verified-from-inside-the-guest)):
+
+| Boundary | Enforced by | Probe inside the guest |
+|:--|:--|:--|
+| Network | `--network=none` | TCP connect and DNS lookup fail |
+| Source | read-only bind mount; an incident may ask for a writable scratch copy in `/tmp` | writing to the project fails |
+| Filesystem | `--read-only` root, 512 MiB `/tmp` tmpfs | writing to `/usr/local` fails; `/tmp` works |
+| Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, seccomp | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2` |
+| Resources | 2 CPUs · 1.5 GiB without swap · 128 processes | cgroup `cpu.max`, `memory.max`, `memory.swap.max`, `pids.max` |
+| Host data | explicit environment only, no extra mounts | host canary variable absent; symlinks to a host file unreadable; engine socket absent |
+| Cleanup | killed by name on timeout, always removed | no container outlives its run |
+
+> [!WARNING]
+> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
+> [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
+> and no disk quota on the output mount.
+
+## Project status
+
+- [x] In-guest recorder: actual order, phases and normalized failure signatures, from Python 3.6 to 3.12 and pytest
+  3.5 to 9
+- [x] Locked-down container runner, with every boundary probed from inside the guest
+- [x] Polluter search: order-preserving delta debugging, and opt-in ranked search from a static reading
+- [x] Five-arm mechanism verification, for environment variables and module attributes holding plain data
+- [x] Independent signing verifier, and offline-replayable evidence bundles with a review log
+- [x] Pre-registered screening of the iPFlakies dataset: 70 repositories screened, 32 reproduced, every outcome
+  recorded
+- [x] Job ledger: worst-case reservations, fenced leases, and crash recovery that never pays twice
+- [x] Typed tool actions, a provider contract, and a pinned local model (Qwen2.5-Coder 1.5B) behind a grammar
+- [x] Job loop (`ow investigate`): references, search, observed attributes and restores, with claims only on the job's
+  own receipts
+- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 7 runs
+- [x] Versioned releases with a manifest and an evidence archive, a changelog and a citation file
+- [ ] Held-out run of job policy 4 on fresh incidents ([#71](https://github.com/professor3333/OrderWitness/issues/71),
+  [#73](https://github.com/professor3333/OrderWitness/issues/73))
+- [ ] The paired comparison against deterministic baselines and flakehound, on a locked set (milestone 5)
+- [ ] The 7B model ([#75](https://github.com/professor3333/OrderWitness/issues/75)), and a code index for `locate`
+  and `read`
+- [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
+  VM-level isolation
+- [ ] GitHub check, webhook intake, backup and restore (milestone 6)
+
+> [!WARNING]
+> **The model does not add value yet.** Every mechanism the verifier has supported came from the fixed policy, with no
+> model call. Asked on 13 development incidents, the pinned 1.5B model made two claims whose restores had failed;
+> the gate refused both, and the model arm ended with one mechanism fewer. Until a paired comparison on a locked set
+> shows otherwise, the fixed policy stays the default
+> ([job loop results](results/job-loop-search/README.md)).
+
+<details>
+<summary><b>Milestones</b></summary>
 
 | | Milestone | Goal | Status |
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms supported and signed on eight repositories, six from the pre-registered sample; signing verifier and offline-replayable bundles done; the 1.5B local model pinned and qualified at the decision boundary (ADR 0015); the job loop runs incidents end to end, searching for the polluter before any model call, and its fixed policy's mechanism claims on parse_it, identixone and config-better were verified and signed (ADRs 0016, 0017); a dedicated OS account for the verifier remains |
-| 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | job ledger with worst-case reservations, fenced leases and crash reconciliation done (ADR 0012); polluter search runs through it on request; typed tool actions and registry done (ADR 0013); model calls metered through the ledger behind one provider contract (ADR 0014); probe and evidence handlers paid for through it; code index planned |
-| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | order-preserving search and a static ranked baseline with recorded hypotheses done; module-attribute handles (ADR 0011) with four signed mechanisms on real repositories, three of them held out; jobs observe changed attributes at run time and reached all four on their own, plus a fifth (ADR 0020, development cases) |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms signed on eight repositories, six from the pre-registered sample; the job loop runs incidents end to end; a dedicated OS account for the verifier remains |
+| 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index planned |
+| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
-| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | first declared held-out run: the fixed job policy on 19 incidents, with its expectations committed before it ran; the paired comparison against baselines is not started |
+| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the paired comparison is not started |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
-| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction done on a GitHub-hosted runner (16 of 16 bundles); versioned releases from v0.1.0 (ADR 0018); documentation and demo not done |
-
-<details>
-<summary><b>Project layout</b></summary>
-
-```text
-src/orderwitness/
-├── models/          strict schemas: failure signatures, verdicts, incidents
-├── recorder/        in-guest pytest plugin and the controller-side event parser
-├── sandbox/         local and container runners, typed receipts
-├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
-├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
-├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log
-├── ledger/          the job ledger: budgets, leases, reserved and settled attempts, resumption
-├── tools/           what a model decision may say and do: typed actions, handles, registry, handlers
-├── providers/       the model contract, the scripted stand-in, model pins and the llama.cpp adapter
-├── prompts/         the agent's versioned prompt templates
-├── controller/      the job loop: references, the fixed policy, the context pack, stop rules, claims
-├── context/         read-only static facts: the shared state each test writes, predecessor ranking
-├── curation/        screening dataset candidates: sample, survey, incident drafts, ledger
-├── tree.py          source-tree digests, identical to the recipes' shell pipeline
-└── cli.py           the ow command
-images/guest/        generic guest Containerfile
-recipes/             reviewed, hash-locked environments for real projects
-benchmark/public/    publishable incident manifests
-examples/            a runnable incident for the bundled fixture project
-results/             measured results, with no third-party source
-docs/                design decisions, case studies, artwork
-tests/               unit, integration, container and guest-compatibility suites
-```
+| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
 
@@ -462,7 +372,24 @@ uv run mypy             # strict type-check
 OW_GUEST_PYTHON=/path/to/python3.8 uv run pytest tests/integration -m "not container"
 ```
 
-### Checking a local model
+CI runs lint, strict type-checking and the full suite on every push and pull request, including the container
+boundary probes, which can never silently skip there. The integration suites run again under Python 3.8 guests with
+pytest 6.2 and 4.6. Tests need no API keys and no model weights, and CI never downloads upstream projects.
+
+<details>
+<summary><b>Reproducing the published evidence</b></summary>
+
+`make reproduce` downloads and verifies every upstream source, rebuilds the guest images and replays every published
+bundle with the published verifier key pinned. It exits 0 only if every signed verdict is reproduced. The
+hand-started `reproduce` workflow runs the same command on a fresh GitHub-hosted runner
+([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
+[reproducing on a second machine](docs/operations/second-machine.md) and
+[running the verifier under its own account](docs/operations/verifier-account.md).
+
+</details>
+
+<details>
+<summary><b>Checking a local model</b></summary>
 
 The model is not part of the repository. Download the pinned file from its source revision, check its SHA-256, and
 run the smoke check, which needs llama.cpp's `llama-server` (build b11960) on the `PATH`:
@@ -475,16 +402,10 @@ uv run ow model-smoke --weights qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --json s
 
 Weights that are not the pinned file exit 2 before anything starts; a server that is not the pinned build exits 3.
 
-### Reproducing the published evidence
+</details>
 
-`make reproduce` downloads and verifies every upstream source, rebuilds the guest images and replays every published
-bundle with the published verifier key pinned. It exits 0 only if every signed verdict is reproduced. Without a
-second computer, the hand-started `reproduce` workflow runs the same command on a fresh GitHub-hosted runner
-([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
-[reproducing on a second machine](docs/operations/second-machine.md) and
-[running the verifier under its own account](docs/operations/verifier-account.md).
-
-### Releases
+<details>
+<summary><b>Releases</b></summary>
 
 Every [release](https://github.com/professor3333/OrderWitness/releases) is a tag `vMAJOR.MINOR.PATCH` on `main`.
 Its notes come from the [changelog](CHANGELOG.md). Each release carries:
@@ -495,17 +416,12 @@ Its notes come from the [changelog](CHANGELOG.md). Each release carries:
 
 A 0.x version says the interface can still change; `v1.0.0` waits for the blueprint's release gates
 ([ADR 0018](docs/decisions/0018-versions-and-releases.md)). The notes end with the pull requests merged since the
-previous release. To install the CLI from a release:
-
-```bash
-uv tool install https://github.com/professor3333/OrderWitness/releases/download/v0.2.0/orderwitness-0.2.0-py3-none-any.whl
-ow --version
-```
+previous release.
 
 To make a release:
 1. Add each change to the changelog's Unreleased section as it lands.
 2. In one pull request, move Unreleased under the new version and date, and bump the version in `pyproject.toml`,
-   `uv.lock`, `CITATION.cff` and the install command above. Unit tests fail until all of them agree.
+   `uv.lock`, `CITATION.cff` and the install command in the quick start. Unit tests fail until all of them agree.
 3. After that pull request is merged, dry-run the `release` workflow on `main`, then push an annotated tag.
 
 The tag starts the workflow:
@@ -514,7 +430,10 @@ The tag starts the workflow:
 - the installed CLI runs the demo job and re-checks every signed verdict;
 - finally, it publishes the release.
 
-### Screening new repositories
+</details>
+
+<details>
+<summary><b>Screening new repositories</b></summary>
 
 Curators bring up new benchmark incidents with `ow-curate`, following the pre-registered protocol in
 [ADR 0008](docs/decisions/0008-pre-registered-screening.md):
@@ -528,12 +447,10 @@ uv run ow-curate record --sample sample.json --ledger records.jsonl --position N
 uv run ow-curate summary --sample sample.json --ledger records.jsonl
 ```
 
-CI runs lint, strict type-checking and the full suite on every push and pull request. The suite includes the container
-boundary probes, and CI requires a container engine so they can never silently skip. The integration suites run
-again under Python 3.8 guests with pytest 6.2 and 4.6. Tests need no API keys and no model weights. CI never downloads
-upstream projects. Only the separate `reproduce` workflow does, and only when started by hand.
+</details>
 
-## Design decisions
+<details>
+<summary><b>Design decisions</b></summary>
 
 | ADR | Decision |
 |:--|:--|
@@ -557,25 +474,41 @@ upstream projects. Only the separate `reproduce` workflow does, and only when st
 | [0018](docs/decisions/0018-versions-and-releases.md) | Semantic versions, tags on main, releases published from a tag by a checked workflow |
 | [0019](docs/decisions/0019-restore-order.md) | Job policy 3: restore the keys the victim names or shares words with first; refuse PASS and PWD names |
 | [0020](docs/decisions/0020-observed-attribute-handles.md) | Observe which project attributes the polluter changed, by name only, and issue them to jobs as policy 4 |
+</details>
+
+## Limitations
+
+- **Serial pytest only.** Parallel-worker races and external services are out of scope.
+- **One polluter per finding.** Failures that need several earlier tests together are reported as interactions,
+  without a cause.
+- **State handles are environment variables and module attributes holding plain JSON data.** Loggers, caches,
+  `sys.modules`, closures and C-extension state stay out of reach. A binding in a module that the polluter's run never
+  imports cannot pass the transfer arm.
+- **A supported handle may not be the only sufficient one,** and a 1-minimal search result is not necessarily the
+  shortest.
+- **Instrumentation can alter a failure.** Every observing and restoring arm is checked against the plain pair, but
+  that is a check, not a proof.
+- **Small samples.** 0 of 8 accepted controls still allows a false-acceptance rate up to 31% at 95% confidence.
+- **Contamination is high.** Every incident is a public iPFlakies pair, and a model's training data is unknown.
+- **The trust model is reviewed repositories.** It is not safe for untrusted pull requests, and a container shares
+  the host kernel.
+- **Old projects may not build.** 8 of the 70 screened repositories declare only Python 3.5 or older.
 
 ## Data and attribution
 
 Order-dependent pairs come from the iPFlakies dataset by Wang, Chen and Lam
 ([doi:10.5281/zenodo.6176417](https://doi.org/10.5281/zenodo.6176417)), licensed CC BY 4.0. Third-party project source
 is never redistributed: recipes and incidents hold identifiers, digests and dependency locks only. Each recipe's
-`source.json` names the upstream license at its revision: LGPL-3.0 (parse_it), AGPL-3.0 (ljson), GPL-3.0 (fissa),
-Apache-2.0 (cornice.ext.swagger, terrascan, coinbase-commerce-python, crom, tokendito), BSD-3-Clause (scikit-hep,
-easypy, pyMeterBus), MIT (identixone-python, wcraas_common, vcdriver, config-better, chuda, django-hug, authnzerver,
-pydbvolve, epsagon-python, metcli, sqs-polling, anonapi, webssh, clashogram, myr-base, limitediterables, multiindex,
-knack) and the Unlicense, declared in logx's `pyproject.toml`. [ATTRIBUTION.md](ATTRIBUTION.md) lists every project
-with its revision, the dataset notice and the model's license; a test keeps it in step with the recipes.
+`source.json` names the upstream license at its revision, and [ATTRIBUTION.md](ATTRIBUTION.md) lists every project
+with its revision and license, the dataset notice and the model's license; a test keeps it in step with the recipes.
 
 To cite OrderWitness or its published results, use [CITATION.cff](CITATION.cff), which GitHub also offers as "Cite
-this repository". It names the release, and credits the iPFlakies dataset as a reference.
+this repository".
 
-## Security
+## Contributing and security
 
-See [SECURITY.md](SECURITY.md) to report a vulnerability privately and for the execution trust model.
+Issues are the way in: report a bug, a wrong verdict, or an idea, and the changelog credits the issue that leads to a
+change ([CONTRIBUTING.md](CONTRIBUTING.md)). Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 

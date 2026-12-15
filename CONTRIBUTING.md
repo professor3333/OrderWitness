@@ -82,7 +82,7 @@ Results are the product, so they follow stricter rules than code:
 Versions follow Semantic Versioning; a 0.x version says the interface can still change. A release's version appears in
 `pyproject.toml`, `uv.lock`, `CITATION.cff`, the changelog and the README's install command, and unit tests fail until
 they agree. How a release is made, and what it
-carries, is in the README's [Releases](README.md#releases) section and
+carries, is in the README's [Development](README.md#development) section, under Releases and
 [ADR 0018](docs/decisions/0018-versions-and-releases.md).
 
 ## License
