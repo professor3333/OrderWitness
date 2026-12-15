@@ -18,6 +18,8 @@ projects.
 - `ATTRIBUTION.md`: the iPFlakies dataset notice, every replayed project at its revision with its license, and the
   model's source and license. A unit test keeps it in step with the recipes and the model pin.
 - ADR 0019: job policy 3, the order of restores and the credential spellings.
+- `CITATION.cff`, which GitHub shows as "Cite this repository". A unit test keeps its version and date equal to the
+  package's and its changelog's.
 
 ### Changed
 

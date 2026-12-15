@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use OrderWitness or its published results, please cite it as below."
+type: software
+title: "OrderWitness"
+abstract: >-
+  OrderWitness explains order-dependent pytest failures. It replays a failing
+  test order in isolated containers, narrows it to the earlier test that
+  pollutes shared state, and tests which state handle explains the failure
+  with restore, sham and transfer controls, each verdict signed by an
+  independent verifier.
+authors:
+  - alias: Niroj33
+    website: "https://github.com/professor3333"
+repository-code: "https://github.com/professor3333/OrderWitness"
+url: "https://github.com/professor3333/OrderWitness"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-14"
+keywords:
+  - flaky tests
+  - order-dependent tests
+  - test pollution
+  - pytest
+  - reproducibility
+  - delta debugging
+references:
+  - type: dataset
+    title: "ipflakies_dataset"
+    authors:
+      - family-names: Wang
+      - family-names: Chen
+      - family-names: Lam
+    doi: 10.5281/zenodo.6176417
+    license: CC-BY-4.0

@@ -555,6 +555,9 @@ pydbvolve, epsagon-python, metcli, sqs-polling, anonapi, webssh, clashogram, myr
 knack) and the Unlicense, declared in logx's `pyproject.toml`. [ATTRIBUTION.md](ATTRIBUTION.md) lists every project
 with its revision, the dataset notice and the model's license; a test keeps it in step with the recipes.
 
+To cite OrderWitness or its published results, use [CITATION.cff](CITATION.cff), which GitHub also offers as "Cite
+this repository". It names the release, and credits the iPFlakies dataset as a reference.
+
 ## Security
 
 See [SECURITY.md](SECURITY.md) to report a vulnerability privately and for the execution trust model.

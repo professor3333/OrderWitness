@@ -1,6 +1,7 @@
 """A release is refused unless its tag, its version and its changelog agree."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -92,6 +93,17 @@ def test_the_changelog_describes_the_package_version_and_links_its_tag() -> None
     assert "co-authored-by" not in body.lower()
     link = f"[{__version__}]: https://github.com/professor3333/OrderWitness/releases/tag/v{__version__}"
     assert link in changelog.splitlines()
+
+
+def test_the_citation_names_the_package_version_and_its_release_date() -> None:
+    changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
+    heading = rf"^## \[{re.escape(__version__)}\] - (\d{{4}}-\d{{2}}-\d{{2}})$"
+    dated = re.search(heading, changelog, re.MULTILINE)
+    assert dated is not None
+    citation = (REPO / "CITATION.cff").read_text(encoding="utf-8").splitlines()
+    assert "cff-version: 1.2.0" in citation
+    assert f"version: {__version__}" in citation
+    assert f'date-released: "{dated.group(1)}"' in citation
 
 
 def test_the_manifest_names_the_commit_the_prompts_and_the_verifier_key() -> None:
