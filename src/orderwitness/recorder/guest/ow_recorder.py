@@ -45,6 +45,8 @@ _ATTR_NAME = re.compile(_DOTTED + ":" + _DOTTED)
 _MAX_ATTR_NAME = 256
 _MAX_VALUE_BYTES = 64 * 1024
 _MAX_DEPTH = 32
+_MAX_NODES = 32 * 1024
+"""More values than fit in 64 KiB of JSON: a larger structure is refused before it is printed."""
 _BOUNDARY_MODES = ("restore", "transfer")
 _MODES = ("restore", "transfer", "capture")
 _MISSING = object()
@@ -370,7 +372,7 @@ class _Observation:
     def _record(self, name: str, owner: Any, attr: str, value: Any) -> None:
         if len(name) > _MAX_ATTR_NAME or _ATTR_NAME.fullmatch(name) is None:
             return
-        digest = _digest(owner, attr) if _is_json_data(value, 0) else _UNREPRESENTABLE
+        digest = _digest(owner, attr)
         if digest in (_GONE, _UNREPRESENTABLE):
             if not _is_machinery(value):
                 self._skipped += 1
@@ -488,10 +490,8 @@ def _digest(owner: Any, attr: str) -> str:
     value = inspect.getattr_static(owner, attr, _MISSING)
     if value is _MISSING:
         return _GONE
-    if not _is_json_data(value, 0):
-        return _UNREPRESENTABLE
-    text = json.dumps(value, sort_keys=True)
-    if len(text) > _MAX_VALUE_BYTES:
+    text = _json_text(value, sort_keys=True)
+    if text is None:
         return _UNREPRESENTABLE
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -549,9 +549,7 @@ def _read_attr(owner: Any, attr: str) -> "Tuple[str, Any]":
     value = inspect.getattr_static(owner, attr, _MISSING)
     if value is _MISSING:
         return "missing", None
-    if not _is_json_data(value, 0):
-        return "unrepresentable", None
-    if len(json.dumps(value)) > _MAX_VALUE_BYTES:
+    if _json_text(value, sort_keys=False) is None:
         return "unrepresentable", None
     return "ok", value
 
@@ -614,6 +612,51 @@ def _is_json_data(value: Any, depth: int) -> bool:
             type(key) is str and _is_json_data(item, depth + 1) for key, item in value.items()
         )
     return False
+
+
+def _json_text(value: Any, sort_keys: bool) -> Optional[str]:
+    """``value`` as JSON of at most 64 KiB, or None; bounded in time, and it never raises.
+
+    The walk stops at the first value that is not plain data, or once the structure holds
+    more values than 64 KiB of JSON can, so a huge list costs no more than a small one. A
+    number too long to print (Python 3.11 refuses past 4,300 digits) is refused, not raised.
+    """
+    stack = [(value, 0)]
+    nodes = 0
+    while stack:
+        item, depth = stack.pop()
+        nodes += 1
+        kind = type(item)
+        if nodes > _MAX_NODES or depth > _MAX_DEPTH:
+            return None
+        if item is None or kind is bool:
+            continue
+        if kind is int:
+            if item.bit_length() > _MAX_VALUE_BYTES * 4:
+                return None
+        elif kind is str:
+            if len(item) > _MAX_VALUE_BYTES:
+                return None
+        elif kind is float:
+            if item != item or item in (float("inf"), float("-inf")):
+                return None
+        elif kind is list or kind is dict:
+            if len(item) > _MAX_NODES - nodes:
+                return None
+            if kind is list:
+                stack.extend((member, depth + 1) for member in item)
+            else:
+                for key, member in item.items():
+                    if type(key) is not str:
+                        return None
+                    stack.append((member, depth + 1))
+        else:
+            return None
+    try:
+        text = json.dumps(value, sort_keys=sort_keys)
+    except (ValueError, TypeError, RecursionError, OverflowError):
+        return None
+    return text if len(text) <= _MAX_VALUE_BYTES else None
 
 
 def _write_state(path: str, state: Dict[str, Any]) -> None:

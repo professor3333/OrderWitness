@@ -293,3 +293,38 @@ def test_an_invalid_observe_spec_stops_the_run(run_recorded: RunRecorded, tmp_pa
         run = run_observed(run_recorded, tmp_path, PROJECT, [POLLUTER, VICTIM], spec)
         assert run.returncode == 4, (spec, run.output)
         assert run.of_type("phase") == []
+
+
+def test_values_too_large_or_too_long_to_print_are_skipped_quickly(
+    run_recorded: RunRecorded, tmp_path: Path
+) -> None:
+    files = {
+        "store.py": """
+            HUGE = 10 ** 70000
+            LONG = list(range(2000000))
+            def _nest(depth):
+                value = 0
+                for _ in range(depth):
+                    value = [value]
+                return value
+
+            DEEP = _nest(40)
+            SMALL = 1
+        """,
+        "test_store.py": """
+            import store
+
+            def test_polluter():
+                store.SMALL = 2
+
+            def test_victim():
+                assert True
+        """,
+    }
+    order = ["test_store.py::test_polluter", "test_store.py::test_victim"]
+    run = run_observed(run_recorded, tmp_path, files, order, "test_store.py::test_victim")
+
+    event = observation(run)
+    assert event.changed == ("store:SMALL",)
+    assert (event.observed, event.skipped) == (1, 3)
+    assert event.snapshot_s < 1.0
