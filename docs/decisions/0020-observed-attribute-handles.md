@@ -1,7 +1,7 @@
 # ADR 0020: Attribute handles observed at run time, issued to jobs
 
-- **Status:** Accepted (by the owner, 2026-12-15). Stages 1 and 2 are done; stage 3 is next, and can still stop the
-  work.
+- **Status:** Accepted (by the owner, 2026-12-15). Stages 1–3 are done, and stage 3's stop rule passed. Stage 4,
+  the held-out run, is next.
 - **Date:** 2026-12-15
 - **Amends:** [ADR 0011](0011-module-attribute-handles.md), [ADR 0019](0019-restore-order.md)
 
@@ -131,6 +131,24 @@ verifier. A claim still needs the restore to rescue the victim, and the verifier
   observed replay failed as the target did, and issues them again in the same order when a resumed job reuses the
   receipt. During the search, the job keeps one replay in reserve for the observing replay. A runner that cannot
   observe is refused before anything is reserved, and a replay of a finished job never needs one.
+- **2026-12-15: stage 3 passed.** Policy 4 ran on the 32 development incidents at `930fc92`. Its expected outcomes were
+  committed and pushed before the first job started
+  ([`results/job-loop-policy4/`](../../results/job-loop-policy4/README.md)). [ACTUAL RESULT, development cases]
+  - All four signed attribute mechanisms were claimed on their signed handles, and the verifier supported each. The
+    stop rule needed two.
+  - Every job found policy 3's polluter, and every incident that named no attribute kept policy 3's claim.
+  - The consequences above expected chuda to stay an order witness. It did not: restoring
+    `attr:chuda.utils:DEFAULT_LOGGER_CONFIG` rescued its victim, and the verifier supported the claim.
+  - Verified mechanisms went from 4 to 9 of the 32, and replays from 193 to 247.
+  - **Known limit: a handle bound only in a module that the polluter's run never imports cannot pass transfer.**
+    ljson's claim, `attr:test.test_ljson_disk:data`, was refused as `order_witness_only`: all three transfer trials
+    were invalid (`donor_invalid`), because the donor replays the polluter alone, and so never loads the victim's
+    test module.
+    - The claim fails closed, so no false mechanism is published.
+    - The job cannot tell such a binding from the object's own module: here the same two objects had six names.
+    - Letting the donor load the victim's modules would change the verifier, and needs its own decision.
+  - Six jobs lost their 5-minute lease while the host slept, and the ledger refused their commits (`STALE`). They were
+    rerun as an infrastructure failure, as the declaration allows, and the lost attempts are published.
 
 ## Alternatives considered
 

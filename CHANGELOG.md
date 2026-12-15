@@ -29,6 +29,16 @@ projects.
 
 ### Results
 
+- **Job policy 4 on the 32 development incidents, declared before it ran: 9 verified mechanisms, up from 4.**
+  - Policy 3's polluter on all 32.
+  - The verifier supported nine of ten mechanism claims. They include the four attribute mechanisms first signed by
+    hand (crom, django-hug, pyMeterBus, terrascan), now reached by the job, and a new one on chuda.
+  - ljson's claim was refused: the transfer could not run, because the donor never loads the claimed binding's
+    module.
+  - 247 replays, against 193 for policy 3.
+  - Six jobs whose lease expired while the host slept were refused by the ledger, then rerun. The lost attempts are
+    published.
+  - Stage 3's stop rule passes ([results](results/job-loop-policy4/README.md), [#71]).
 - **Stage 1 of ADR 0020 passed on the 32 development pairs:** observing changed no outcome (32 of 32 failed 3/3 in
   both arms), took at most 0.127 s of the 15 s replay limit, and named all four signed attribute handles exactly
   ([results](results/attribute-observation/stage-1/README.md), [#71]).
