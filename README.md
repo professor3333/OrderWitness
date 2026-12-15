@@ -12,7 +12,7 @@
   <img alt="Guests tested: Python 3.6, 3.8 and 3.12" src="https://img.shields.io/badge/guests%20tested-Python%203.6%20%C2%B7%203.8%20%C2%B7%203.12-4B8BBE">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <a href="results/signed/README.md"><img alt="Verdicts: signed by an independent verifier" src="https://img.shields.io/badge/verdicts-independently%20signed-2ea44f"></a>
-  <a href="results/reproduction/README.md"><img alt="Evidence: reproduced on a clean runner" src="https://img.shields.io/badge/evidence-reproduced%20on%20a%20clean%20runner-8957e5"></a>
+  <a href="https://github.com/professor3333/OrderWitness/actions/workflows/reproduce.yml"><img alt="Evidence reproduced weekly on a clean runner" src="https://github.com/professor3333/OrderWitness/actions/workflows/reproduce.yml/badge.svg?branch=main"></a>
   <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-2A6DB2">
 </p>
 
@@ -386,8 +386,8 @@ pytest 6.2 and 4.6. Tests need no API keys and no model weights, and CI never do
 
 `make reproduce` downloads and verifies every upstream source, rebuilds the guest images and replays every published
 bundle with the published verifier key pinned. It exits 0 only if every signed verdict is reproduced. The
-hand-started `reproduce` workflow runs the same command on a fresh GitHub-hosted runner
-([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
+`reproduce` workflow runs the same command on a fresh GitHub-hosted runner every Monday, and whenever it is started by
+hand ([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
 [reproducing on a second machine](docs/operations/second-machine.md) and
 [running the verifier under its own account](docs/operations/verifier-account.md).
 
@@ -468,7 +468,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0007](docs/decisions/0007-ranked-polluter-search.md) | Ranked search tests static suspects first, and stays opt-in until evaluated |
 | [0008](docs/decisions/0008-pre-registered-screening.md) | Dataset candidates are screened in a pre-registered order, and every outcome is recorded |
 | [0009](docs/decisions/0009-scratch-copy-workspace.md) | Tests can run in a writable scratch copy while the source stays read-only |
-| [0010](docs/decisions/0010-hosted-reproduction-runner.md) | A hand-started GitHub-hosted runner reproduces the published evidence |
+| [0010](docs/decisions/0010-hosted-reproduction-runner.md) | A GitHub-hosted runner reproduces the published evidence, by hand and weekly |
 | [0011](docs/decisions/0011-module-attribute-handles.md) | Module-attribute state handles with JSON values, restored in place |
 | [0012](docs/decisions/0012-job-ledger.md) | A SQLite job ledger with worst-case reservations and fenced leases |
 | [0013](docs/decisions/0013-typed-tool-actions.md) | Typed tool actions, issued handles and a registry that refuses before dispatch |
