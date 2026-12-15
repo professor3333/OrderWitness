@@ -12,8 +12,8 @@ projects.
 
 ### Added
 
-- ADR 0020, proposed: attribute handles observed at run time and issued to jobs. Only the names of changed
-  attributes would leave the guest, never values. It waits for the owner's decision before any code ([#71]).
+- ADR 0020, accepted: attribute handles observed at run time and issued to jobs. Only the names of changed
+  attributes leave the guest, never values. It is built in stages, each with a rule that stops the work ([#71]).
 - Recipes for engfmt, sporco, PyJsonFriendly, l293d and policyuniverse, with one benchmark incident each.
 
 ### Changed

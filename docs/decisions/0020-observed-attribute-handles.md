@@ -1,7 +1,6 @@
 # ADR 0020: Attribute handles observed at run time, issued to jobs
 
-- **Status:** Proposed. Waiting for the owner's decision, because it replaces the curator's declaration of attribute
-  handles (ADR 0011) with an automatic one.
+- **Status:** Accepted (by the owner, 2026-12-15). Stage 1 is next; each stage can still stop the work.
 - **Date:** 2026-12-15
 - **Amends:** [ADR 0011](0011-module-attribute-handles.md), [ADR 0019](0019-restore-order.md)
 
@@ -31,9 +30,9 @@ in the way:
 - a curator declares each attribute handle, because a harmless name can hold a secret;
 - a model never names one (invariant 6).
 
-The second still holds. The first is what this ADR proposes to change.
+The second still holds. The first is what this ADR changes, for jobs.
 
-## Decision (proposed)
+## Decision
 
 **The recorder can observe attribute changes, on the broker's request.** A new recorder option, set only by the
 broker (never by a model, never by an incident):

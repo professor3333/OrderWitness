@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-15
 - **Amends:** [ADR 0017](0017-searching-policy.md)
+- **Amended by:** [ADR 0020](0020-observed-attribute-handles.md): the same order covers observed attribute handles
 
 ## Context
 

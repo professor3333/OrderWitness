@@ -2,6 +2,8 @@
 
 - **Status:** Accepted (by the owner, 2026-12-07); stages 1 to 3 done; held-out check 2026-12-08
 - **Date:** 2026-12-07
+- **Amended by:** [ADR 0020](0020-observed-attribute-handles.md): jobs observe attribute handles
+  instead of a curator declaring them
 
 ## Context
 
