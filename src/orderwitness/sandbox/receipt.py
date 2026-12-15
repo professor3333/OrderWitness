@@ -10,6 +10,7 @@ from orderwitness.recorder.events import (
     CollectError,
     CollectionEvent,
     InterventionEvent,
+    ObservationEvent,
     PhaseEvent,
     RecorderEvent,
     SessionFinish,
@@ -59,6 +60,11 @@ class RunReceipt(StrictModel):
     @property
     def interventions(self) -> tuple[InterventionEvent, ...]:
         return tuple(e for e in self.events if isinstance(e, InterventionEvent))
+
+    @property
+    def observation(self) -> ObservationEvent | None:
+        """The attributes observed to change before a node, when the run asked for it."""
+        return next((e for e in self.events if isinstance(e, ObservationEvent)), None)
 
     @property
     def actual_order(self) -> tuple[str, ...]:

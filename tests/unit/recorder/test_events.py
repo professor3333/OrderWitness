@@ -8,6 +8,7 @@ from orderwitness.recorder.events import (
     CollectionEvent,
     EventStreamError,
     InterventionEvent,
+    ObservationEvent,
     PhaseEvent,
     SessionFinish,
     SessionStart,
@@ -147,3 +148,47 @@ def test_parses_intervention_events() -> None:
 def test_rejects_malformed_or_value_bearing_intervention_events(override: dict[str, Any]) -> None:
     with pytest.raises(EventStreamError, match="not a valid recorder event"):
         parse_events(stream(START, dict(INTERVENTION, **override)))
+
+
+OBSERVATION = {
+    "event": "observation",
+    "node": "test_x.py::test_b",
+    "changed": ["app.config:MODE", "app.registry:Registry.entries"],
+    "report_truncated": False,
+    "observed": 5,
+    "snapshot_truncated": False,
+    "skipped": 2,
+    "withheld": 1,
+    "late_modules": 0,
+    "snapshot_s": 0.004,
+    "compare_s": 0.001,
+    "retained_bytes": 1024,
+}
+
+
+def test_parses_observation_events_into_attribute_handles() -> None:
+    (_, event) = parse_events(stream(START, OBSERVATION))
+    assert isinstance(event, ObservationEvent)
+    assert [str(handle) for handle in event.handles] == [
+        "attr:app.config:MODE",
+        "attr:app.registry:Registry.entries",
+    ]
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        pytest.param({"changed": ["b:x", "a:x"]}, id="unsorted"),
+        pytest.param({"changed": ["a:x", "a:x"]}, id="duplicated"),
+        pytest.param({"changed": ["app.config:API_TOKEN"]}, id="credential-like"),
+        pytest.param({"changed": ["not a handle"]}, id="not-a-handle"),
+        pytest.param({"changed": ["ow_recorder:OW_SHAM_PLACEBO"]}, id="the-recorder"),
+        pytest.param({"changed": [f"m:v{i:02d}" for i in range(65)]}, id="over-the-cap"),
+        pytest.param({"observed": -1}, id="negative-count"),
+        pytest.param({"values": {"app.config:MODE": "strict"}}, id="value-bearing"),
+        pytest.param({"digests": ["0" * 64]}, id="digest-bearing"),
+    ],
+)
+def test_rejects_malformed_or_value_bearing_observation_events(override: dict[str, Any]) -> None:
+    with pytest.raises(EventStreamError, match="not a valid recorder event"):
+        parse_events(stream(START, dict(OBSERVATION, **override)))

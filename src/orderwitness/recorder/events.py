@@ -9,10 +9,18 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import Field, TypeAdapter, ValidationError
+from pydantic import (
+    Field,
+    NonNegativeFloat,
+    NonNegativeInt,
+    TypeAdapter,
+    ValidationError,
+    field_validator,
+)
 
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import Outcome, Phase
+from orderwitness.models.handle import RECORDER_MODULE, StateHandle
 from orderwitness.models.signature import (
     ExceptionType,
     FailureSignature,
@@ -21,6 +29,8 @@ from orderwitness.models.signature import (
 )
 
 MAX_STREAM_BYTES = 4 * 1024 * 1024
+MAX_OBSERVED_NAMES = 64
+"""The recorder reports at most this many changed attributes, and flags a longer list."""
 
 
 class EventStreamError(ValueError):
@@ -98,6 +108,45 @@ class InterventionEvent(StrictModel):
     changed: bool
 
 
+class ObservationEvent(StrictModel):
+    """Which project attributes changed before ``node``, by name only (ADR 0020).
+
+    The guest is untrusted, so every name must be a valid, non-credential attribute handle,
+    and the list must be sorted and unique as the recorder writes it. No value, digest or
+    type is ever part of the event.
+    """
+
+    event: Literal["observation"]
+    seq: int
+    node: str
+    changed: tuple[str, ...] = Field(max_length=MAX_OBSERVED_NAMES)
+    report_truncated: bool
+    observed: NonNegativeInt
+    snapshot_truncated: bool
+    skipped: NonNegativeInt
+    withheld: NonNegativeInt
+    late_modules: NonNegativeInt
+    snapshot_s: NonNegativeFloat
+    compare_s: NonNegativeFloat
+    retained_bytes: NonNegativeInt
+
+    @field_validator("changed")
+    @classmethod
+    def _check_changed(cls, changed: tuple[str, ...]) -> tuple[str, ...]:
+        if list(changed) != sorted(set(changed)):
+            raise ValueError("changed names must be sorted and unique")
+        for name in changed:
+            StateHandle(kind="attr", name=name)
+            if name.split(":", 1)[0] == RECORDER_MODULE:
+                raise ValueError("the recorder's own module is never observed")
+        return changed
+
+    @property
+    def handles(self) -> tuple[StateHandle, ...]:
+        """The changed attributes as state handles, in the recorder's sorted order."""
+        return tuple(StateHandle(kind="attr", name=name) for name in self.changed)
+
+
 class SessionFinish(StrictModel):
     event: Literal["session_finish"]
     seq: int
@@ -105,7 +154,13 @@ class SessionFinish(StrictModel):
 
 
 RecorderEvent = Annotated[
-    SessionStart | CollectionEvent | CollectError | PhaseEvent | InterventionEvent | SessionFinish,
+    SessionStart
+    | CollectionEvent
+    | CollectError
+    | PhaseEvent
+    | InterventionEvent
+    | ObservationEvent
+    | SessionFinish,
     Field(discriminator="event"),
 ]
 
