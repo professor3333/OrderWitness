@@ -17,6 +17,7 @@ from orderwitness.curation.screening import ScreeningStatus, read_records, summa
 from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult
+from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.mechanism import MechanismReport
@@ -275,13 +276,15 @@ def test_published_reproduction_runs_cover_published_bundles_and_name_no_one() -
 JOB_LOOP = REPO / "results" / "job-loop"
 JOB_LOOP_SEARCH = REPO / "results" / "job-loop-search"
 JOB_LOOP_POLICY3 = REPO / "results" / "job-loop-policy3"
+JOB_LOOP_HELDOUT = REPO / "results" / "job-loop-heldout"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
     JOB_LOOP_SEARCH: ({"fixed": (3, 10, 0), "model": (2, 11, 0)}, {"fixed": 0, "model": 6}),
     JOB_LOOP_POLICY3: ({"fixed": (3, 10, 0), "model": (2, 11, 0)}, {"fixed": 0, "model": 6}),
+    JOB_LOOP_HELDOUT: ({"fixed": (1, 18, 0)}, {"fixed": 0}),
 }
-SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3]
+SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT]
 """The runs whose policy searches for the polluter first."""
 
 
@@ -409,3 +412,22 @@ def test_policy_3_matched_the_outcomes_declared_before_its_run() -> None:
         if j["arm"] == "fixed"
     ]
     assert sum(paid) == 83
+
+
+def test_the_held_out_run_covers_exactly_the_declared_incidents_as_expected() -> None:
+    """DECLARED.md: the 19 incidents of batches 3-6; one mechanism at most, clashogram's LANG."""
+    declared = (JOB_LOOP_HELDOUT / "DECLARED.md").read_text(encoding="utf-8")
+    listed = declared.split("`results/job-loop-policy3/`:\n\n", 1)[1].split("\n\n", 1)[0]
+    names = {name.strip().rstrip(".") for name in listed.replace("\n", " ").split(",")}
+    jobs = _jobs(JOB_LOOP_HELDOUT)
+    assert {job["incident"] for job in jobs} == names
+    assert len(names) == 19
+    development = {job["incident"] for job in _jobs(JOB_LOOP_POLICY3)}
+    assert not names & development
+    mechanisms = {
+        job["incident"]: report.submission.handle
+        for job in jobs
+        if (report := _job_report(JOB_LOOP_HELDOUT, "fixed", job["incident"])).submission
+        and report.submission.handle is not None
+    }
+    assert mechanisms == {"clashogram-lang": StateHandle(kind="env", name="LANG")}

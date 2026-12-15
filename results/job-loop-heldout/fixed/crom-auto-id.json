@@ -1,0 +1,50 @@
+{
+  "run_id": "rc7f47587296b81fd",
+  "resumed": false,
+  "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "rc7f47587296b81fd",
+    "claim_level": "order_witness",
+    "polluter": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+    "victim": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+    "handle": null,
+    "witness": "rc7f47587296b81fd/probe/5/2fa0685f252f6f56",
+    "rescue": null
+  },
+  "decided_by": "policy",
+  "stop": "inseparable",
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"duration_ms\":541,\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0}",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"duration_ms\":631,\"event\":\"E2\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0}",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,6,7,8,9,11],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 6 earlier tests\" -> {\"actual_order\":[4,6,7,8,9,11,13],\"duration_ms\":926,\"event\":\"E3\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0}",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,6,7],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[4,6,7,13],\"duration_ms\":1074,\"event\":\"E4\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0}",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[4,6,13],\"duration_ms\":2777,\"event\":\"E5\",\"outcome\":\"pass\",\"unexpected_nodes\":0}",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 7 alone\" -> {\"actual_order\":[7,13],\"duration_ms\":1607,\"event\":\"E6\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0}",
+    "7. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E6\"],\"polluter\":7,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 6,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 6,
+    "tool_calls": 6,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}
