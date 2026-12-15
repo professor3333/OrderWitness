@@ -20,6 +20,8 @@ projects.
 - ADR 0019: job policy 3, the order of restores and the credential spellings.
 - `CITATION.cff`, which GitHub shows as "Cite this repository". A unit test keeps its version and date equal to the
   package's and its changelog's.
+- A unit test checks that the README's install command names the current release, and the release steps list every
+  file a version bump touches.
 
 ### Changed
 

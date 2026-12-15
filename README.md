@@ -491,7 +491,8 @@ ow --version
 
 To make a release:
 1. Add each change to the changelog's Unreleased section as it lands.
-2. In one pull request, bump the version and move Unreleased under it.
+2. In one pull request, move Unreleased under the new version and date, and bump the version in `pyproject.toml`,
+   `uv.lock`, `CITATION.cff` and the install command above. Unit tests fail until all of them agree.
 3. After that pull request is merged, dry-run the `release` workflow on `main`, then push an annotated tag.
 
 The tag starts the workflow:

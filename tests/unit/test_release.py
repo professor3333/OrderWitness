@@ -106,6 +106,12 @@ def test_the_citation_names_the_package_version_and_its_release_date() -> None:
     assert f'date-released: "{dated.group(1)}"' in citation
 
 
+def test_the_readme_installs_the_package_version_from_its_release() -> None:
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    wheel = f"orderwitness-{__version__}-py3-none-any.whl"
+    assert f"/releases/download/v{__version__}/{wheel}" in readme
+
+
 def test_the_manifest_names_the_commit_the_prompts_and_the_verifier_key() -> None:
     record = manifest("0.1.0", "v0.1.0", COMMIT, PUBLIC_KEY)
     assert record["commit"] == COMMIT
