@@ -16,6 +16,11 @@ projects.
   attributes would leave the guest, never values. It waits for the owner's decision before any code ([#71]).
 - Recipes for engfmt, sporco, PyJsonFriendly, l293d and policyuniverse, with one benchmark incident each.
 
+### Changed
+
+- The contributing guide says how to help: outside pull requests are not merged, because one author is accountable
+  for every commit; issues are the way in, and the changelog credits the issue that leads to a change.
+
 ### Results
 
 - **Screening batch 7, positions 60–69: 5 of 10 reproduced,** so 32 of 70 screened repositories overall. Two

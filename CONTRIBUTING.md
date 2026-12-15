@@ -4,6 +4,24 @@ Thank you for helping. OrderWitness runs other projects' test suites, so its tru
 read the [security policy](SECURITY.md) first. Only reviewed repositories are in scope, and a report is something a
 maintainer replays, not a verdict to act on unread.
 
+## How to help
+
+OrderWitness has one author, who wrote every commit in its history. That keeps one accountable person behind each
+published result and each signed verdict, so **pull requests from outside the project are not merged.** Issues are
+the way in, and they are welcome:
+
+- **A bug,** with the command, the incident or fixture, and what you expected
+  ([bug report](https://github.com/professor3333/OrderWitness/issues/new?template=bug_report.yml)).
+- **A result that does not reproduce** for you, or a repository that reproduces differently: the screening ledger,
+  the recipes and the signed verdicts are all meant to be checked.
+- **A change you would like,** with the reason
+  ([feature request](https://github.com/professor3333/OrderWitness/issues/new?template=feature_request.yml)).
+- **A security problem:** report it privately, as the [security policy](SECURITY.md) says, never in an issue.
+
+When an issue leads to a change, the maintainer writes it, and the changelog entry credits the issue and its author.
+A pull request opened anyway is closed with thanks, and treated like an issue: the idea is credited the same way, and
+its code is not copied.
+
 ## Setting up
 
 You need [uv](https://docs.astral.sh/uv/), Python 3.12 and, for the container tests, a Docker-compatible engine.
@@ -21,7 +39,9 @@ integration suites run again under Python 3.8 guests:
 `OW_GUEST_PYTHON=/path/to/python3.8 uv run pytest tests/integration -m "not container"`. Tests need no network, no
 API keys and no model weights.
 
-## Making a change
+## How changes are made
+
+These are the maintainer's rules, written down so that a reader can check the history against them.
 
 - **Start from an issue** for anything beyond a small fix, so the approach can be agreed first.
 - **Branch from `main`** as `feature/<name>`, `fix/<name>` or `docs/<name>`, and open one pull request per change.
@@ -33,7 +53,7 @@ API keys and no model weights.
   link it from the README's decision table.
 - **Never edit a prompt version** that a published run used. Add the next version beside it.
 
-`main` is protected: the `ci` check must pass on a branch that is up to date with `main`. A maintainer merges by
+`main` is protected: the `ci` check must pass on a branch that is up to date with `main`. The maintainer merges by
 fast-forwarding `main` to the reviewed branch, so history stays linear and every commit keeps its author.
 
 ## Evidence and results
@@ -67,4 +87,5 @@ carries, is in the README's [Releases](README.md#releases) section and
 
 ## License
 
-By contributing you agree that your contribution is licensed under the project's [Apache-2.0 license](LICENSE).
+The project is licensed under [Apache-2.0](LICENSE). Text you post in an issue stays yours; a change it leads to is
+written for the project and licensed with it.
