@@ -343,7 +343,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 > model call. Asked on 13 development incidents, the pinned 1.5B model made two claims whose restores had failed;
 > the gate refused both, and the model arm ended with one mechanism fewer. Until a paired comparison on a locked set
 > shows otherwise, the fixed policy stays the default
-> ([job loop results](results/job-loop-search/README.md)).
+> ([job loop results](results/job-loop-search/README.md), [model card](docs/model_card.md)).
 
 <details>
 <summary><b>Milestones</b></summary>
