@@ -10,6 +10,8 @@ projects.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
 ### Added
 
 - A contributing guide: setting up, making a change, the rules for evidence and results, and what may be committed.
@@ -130,7 +132,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.2.0
 [0.1.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.1.0
 [#1]: https://github.com/professor3333/OrderWitness/pull/1
 [#2]: https://github.com/professor3333/OrderWitness/pull/2

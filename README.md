@@ -485,7 +485,7 @@ Every 0.x release is a pre-release; `v1.0.0` waits for the blueprint's release g
 ([ADR 0018](docs/decisions/0018-versions-and-releases.md)). To install the CLI from a release:
 
 ```bash
-uv tool install https://github.com/professor3333/OrderWitness/releases/download/v0.1.0/orderwitness-0.1.0-py3-none-any.whl
+uv tool install https://github.com/professor3333/OrderWitness/releases/download/v0.2.0/orderwitness-0.2.0-py3-none-any.whl
 ow --version
 ```
 
