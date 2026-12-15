@@ -1,0 +1,296 @@
+{
+  "date": "2026-12-15",
+  "code_commit": "15b4ab71b90813d6231001f5151a12aaecd0025d",
+  "prompts": {
+    "system/v2": "c8cc38b10cf7267fa733e0d067adbbc5f8452498291846522c70643f94211678",
+    "task/v2": "02d703f1df15a4e9f04184be4d3bb6739691c7322f55d4743808c7fced93dcbc"
+  },
+  "jobs": [
+    {
+      "arm": "fixed",
+      "incident": "parse_it-envvar",
+      "exit": 0,
+      "wall_s": 10,
+      "run_id": "r66715f6014e8d861",
+      "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+      "source_tree": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "identixone-version",
+      "exit": 0,
+      "wall_s": 7,
+      "run_id": "r58ba0faf575efcc4",
+      "image": "sha256:80269ad59994a4feb8341670d5c1a2baf10e623788f83d725000ef7078b0f365",
+      "source_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "identixone-token",
+      "exit": 0,
+      "wall_s": 4,
+      "run_id": "r8be564f2fc221a0b",
+      "image": "sha256:80269ad59994a4feb8341670d5c1a2baf10e623788f83d725000ef7078b0f365",
+      "source_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "identixone-environ",
+      "exit": 0,
+      "wall_s": 5,
+      "run_id": "r08f2de8272f81eb0",
+      "image": "sha256:80269ad59994a4feb8341670d5c1a2baf10e623788f83d725000ef7078b0f365",
+      "source_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "wcraas_common-env",
+      "exit": 0,
+      "wall_s": 9,
+      "run_id": "rfc3844f7255468fc",
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "source_tree": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "cornice.ext.swagger-spec",
+      "exit": 0,
+      "wall_s": 16,
+      "run_id": "rbe0cdac4db3c5a6d",
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "source_tree": "81f5a6945916a87fe96da22215b8c46cc23773de9f2e7f3743512bef404e0af0",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "scikit-hep-numpydataset",
+      "exit": 0,
+      "wall_s": 34,
+      "run_id": "rd7024a426bba4018",
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "source_tree": "72e713fe618d057ccc5b02bfe18ba08db9a46dd7c9ec801326593be497663c0d",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "ljson-delete",
+      "exit": 0,
+      "wall_s": 16,
+      "run_id": "r3d2da7893ae2614d",
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "source_tree": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "vcdriver-config",
+      "exit": 0,
+      "wall_s": 15,
+      "run_id": "r6c72b8cba8e833d0",
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0",
+      "source_tree": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "easypy-multiexception",
+      "exit": 0,
+      "wall_s": 12,
+      "run_id": "r536e351c2a953f77",
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "source_tree": "3d08b38937b880a25b2240d53c29a06e364015b3a0bc4b25b85e66986d61fc39",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "config-better-xdg-cache",
+      "exit": 0,
+      "wall_s": 8,
+      "run_id": "r4e2ea8823905b8f0",
+      "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+      "source_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "chuda-verbose",
+      "exit": 0,
+      "wall_s": 5,
+      "run_id": "r84d1194d259f2936",
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "source_tree": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "django-hug-camelcase",
+      "exit": 0,
+      "wall_s": 8,
+      "run_id": "r86c06fe4770c3b5a",
+      "image": "sha256:062ea1c5748e9bf9f668cfb056e6168eb768958028e03cdea7b88cbf120ac45c",
+      "source_tree": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a",
+      "policy_hash": "516b04a68019fcf0933d1399c4f08e0f5780e948c3d5dbfd1610e6e85e20776b",
+      "model": null
+    },
+    {
+      "arm": "model",
+      "incident": "parse_it-envvar",
+      "exit": 0,
+      "wall_s": 14,
+      "run_id": "rb73a02dcdd4d5d24",
+      "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+      "source_tree": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "identixone-version",
+      "exit": 0,
+      "wall_s": 13,
+      "run_id": "rccb0dd3c41656de3",
+      "image": "sha256:80269ad59994a4feb8341670d5c1a2baf10e623788f83d725000ef7078b0f365",
+      "source_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "identixone-token",
+      "exit": 0,
+      "wall_s": 9,
+      "run_id": "rd4c9e64ba81538bc",
+      "image": "sha256:80269ad59994a4feb8341670d5c1a2baf10e623788f83d725000ef7078b0f365",
+      "source_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "identixone-environ",
+      "exit": 0,
+      "wall_s": 7,
+      "run_id": "ra4b90d86c19b35bb",
+      "image": "sha256:80269ad59994a4feb8341670d5c1a2baf10e623788f83d725000ef7078b0f365",
+      "source_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "wcraas_common-env",
+      "exit": 0,
+      "wall_s": 24,
+      "run_id": "rd92a4841386c9d42",
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "source_tree": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "cornice.ext.swagger-spec",
+      "exit": 0,
+      "wall_s": 15,
+      "run_id": "r84242f14bdab3654",
+      "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+      "source_tree": "81f5a6945916a87fe96da22215b8c46cc23773de9f2e7f3743512bef404e0af0",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "scikit-hep-numpydataset",
+      "exit": 0,
+      "wall_s": 37,
+      "run_id": "r9dc05c76dd294f8c",
+      "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+      "source_tree": "72e713fe618d057ccc5b02bfe18ba08db9a46dd7c9ec801326593be497663c0d",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "ljson-delete",
+      "exit": 0,
+      "wall_s": 21,
+      "run_id": "ra84dd2c249b25740",
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "source_tree": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "vcdriver-config",
+      "exit": 0,
+      "wall_s": 17,
+      "run_id": "r433ef4c83930729c",
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0",
+      "source_tree": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "easypy-multiexception",
+      "exit": 0,
+      "wall_s": 13,
+      "run_id": "r74332ba1e947585f",
+      "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+      "source_tree": "3d08b38937b880a25b2240d53c29a06e364015b3a0bc4b25b85e66986d61fc39",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "config-better-xdg-cache",
+      "exit": 0,
+      "wall_s": 42,
+      "run_id": "rd258c188af4954bc",
+      "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+      "source_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "chuda-verbose",
+      "exit": 0,
+      "wall_s": 31,
+      "run_id": "r017fb2f2de3f4eb3",
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "source_tree": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    },
+    {
+      "arm": "model",
+      "incident": "django-hug-camelcase",
+      "exit": 0,
+      "wall_s": 24,
+      "run_id": "r0cb17d690ccd17ad",
+      "image": "sha256:062ea1c5748e9bf9f668cfb056e6168eb768958028e03cdea7b88cbf120ac45c",
+      "source_tree": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a",
+      "policy_hash": "614fb68d17b4340107f9a6977ca49b82ddfbdb8b1b22b13b8ac9f7227ed76088",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b"
+    }
+  ]
+}

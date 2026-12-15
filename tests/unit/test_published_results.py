@@ -274,11 +274,15 @@ def test_published_reproduction_runs_cover_published_bundles_and_name_no_one() -
 
 JOB_LOOP = REPO / "results" / "job-loop"
 JOB_LOOP_SEARCH = REPO / "results" / "job-loop-search"
+JOB_LOOP_POLICY3 = REPO / "results" / "job-loop-policy3"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
     JOB_LOOP_SEARCH: ({"fixed": (3, 10, 0), "model": (2, 11, 0)}, {"fixed": 0, "model": 6}),
+    JOB_LOOP_POLICY3: ({"fixed": (3, 10, 0), "model": (2, 11, 0)}, {"fixed": 0, "model": 6}),
 }
+SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3]
+"""The runs whose policy searches for the polluter first."""
 
 
 def _jobs(results: Path) -> list[dict[str, Any]]:
@@ -332,9 +336,10 @@ def test_the_job_loop_results_are_published_as_measured(results: Path) -> None:
     assert decisions == paid
 
 
-def test_the_searching_job_loop_narrows_to_the_ranked_search_polluter() -> None:
-    for job in _jobs(JOB_LOOP_SEARCH):
-        report = _job_report(JOB_LOOP_SEARCH, job["arm"], job["incident"])
+@pytest.mark.parametrize("results", SEARCHING, ids=lambda p: p.name)
+def test_the_searching_job_loop_narrows_to_the_ranked_search_polluter(results: Path) -> None:
+    for job in _jobs(results):
+        report = _job_report(results, job["arm"], job["incident"])
         assert report.submission is not None
         assert report.submission.polluter == _ranked_polluter(job["incident"])
         assert report.references_held
@@ -367,16 +372,40 @@ def test_the_job_loop_mechanism_claims_were_verified_and_signed(candidate_path: 
     assert (candidate.image, candidate.project_tree) == (job["image"], job["source_tree"])
 
 
-def test_every_mechanism_the_fixed_searching_policy_claimed_was_signed() -> None:
+@pytest.mark.parametrize("results", SEARCHING, ids=lambda p: p.name)
+def test_every_mechanism_the_fixed_searching_policy_claimed_was_signed(results: Path) -> None:
     claimed = {
         job["incident"]
-        for job in _jobs(JOB_LOOP_SEARCH)
-        if (report := _job_report(JOB_LOOP_SEARCH, job["arm"], job["incident"])).submission
+        for job in _jobs(results)
+        if (report := _job_report(results, job["arm"], job["incident"])).submission
         and report.submission.handle is not None
         and job["arm"] == "fixed"
     }
     signed = {
         path.name.removesuffix(".candidate.json")
-        for path in (JOB_LOOP_SEARCH / "signed").glob("*.candidate.json")
+        for path in (results / "signed").glob("*.candidate.json")
     }
     assert claimed == signed
+
+
+def test_policy_3_matched_the_outcomes_declared_before_its_run() -> None:
+    """PREDICTED.md: the same claims as policy 2, and two jobs cheaper (86 replays to 83)."""
+    cheaper = {"config-better-xdg-cache": 10, "wcraas_common-env": 6}
+    for job in _jobs(JOB_LOOP_POLICY3):
+        if job["arm"] != "fixed":
+            continue
+        before = _job_report(JOB_LOOP_SEARCH, "fixed", job["incident"])
+        after = _job_report(JOB_LOOP_POLICY3, "fixed", job["incident"])
+        assert before.submission is not None
+        assert after.submission is not None
+        assert (after.submission.polluter, after.submission.handle) == (
+            before.submission.polluter,
+            before.submission.handle,
+        )
+        assert after.probes_paid == cheaper.get(job["incident"], before.probes_paid)
+    paid = [
+        _job_report(JOB_LOOP_POLICY3, "fixed", j["incident"]).probes_paid
+        for j in _jobs(JOB_LOOP_POLICY3)
+        if j["arm"] == "fixed"
+    ]
+    assert sum(paid) == 83
