@@ -22,6 +22,11 @@ projects.
 - Job policy 4, stage 2 of ADR 0020. After the search, a job replays the witnessed pair once more with observation
   on, and issues each attribute that changed as a handle the polluter writes, restored after its environment keys.
   Only the fixed policy observes: no model is offered it, and a model decision asking for it is refused ([#71]).
+- The evidence explorer, a static page on GitHub Pages (ADR 0021). It lists every signed verdict, job, screened
+  repository and reproduction, each linked to its committed record. The builder, `python -m orderwitness.explorer`,
+  checks every verdict's signature against the published key, and fails rather than publish one that does not
+  check. The `site` workflow publishes the page from `main` with no secret, then checks the live site.
+- A test that every workflow pins its actions to commits, starts with read-only contents and reads no secret.
 
 ### Changed
 
