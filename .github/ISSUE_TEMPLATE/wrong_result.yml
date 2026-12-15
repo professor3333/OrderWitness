@@ -1,0 +1,56 @@
+name: A published result looks wrong
+description: A signed verdict, a job's result, a screening record or a reproduction looks wrong, or does not reproduce for you.
+labels: ["results"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks: results are the product, so a wrong one matters more than most bugs. Published records are never
+        edited in place. A confirmed problem gets a superseding record, a note on the page that cited the old one, and
+        a test. The most useful reports are a verdict that `ow check` rejects and a bundle that `ow replay` does not
+        reproduce.
+  - type: input
+    id: record
+    attributes:
+      label: Which record
+      description: Its path under `results/`, or its link in the evidence explorer.
+      placeholder: results/signed/parse_it-claim-TEST_ENV.verdict.json
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What looks wrong
+      options:
+        - The verdict's signature does not check (`ow check` rejects it)
+        - The bundle does not replay to the same verdict (`ow replay`)
+        - The claimed mechanism looks wrong; another value explains the failure
+        - The polluter or the victim looks wrong
+        - A number on a page does not match its record
+        - A screening outcome looks wrong
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran, and its output
+      description: Commands and their output, if you ran any. Replace private paths and names.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Why it looks wrong
+      description: What you expected instead, and what makes you think so. Links to upstream source at the pinned revision help most.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: If you replayed something, your operating system and architecture, container engine and version.
+      placeholder: Ubuntu 24.04 x86_64, Docker 29.8
+    validations:
+      required: false

@@ -13,7 +13,8 @@ the way in, and they are welcome:
 - **A bug,** with the command, the incident or fixture, and what you expected
   ([bug report](https://github.com/professor3333/OrderWitness/issues/new?template=bug_report.yml)).
 - **A result that does not reproduce** for you, or a repository that reproduces differently: the screening ledger,
-  the recipes and the signed verdicts are all meant to be checked.
+  the recipes and the signed verdicts are all meant to be checked
+  ([a published result looks wrong](https://github.com/professor3333/OrderWitness/issues/new?template=wrong_result.yml)).
 - **A change you would like,** with the reason
   ([feature request](https://github.com/professor3333/OrderWitness/issues/new?template=feature_request.yml)).
 - **A security problem:** report it privately, as the [security policy](SECURITY.md) says, never in an issue.

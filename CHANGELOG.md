@@ -29,6 +29,8 @@ projects.
 - A test that every workflow pins its actions to commits, starts with read-only contents and reads no secret.
 - A model card for the job loop's decision model, a dataset card for the benchmark incidents, and a threat model
   that names the control and the test behind each threat (`docs/`).
+- An issue form for a published result that looks wrong: a verdict that does not check, a bundle that does not
+  replay, or a mechanism that another value explains.
 
 ### Changed
 
