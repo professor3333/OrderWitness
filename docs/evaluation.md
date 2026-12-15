@@ -1,0 +1,131 @@
+# Evaluation: what is measured, set against what was asked for
+
+This page sets each acceptance gate of the project's design against what has been measured so far. Every number
+comes from a record committed under [`results/`](../results/), linked in place.
+
+Labels follow the project's convention:
+- **[ACTUAL RESULT]** marks a measurement.
+- **development** marks incidents that were seen while the code or policy was built.
+- **held-out** marks incidents that were not, with their expected outcomes committed before the run.
+
+Every incident here is graded HIGH for contamination: its order-dependent pair is public in the iPFlakies dataset. So
+these numbers show what the system does in its environment, not what a model knows.
+
+**What is not measured yet** is listed [at the end](#not-measured-yet). That includes the paired comparison against
+deterministic baselines, which is the gate that would support any claim that the model adds value.
+
+## The acceptance gates
+
+| Gate | Asked for | Measured | Status |
+|:--|:--|:--|:--|
+| **Evidence integrity** | Every published mechanism carries the 15 required arm outcomes and an independently issued verdict. No known-negative control is accepted. | Each of the 26 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it drew itself. 8 declared near-miss controls were all refused as `order_witness_only`: 0 of 8 accepted. | **Met for what is published.** With 0 of 8, the one-sided 95% upper bound on false acceptance is still 31%. The design asks for 12 labelled negatives in a locked set. |
+| **Capability** | Results on at least 24 locked positives from 8 or more new repositories, plus 12 controls. To claim an AI benefit, beat the strongest fixed method at a matched budget. | 32 development incidents, from 32 repositories. 5 more are held out and unread. The pinned 1.5B model never beat the fixed policy: on 13 development incidents it lost one mechanism. | **Not started.** No locked set exists, and there is no superiority claim. |
+| **Reproducibility** | An independent clean machine reproduces 3 of 3 selected bundles, including a partial verdict. Crash, duplicate, stale and cancellation fixtures pass. | 7 runs on fresh GitHub-hosted runners reproduced every bundle published at the time. The last run reproduced 16 of 16, including 8 `order_witness_only` controls. Ledger crash and resume tests run on every commit. In policy 4's run, the ledger refused 6 stale commits after host sleep. | **Met for bundles,** on hosted runners. Cancellation and duplicate webhooks are not built. |
+| **Security** | Every declared deny case is blocked. No canary leaks, unauthorised publication, hidden-label read or source change. | 16 of 16 boundary probes hold inside the container, and 13 of them fail without it (negative control). 17 hostile model decisions are refused before dispatch. Credential-like names are refused as handles. | **Partly.** There is no VM layer yet, and the verifier has its own key but not yet its own OS account. |
+| **Efficiency** | Every job ends within the 20-minute deadline plus 10 s, and every cost cap is enforced. | Policy 4's 32 jobs took a median of 23.5 s. The longest took 499 s, most of it host sleep; the next longest took 72 s. No paid inference was used. | **Met** on these incidents. |
+| **Practical usefulness** | A maintainer replays from the report without manual reconstruction. Pilot net value is above zero. Median review takes 5 minutes or less. | Bundles replay offline from their manifests (`ow replay`, `make reproduce`). No maintainer review has been recorded. | **Not measured.** |
+
+Sources for the table:
+- Supported verdicts: [`results/signed/`](../results/signed/) and the `signed/` folder of each job-loop run.
+- Controls: [`results/signed/README.md`](../results/signed/README.md).
+- Model: [job loop, policy 2](../results/job-loop-search/README.md).
+- Reproduction: [`results/reproduction/`](../results/reproduction/).
+- Stale commits: [policy 4](../results/job-loop-policy4/README.md#six-jobs-lost-to-host-sleep-and-rerun).
+- Probes: [ADR 0002](decisions/0002-container-isolation-for-replays.md) and the [README](../README.md#isolation-tested-from-inside).
+
+## Reproducing recorded pairs
+
+[ACTUAL RESULT] The first seventy repositories of a [pre-registered, seeded order](../results/screening/) were screened
+in order, none skipped, under fixed rules ([ADR 0008](decisions/0008-pre-registered-screening.md)). **32 of 70**
+became confirmed incidents.
+
+| Positions | Reproduced | Not confirmed | Invalid run | Victim fails alone | Pair not collected | Collection failed | Build failed | Unsupported Python | Source gone |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 0–9 | **2** | 3 | 0 | 2 | 0 | 1 | 0 | 1 | 1 |
+| 10–19 | **6** | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 20–29 | **6** | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 1 |
+| 30–39 | **4** | 1 | 3 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 40–49 | **4** | 1 | 0 | 0 | 1 | 1 | 1 | 2 | 0 |
+| 50–59 | **5** | 2 | 1 | 0 | 0 | 0 | 1 | 1 | 0 |
+| 60–69 | **5** | 0 | 2 | 0 | 0 | 1 | 1 | 0 | 1 |
+| **All 70** | **32** | 9 | 7 | 2 | 1 | 4 | 4 | 8 | 3 |
+
+Of the 27 incidents read for their state, only three are driven purely by environment variables. The others share
+state through:
+- module globals, and class and instance attributes;
+- registries and factory counters;
+- framework options and pytest fixtures;
+- cached clients, database engines and logging handlers;
+- `sys.modules`, and library internals.
+
+That is why attribute handles ([ADR 0011](decisions/0011-module-attribute-handles.md),
+[ADR 0020](decisions/0020-observed-attribute-handles.md)) came next.
+
+## Finding the polluter
+
+[ACTUAL RESULT] Search sees only the captured order, never the dataset's labels.
+
+| Method | Incidents | Result |
+|:--|:--|:--|
+| Order-preserving delta debugging (`ow search`) | 4 development | a recorded polluter on all 4, in 7–8 replays ([results](../results/search/)) |
+| Ranked search (`--strategy ranked`) | the same 4 | the same polluters, in 3 replays each ([results](../results/search-ranked/)) |
+| Ranked against plain, held-out | 28, in six batches | 8 wins, 19 ties, 1 loss by one replay ([results](../results/search-heldout/)) |
+| The job loop's search (policies 3 and 4) | 32 | the same polluter as ranked search on all 32 |
+
+Ranked search stays opt-in: 28 held-out cases cannot show that it is better, and most ties are state changed inside
+the code under test.
+
+## Explaining the failure: the job loop, version by version
+
+[ACTUAL RESULT] `ow investigate` runs one incident as one ledger job. A mechanism claim counts only if the independent
+verifier supports it. All times are whole commands.
+
+| Run | Incidents | Arm | Mechanisms supported | Order witnesses | Closed without a claim | Replays | Model decisions | Time, total (longest) |
+|:--|:--|:--|:--:|:--:|:--:|:--:|:--:|:--|
+| [First loop](../results/job-loop/README.md) | 13 development | fixed | 2 | 2 | 9 | 32 | 0 | 69 s (9 s) |
+| | | 1.5B model | 2 | 2 | 9 | 35 | 25 | 191 s (26 s) |
+| [Policy 2](../results/job-loop-search/README.md), searching | 13 development | fixed | 3 | 10 | 0 | 86 | 0 | 151 s (30 s) |
+| | | 1.5B model | 2 | 11 | 0 | 81 | 6 | 359 s (62 s) |
+| [Policy 3](../results/job-loop-policy3/README.md), restore order | 13 development | fixed | 3 | 10 | 0 | 83 | 0 | 149 s (34 s) |
+| | | 1.5B model | 2 | 11 | 0 | 81 | 6 | 267 s (42 s) |
+| [Policy 3, held-out](../results/job-loop-heldout/README.md) | 19 held-out | fixed | 1 | 18 | 0 | 110 | 0 | 198 s (32 s) |
+| [Policy 4](../results/job-loop-policy4/README.md), observed attributes | 32 development | fixed | 9 | 22 | 0 | 247 | 0 | 1,325 s (499 s) |
+
+<sub>The model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed a second
+time. In policy 4, 10 claims were made and the verifier refused one, ljson's, whose transfer could not be tested. The
+32 incidents of policy 4 are the 13 development incidents plus the 19 held-out ones, which were seen by then.</sub>
+
+- **The fixed policy does the work.** Every claim above that the verifier supported came from the fixed policy, with
+  no model call.
+- **The 1.5B model has added nothing.** In the first loop, it was asked on 11 jobs, and each ended without progress
+  after two or three decisions.
+- **Under policies 2 and 3, the model was asked only when a polluter wrote several keys.** That happened twice. Both
+  times the model claimed a key whose restore had failed, the submission gate rejected the claim, and on
+  config-better it never tried the key that explains the failure.
+- **Policy 4's gain is development-only.** It raised the supported mechanisms on the same incidents from 4 to 9, at
+  28% more replays. A held-out run on fresh incidents is the next gate
+  ([#71](https://github.com/professor3333/OrderWitness/issues/71)).
+
+## Signed findings
+
+[ACTUAL RESULT] The independent verifier replays each frozen claim itself, five arms of three fresh trials, with a
+seed it draws, and signs the verdict.
+
+| Where | Supported | Order witness only |
+|:--|:--:|:--:|
+| [Declared claims and near-miss controls](../results/signed/README.md), 8 repositories | 8 | 8 |
+| Job-loop claims (5 runs) | 18 | 1 |
+
+The 16 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
+replay recipe. All 16 reproduced on a fresh hosted runner
+([run 48926476738](https://github.com/professor3333/OrderWitness/actions/runs/48926476738),
+[record](../results/reproduction/2026-12-12-github-hosted.json)).
+
+## Not measured yet
+
+- **The paired comparison.** The fixed ranked policy against flakehound, a one-shot model, a constrained general
+  agent, and the adaptive loop, on a locked set at matched budgets (milestone 5).
+- **A locked held-out set of 24 positives from 8 or more repositories, plus 12 negative controls.**
+- **Writer recall@5.** Retrieval cannot be scored until there is a code index (`locate` and `read` are planned).
+- **The 7B model,** and model variability over three seeds ([#75](https://github.com/professor3333/OrderWitness/issues/75)).
+- **Review time, maintainer acceptance, and any productivity effect.** These need a pilot with people.
