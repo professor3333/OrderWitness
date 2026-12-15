@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/Netflix-Skunkworks/policyuniverse",
+  "revision": "b633e572ecdba45d70398ac034fb44e0e4e7dbf8",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Netflix-Skunkworks/policyuniverse/tar.gz/b633e572ecdba45d70398ac034fb44e0e4e7dbf8",
+    "sha256": "9b4639b17ec7d1a68cbc5d154faefeac2f4ba100a44669847f6e98397a683559"
+  },
+  "tree": {
+    "files": 32,
+    "sha256": "11addaabcce601e6a7ac91fd6ef7caba2429a0e63ac6e5f37a3e7b88231a1602",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/policyuniverse/requirements.txt",
+    "tag": "orderwitness-guest:policyuniverse-b633e57"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "coveralls"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

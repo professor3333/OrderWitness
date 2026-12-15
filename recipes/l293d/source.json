@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/jamesevickery/l293d",
+  "revision": "c026a9b58769f23d3e999234ba9df30fb021f949",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/jamesevickery/l293d/tar.gz/c026a9b58769f23d3e999234ba9df30fb021f949",
+    "sha256": "4a7aae6194197ca4545e18df5ed5b586d4811be8cb3b1efaf036d140177cd3f2"
+  },
+  "tree": {
+    "files": 29,
+    "sha256": "08a6ce9064fd4665d37b5fa88183e4f308bda5d14238d8c6d75339424e47fb51",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 3
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/l293d/requirements.txt",
+    "tag": "orderwitness-guest:l293d-c026a9b"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "configparser",
+    "enum34",
+    "flake8",
+    "funcsigs",
+    "mccabe",
+    "pycodestyle",
+    "pyflakes"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/maboualidev/PyJsonFriendly",
+  "revision": "8b1ee498bc7a27024851b5101bf09913031e2477",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/maboualidev/PyJsonFriendly/tar.gz/8b1ee498bc7a27024851b5101bf09913031e2477",
+    "sha256": "32bfd0bbde9ac508fb5363554b32c2a4cf1d4d8bab929ac9606263fedb3e114a"
+  },
+  "tree": {
+    "files": 13,
+    "sha256": "463c6ff74b72af8ad1941992a01e9e2cc076fdb9c824c50b7e0c6a4e84b056a8",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/PyJsonFriendly/requirements.txt",
+    "tag": "orderwitness-guest:PyJsonFriendly-8b1ee49"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

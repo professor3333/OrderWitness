@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/kenkundert/engfmt",
+  "revision": "b908ef69aa7941e561019e24f969703f3234753b",
+  "license": "GPL-3.0-or-later",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/kenkundert/engfmt/tar.gz/b908ef69aa7941e561019e24f969703f3234753b",
+    "sha256": "52d34042de2f5865d3bc3628888a9471be8062587e710728e35bff0a6202cf55"
+  },
+  "tree": {
+    "files": 17,
+    "sha256": "93a8a5d452f7c8bb9751b551639c07b96418b01e0a074a988cce002ca8d631d3",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 4
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/engfmt/requirements.txt",
+    "tag": "orderwitness-guest:engfmt-b908ef6"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

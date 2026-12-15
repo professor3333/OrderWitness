@@ -34,10 +34,12 @@ it is never redistributed. The license is the one in force at that revision, as 
 | crom | https://github.com/thegetty/crom | `98bb6be4e32b4c81eb7e0b5e841a915b015abaf0` | Apache-2.0 |
 | django-hug | https://github.com/jounderwood/django-hug | `778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7` | MIT |
 | easypy | https://github.com/weka-io/easypy | `9501c3ee03dcb1630e58cbb73b1647056907bcea` | BSD-3-Clause |
+| engfmt | https://github.com/kenkundert/engfmt | `b908ef69aa7941e561019e24f969703f3234753b` | GPL-3.0-or-later |
 | epsagon-python | https://github.com/epsagon/epsagon-python | `b985d8412848f9a0c98e2f15ae0967a6dba3517f` | MIT |
 | fissa | https://github.com/rochefort-lab/fissa | `2077a8c8a029948dcf1d4c352f785700f42aff9f` | GPL-3.0 |
 | identixone-python | https://github.com/identixone/identixone-python | `232e5dfcf98ebe91a3ed433a265be161ee965a5e` | MIT |
 | knack | https://github.com/microsoft/knack | `dc7b7d857ce3c11b2a3155b81f2470b3b579e7c9` | MIT |
+| l293d | https://github.com/jamesevickery/l293d | `c026a9b58769f23d3e999234ba9df30fb021f949` | MIT |
 | limitediterables | https://github.com/Poogles/limitediterables | `3ce3bc28d5c4092db3d5499ad60339c007f4c0e0` | MIT |
 | ljson | https://github.com/daknuett/ljson | `1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e` | AGPL-3.0 |
 | logx | https://github.com/djrobstep/logx | `c53fabbc160fb8d70fa878684ea36f0c22fd5caa` | Unlicense |
@@ -45,9 +47,12 @@ it is never redistributed. The license is the one in force at that revision, as 
 | multiindex | https://github.com/sushobhit27/multiindex | `b631e60bd47558eca9067a0dc87f0e713cddc6f2` | MIT |
 | myr-base | https://github.com/Vnet-as/myr-base | `56e347b4f4d70f53a6afe55e96c1f9e35f5454eb` | MIT |
 | parse_it | https://github.com/naorlivne/parse_it | `886d7de0e74e67edc136411a5220e35c1149e743` | LGPL-3.0 |
+| policyuniverse | https://github.com/Netflix-Skunkworks/policyuniverse | `b633e572ecdba45d70398ac034fb44e0e4e7dbf8` | Apache-2.0 |
 | pydbvolve | https://github.com/Teamworksapp/pydbvolve | `e18bb8cf98997c52de0cf30a8e106c480ba0bb57` | MIT |
+| PyJsonFriendly | https://github.com/maboualidev/PyJsonFriendly | `8b1ee498bc7a27024851b5101bf09913031e2477` | Apache-2.0 |
 | pyMeterBus | https://github.com/ganehag/pyMeterBus | `bc853aa38ac6b10301bdf97f13ac25b36985316f` | BSD-3-Clause |
 | scikit-hep | https://github.com/scikit-hep/scikit-hep | `e78234da9e754e380a7d871afb56b20baa73b99b` | BSD-3-Clause |
+| sporco | https://github.com/bwohlberg/sporco | `efd9237ec0d254e2ff630ad0ac17eb8dc566c586` | BSD-3-Clause |
 | sqs-polling | https://github.com/ohke/sqs-polling | `34d1375cf73e05211c73cd43bdd120ce076181c8` | MIT |
 | terrascan | https://github.com/cesar-rodriguez/terrascan | `fd4ca9d23e694185fd5cb9ddf357b52b15adc6ca` | Apache-2.0 |
 | tokendito | https://github.com/dowjones/tokendito | `f5d8e5171ddcca0c62925263ddb80535f51aded3` | Apache-2.0 |
