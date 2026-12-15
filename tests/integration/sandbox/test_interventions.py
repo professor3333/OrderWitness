@@ -4,7 +4,7 @@ import pytest
 
 from orderwitness.models import StateHandle
 from orderwitness.sandbox import HandleState, Intervention, LocalRunner
-from tests.integration.projects import POLLUTER, VICTIM
+from tests.integration.projects import ATTR_POLLUTER, ATTR_VICTIM, POLLUTER, VICTIM
 
 FLAG = StateHandle.parse("env:OW_FEATURE_FLAG")
 
@@ -54,3 +54,20 @@ def test_captured_values_stay_out_of_reprs_and_receipts(
 def test_only_a_transfer_carries_a_state(mode: str, state: HandleState | None) -> None:
     with pytest.raises(ValueError, match="only a transfer"):
         Intervention(mode, FLAG, VICTIM, state)  # type: ignore[arg-type]
+
+
+def test_an_observed_pair_names_the_changed_attributes_and_fails_as_before(
+    runner: LocalRunner, attr_polluter: Path
+) -> None:
+    receipt = runner.run(attr_polluter, [ATTR_POLLUTER, ATTR_VICTIM], observe=ATTR_VICTIM)
+    assert receipt.exit_code == 1
+    observation = receipt.observation
+    assert observation is not None
+    assert observation.node == ATTR_VICTIM
+    # The dict is bound in two modules, and each binding is a handle of its own.
+    assert observation.changed == ("shared:OTHER", "shared:SETTINGS", "test_shared:SETTINGS")
+
+
+def test_an_observe_node_must_be_a_node_id(runner: LocalRunner, attr_polluter: Path) -> None:
+    with pytest.raises(ValueError, match="node"):
+        runner.run(attr_polluter, [ATTR_POLLUTER, ATTR_VICTIM], observe="--rootdir=/")

@@ -15,6 +15,8 @@ projects.
 - ADR 0020, accepted: attribute handles observed at run time and issued to jobs. Only the names of changed
   attributes leave the guest, never values. It is built in stages, each with a rule that stops the work ([#71]).
 - Recipes for engfmt, sporco, PyJsonFriendly, l293d and policyuniverse, with one benchmark incident each.
+- Attribute observation, stage 1 of ADR 0020. With `--ow-observe`, the recorder reports which of the project's
+  attributes changed before a node, by name only, and both runners accept `observe=` ([#71]).
 
 ### Changed
 

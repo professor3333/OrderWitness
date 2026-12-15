@@ -141,3 +141,13 @@ def test_an_attribute_is_restored_in_place_and_transferred_inside_containers(
         attr_polluter, [ATTR_VICTIM], Intervention("transfer", settings, ATTR_VICTIM, state)
     )
     assert receiver.exit_code == 1
+
+
+def test_an_observed_pair_names_the_changed_attributes_inside_containers(
+    container_runner: ContainerRunner, attr_polluter: Path
+) -> None:
+    receipt = container_runner.run(attr_polluter, [ATTR_POLLUTER, ATTR_VICTIM], observe=ATTR_VICTIM)
+    assert receipt.exit_code == 1, receipt.output_tail
+    observation = receipt.observation
+    assert observation is not None
+    assert observation.changed == ("shared:OTHER", "shared:SETTINGS", "test_shared:SETTINGS")

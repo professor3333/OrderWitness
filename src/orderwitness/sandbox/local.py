@@ -23,6 +23,7 @@ from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox.command import (
     GuestSession,
     collection_paths,
+    observe_spec_text,
     order_file_text,
     pytest_argv,
     read_events,
@@ -53,10 +54,16 @@ class LocalRunner:
         check_environment(self.project_environment)
 
     def run(
-        self, project: Path, order: Sequence[str], intervention: Intervention | None = None
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None = None,
+        *,
+        observe: str | None = None,
     ) -> RunReceipt:
+        """Run ``order``; with ``observe``, report which attributes changed before that node."""
         requested = validate_order(order)
-        session = self._session(project, requested, (), intervention)
+        session = self._session(project, requested, (), intervention, observe)
         return RunReceipt.from_session(requested, session)
 
     def capture(
@@ -78,6 +85,7 @@ class LocalRunner:
         requested: tuple[str, ...] | None,
         paths: tuple[str, ...],
         intervention: Intervention | None = None,
+        observe: str | None = None,
     ) -> GuestSession:
         project = project.resolve(strict=True)
         with tempfile.TemporaryDirectory(prefix="ow-run-") as scratch_name:
@@ -100,6 +108,9 @@ class LocalRunner:
                     intervention.state.write(state_path)
                 spec = intervention.spec(str(state_path))
                 spec_path.write_text(json.dumps(spec), encoding="utf-8")
+            observe_path = scratch / "observe.json"
+            if observe is not None:
+                observe_path.write_text(observe_spec_text(observe), encoding="utf-8")
 
             # Anchor a relative interpreter path to the caller, not to the project the child
             # starts in. abspath, not realpath: a venv's python is a symlink, and following it
@@ -113,6 +124,7 @@ class LocalRunner:
                 disabled_plugins=self.disabled_plugins,
                 collect_only=requested is None,
                 intervention_path=None if intervention is None else str(spec_path),
+                observe_path=None if observe is None else str(observe_path),
             )
             env = self._env(plugin_dir, home)
             result = execute(argv, cwd=project, env=env, timeout_s=self.timeout_s)

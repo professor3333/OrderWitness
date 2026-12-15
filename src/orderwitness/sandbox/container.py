@@ -36,6 +36,7 @@ from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox.command import (
     GuestSession,
     collection_paths,
+    observe_spec_text,
     order_file_text,
     pytest_argv,
     read_events,
@@ -96,10 +97,16 @@ class ContainerRunner:
         check_environment(self.project_environment)
 
     def run(
-        self, project: Path, order: Sequence[str], intervention: Intervention | None = None
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None = None,
+        *,
+        observe: str | None = None,
     ) -> RunReceipt:
+        """Run ``order``; with ``observe``, report which attributes changed before that node."""
         requested = validate_order(order)
-        session = self._session(project, requested, (), intervention)
+        session = self._session(project, requested, (), intervention, observe)
         return RunReceipt.from_session(requested, session)
 
     def capture(
@@ -121,6 +128,7 @@ class ContainerRunner:
         requested: tuple[str, ...] | None,
         paths: tuple[str, ...],
         intervention: Intervention | None = None,
+        observe: str | None = None,
     ) -> GuestSession:
         project = project.resolve(strict=True)
         image_id = self.image_id()
@@ -148,6 +156,8 @@ class ContainerRunner:
                 )
                 spec = json.dumps(intervention.spec(guest_state))
                 (inputs / "intervention.json").write_text(spec, encoding="utf-8")
+            if observe is not None:
+                (inputs / "observe.json").write_text(observe_spec_text(observe), encoding="utf-8")
 
             argv = self.command(
                 name,
@@ -157,6 +167,7 @@ class ContainerRunner:
                 requested,
                 paths=paths,
                 intervention=intervention is not None,
+                observe=observe is not None,
             )
             started = False
             try:
@@ -202,6 +213,7 @@ class ContainerRunner:
         *,
         paths: Sequence[str] = (),
         intervention: bool = False,
+        observe: bool = False,
     ) -> list[str]:
         """The engine command that creates the container; ``requested=None`` collects ``paths``.
 
@@ -247,6 +259,7 @@ class ContainerRunner:
             disabled_plugins=self.disabled_plugins,
             collect_only=requested is None,
             intervention_path=f"{INPUT_DIR}/intervention.json" if intervention else None,
+            observe_path=f"{INPUT_DIR}/observe.json" if observe else None,
         )
         return argv
 

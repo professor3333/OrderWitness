@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -67,6 +68,7 @@ def pytest_argv(
     disabled_plugins: Sequence[str] = (),
     collect_only: bool = False,
     intervention_path: str | None = None,
+    observe_path: str | None = None,
 ) -> list[str]:
     """pytest invocation honouring the recorder's single-token option contract.
 
@@ -82,11 +84,18 @@ def pytest_argv(
         argv.append(f"--ow-order={order_path}")
     if intervention_path is not None:
         argv.append(f"--ow-intervention={intervention_path}")
+    if observe_path is not None:
+        argv.append(f"--ow-observe={observe_path}")
     if collect_only:
         argv.append("--collect-only")
     argv.append("-q")
     argv += list(paths)
     return argv
+
+
+def observe_spec_text(node: str) -> str:
+    """The recorder's observe spec: compare project attributes right before ``node``'s setup."""
+    return json.dumps({"node": _NODE_ID.validate_python(node)})
 
 
 def read_events(path: Path) -> tuple[tuple[RecorderEvent, ...], str | None]:

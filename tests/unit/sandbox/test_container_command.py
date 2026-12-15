@@ -137,6 +137,13 @@ def test_intervention_spec_is_passed_only_when_requested() -> None:
     assert not any(arg.startswith("--ow-intervention") for arg in command())
 
 
+def test_observe_spec_is_passed_only_when_requested() -> None:
+    runner = ContainerRunner(image="guest@sha256:" + "a" * 64)
+    with_spec = runner.command("ow-run-test", PROJECT, INPUTS, OUTPUTS, REQUESTED, observe=True)
+    assert "--ow-observe=/ow/in/observe.json" in with_spec
+    assert not any(arg.startswith("--ow-observe") for arg in command())
+
+
 def test_an_engine_that_stops_answering_is_an_infrastructure_error(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
