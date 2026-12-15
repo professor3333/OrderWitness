@@ -1,0 +1,124 @@
+# Architecture
+
+How OrderWitness is built: the processes, the boundaries between them, and what each component guarantees. The
+[README](../README.md#how-it-works) shows the experiment each claim rests on; the
+[design decisions](decisions/) record why each part is the way it is.
+
+## Processes and trust boundaries
+
+```mermaid
+flowchart LR
+    subgraph host["Controller · Python 3.12"]
+        CLI["ow CLI"] --> PR["probe<br/>seeded schedule · strict classifier"]
+        PR --> RUN["ContainerRunner"]
+        REC["typed receipts"] --> PR
+    end
+    subgraph guest["Disposable container · the project's own Python"]
+        PY["pytest + ow_recorder"]
+    end
+    subgraph verifier["Verifier · its own program, key and account"]
+        VER["ow-verifier<br/>own seed · own replays"] --> SIG["Ed25519-signed verdict"]
+    end
+    RUN -- "exact order · read-only source · no network" --> PY
+    PY -- "JSON-lines events" --> REC
+    CLI -- "frozen candidate only" --> VER
+    VER -- "fresh containers per trial" --> PY
+    SIG -. "ow check: public key only" .-> CLI
+```
+
+- **The controller** (`ow`, Python 3.12) proposes. It runs replays through a runner, reads only the recorder's event
+  stream, validated against strict schemas, and pays for every replay and model call in the job ledger.
+- **The guest** is a disposable container on the project's own interpreter. A dependency-free pytest plugin records
+  what pytest actually ran. Guest output is untrusted data.
+- **The verifier** (`ow-verifier`) accepts. It is a separate program with its own Ed25519 key. It receives only a
+  frozen candidate, re-checks the source tree, draws its own seed, runs all five arms itself, and signs the verdict.
+  A test keeps the controller from importing its key or signing code.
+
+Captured state values never leave the guest, or the verifier's memory-only transfer channel. The controller and any
+model see handles, outcomes and change flags, never values.
+
+## Isolation, verified from inside the guest
+
+Every trial gets a fresh, locked-down container, and each boundary is checked by a probe inside the guest that tries
+to break it. The same probe project run with the unsandboxed local runner is the negative control: it shows that the
+probes catch a missing boundary.
+
+The same probe project run with the unsandboxed local runner is the negative control. It shows the probes do catch a
+missing boundary.
+
+| Probe | Local, no isolation | Container |
+|:--|:--:|:--:|
+| network unreachable | ❌ | ✅ |
+| DNS does not resolve | ❌ | ✅ |
+| project source read-only | ❌ | ✅ |
+| root filesystem read-only | ✅ | ✅ |
+| `/tmp` writable | ✅ | ✅ |
+| runs as the unprivileged guest user | ❌ | ✅ |
+| no capabilities remain | ❌ | ✅ |
+| privileges cannot be regained | ❌ | ✅ |
+| seccomp filter active | ❌ | ✅ |
+| process limit enforced | ❌ | ✅ |
+| memory limit enforced, no swap | ❌ | ✅ |
+| CPU limit enforced | ❌ | ✅ |
+| host environment absent | ✅ | ✅ |
+| absolute symlink to a host file unreadable | ❌ | ✅ |
+| relative symlink out of the project unreadable | ❌ | ✅ |
+| container engine socket absent | ❌ | ✅ |
+
+
+> [!WARNING]
+> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
+> [ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
+> and no disk quota on the output mount.
+
+The trust model is reviewed repositories, not untrusted pull requests, and a container shares its host's kernel.
+[ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps.
+
+## Components
+
+| Component | What it guarantees |
+|:--|:--|
+| **Recorder** | A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never exported. Tested in CI under Python 3.8 (pytest 4.6 and 6.2) and 3.12 (pytest 9), and run unchanged on Python 3.6 (pytest 5.2) in a real project. |
+| **Container runner** | One fresh, locked-down container per trial, from a locally built image that is never pulled at run time. Killed and removed on timeout, and the image ID is recorded on every receipt. An incident can ask for a writable scratch copy of the source in the run's bounded tmpfs, so tests that write into their working directory work while the source stays read-only. |
+| **Local runner** | The same protocol in a fresh local process with a fixed environment, for trusted projects. |
+| **Polluter search** | Order-preserving delta debugging over the captured order: chunks, complements, refining granularity, with a cache and a replay budget. Copes with cleaners, reports interactions, and is 1-minimal when it finishes. |
+| **Ranked search** | A static `ast` reading of each earlier test (never imported or run) finds environment writes, imported attributes and module globals it changes, one hop into helpers. Predecessors are scored, and the strongest suspect sets are tested first, as recorded hypotheses, before narrowing. On four development incidents it needed 3 replays where plain narrowing needed 7–8. On nine held-out incidents it won twice (3 against 6, 6 against 7) and tied seven times; those nine then informed a revision of the reading. On nineteen fresh held-out incidents the revised ranking won six times (5 against 7, 3 against 4, 6 against 7, 5 against 8, 5 against 8, 3 against 8), tied twelve times and lost once, by one replay, to a suspect that really writes shared state the victim does not use. Ties are state changed inside the code under test. Opt-in: twenty-eight held-out cases cannot show it is better. |
+| **Strict classifier** | Every trial is `pass`, `target_fail`, `other_fail` or `invalid` with a typed reason. |
+| **Mechanism verifier** | Five arms with a fresh donor per transfer, an inert placebo for the sham, and checks that every intervention was applied at the victim's boundary. Captured values stay in memory. Handles are environment variables (`env:NAME`) or, since [ADR 0011](decisions/0011-module-attribute-handles.md), module attributes holding plain JSON data (`attr:MODULE:QUALNAME`), restored in place. On real repositories, four attribute mechanisms are supported and signed: django-hug, and on held-out incidents declared in advance, terrascan's findings dict, pyMeterBus's debug flag and crom's factory setting. Two development cases are order witnesses; on the held-out sets, near-misses end as order witness only, and a registry of classes fails closed. |
+| **Independent verifier** | `ow-verifier`, a separate program with its own Ed25519 key (mode 0600, never overwritten). It re-checks the source tree, draws its own schedule seed, replays all five arms in the candidate's image and signs a verdict that binds the candidate, the tree before and after, every trial and its own identity. `ow check` rejects forged, edited and mismatched verdicts. A test enforces that the controller never imports the verifier's key or signing code. |
+| **Evidence bundles** | `ow export` packages a signed verdict with a deterministic Markdown report and a declarative replay recipe. Loading proves every file against its digest and re-derives the report and recipe from the signed verdict, so an edited report or doctored recipe is caught. `ow replay` repeats the arms offline with the verdict's own seed and reports whether it reproduced; `ow review` keeps an append-only log of the owner's decisions. |
+| **Job ledger** | A SQLite database in WAL mode that holds every run's budget, lease, attempts and events ([ADR 0012](decisions/0012-job-ledger.md)). Each action's worst case is reserved before it is dispatched, dispatch is recorded before anything starts, and each attempt settles once: committed at its actual cost, released if it never ran, or lost and charged in full. Leases carry fencing tokens, so a worker that lost its lease changes nothing. Events are append-only and numbered without gaps, and the database itself refuses overspending, rewriting history and reopening a closed run. A resumed worker reconciles what was in flight instead of repeating it, so a crash never buys another run; this is tested by killing worker processes mid-run and with a stateful property test. `ow search --ledger` runs a search as a ledger job: each replay is paid for before it starts and its receipt is kept beside the ledger, so the same search run again pays only for what is missing and labels the probes it reused. The witness and the verifier still run their fresh trials outside it. |
+| **Tool interface** | What a model decision may say ([ADR 0013](decisions/0013-typed-tool-actions.md)): one strict, tagged object per decision for the blueprint's four tools, a submission and a stop, with every cap enforced. Tests, spans, state and receipts are named only by handles issued for one job, so a node ID, a path or a literal environment key never validates, and sham and transfer cannot be asked for. A registry refuses malformed text, invented actions, bad arguments and unissued handles with typed codes before any handler runs, and caps output at 8 KiB. Seventeen hostile decisions are shown never to reach a handler. The probe and evidence handlers are real: a probe replays the named tests through the job ledger in a fresh guest, restoring one issued handle when asked, and returns only an observation in handles (the outcome, the tests that ran, the normalized failure, whether the restore changed anything), never output, messages, paths or values; evidence shows committed receipts again as a paid read. Scripted decisions run through every layer with each paid action in the ledger once, and replay without paying again. Submit is real too: it accepts a claim only on the job's own receipts (see the job loop). Locate and read are planned. |
+| **Model boundary** | One contract for every model ([ADR 0014](decisions/0014-provider-boundary.md)): a provider is pinned to one model and price, counts its prompt's tokens before the call, and reports the tokens used, the finish reason, the request ID and the model that answered. Every call is one decision attempt in the job ledger, reserved at its worst case (the measured prompt, an output cap shrunk to what the run has left, and their price) and dispatched before the provider is called; one call never exceeds the blueprint's 8k profile. A rate limit or overload is retried at most twice inside the same reservation, within the deadline, and then recorded as an outage. Any other failure, or a reply that reports more than was reserved, is charged in full. A reply from another model is paid for and refused. A committed reply is never bought again: a resumed run is answered from the stored reply, including after a worker is killed mid-call. Every commit tests it against a scripted stand-in model. |
+| **Local model** | A pinned model ([ADR 0015](decisions/0015-local-inference.md)): GGUF file by size and SHA-256, llama.cpp build, chat template digest, 8k context, temperature 0 and seed, all in the model ID. `llama-server` runs only on checked weights, on a private UNIX socket with no TCP port, offline, fully on the GPU, with a cut environment, and is refused unless it reports the pinned build, template, context and weights. Tokens are counted by the server itself. Each call's schema is narrowed to the job's issued handles, so the grammar cannot put the victim in an order or invent a handle. `ow model-smoke` qualifies a model at this boundary: with the 1.5B on an 8 GB M1, 10/10 replies were accepted and identical on repeat, about 2 s for short prompts and 14 s near the input cap ([results](../results/model-smoke/README.md)). The choices themselves are not graded yet. |
+| **Job loop** | `ow investigate` drives one incident as one ledger run ([ADR 0016](decisions/0016-job-loop.md), [ADR 0017](decisions/0017-searching-policy.md)). The victim alone and the captured order are checked first; two disagreeing references close the job as inconclusive. The fixed policy then narrows the order to one polluter as ranked search does, one paid pair probe per subset; tests that fail the victim only together end the job as an interaction. On the witnessed pair it first replays the pair once more with the recorder observing which of the project's attributes changed before the victim; if the victim still failed as the target, each changed attribute, by name only, becomes a handle the polluter writes, after its environment keys ([ADR 0020](decisions/0020-observed-attribute-handles.md), policy 4; on the 32 development incidents it took the verified mechanisms from four to nine, [results](../results/job-loop-policy4/README.md)). It then restores the polluter's handles, a key the victim names first, then those sharing most words with the victim's name, and claims the first that rescues the victim ([ADR 0019](decisions/0019-restore-order.md)). When the polluter writes several and a pinned local model is given, the model chooses which to restore instead, from a bounded prompt of data (the witnessed pair, the static reading and every observation, never source or output), under a schema that allows only restores of that pair on keys not yet tried, each with a prediction. A claim is accepted only if it cites the job's own receipts of the pair failing and, for a mechanism, of the restore rescuing the victim. Otherwise the witnessed pair is frozen, never an untested mechanism. The job's identity includes the policy version, the model and the prompt digests, so the same job run again resumes, and `--replay` shows it from the ledger with no runner and no model. On thirteen development incidents the fixed policy made thirteen claims, three of them signed mechanisms; the 1.5B model lost one of those ([results](../results/job-loop-search/README.md)). |
+| **Incident model** | Strict, frozen schemas with provenance labels and an allowlisted test environment that rejects credential-like and reserved names. |
+| **Recipes** | Digest-pinned, hash-locked guest images for real projects, with source provenance and no redistributed source. |
+
+## Layout
+
+```text
+src/orderwitness/
+├── models/          strict schemas: failure signatures, verdicts, incidents
+├── recorder/        in-guest pytest plugin and the controller-side event parser
+├── sandbox/         local and container runners, typed receipts
+├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
+├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
+├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log
+├── ledger/          the job ledger: budgets, leases, reserved and settled attempts, resumption
+├── tools/           what a model decision may say and do: typed actions, handles, registry, handlers
+├── providers/       the model contract, the scripted stand-in, model pins and the llama.cpp adapter
+├── prompts/         the agent's versioned prompt templates
+├── controller/      the job loop: references, the fixed policy, the context pack, stop rules, claims
+├── context/         read-only static facts: the shared state each test writes, predecessor ranking
+├── curation/        screening dataset candidates: sample, survey, incident drafts, ledger
+├── tree.py          source-tree digests, identical to the recipes' shell pipeline
+└── cli.py           the ow command
+images/guest/        generic guest Containerfile
+recipes/             reviewed, hash-locked environments for real projects
+benchmark/public/    publishable incident manifests
+examples/            a runnable incident for the bundled fixture project
+results/             measured results, with no third-party source
+docs/                design decisions, case studies, artwork
+tests/               unit, integration, container and guest-compatibility suites
+```
