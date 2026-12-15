@@ -309,7 +309,8 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 > [!WARNING]
 > The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
 > [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and no disk quota on the output mount.
+> and no disk quota on the output mount. The [threat model](docs/threat-model.md) names the control and the test behind
+> each threat, prompt injection included.
 
 ## Project status
 

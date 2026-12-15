@@ -27,6 +27,8 @@ projects.
   checks every verdict's signature against the published key, and fails rather than publish one that does not
   check. The `site` workflow publishes the page from `main` with no secret, then checks the live site.
 - A test that every workflow pins its actions to commits, starts with read-only contents and reads no secret.
+- A model card for the job loop's decision model, a dataset card for the benchmark incidents, and a threat model
+  that names the control and the test behind each threat (`docs/`).
 
 ### Changed
 

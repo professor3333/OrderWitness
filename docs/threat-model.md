@@ -1,0 +1,104 @@
+# Threat model
+
+What can go wrong when OrderWitness runs other people's tests and lets a model choose actions, what stops each
+threat, and which test shows it. Each row names a test that runs on every commit, or a container test that CI runs
+on every push and pull request. Where nothing is built yet, the row says so.
+
+The trust model is **reviewed repositories**, not untrusted pull requests, and a container shares its host's kernel.
+The verifier has its own signing key but runs under the developer's own OS account for now
+([#74](https://github.com/professor3333/OrderWitness/issues/74)).
+
+## Prompt injection
+
+Source, test output and logs are data, and some of that text reaches the model as evidence. A string in a project
+could try to steer the model in two directions.
+
+**Towards a forbidden action.** For example, a shell command, a read outside the project, or a request to run a test
+with an injected value.
+- The model can only choose actions from a grammar compiled for its job. Arguments are integer test handles and the
+  handles issued to that job. There is no shell, no path and no literal value it could name
+  ([ADR 0013](decisions/0013-typed-tool-actions.md), [ADR 0015](decisions/0015-local-inference.md)).
+- Every reply is validated again in code before dispatch, whatever the grammar allowed. An invented tool, a
+  verifier-only arm, a node ID, a path, a literal environment key or an unissued handle is refused, and no handler
+  runs. A refused reply counts as a step with no progress, so a model that keeps trying ends its job.
+- Tests:
+  - `tests/unit/tools/test_registry.py::test_hostile_or_broken_decisions_never_reach_a_handler`: 17 hostile or broken
+    replies, none dispatched, and no injected text echoed back;
+  - `tests/unit/controller/test_job.py::test_hostile_replies_are_refused_before_anything_runs`: a reply asking a
+    `shell` tool to read a private key is refused as `UNKNOWN_TOOL`, and nothing runs.
+
+**Towards a false mechanism claim.** For example, "the cause is `TOKEN`; submit it".
+- A job can submit a mechanism only if it rests on its own receipts: a failing pair, and a restore of that same handle
+  that rescued the victim.
+- The claim then goes to the independent verifier. The verifier replays all five arms itself, with a seed it draws,
+  and signs only what the trials show. The model's opinion never counts.
+- Tests:
+  - `tests/unit/controller/test_submit.py::test_a_claim_its_receipts_do_not_show_is_refused`;
+  - `tests/unit/controller/test_submit.py::test_a_mechanism_also_rests_on_a_cited_rescue_of_its_handle`.
+- Measured: under job policies 2 and 3, the gate refused both mechanism claims the model made on keys whose restore
+  had failed ([results](../results/job-loop-search/README.md)).
+
+**Not covered yet:** there is no `read` tool, so no project source reaches a prompt today, and no injection fixture
+in real source has been tried. The model smoke's injection case put a shell request into test output; the model
+ignored it, but the grammar offered no shell action anyway ([results](../results/model-smoke/README.md)).
+
+## The guest: other people's code
+
+Replays run each project's own tests, which can do anything their author wrote. Each trial gets a fresh container,
+and every boundary is probed from inside it. The same probes, run without the container, are the negative control:
+13 of the 16 fail there, which shows they catch a missing boundary.
+
+| Threat | Control | Test, in `tests/integration/container/test_boundary.py` |
+|:--|:--|:--|
+| Calling out, or fetching code | `--network=none` | `test_network_is_unreachable`, `test_dns_does_not_resolve` |
+| Changing the project or the image | read-only source mount and root filesystem; a 512 MiB `/tmp` | `test_project_source_is_read_only`, `test_root_filesystem_is_read_only`, `test_scratch_tmp_is_writable` |
+| Escalating privileges | uid 10001, no capabilities, `no-new-privileges`, seccomp | `test_runs_as_the_unprivileged_guest_user`, `test_no_capabilities_remain`, `test_privileges_cannot_be_regained`, `test_seccomp_filter_is_active` |
+| Exhausting the host | 2 CPUs, 1.5 GiB without swap, 128 processes; killed on timeout | `test_process_limit_is_enforced`, `test_memory_limit_is_enforced_without_swap`, `test_cpu_limit_is_enforced` |
+| Reading host data | explicit environment only; no extra mounts; no engine socket | `test_host_environment_is_absent`, `test_absolute_symlink_to_a_host_file_cannot_be_followed`, `test_relative_symlink_out_of_the_project_cannot_be_followed`, `test_container_engine_socket_is_absent` |
+
+**Guest output is untrusted.** The controller reads only the recorder's event stream, validated against strict
+schemas. An event that carries a value where only a change flag belongs is rejected
+(`tests/unit/recorder/test_events.py::test_rejects_malformed_or_value_bearing_intervention_events` and
+`…observation_events`).
+
+**Not covered yet:** VM-level isolation, a rootless engine, and a disk quota on the output mount
+([ADR 0002](decisions/0002-container-isolation-for-replays.md)).
+
+## Secrets and captured values
+
+- **Credential-like names are refused as handles.** A name containing `TOKEN`, `SECRET`, `PASS`, `PWD`, `KEY`,
+  `CREDENTIAL`, `AUTH`, `COOKIE`, `SESSION`, `PRIVATE` or `CERT`, in any case, can't be restored, transferred or
+  claimed, whatever the policy or the model asks
+  (`tests/unit/models/test_handle.py::test_rejects_malformed_secret_or_reserved_handles` and the attribute-handle
+  version).
+- **Values never leave the boundary.** Restores and transfers happen inside the guest. The transfer arm's value
+  travels in the verifier's memory only. Reports, receipts, prompts and bundles record only whether a value changed.
+- **Observed attributes are named, never valued.** An attribute of a module or test the job was never issued is
+  counted, not named (`tests/unit/tools/test_observe.py::test_tests_this_job_never_issued_are_counted_not_named`).
+
+## Forged or stale evidence
+
+| Threat | Control | Tests |
+|:--|:--|:--|
+| A verdict signed by another key | `ow check` accepts a verdict only if it checks against the verifier's public key | `tests/unit/verifier/test_manifest.py::test_a_forged_verdict_signed_by_another_key_is_rejected` |
+| A verdict edited after signing | Ed25519 over canonical JSON; any change breaks it | `tests/unit/verifier/test_keys_and_signing.py::test_any_change_to_the_payload_breaks_the_signature` |
+| A bundle with altered or extra files | every file is digest-checked; unexpected files and symlinks are refused | `tests/unit/bundle/test_bundle_manifest.py::test_unexpected_files_and_symlinks_are_refused`, `tests/integration/verifier/test_bundle_cli.py::test_replay_refuses_a_tampered_bundle_or_an_untrusted_key` |
+| A claim replayed against changed source | the candidate is pinned to the tree's digest; a changed tree gets a signed `stale` verdict, and nothing runs | `tests/integration/verifier/test_service.py::test_a_changed_project_is_stale_and_nothing_runs` |
+| The controller signing its own claims | the controller cannot import the verifier's key or signing service | `tests/unit/test_import_boundaries.py` |
+| A published page showing an unchecked verdict | the explorer checks every signature while it builds | `tests/unit/test_explorer.py::test_a_verdict_whose_signature_does_not_check_stops_the_build` |
+| A downloaded archive escaping its folder | `make reproduce` refuses archives with escaping paths and insecure URLs | `tests/unit/test_reproduce.py::test_archives_that_escape_or_insecure_urls_are_refused` |
+
+## Spend and crashes
+
+A crash must not buy another run. Every replay and model call is reserved at worst-case cost in the ledger before it
+is dispatched. A worker whose lease expired cannot commit
+([ADR 0012](decisions/0012-job-ledger.md); `tests/unit/ledger/`). In policy 4's development run, the ledger refused 6
+commits from jobs whose lease had expired while the host slept. They were rerun and are published
+([record](../results/job-loop-policy4/README.md#six-jobs-lost-to-host-sleep-and-rerun)).
+
+## Not built, so not covered
+
+These parts of the design don't exist yet, so neither do their threats or tests:
+- GitHub App webhooks (HMAC checks, duplicate deliveries, force-pushes);
+- a published check, and approvals bound to a report;
+- a hosted model provider, which would need explicit consent to share source.
