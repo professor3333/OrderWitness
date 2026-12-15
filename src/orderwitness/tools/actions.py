@@ -54,6 +54,8 @@ class ProbeRecipe(StrEnum):
     ALONE = "alone"
     PAIR = "pair"
     RESTORE = "restore"
+    OBSERVE = "observe"
+    """A pair replay that also observes which attributes changed; only the policy asks for it."""
 
 
 class EvidenceField(StrEnum):
@@ -146,7 +148,23 @@ class RestoreArgs(_OrderedArgs):
     handle: StateId
 
 
-ProbeArgs = Annotated[AloneArgs | PairArgs | RestoreArgs, Field(discriminator="recipe")]
+class ObserveArgs(_OrderedArgs):
+    """The ordered tests, then the victim, observing which project attributes changed before it.
+
+    Only the fixed policy asks for it (ADR 0020): a model's schema never offers it, and a
+    model decision naming it is refused.
+    """
+
+    recipe: Literal[ProbeRecipe.OBSERVE]
+
+    @property
+    def handle(self) -> None:
+        return None
+
+
+ProbeArgs = Annotated[
+    AloneArgs | PairArgs | RestoreArgs | ObserveArgs, Field(discriminator="recipe")
+]
 """One variant per recipe, so the schema itself says which fields each recipe takes."""
 
 

@@ -22,6 +22,7 @@ from tests.unit.controller.world import (
     DECOY,
     IMAGE,
     POLLUTER,
+    SETTING,
     STATE,
     TREE,
     VICTIM,
@@ -532,3 +533,13 @@ def test_narrowing_that_runs_out_of_replays_ends_on_the_budget(
         Verdict.INCONCLUSIVE,
     )
     assert len(world.calls) == 3
+
+
+def test_a_model_is_never_allowed_to_observe(ledger: Ledger, tmp_path: Path) -> None:
+    model = ScriptedProvider([probe("observe", [2]), stop("inseparable")])
+    world = World(writes=(STATE, DECOY), observes=(SETTING,))
+    report = run(ledger, tmp_path, world, provider=model, reading=ranking((STATE, DECOY)))
+    (asked,) = [s for s in report.steps if ". model: " in s and '"recipe":"observe"' in s]
+    assert "refused, BAD_ARGS" in asked
+    by_policy = [s for s in report.steps if ". policy: " in s and '"recipe":"observe"' in s]
+    assert len(world.observed) == len(by_policy)

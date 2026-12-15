@@ -13,13 +13,22 @@ from orderwitness.ledger.metered import MeteredRunner, ReceiptStore
 from orderwitness.ledger.reads import MeteredReads
 from orderwitness.ledger.records import AttemptKind, AttemptState, Lease, RunPhase
 from orderwitness.ledger.store import Ledger
+from orderwitness.models.handle import StateHandle
 from orderwitness.sandbox import ContainerRunnerError, Intervention, RunReceipt
 from orderwitness.tools.broker import Broker
 from orderwitness.tools.handles import HandleTable
 from orderwitness.tools.registry import Registry, ToolResult
 from tests.unit.ledger.helpers import FakeClock, admission
-from tests.unit.ledger.test_metered import ORDER, STATE, TARGET, VICTIM, ScriptedRunner
-from tests.unit.probe.test_classify import receipt
+from tests.unit.ledger.test_metered import (
+    ORDER,
+    STATE,
+    TARGET,
+    VICTIM,
+    ObservingRunner,
+    ScriptedRunner,
+    observed,
+)
+from tests.unit.probe.test_classify import clean, phase, receipt, sig
 
 TTL = 600_000
 POLLUTER = "t.py::test_polluter"
@@ -279,3 +288,95 @@ def test_the_runner_and_the_reads_must_belong_to_one_run(
     other = MeteredReads(ledger, run_id="r-other", lease=None, ttl_ms=TTL)
     with pytest.raises(ValueError, match="different runs"):
         Broker(job.runner, other, Path("unused"), TARGET)
+
+
+MODE = StateHandle(kind="attr", name="app.config:MODE")
+CACHE = StateHandle(kind="attr", name="app.cache:entries")
+
+
+class AnsweringObserved(Answering):
+    """Answers every observing replay with one prepared receipt."""
+
+    def run(
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None = None,
+        *,
+        observe: str | None = None,
+    ) -> RunReceipt:
+        return super().run(project, order, intervention)
+
+
+def observed_receipt(*, fails: bool, changed: Sequence[str] = ("app.config:MODE",)) -> RunReceipt:
+    failing = [
+        phase(VICTIM, "setup", "passed"),
+        phase(VICTIM, "call", "failed", sig()),
+        phase(VICTIM, "teardown", "passed"),
+    ]
+    victim = failing if fails else clean(VICTIM)
+    return observed(receipt((POLLUTER, VICTIM), clean(POLLUTER) + victim), VICTIM, changed)
+
+
+def test_an_observing_probe_issues_a_handle_for_each_attribute_that_changed(
+    ledger: Ledger, lease: Lease, tmp_path: Path
+) -> None:
+    inner = ObservingRunner()
+    job = Job(ledger, lease, tmp_path, inner)
+    result = job.probe([2], "observe")
+    assert result.ok, result.message
+    shown = json.loads(result.output)
+    assert (shown["outcome"], shown["changed"]) == ("target_fail", ["H2", "H3"])
+    assert (job.handles.state_of("H2"), job.handles.state_of("H3")) == (CACHE, MODE)
+    assert inner.observed == [VICTIM]
+    assert job.broker.observed["E1"].changed == ("H2", "H3")
+
+
+def test_what_a_replay_that_did_not_fail_as_the_target_saw_is_not_issued(
+    ledger: Ledger, lease: Lease, tmp_path: Path
+) -> None:
+    job = Job(ledger, lease, tmp_path, AnsweringObserved(observed_receipt(fails=False)))
+    result = job.probe([2], "observe")
+    assert result.ok, result.message
+    assert json.loads(result.output)["changed"] == []
+    assert job.handles.issued_state(MODE) is None
+
+
+def test_an_observing_replay_that_reported_nothing_is_unsupported(
+    ledger: Ledger, lease: Lease, tmp_path: Path
+) -> None:
+    plain = ScriptedRunner().run(Path(), (POLLUTER, VICTIM))
+    job = Job(ledger, lease, tmp_path, AnsweringObserved(plain))
+    result = job.probe([2], "observe")
+    assert (result.dispatched, result.code) == (True, "UNSUPPORTED")
+    assert "could not observe" in result.message
+    (attempt,) = ledger.attempts(lease.run_id)
+    assert attempt.state is AttemptState.COMMITTED
+
+
+def test_only_an_observing_probe_shows_what_changed(
+    ledger: Ledger, lease: Lease, tmp_path: Path
+) -> None:
+    job = Job(ledger, lease, tmp_path, ObservingRunner())
+    assert "changed" not in json.loads(job.probe([2], "pair").output)
+    assert job.handles.issued_state(MODE) is None
+
+
+def test_an_observing_probe_asked_again_issues_the_same_handles_from_its_receipt(
+    ledger: Ledger, lease: Lease, tmp_path: Path
+) -> None:
+    first = Job(ledger, lease, tmp_path, ObservingRunner()).probe([2], "observe").output
+    again = Job(ledger, lease, tmp_path, ObservingRunner())
+    assert again.probe([2], "observe").output == first
+    assert again.runner.reused == [0]
+    assert not again.inner.calls
+    assert again.handles.state_of("H3") == MODE
+
+
+def test_evidence_shows_the_attributes_an_observing_probe_saw_change(
+    ledger: Ledger, lease: Lease, tmp_path: Path
+) -> None:
+    job = Job(ledger, lease, tmp_path, ObservingRunner())
+    job.probe([2], "observe")
+    shown = json.loads(job.evidence(["E1"], ["changed_handles"]).output)
+    assert shown == [{"event": "E1", "changed": ["H2", "H3"]}]

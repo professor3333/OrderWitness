@@ -2,8 +2,9 @@
 
 Five tests run in captured order; the victim fails with the target failure exactly when the
 polluter ran before it, unless a rescuing handle is restored at the victim's boundary. The
-failure can instead need several tests together, the references can be made to disagree, and
-the world can stop mid-probe like a killed worker.
+polluter can also change attributes the static reading does not see, which an observing
+replay reports by name. The failure can instead need several tests together, the references
+can be made to disagree, and the world can stop mid-probe like a killed worker.
 """
 
 import json
@@ -16,13 +17,15 @@ from orderwitness.context.writes import StateWrite, WriteKind
 from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.sandbox import Intervention, RunReceipt
-from tests.unit.ledger.test_metered import ORDER, TARGET, WorkerStoppedError
+from tests.unit.ledger.test_metered import ORDER, TARGET, WorkerStoppedError, observation
 from tests.unit.probe.test_classify import clean, phase, receipt, sig
 
 VICTIM = ORDER[-1]
 POLLUTER = ORDER[2]
 STATE = StateHandle(kind="env", name="OW_STATE")
 DECOY = StateHandle(kind="env", name="OW_DECOY")
+SETTING = StateHandle(kind="attr", name="app.config:MODE")
+NOISE = StateHandle(kind="attr", name="app.cache:entries")
 TREE = "a" * 64
 IMAGE = "sha256:" + "b" * 64
 
@@ -75,20 +78,35 @@ class World:
         alone_fails: int = 0,
         stop_at: int | None = None,
         together: Sequence[str] = (POLLUTER,),
+        observes: Sequence[StateHandle] = (),
+        observing_fails: bool = True,
     ) -> None:
         self.together = frozenset(together)
         self.writes = frozenset(writes)
         self.rescuers = frozenset(rescuers)
         self.alone_fails = alone_fails
         self.stop_at = stop_at
+        self.observes = frozenset(observes)
+        """Attributes the polluter changes that an observing replay names."""
+        self.observing_fails = observing_fails
+        """Whether the target failure survives being observed."""
         self.calls: list[tuple[tuple[str, ...], Intervention | None]] = []
+        self.observed: list[int] = []
+        """The indices of the calls that observed."""
 
     def run(
-        self, project: Path, order: Sequence[str], intervention: Intervention | None = None
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None = None,
+        *,
+        observe: str | None = None,
     ) -> RunReceipt:
         if len(self.calls) == self.stop_at:
             raise WorkerStoppedError
         requested = tuple(order)
+        if observe is not None:
+            self.observed.append(len(self.calls))
         self.calls.append((requested, intervention))
         victim = requested[-1]
         phases: list[dict[str, Any]] = []
@@ -98,8 +116,14 @@ class World:
         if len(requested) == 1 and self.alone_fails:
             self.alone_fails -= 1
             failing = True
+        polluted = POLLUTER in requested[:-1]
+        if observe is not None:
+            names = sorted(h.name for h in self.observes) if polluted else []
+            phases.append(observation(observe, names))
+            failing = failing and self.observing_fails
         if intervention is not None:
-            changed = POLLUTER in requested[:-1] and intervention.handle in self.writes
+            handle = intervention.handle
+            changed = polluted and (handle in self.writes or handle in self.observes)
             phases.append(
                 {
                     "event": "intervention",
@@ -110,7 +134,7 @@ class World:
                     "changed": changed,
                 }
             )
-            if changed and intervention.handle in self.rescuers:
+            if changed and handle in self.rescuers:
                 failing = False
         if failing:
             phases += [

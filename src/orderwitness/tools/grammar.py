@@ -48,6 +48,7 @@ NARROWED: dict[str, dict[str, Ref]] = {
     "AloneArgs": {"victim_id": Ref.VICTIM},
     "PairArgs": {"victim_id": Ref.VICTIM, "ordered_ids": Ref.ORDER},
     "RestoreArgs": {"victim_id": Ref.VICTIM, "ordered_ids": Ref.ORDER, "handle": Ref.RESTORABLE},
+    "ObserveArgs": {"victim_id": Ref.VICTIM, "ordered_ids": Ref.ORDER},
     "MechanismClaim": {**_CLAIM, "handle": Ref.STATE},
     "WitnessClaim": dict(_CLAIM),
     "ReadArgs": {"span_id": Ref.SPAN},
@@ -63,7 +64,10 @@ RECIPE_ARGS = {
     ProbeRecipe.ALONE: "AloneArgs",
     ProbeRecipe.PAIR: "PairArgs",
     ProbeRecipe.RESTORE: "RestoreArgs",
+    ProbeRecipe.OBSERVE: "ObserveArgs",
 }
+POLICY_ONLY = frozenset({"ObserveArgs"})
+"""Variants only the fixed policy takes, which no job schema ever offers a model (ADR 0020)."""
 EXPLANATIONS = {
     "ProbeDecision": "prediction",
     "SubmitDecision": "short_reason",
@@ -85,7 +89,8 @@ def job_schema(
     """The decision schema for one job, admitting only the handles issued to it.
 
     ``tools`` are the actions the job can run and ``recipes`` the probe recipes; stop is
-    always offered, and by default every action and recipe is. With ``polluter``, every
+    always offered, and by default every action and recipe is, except the observing replay,
+    which only the fixed policy runs. With ``polluter``, every
     order is exactly that test and every claim names it. ``restorable`` are the issued state
     handles a restore may still name; by default, all of them. ``explained`` makes a probe's
     prediction and a submission's or stop's reason required and non-empty, written after the
@@ -114,7 +119,7 @@ def job_schema(
     schema = copy.deepcopy(decision_schema())
     definitions: dict[str, Any] = schema["$defs"]
     offered = set(Tool if tools is None else tools) | {Tool.STOP}
-    impossible = {_decision(tool) for tool in Tool if tool not in offered}
+    impossible = {_decision(tool) for tool in Tool if tool not in offered} | POLICY_ONLY
     if recipes is not None:
         impossible |= {name for recipe, name in RECIPE_ARGS.items() if recipe not in recipes}
     for name, fields in NARROWED.items():

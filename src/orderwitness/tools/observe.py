@@ -20,7 +20,7 @@ from pydantic import Field, ValidationError
 
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import Phase, ProbeResult
-from orderwitness.models.handle import StateHandle
+from orderwitness.models.handle import StateHandle, is_placebo
 from orderwitness.models.signature import ExceptionType, FailureSignature
 from orderwitness.probe.classify import InvalidReason, classify
 from orderwitness.sandbox.receipt import RunReceipt
@@ -46,6 +46,8 @@ class Observed(StrictModel):
     restored: StateId | None = None
     restore_changed: bool | None = None
     """Whether the restore found the handle changed when it reached the victim."""
+    changed: tuple[StateId, ...] | None = None
+    """On an observing replay, the attribute handles issued for what changed (ADR 0020)."""
 
 
 FIELDS: dict[EvidenceField, tuple[str, ...]] = {
@@ -54,7 +56,7 @@ FIELDS: dict[EvidenceField, tuple[str, ...]] = {
     EvidenceField.SIGNATURE: ("failure_phase", "exception_type"),
     EvidenceField.ACTUAL_ORDER: ("actual_order", "unexpected_nodes"),
     EvidenceField.DURATION: ("duration_ms",),
-    EvidenceField.CHANGED_HANDLES: ("restored", "restore_changed"),
+    EvidenceField.CHANGED_HANDLES: ("restored", "restore_changed", "changed"),
 }
 """The parts of an observation each evidence field names."""
 
@@ -78,6 +80,11 @@ def observe(
     restore = next(
         (e for e in receipt.interventions if e.mode == "restore" and e.node == victim), None
     )
+    seen = receipt.observation
+    changed = None
+    if seen is not None and seen.node == victim:
+        issued = (handles.issued_state(handle) for handle in seen.handles)
+        changed = tuple(handle for handle in issued if handle is not None)
     return Observed(
         event=event,
         outcome=judged.result,
@@ -89,7 +96,27 @@ def observe(
         duration_ms=receipt.wall_ms,
         restored=None if restore is None else _issued(handles, restore.kind, restore.name),
         restore_changed=None if restore is None else restore.changed,
+        changed=changed,
     )
+
+
+def issue_observed(receipt: RunReceipt, *, target: FailureSignature, handles: HandleTable) -> None:
+    """Issue a handle for each attribute an observing replay saw change (ADR 0020).
+
+    Only a replay that reproduced the target failure counts: if observing changed the
+    outcome, what it saw explains nothing, and nothing is issued. Names were checked when
+    the stream was parsed; the placebo is never issued.
+    """
+    seen = receipt.observation
+    victim = receipt.requested[-1]
+    if seen is None or seen.node != victim:
+        return
+    judged = classify(receipt, victim, target, require_clean_predecessors=False)
+    if judged.result is not ProbeResult.TARGET_FAIL:
+        return
+    for handle in seen.handles:
+        if not is_placebo(handle):
+            handles.state(handle)
 
 
 def render(observed: Observed, fields: Iterable[EvidenceField] | None = None) -> dict[str, Any]:

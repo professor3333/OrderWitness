@@ -20,9 +20,15 @@ from orderwitness.probe.classify import InvalidReason
 from orderwitness.sandbox.container import ContainerRunnerError
 from orderwitness.sandbox.intervention import Intervention
 from orderwitness.sandbox.receipt import RunReceipt
-from orderwitness.tools.actions import Decision, EvidenceDecision, ProbeDecision, Tool
+from orderwitness.tools.actions import (
+    Decision,
+    EvidenceDecision,
+    ProbeDecision,
+    ProbeRecipe,
+    Tool,
+)
 from orderwitness.tools.handles import HandleTable
-from orderwitness.tools.observe import Observed, observe, render, to_text
+from orderwitness.tools.observe import Observed, issue_observed, observe, render, to_text
 from orderwitness.tools.registry import Registry, ToolFailureError
 
 DRIFTED = frozenset(
@@ -59,8 +65,10 @@ class Broker:
     def probe(self, decision: Decision, handles: HandleTable) -> str:
         """Replay the named tests, then the victim, in a fresh guest, restoring one handle if asked.
 
-        A replay that ran but cannot count as evidence still cost an execution; its receipt
-        is named in the failure so a later decision can look at it again.
+        An observing replay also reports which project attributes changed before the victim,
+        and the broker issues a state handle for each (ADR 0020). A replay that ran but
+        cannot count as evidence still cost an execution; its receipt is named in the
+        failure so a later decision can look at it again.
         """
         if not isinstance(decision, ProbeDecision):
             raise TypeError(f"the probe handler was given a {decision.action} decision")
@@ -72,13 +80,18 @@ class Broker:
             if args.handle is None
             else Intervention("restore", handles.state_of(args.handle), victim)
         )
+        observing = args.recipe is ProbeRecipe.OBSERVE
         try:
-            receipt = self.runner.run(self.project, order, restore)
+            receipt = self.runner.run(
+                self.project, order, restore, observe=victim if observing else None
+            )
         except (ContainerRunnerError, OSError) as error:
             raise ToolFailureError("SETUP", "the guest could not be started") from error
         if self.runner.last_key is None:
             raise RuntimeError("the metered runner answered without a dispatch key")
         event = handles.event(self.runner.last_key)
+        if observing:
+            issue_observed(receipt, target=self.target, handles=handles)
         observed = observe(receipt, event=event, target=self.target, handles=handles)
         self.observed[event] = self.last = observed
         if receipt.timed_out:
@@ -89,6 +102,10 @@ class Broker:
             )
         if observed.invalid_reason in BROKEN:
             raise ToolFailureError("SETUP", f"the guest did not finish cleanly (receipt {event})")
+        if observing and observed.changed is None:
+            raise ToolFailureError(
+                "UNSUPPORTED", f"the replay could not observe attributes (receipt {event})"
+            )
         if restore is not None and observed.restore_changed is None:
             raise ToolFailureError(
                 "UNSUPPORTED",

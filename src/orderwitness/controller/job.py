@@ -83,6 +83,7 @@ from orderwitness.providers.base import Provider
 from orderwitness.tools.actions import (
     MAX_ORDER,
     Decision,
+    ProbeDecision,
     ProbeRecipe,
     StopDecision,
     StopReason,
@@ -92,7 +93,7 @@ from orderwitness.tools.broker import Broker
 from orderwitness.tools.grammar import job_schema
 from orderwitness.tools.handles import HandleTable
 from orderwitness.tools.observe import Observed
-from orderwitness.tools.registry import Registry, ToolResult
+from orderwitness.tools.registry import Refusal, Registry, ToolResult
 
 WORKER = "ow-investigate"
 LEASE_TTL_MS = 300_000
@@ -396,6 +397,18 @@ class Investigation:
 
     def act(self, actor: Actor, decision: Decision, *, fresh: bool = False) -> Step:
         """Dispatch a typed decision, or answer a repeated probe or read from its last step."""
+        if (
+            actor is Actor.MODEL
+            and isinstance(decision, ProbeDecision)
+            and decision.args.recipe is ProbeRecipe.OBSERVE
+        ):
+            refused = ToolResult(
+                tool=Tool.PROBE,
+                dispatched=False,
+                code=Refusal.BAD_ARGS,
+                message="only the fixed policy observes attributes",
+            )
+            return self._append(actor, decision, refused)
         key = action_key(decision)
         earlier = None if fresh else self._latest.get(key)
         if earlier is not None:

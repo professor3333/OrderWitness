@@ -8,7 +8,7 @@ import pytest
 
 from orderwitness.models.handle import StateHandle
 from orderwitness.tools.actions import ProbeRecipe, Tool, decision_schema
-from orderwitness.tools.grammar import EXPLANATIONS, NARROWED, job_schema
+from orderwitness.tools.grammar import EXPLANATIONS, NARROWED, POLICY_ONLY, job_schema
 from orderwitness.tools.handles import HandleTable, Span
 from orderwitness.tools.registry import Registry, ToolResult
 
@@ -145,6 +145,9 @@ def test_every_narrowed_choice_is_one_the_general_schema_and_the_registry_accept
     defs = job_schema(handles, VICTIM)["$defs"]
     general = decision_schema()["$defs"]
     for name, fields in NARROWED.items():
+        if name in POLICY_ONLY:
+            assert name not in defs
+            continue
         for field in fields:
             narrowed = defs[name]["properties"][field]
             original = general[name]["properties"][field]
@@ -235,3 +238,12 @@ def test_a_stage_refuses_a_polluter_or_handle_the_job_never_issued() -> None:
         job_schema(job(), VICTIM, polluter=VICTIM)
     with pytest.raises(ValueError, match="restorable"):
         stage(restorable={"H9"})
+
+
+def test_no_job_schema_offers_a_model_the_observing_replay() -> None:
+    handles = job()
+    for recipes in (None, set(ProbeRecipe)):
+        schema = job_schema(handles, VICTIM, recipes=recipes)
+        assert "ObserveArgs" not in schema["$defs"]
+        assert '"observe"' not in json.dumps(schema)
+    assert "ObserveArgs" in decision_schema()["$defs"]
