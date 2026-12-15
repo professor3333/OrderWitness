@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from orderwitness.context.rank import rank_predecessors
+from orderwitness.context.rank import rank_predecessors, victim_names
 
 SOURCE = """
 import os
@@ -67,3 +67,8 @@ def test_reasons_say_what_was_found_and_where(project: Path) -> None:
 def test_an_order_without_predecessors_is_refused(project: Path) -> None:
     with pytest.raises(ValueError, match="predecessor"):
         rank_predecessors(project, ["test_r.py::test_victim"])
+
+
+def test_the_victims_names_are_the_string_literals_of_its_code(project: Path) -> None:
+    assert victim_names(project, ORDER[-1]) == frozenset({"FEATURE_MODE"})
+    assert victim_names(project, "test_r.py::test_missing") == frozenset()

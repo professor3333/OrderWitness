@@ -9,11 +9,13 @@ A job is admitted (or found again) in the ledger, then:
    probe per subset, keeping a replay in reserve for each issued state handle. Several tests
    that fail only together end the search as an interaction.
 3. **State.** On the witnessed pair, the policy restores the one handle the polluter writes,
-   or, with no model, each it writes in ranked order until one rescues the victim, and
-   submits that mechanism. When it writes several and the job has a model, each decision is
-   asked of the model instead, with the context pack and a schema holding it to restores of
-   that pair on handles not yet tried; it is paid for in the ledger, checked by the
-   registry and dispatched. Two decisions in a row with no new observation end it.
+   or, with no model, each it writes until one rescues the victim, and submits that
+   mechanism. A key the victim names comes first, then the keys that share most words with
+   the victim's node ID, then issue order. When it writes several and the job has a model,
+   each decision is asked of the model instead, with the context pack and a schema holding
+   it to restores of that pair on handles not yet tried; it is paid for in the ledger,
+   checked by the registry and dispatched. Two decisions in a row with no new observation
+   end it.
 4. **End.** An accepted submission is frozen and the run waits for the independent
    verifier. Without one, the witnessed pair is frozen as an order witness; without a pair,
    the run closes as inconclusive, or unsupported.
@@ -100,8 +102,10 @@ OUTPUT_TOKENS = 512
 TOOLS = frozenset({Tool.PROBE, Tool.EVIDENCE, Tool.SUBMIT})
 """The actions a job offers. Locate and read wait for a code index."""
 MAX_STATES = 8
-POLICY_VERSION = 2
-"""1: one clear suspect, then the model. 2: ranked narrowing, then restores on the pair."""
+POLICY_VERSION = 3
+"""1: one clear suspect, then the model. 2: ranked narrowing, then restores on the pair.
+3: as 2, with names spelled PASS or PWD refused and the polluter's keys restored in
+:func:`policy.restore_order`."""
 LIVE = frozenset({RunPhase.QUEUED, RunPhase.PREPARING, RunPhase.EXPLORING, RunPhase.INCONCLUSIVE})
 
 
@@ -245,13 +249,16 @@ def investigate(
     source_tree: str,
     image: str,
     ranking: Sequence[RankedTest],
+    named: frozenset[str] = frozenset(),
     provider: Provider | None = None,
     budget: Budget = DEFAULT_BUDGET,
     replay: bool = False,
 ) -> JobReport:
     """Run the job for this incident, tree, image and policy, or resume or replay it.
 
-    Without a provider, only the fixed policy decides. A job is the incident on this source
+    ``ranking`` and ``named`` are the static reading of this tree: the predecessors scored,
+    and the string literals the victim's code names. Without a provider, only the fixed
+    policy decides. A job is the incident on this source
     tree and image under this policy, which names the model: a different model is a
     different job, as the blueprint requires. With ``replay``, the job must already be in
     the ledger, and is shown from its record without spending anything.
@@ -297,6 +304,7 @@ def investigate(
         project,
         ranking,
         provider,
+        named=named,
         run_id=run.run_id,
         lease=lease,
         budget=budget,
@@ -340,6 +348,7 @@ class Investigation:
         ranking: Sequence[RankedTest],
         provider: Provider | None,
         *,
+        named: frozenset[str],
         run_id: str,
         lease: Lease | None,
         budget: Budget,
@@ -348,6 +357,8 @@ class Investigation:
         self.ledger = ledger
         self.stores = stores
         self.ranking = tuple(ranking)
+        self.named = named
+        self.victim_node = manifest.victim
         self.provider = provider
         self.run_id = run_id
         self.lease = lease
@@ -489,11 +500,12 @@ class Investigation:
 
     def _explain(self, polluter: int) -> None:
         """Find which handle the polluter writes explains the failure, or leave the pair."""
-        candidates = [option.id for option in self.facts.states if polluter in option.writers]
-        if len(candidates) > 1 and self.decisions is not None:
+        written = [option for option in self.facts.states if polluter in option.writers]
+        if len(written) > 1 and self.decisions is not None:
             self._ask_the_model(polluter)
             return
-        for handle in candidates:
+        ordered = policy.restore_order(written, self.victim_node, self.named)
+        for handle in (option.id for option in ordered):
             rescued = self.act(Actor.POLICY, policy.restore(polluter, self.victim, handle))
             if (
                 holds(rescued, ProbeResult.PASS)

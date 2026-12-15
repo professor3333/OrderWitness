@@ -29,7 +29,7 @@ from orderwitness.console import (
     InputError,
     describe,
 )
-from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors
+from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors, victim_names
 from orderwitness.controller.job import JobEnd, JobReport, JobStores, investigate
 from orderwitness.controller.summary import summarize
 from orderwitness.ledger.errors import LedgerError
@@ -210,10 +210,11 @@ def _add_investigate_parser(
         description=(
             "Run one incident as a job in a ledger. The victim alone and the captured order are "
             "checked first, then the order is narrowed to one polluter as ranked search does. On "
-            "that pair, the environment keys the polluter writes are restored one at a time, in "
-            "ranked order; when it writes several, a pinned local model, if given, chooses which "
-            "to restore instead. Every replay and model call is reserved in the ledger before it "
-            "starts, so the same job run again resumes. "
+            "that pair, the environment keys the polluter writes are restored one at a time: a "
+            "key the victim names first, then those sharing most words with the victim's name. "
+            "When it writes several, a pinned local model, if given, chooses which to restore "
+            "instead. Every replay and model call is reserved in the ledger before it starts, so "
+            "the same job run again resumes. "
             "Exit status 0 means a claim was frozen for the independent verifier and 1 means "
             "the job closed without one. " + _EXIT_HELP
         ),
@@ -577,6 +578,7 @@ def _run_investigate(args: argparse.Namespace) -> int:
     image = _image_of(runner)
     tree = tree_digest(args.project).sha256
     ranking = rank_predecessors(args.project, manifest.order)
+    named = victim_names(args.project, manifest.victim)
 
     def job(provider: Provider | None) -> JobReport:
         with _open_ledger(args.ledger) as ledger:
@@ -589,6 +591,7 @@ def _run_investigate(args: argparse.Namespace) -> int:
                 source_tree=tree,
                 image=image,
                 ranking=ranking,
+                named=named,
                 provider=provider,
                 replay=args.replay,
             )

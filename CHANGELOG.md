@@ -21,6 +21,10 @@ projects.
 ### Changed
 
 - The security policy names the supported versions: the latest release and `main`.
+- **Job policy 3.** With no model, the polluter's keys are restored in a new order: a key the victim's code names
+  first, then the keys that share most words with the victim's node ID, then issue order. Before, they went in issue
+  order alone ([#70]). Policy 3 also covers the credential names now refused ([#69]), so a job run under policy 2 is
+  a different job.
 
 ### Security
 
@@ -181,3 +185,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#65]: https://github.com/professor3333/OrderWitness/pull/65
 [#66]: https://github.com/professor3333/OrderWitness/pull/66
 [#69]: https://github.com/professor3333/OrderWitness/issues/69
+[#70]: https://github.com/professor3333/OrderWitness/issues/70

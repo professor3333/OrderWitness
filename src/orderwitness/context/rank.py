@@ -46,7 +46,7 @@ def rank_predecessors(project: Path, order: Sequence[str]) -> tuple[RankedTest, 
     if len(order) < 2:
         raise ValueError("the order needs at least one predecessor and the victim")
     reader = SourceReader(project)
-    named = reader.read(order[-1]).strings
+    named = victim_names(project, order[-1])
     ranked = []
     for nodeid in order[:-1]:
         source = reader.read(nodeid)
@@ -66,6 +66,11 @@ def rank_predecessors(project: Path, order: Sequence[str]) -> tuple[RankedTest, 
             )
         )
     return tuple(ranked)
+
+
+def victim_names(project: Path, victim: str) -> frozenset[str]:
+    """The string literals the victim's code names: its body, setup and helpers."""
+    return SourceReader(project).read(victim).strings
 
 
 def _score(write: StateWrite, named: frozenset[str]) -> int:

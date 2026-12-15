@@ -73,16 +73,19 @@ def run(
     provider: ScriptedProvider | None = None,
     reading: list[RankedTest] | None = None,
     budget: Budget = DEFAULT_BUDGET,
+    order: Sequence[str] = ORDER,
+    named: frozenset[str] = frozenset(),
 ) -> JobReport:
     return investigate(
         ledger,
         JobStores.beside(tmp_path / "ledger.db"),
         world,
-        incident(),
+        incident(order),
         Path("unused"),
         source_tree=TREE,
         image=IMAGE,
-        ranking=ranking() if reading is None else reading,
+        ranking=ranking(order=order) if reading is None else reading,
+        named=named,
         provider=provider,
         budget=budget,
     )
@@ -294,7 +297,7 @@ def test_tests_that_fail_the_victim_only_together_end_as_an_interaction(
     assert report.submission is None
 
 
-def test_without_a_model_each_handle_the_polluter_writes_is_restored_in_ranked_order(
+def test_without_a_model_or_a_signal_each_handle_is_restored_in_issue_order(
     ledger: Ledger, tmp_path: Path
 ) -> None:
     world = World(writes=(DECOY, STATE))
@@ -307,6 +310,29 @@ def test_without_a_model_each_handle_the_polluter_writes_is_restored_in_ranked_o
         STATE,
     )
     assert report.probes_paid == 5
+
+
+def test_a_key_the_victim_names_is_restored_first(ledger: Ledger, tmp_path: Path) -> None:
+    world = World(writes=(DECOY, STATE))
+    named = frozenset({STATE.name})
+    report = run(ledger, tmp_path, world, reading=ranking((DECOY, STATE)), named=named)
+    assert [c[1].handle for c in world.calls if c[1] is not None] == [STATE]
+    assert report.submission is not None
+    assert report.submission.handle == STATE
+    assert report.probes_paid == 4
+
+
+def test_a_key_sharing_words_with_the_victims_name_is_restored_first(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    order = [*ORDER[:-1], "t.py::test_victim_keeps_state"]
+    world = World(writes=(DECOY, STATE))
+    reading = ranking((DECOY, STATE), order=order)
+    report = run(ledger, tmp_path, world, reading=reading, order=order)
+    assert [c[1].handle for c in world.calls if c[1] is not None] == [STATE]
+    assert report.submission is not None
+    assert report.submission.handle == STATE
+    assert report.probes_paid == 4
 
 
 def test_no_restore_that_rescues_leaves_the_witnessed_pair(ledger: Ledger, tmp_path: Path) -> None:
