@@ -1,6 +1,6 @@
 # ADR 0018: Versions, tags and releases
 
-- **Status:** Accepted
+- **Status:** Accepted; amended 2026-12-15 (releases are no longer marked as pre-releases)
 - **Date:** 2026-12-14
 
 ## Context
@@ -65,3 +65,16 @@ No secret is used, and nothing is published to PyPI.
   section for the package version, so a version bump without notes fails CI.
 - Pre-releases make no claim beyond what their notes and linked results say. The evidence labels and limitations in
   the README apply to every 0.x release.
+
+## Amendments
+
+- **2026-12-15: from 0.3.0, a release is a regular release, not a pre-release.**
+  - GitHub never treats a pre-release as the latest release. With both 0.1.0 and 0.2.0 marked as pre-releases, the
+    repository page showed no latest release, and `releases/latest` led nowhere.
+  - The major version 0 already says that the interface can change. The flag added no protection that the version
+    number, the evidence labels and the README's limitations do not already give.
+  - So the workflow no longer passes `--prerelease`. `v1.0.0` still waits for the blueprint's release gates, and a
+    release still makes no claim beyond its notes and linked results.
+  - 0.1.0 and 0.2.0 stay as they were published: releases are not edited.
+  - The notes now end with GitHub's list of the pull requests merged since the previous release, after the changelog
+    section. If GitHub cannot build that list, the release is published without it.

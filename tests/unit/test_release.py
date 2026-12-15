@@ -10,7 +10,6 @@ from orderwitness import __version__
 from orderwitness.prompts import load
 from orderwitness.release import (
     ReleaseError,
-    is_prerelease,
     main,
     manifest,
     notes,
@@ -55,13 +54,10 @@ def test_only_a_plain_major_minor_patch_version_has_a_tag(version: str) -> None:
         tag_for(version)
 
 
-def test_every_0x_tag_is_a_prerelease_and_1x_is_not() -> None:
+def test_a_version_s_tag_is_the_version_after_a_v() -> None:
     assert tag_for("0.1.0") == "v0.1.0"
-    assert is_prerelease("v0.1.0")
-    assert is_prerelease("v0.12.3")
-    assert not is_prerelease("v1.0.0")
-    with pytest.raises(ReleaseError):
-        is_prerelease("0.1.0")
+    assert tag_for("0.12.3") == "v0.12.3"
+    assert tag_for("1.0.0") == "v1.0.0"
 
 
 def test_the_notes_are_one_version_s_section_without_link_definitions() -> None:
@@ -138,7 +134,6 @@ def test_main_writes_the_notes_and_manifest_and_prints_step_outputs(
     assert capsys.readouterr().out.splitlines() == [
         f"version={__version__}",
         f"tag={tag}",
-        f"prerelease={'true' if is_prerelease(tag) else 'false'}",
     ]
     assert (tmp_path / "notes.md").read_text(encoding="utf-8") == "- Released.\n"
     assert json.loads((tmp_path / "m.json").read_text())["tag"] == tag

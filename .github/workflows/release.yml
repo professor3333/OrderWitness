@@ -2,7 +2,8 @@ name: release
 
 # A version tag (vMAJOR.MINOR.PATCH) on a commit in main builds, checks and publishes a
 # GitHub Release. Started by hand (workflow_dispatch), it is a dry run of the same checks
-# that publishes nothing. Every 0.x version is published as a pre-release.
+# that publishes nothing. Every version is published as a regular release, so the newest one
+# is the repository's latest (ADR 0018, amended).
 
 on:
   push:
@@ -24,7 +25,6 @@ jobs:
     outputs:
       tag: ${{ steps.prepare.outputs.tag }}
       version: ${{ steps.prepare.outputs.version }}
-      prerelease: ${{ steps.prepare.outputs.prerelease }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -182,10 +182,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.build.outputs.tag }}
           VERSION: ${{ needs.build.outputs.version }}
-          PRERELEASE: ${{ needs.build.outputs.prerelease }}
         run: |
           set -euo pipefail
-          flags=()
-          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+          # The pull requests merged since the last release, as GitHub lists them. The notes
+          # stand without them, so a failure here only leaves the list out.
+          if merged=$(gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$TAG" --jq .body); then
+            printf '\n%s\n' "$merged" >> release/release-notes.md
+          else
+            echo "::warning::the list of merged pull requests could not be generated"
+          fi
           gh release create "$TAG" release/release-assets/* --verify-tag \
-            --title "OrderWitness $VERSION" --notes-file release/release-notes.md "${flags[@]}"
+            --title "OrderWitness $VERSION" --notes-file release/release-notes.md

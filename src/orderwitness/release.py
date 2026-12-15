@@ -6,9 +6,10 @@ package version, or a version the changelog does not describe, fails before a re
     uv run python -m orderwitness.release --changelog CHANGELOG.md --notes NOTES.md \\
         --manifest release-manifest.json --public-key results/signed/verifier.pub
 
-It prints ``version=``, ``tag=`` and ``prerelease=`` lines, which a workflow appends to its
-step outputs. A tag is ``vMAJOR.MINOR.PATCH`` and nothing else; every 0.x version is a
-pre-release, because the blueprint's release gates are not met before 1.0.
+It prints ``version=`` and ``tag=`` lines, which a workflow appends to its step outputs. A tag
+is ``vMAJOR.MINOR.PATCH`` and nothing else. Every release is published as a regular release,
+so GitHub shows the newest as the latest; a 0.x version says the interface can still change
+(ADR 0018, amended).
 """
 
 from __future__ import annotations
@@ -45,13 +46,6 @@ def tag_for(version: str) -> str:
     if TAG.fullmatch(tag) is None:
         raise ReleaseError(f"version {version!r} is not MAJOR.MINOR.PATCH")
     return tag
-
-
-def is_prerelease(tag: str) -> bool:
-    match = TAG.fullmatch(tag)
-    if match is None:
-        raise ReleaseError(f"tag {tag!r} is not vMAJOR.MINOR.PATCH")
-    return match.group(1) == "0"
 
 
 def notes(changelog: str, version: str) -> str:
@@ -151,7 +145,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.manifest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(f"version={__version__}")
     print(f"tag={tag}")
-    print(f"prerelease={'true' if is_prerelease(tag) else 'false'}")
     return 0
 
 
