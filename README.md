@@ -80,7 +80,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | The same, held-out incidents declared before the run | **1 of 19** (policy 3); policy 4's held-out run is next |
 | Job claims the verifier refused | **1 of 10** in policy 4's run (ljson: the transfer could not be tested) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
-| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 7th clean-machine run ([record](results/reproduction/2026-12-12-github-hosted.json)) |
+| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 8th clean-machine run, at the 0.3.0 release commit ([record](results/reproduction/2026-12-15-github-hosted.json)) |
 | Container boundaries that hold, probed from inside the guest | **16 of 16**; 13 of them fail without isolation (negative control) |
 | What the pinned 1.5B local model added over the fixed policy | **nothing yet**: one mechanism fewer on 13 incidents ([results](results/job-loop-search/README.md)) |
 
@@ -326,7 +326,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 - [x] Typed tool actions, a provider contract, and a pinned local model (Qwen2.5-Coder 1.5B) behind a grammar
 - [x] Job loop (`ow investigate`): references, search, observed attributes and restores, with claims only on the job's
   own receipts
-- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 7 runs
+- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 8 runs, and weekly
 - [x] Versioned releases with a manifest and an evidence archive, a changelog and a citation file
 - [x] An [evidence explorer](https://professor3333.github.io/OrderWitness/) that lists every published record, with
   each verdict's signature checked when it is built

@@ -17,6 +17,11 @@ projects.
   longer fails a test about verdicts ([#93]). The tests of the limit itself keep their own limits, and a test requires
   every module that builds a container runner to get the test limit.
 
+### Results
+
+- An eighth hosted run reproduced all 16 published bundles at the commit tagged `v0.3.0`
+  ([record](results/reproduction/2026-12-15-github-hosted.json)).
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

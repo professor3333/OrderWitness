@@ -14,6 +14,7 @@ outcome.
 | [`2026-12-08-github-hosted.json`](2026-12-08-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **12 of 12** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-08-github-hosted-2.json`](2026-12-08-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **14 of 14** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-12-github-hosted.json`](2026-12-12-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-15-github-hosted.json`](2026-12-15-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -56,6 +57,14 @@ all fourteen signed verdicts, seven mechanisms and seven partial verdicts
 reproduced all sixteen signed verdicts, eight mechanisms and eight partial verdicts
 ([run](https://github.com/professor3333/OrderWitness/actions/runs/48926476738)), including the first held-out
 mechanism that is an environment variable.
+
+[ACTUAL RESULT, 2026-12-15] An eighth hosted run at commit `9253da2`, the commit tagged `v0.3.0`, reproduced all
+sixteen signed verdicts again, eight mechanisms and eight partial verdicts
+([run](https://github.com/professor3333/OrderWitness/actions/runs/49575059954)). It was started by hand before the
+tag was pushed, so the release carries evidence that reproduced on a clean machine at its exact commit.
+
+The workflow also runs every Monday. A scheduled run's summary stays a workflow artifact for 90 days; a record is
+published here when new bundles are published or a version is released.
 
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner

@@ -117,9 +117,9 @@ seed it draws, and signs the verdict.
 | Job-loop claims (5 runs) | 18 | 1 |
 
 The 16 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
-replay recipe. All 16 reproduced on a fresh hosted runner
-([run 48926476738](https://github.com/professor3333/OrderWitness/actions/runs/48926476738),
-[record](../results/reproduction/2026-12-12-github-hosted.json)).
+replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.3.0`
+([run 49575059954](https://github.com/professor3333/OrderWitness/actions/runs/49575059954),
+[record](../results/reproduction/2026-12-15-github-hosted.json)).
 
 ## Not measured yet
 
