@@ -12,8 +12,9 @@ standard-library only, keep Python 3.6-compatible syntax (no
 or ``X | Y`` in annotations, string annotations for pytest types) and rely only
 on hooks available since pytest 4.6. It must never import ``orderwitness``.
 
-Invocation contract: pass options as ``--ow-events=PATH`` and
-``--ow-order=PATH`` (one token each) together with ``--rootdir=PROJECT``.
+Invocation contract: pass options as ``--ow-events=PATH``, ``--ow-order=PATH``,
+``--ow-intervention=PATH`` and ``--ow-observe=PATH`` (one token each) together
+with ``--rootdir=PROJECT``.
 pytest determines its root directory before ``-p`` plugins register their
 options, so a separate ``PATH`` argument would be mistaken for a test path and
 shift every node ID.
@@ -27,8 +28,9 @@ import os
 import platform
 import re
 import sys
+import time
 import traceback
-from types import TracebackType
+from types import ModuleType, TracebackType
 from typing import IO, Any, Dict, Generator, List, Optional, Set, Tuple
 
 import pytest
@@ -46,6 +48,25 @@ _MAX_DEPTH = 32
 _BOUNDARY_MODES = ("restore", "transfer")
 _MODES = ("restore", "transfer", "capture")
 _MISSING = object()
+_GONE = "gone"
+_UNREPRESENTABLE = "unrepresentable"
+_MAX_OBSERVED = 4096
+_MAX_REPORTED = 64
+_CREDENTIAL_HINTS = (
+    "TOKEN",
+    "SECRET",
+    "PASS",
+    "PWD",
+    "KEY",
+    "CREDENTIAL",
+    "AUTH",
+    "COOKIE",
+    "SESSION",
+    "PRIVATE",
+    "CERT",
+)
+"""The controller's credential hints (``models/incident.py``); a unit test keeps them equal."""
+_TYPE_DICT = type.__dict__["__dict__"]
 
 OW_SHAM_PLACEBO = {}  # type: Dict[str, Any]
 """The sham arm's inert attribute: nothing in a project uses it, so restoring it changes nothing."""
@@ -74,6 +95,13 @@ def pytest_addoption(parser: "pytest.Parser") -> None:
         metavar="PATH",
         help="Apply the state intervention described by the JSON file at PATH.",
     )
+    group.addoption(
+        "--ow-observe",
+        dest="ow_observe",
+        default=None,
+        metavar="PATH",
+        help="Report which project attributes changed before the node named in the JSON at PATH.",
+    )
 
 
 def pytest_configure(config: "pytest.Config") -> None:
@@ -91,6 +119,8 @@ class Recorder:
         self._stream: IO[str] = open(path, "a", encoding="utf-8")  # noqa: SIM115
         self._seq = 0
         self._intervention = _read_intervention(config.getoption("ow_intervention"))
+        self._observe_node = _read_observe(config.getoption("ow_observe"))
+        self._observation: Optional[_Observation] = None
         # The clean state, taken before any test runs, is what a restore puts back. An
         # environment key is read now; an attribute waits until collection has imported the
         # project's modules in pytest's own order (see pytest_collection_finish).
@@ -117,7 +147,11 @@ class Recorder:
 
     @pytest.hookimpl(tryfirst=True)
     def pytest_runtest_setup(self, item: "pytest.Item") -> None:
-        """Apply a boundary intervention immediately before the victim's setup."""
+        """Observe, then apply a boundary intervention, immediately before the victim's setup."""
+        if self._observation is not None and item.nodeid == self._observe_node:
+            # Observed before any intervention, so a restore at the same node cannot hide a change.
+            self._emit("observation", node=item.nodeid, **self._observation.compare())
+            self._observation = None
         spec = self._intervention
         if spec is None or spec["mode"] not in _BOUNDARY_MODES or item.nodeid != spec["node"]:
             return
@@ -173,7 +207,9 @@ class Recorder:
         )
 
     def pytest_collection_finish(self, session: "pytest.Session") -> None:
-        """Snapshot an attribute handle once collection has imported the project's modules."""
+        """Snapshot attributes once collection has imported the project's modules."""
+        if self._observe_node is not None:
+            self._observation = _Observation(self._root)
         spec = self._intervention
         if spec is None or spec["kind"] != "attr" or spec["mode"] not in ("restore", "capture"):
             return
@@ -277,6 +313,204 @@ def _read_intervention(path: Optional[str]) -> Optional[Dict[str, Any]]:
     if not valid:
         pytest.exit("ow-recorder: invalid intervention spec", returncode=4)
     return spec
+
+
+def _read_observe(path: Optional[str]) -> Optional[str]:
+    """The node before whose setup attributes are compared; an invalid spec stops the run."""
+    if not path:
+        return None
+    with open(path, encoding="utf-8") as handle:
+        spec = json.load(handle)
+    node = spec.get("node") if isinstance(spec, dict) else None
+    if not isinstance(node, str) or not node or set(spec) != {"node"}:
+        pytest.exit("ow-recorder: invalid observe spec", returncode=4)
+    return node
+
+
+class _Observation:
+    """Which project attributes changed between collection and a node's setup (ADR 0020).
+
+    The snapshot holds attribute names and digests of their values, never the values or a
+    reference to any project object, so it cannot keep an object alive or change what a test
+    sees. Digests stay in the guest: only names and counts are emitted, because a digest of
+    a flag or a small number gives its value away.
+    """
+
+    def __init__(self, root: str) -> None:
+        started = time.perf_counter()
+        self._root = root
+        self._seen = set(sys.modules)
+        modules = _project_modules(root)
+        self._modules = set(name for name, _module in modules)
+        self._digests: List[Tuple[str, str]] = []
+        self._skipped = 0
+        self._truncated = False
+        owners: Dict[int, Tuple[Any, str, str]] = {}
+        for module_name, module in modules:
+            namespace = _instance_dict(module) or {}
+            for binding in _plain_names(namespace):
+                value = namespace[binding]
+                home = _home_module(value, self._modules)
+                if home is None:
+                    self._record(module_name + ":" + binding, module, binding, value)
+                    continue
+                # A class or object bound in several modules is observed once: under its binding
+                # in the module that defines it, else under the first binding in sorted order.
+                kept = owners.get(id(value))
+                if kept is None or (kept[1] != home and module_name == home):
+                    owners[id(value)] = (value, module_name, binding)
+        for owner, module_name, binding in sorted(owners.values(), key=lambda e: e[1:]):
+            is_class = issubclass(type(owner), type)
+            namespace = _class_dict(owner) if is_class else (_instance_dict(owner) or {})
+            for attr in _plain_names(namespace):
+                name = "{}:{}.{}".format(module_name, binding, attr)
+                self._record(name, owner, attr, namespace[attr])
+        self._snapshot_s = time.perf_counter() - started
+
+    def _record(self, name: str, owner: Any, attr: str, value: Any) -> None:
+        if len(name) > _MAX_ATTR_NAME or _ATTR_NAME.fullmatch(name) is None:
+            return
+        digest = _digest(owner, attr) if _is_json_data(value, 0) else _UNREPRESENTABLE
+        if digest in (_GONE, _UNREPRESENTABLE):
+            if not _is_machinery(value):
+                self._skipped += 1
+            return
+        if len(self._digests) >= _MAX_OBSERVED:
+            self._truncated = True
+            return
+        self._digests.append((name, digest))
+
+    def compare(self) -> Dict[str, Any]:
+        """The event's fields: changed names, sorted, without credential-like ones."""
+        started = time.perf_counter()
+        changed = []
+        withheld = 0
+        for name, digest in self._digests:
+            target = _resolve(name)
+            if (_GONE if target is None else _digest(*target)) == digest:
+                continue
+            if _looks_like_credential(name):
+                withheld += 1
+            else:
+                changed.append(name)
+        changed.sort()
+        late = 0
+        for module_name, module in list(sys.modules.items()):
+            if module_name not in self._seen and _project_file(module, self._root) is not None:
+                late += 1
+        retained = sys.getsizeof(self._digests) + sum(
+            sys.getsizeof(name) + sys.getsizeof(digest) for name, digest in self._digests
+        )
+        return {
+            "changed": changed[:_MAX_REPORTED],
+            "report_truncated": len(changed) > _MAX_REPORTED,
+            "observed": len(self._digests),
+            "snapshot_truncated": self._truncated,
+            "skipped": self._skipped,
+            "withheld": withheld,
+            "late_modules": late,
+            "snapshot_s": round(self._snapshot_s, 6),
+            "compare_s": round(time.perf_counter() - started, 6),
+            "retained_bytes": retained,
+        }
+
+
+def _project_modules(root: str) -> "List[Tuple[str, ModuleType]]":
+    """Imported modules whose file lies in the project, sorted by name; never the recorder."""
+    found = []
+    for name, module in list(sys.modules.items()):
+        if name == __name__ or type(name) is not str or _ATTR_NAME.fullmatch(name + ":x") is None:
+            continue
+        if _project_file(module, root) is not None:
+            found.append((name, module))
+    return sorted(found, key=lambda pair: pair[0])
+
+
+def _project_file(module: Any, root: str) -> Optional[str]:
+    """The module's file relative to the project, or None outside it or in installed packages."""
+    if module is None or not issubclass(type(module), ModuleType):
+        return None
+    namespace = _instance_dict(module)
+    path = namespace.get("__file__") if namespace is not None else None
+    if type(path) is not str:
+        return None
+    relative = os.path.relpath(os.path.realpath(path), root)
+    parts = relative.split(os.sep)
+    if parts[0] == os.pardir or any(part in _THIRD_PARTY_DIRS for part in parts):
+        return None
+    return relative
+
+
+def _instance_dict(obj: Any) -> Optional[Dict[str, Any]]:
+    """An object's own ``__dict__``, read the way ``inspect.getattr_static`` reads it."""
+    try:
+        found = object.__getattribute__(obj, "__dict__")
+    except Exception:
+        return None
+    return found if type(found) is dict else None
+
+
+def _class_dict(cls: type) -> Any:
+    """A class's own namespace, without running a metaclass's ``__getattribute__``."""
+    try:
+        return _TYPE_DICT.__get__(cls)
+    except Exception:
+        return {}
+
+
+def _plain_names(namespace: Any) -> List[str]:
+    """String keys that are not dunder names, sorted."""
+    return sorted(
+        key
+        for key in list(namespace.keys())
+        if type(key) is str and not (key.startswith("__") and key.endswith("__"))
+    )
+
+
+def _home_module(value: Any, modules: Set[str]) -> Optional[str]:
+    """The project module defining ``value``'s class, or ``value`` itself if it is a class.
+
+    Only such classes and their instances are looked into one level further. Every lookup is
+    static: ``type()`` and the classes' own namespaces, never ``isinstance`` or ``__class__``.
+    """
+    is_class = issubclass(type(value), type)
+    cls = value if is_class else type(value)
+    home = _class_dict(cls).get("__module__")
+    if type(home) is not str or home not in modules:
+        return None
+    if not is_class and _instance_dict(value) is None:
+        return None
+    return home
+
+
+def _digest(owner: Any, attr: str) -> str:
+    """A digest of the attribute's value, kept in the guest; or why there is none."""
+    value = inspect.getattr_static(owner, attr, _MISSING)
+    if value is _MISSING:
+        return _GONE
+    if not _is_json_data(value, 0):
+        return _UNREPRESENTABLE
+    text = json.dumps(value, sort_keys=True)
+    if len(text) > _MAX_VALUE_BYTES:
+        return _UNREPRESENTABLE
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _is_machinery(value: Any) -> bool:
+    """Modules, callables and descriptors: code, not state, so not counted as skipped."""
+    kind = type(value)
+    return (
+        issubclass(kind, ModuleType)
+        or kind in (property, staticmethod, classmethod)
+        or callable(value)
+    )
+
+
+def _looks_like_credential(name: str) -> bool:
+    """The controller's rule: any part of the dotted name contains a credential hint."""
+    return any(
+        hint in part.upper() for part in re.split(r"[.:]", name) for hint in _CREDENTIAL_HINTS
+    )
 
 
 def _env_state(name: str) -> Dict[str, Any]:
