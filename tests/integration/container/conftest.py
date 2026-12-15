@@ -3,10 +3,15 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 
+import orderwitness.bundle.replay
+import orderwitness.cli
+import orderwitness.curation.cli
+import orderwitness.verifier.service
 from orderwitness.sandbox import ContainerRunner
 from orderwitness.sandbox.container import RUN_LABEL
 
@@ -47,9 +52,39 @@ def guest_image() -> str:
     return GUEST_IMAGE
 
 
+TEST_TRIAL_LIMIT_S = 60.0
+"""The trial limit in these tests, which are about outcomes and verdicts, not speed.
+
+A busy hosted runner once started a container slowly enough that a trial passed the product's
+15 s limit, and the verifier rightly withheld the mechanism (#93). The tests of the limit itself
+build runners with their own limits.
+"""
+
+
+@dataclass(frozen=True)
+class PatientContainerRunner(ContainerRunner):
+    timeout_s: float = TEST_TRIAL_LIMIT_S
+
+
+RUNNER_BUILDERS = (
+    orderwitness.cli,
+    orderwitness.verifier.service,
+    orderwitness.bundle.replay,
+    orderwitness.curation.cli,
+)
+"""The product modules that build container runners."""
+
+
+@pytest.fixture(autouse=True)
+def patient_container_runners(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Runners that the commands under test build get the test limit too."""
+    for module in RUNNER_BUILDERS:
+        monkeypatch.setattr(module, "ContainerRunner", PatientContainerRunner)
+
+
 @pytest.fixture
 def container_runner(guest_image: str) -> ContainerRunner:
-    return ContainerRunner(image=guest_image)
+    return PatientContainerRunner(image=guest_image)
 
 
 def leftover_containers() -> list[str]:

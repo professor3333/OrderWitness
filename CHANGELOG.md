@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Fixed
+
+- The container tests give each trial 60 s, not the product's 15 s, so a slow container start on a busy CI runner no
+  longer fails a test about verdicts ([#93]). The tests of the limit itself keep their own limits, and a test requires
+  every module that builds a container runner to get the test limit.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
@@ -276,3 +282,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#71]: https://github.com/professor3333/OrderWitness/issues/71
 [#72]: https://github.com/professor3333/OrderWitness/issues/72
 [#73]: https://github.com/professor3333/OrderWitness/issues/73
+[#93]: https://github.com/professor3333/OrderWitness/issues/93
