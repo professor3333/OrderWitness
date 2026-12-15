@@ -506,6 +506,8 @@ Order-dependent pairs come from the iPFlakies dataset by Wang, Chen and Lam
 is never redistributed: recipes and incidents hold identifiers, digests and dependency locks only. Each recipe's
 `source.json` names the upstream license at its revision, and [ATTRIBUTION.md](ATTRIBUTION.md) lists every project
 with its revision and license, the dataset notice and the model's license; a test keeps it in step with the recipes.
+The [dataset card](docs/dataset_card.md) describes how the incidents were sampled, screened and made, and their known
+biases.
 
 To cite OrderWitness or its published results, use [CITATION.cff](CITATION.cff), which GitHub also offers as "Cite
 this repository".
