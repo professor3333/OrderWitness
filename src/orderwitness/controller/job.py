@@ -6,16 +6,20 @@ A job is admitted (or found again) in the ledger, then:
    more if it disagrees; two disagreements close the run as inconclusive.
 2. **Search.** The policy narrows the captured order to one polluter as ranked search
    does: the static reading's suspect tiers first, then order-preserving narrowing, one pair
-   probe per subset, keeping a replay in reserve for each issued state handle. Several tests
-   that fail only together end the search as an interaction.
-3. **State.** On the witnessed pair, the policy restores the one handle the polluter writes,
-   or, with no model, each it writes until one rescues the victim, and submits that
-   mechanism. A key the victim names comes first, then the keys that share most words with
-   the victim's node ID, then issue order. When it writes several and the job has a model,
-   each decision is asked of the model instead, with the context pack and a schema holding
-   it to restores of that pair on handles not yet tried; it is paid for in the ledger,
-   checked by the registry and dispatched. Two decisions in a row with no new observation
-   end it.
+   probe per subset, keeping a replay in reserve for the observing replay and for each
+   issued state handle. Several tests that fail only together end the search as an
+   interaction.
+3. **State.** On the witnessed pair, the policy first replays it once more while the
+   recorder observes which of the project's attributes changed before the victim; if the
+   victim still failed as the target, each changed attribute is issued as a state handle the
+   polluter writes, after its environment keys (ADR 0020). The policy then restores the one
+   handle the polluter writes, or, with no model, each it writes until one rescues the
+   victim, and submits that mechanism. A key the victim names comes first, then the keys that
+   share most words with the victim's node ID, then issue order. When it writes several and
+   the job has a model, each decision is asked of the model instead, with the context pack
+   and a schema holding it to restores of that pair on handles not yet tried; it is paid for
+   in the ledger, checked by the registry and dispatched. Two decisions in a row with no new
+   observation end it.
 4. **End.** An accepted submission is frozen and the run waits for the independent
    verifier. Without one, the witnessed pair is frozen as an order witness; without a pair,
    the run closes as inconclusive, or unsupported.
@@ -103,10 +107,13 @@ OUTPUT_TOKENS = 512
 TOOLS = frozenset({Tool.PROBE, Tool.EVIDENCE, Tool.SUBMIT})
 """The actions a job offers. Locate and read wait for a code index."""
 MAX_STATES = 8
-POLICY_VERSION = 3
+POLICY_VERSION = 4
 """1: one clear suspect, then the model. 2: ranked narrowing, then restores on the pair.
 3: as 2, with names spelled PASS or PWD refused and the polluter's keys restored in
-:func:`policy.restore_order`."""
+:func:`policy.restore_order`. 4: as 3, with the attributes an observing replay of the pair
+saw change issued as handles too (ADR 0020)."""
+OBSERVING_REPLAYS = 1
+"""Kept in reserve during the search for the observing replay of the witnessed pair."""
 LIVE = frozenset({RunPhase.QUEUED, RunPhase.PREPARING, RunPhase.EXPLORING, RunPhase.INCONCLUSIVE})
 
 
@@ -500,7 +507,7 @@ class Investigation:
                 space = tests
                 break
         replays = sum(step.replayed for step in self.steps)
-        spare = self.facts.executions - replays - len(self.facts.states)
+        spare = self.facts.executions - replays - len(self.facts.states) - OBSERVING_REPLAYS
         narrowing = narrow(space, self._fails_after, budget=max(0, spare), known=known)
         if len(narrowing.minimal) != 1:
             self.stop = StopReason.BUDGET if narrowing.exhausted else StopReason.INTERACTION
@@ -511,8 +518,27 @@ class Investigation:
             return None
         return polluter
 
+    def _observe(self, polluter: int) -> None:
+        """Replay the pair while observing, and add what it saw change to the polluter's handles.
+
+        The broker issues the handles only when the observed replay failed as the target
+        did; they come after the environment keys, written by the polluter alone.
+        """
+        step = self.act(Actor.POLICY, policy.observe(polluter, self.victim))
+        if not holds(step, ProbeResult.TARGET_FAIL) or step.observed is None:
+            return
+        known = {option.id for option in self.facts.states}
+        added = tuple(
+            StateOption(id=handle, handle=self.handles.state_of(handle), writers=(polluter,))
+            for handle in step.observed.changed or ()
+            if handle not in known
+        )
+        if added:
+            self.facts = self.facts.model_copy(update={"states": (*self.facts.states, *added)})
+
     def _explain(self, polluter: int) -> None:
         """Find which handle the polluter writes explains the failure, or leave the pair."""
+        self._observe(polluter)
         written = [option for option in self.facts.states if polluter in option.writers]
         if len(written) > 1 and self.decisions is not None:
             self._ask_the_model(polluter)

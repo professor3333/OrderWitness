@@ -21,6 +21,7 @@ from orderwitness.tools.actions import ClaimLevel, StopReason
 from tests.unit.controller.world import (
     DECOY,
     IMAGE,
+    NOISE,
     POLLUTER,
     SETTING,
     STATE,
@@ -108,15 +109,17 @@ def test_a_clear_single_key_case_finishes_on_the_fixed_path_with_no_model_call(
         STATE,
     )
     assert not model.requests
-    assert (report.decisions_paid, report.probes_paid) == (0, 4)
+    assert (report.decisions_paid, report.probes_paid) == (0, 5)
     assert [call[0] for call in world.calls] == [
         (VICTIM,),
         tuple(ORDER),
         (POLLUTER, VICTIM),
         (POLLUTER, VICTIM),
+        (POLLUTER, VICTIM),
     ]
-    assert world.calls[3][1] is not None
-    assert world.calls[3][1].handle == STATE
+    assert world.observed == [3]
+    assert world.calls[4][1] is not None
+    assert world.calls[4][1].handle == STATE
     assert ledger.run(report.run_id).phase is RunPhase.VERIFYING
     stored = JobStores.beside(tmp_path / "ledger.db").submissions.get(report.run_id)
     assert stored is not None
@@ -130,7 +133,7 @@ def test_with_two_keys_the_model_chooses_and_a_failed_prediction_changes_its_nex
         [
             probe("restore", [2], "H2", prediction="restoring H2 rescues the victim"),
             probe("restore", [2], "H1", prediction="restoring H1 rescues the victim"),
-            submit("mechanism", ["E3", "E5"], "H1"),
+            submit("mechanism", ["E3", "E6"], "H1"),
         ]
     )
     world = World(writes=(STATE, DECOY))
@@ -139,10 +142,11 @@ def test_with_two_keys_the_model_chooses_and_a_failed_prediction_changes_its_nex
     assert report.submission is not None
     assert report.submission.handle == STATE
     assert report.decisions_paid == 3
-    assert report.probes_paid == 5
-    assert '"handle":"H2"' in report.steps[3]
-    assert '"outcome":"target_fail"' in report.steps[3]
-    assert '"outcome":"pass"' in report.steps[4]
+    assert report.probes_paid == 6
+    assert '"recipe":"observe"' in report.steps[3]
+    assert '"handle":"H2"' in report.steps[4]
+    assert '"outcome":"target_fail"' in report.steps[4]
+    assert '"outcome":"pass"' in report.steps[5]
     second = model.requests[1].messages[1].content
     assert 'predicting "restoring H2 rescues the victim"' in second
     assert (
@@ -150,7 +154,7 @@ def test_with_two_keys_the_model_chooses_and_a_failed_prediction_changes_its_nex
         in second
     )
     assert "H1 = env:OW_STATE, written by test 2\n" in second
-    assert "H2 = env:OW_DECOY, written by test 2 (restored in step 4; not again)" in second
+    assert "H2 = env:OW_DECOY, written by test 2 (restored in step 5; not again)" in second
 
 
 def test_the_model_is_held_to_restores_of_the_witnessed_pair_on_handles_not_yet_tried(
@@ -185,9 +189,9 @@ def test_repeats_are_answered_unpaid_and_two_in_a_row_end_with_the_witnessed_pai
         ClaimLevel.ORDER_WITNESS,
         None,
     )
-    assert report.probes_paid == 3
-    assert "not run again, the same as step 3" in report.steps[3]
+    assert report.probes_paid == 4
     assert "not run again, the same as step 3" in report.steps[4]
+    assert "not run again, the same as step 3" in report.steps[5]
 
 
 def test_a_claim_the_receipts_do_not_show_is_refused_and_makes_no_progress(
@@ -196,7 +200,7 @@ def test_a_claim_the_receipts_do_not_show_is_refused_and_makes_no_progress(
     model = ScriptedProvider([submit("mechanism", ["E3"], "H1"), submit("mechanism", ["E3"], "H2")])
     world = World(writes=(STATE, DECOY))
     report = run(ledger, tmp_path, world, provider=model, reading=ranking((STATE, DECOY)))
-    assert "MISSING_EVIDENCE" in report.steps[3]
+    assert "MISSING_EVIDENCE" in report.steps[4]
     assert report.stop is StopReason.NO_PROGRESS
     assert report.submission is not None
     assert report.submission.claim_level is ClaimLevel.ORDER_WITNESS
@@ -225,9 +229,9 @@ def test_hostile_replies_are_refused_before_anything_runs(ledger: Ledger, tmp_pa
     )
     world = World(writes=(STATE, DECOY))
     report = run(ledger, tmp_path, world, provider=model, reading=ranking((STATE, DECOY)))
-    assert "refused, UNKNOWN_TOOL" in report.steps[3]
-    assert "refused, BAD_ARGS" in report.steps[4]
-    assert len(world.calls) == 3
+    assert "refused, UNKNOWN_TOOL" in report.steps[4]
+    assert "refused, BAD_ARGS" in report.steps[5]
+    assert len(world.calls) == 4
     assert report.stop is StopReason.NO_PROGRESS
 
 
@@ -254,7 +258,7 @@ def test_one_disagreeing_reference_is_run_once_more(ledger: Ledger, tmp_path: Pa
     assert report.references_held
     assert report.submission is not None
     assert report.submission.claim_level is ClaimLevel.MECHANISM
-    assert report.probes_paid == 5
+    assert report.probes_paid == 6
 
 
 FLAT = [RankedTest(nodeid=nodeid, score=0, reasons=("none",)) for nodeid in ORDER[:-1]]
@@ -272,7 +276,9 @@ def test_with_no_suspect_narrowing_still_finds_the_polluter_and_freezes_its_pair
         (ORDER[0], ORDER[1], VICTIM),
         (ORDER[2], ORDER[3], VICTIM),
         (POLLUTER, VICTIM),
+        (POLLUTER, VICTIM),
     ]
+    assert world.observed == [5]
     assert (report.end, report.decided_by, report.stop) == (
         JobEnd.SUBMITTED,
         Actor.POLICY,
@@ -310,7 +316,7 @@ def test_without_a_model_or_a_signal_each_handle_is_restored_in_issue_order(
         ClaimLevel.MECHANISM,
         STATE,
     )
-    assert report.probes_paid == 5
+    assert report.probes_paid == 6
 
 
 def test_a_key_the_victim_names_is_restored_first(ledger: Ledger, tmp_path: Path) -> None:
@@ -320,7 +326,7 @@ def test_a_key_the_victim_names_is_restored_first(ledger: Ledger, tmp_path: Path
     assert [c[1].handle for c in world.calls if c[1] is not None] == [STATE]
     assert report.submission is not None
     assert report.submission.handle == STATE
-    assert report.probes_paid == 4
+    assert report.probes_paid == 5
 
 
 def test_a_key_sharing_words_with_the_victims_name_is_restored_first(
@@ -333,7 +339,7 @@ def test_a_key_sharing_words_with_the_victims_name_is_restored_first(
     assert [c[1].handle for c in world.calls if c[1] is not None] == [STATE]
     assert report.submission is not None
     assert report.submission.handle == STATE
-    assert report.probes_paid == 4
+    assert report.probes_paid == 5
 
 
 def test_no_restore_that_rescues_leaves_the_witnessed_pair(ledger: Ledger, tmp_path: Path) -> None:
@@ -342,7 +348,7 @@ def test_no_restore_that_rescues_leaves_the_witnessed_pair(ledger: Ledger, tmp_p
     assert report.stop is StopReason.INSEPARABLE
     assert report.submission is not None
     assert report.submission.claim_level is ClaimLevel.ORDER_WITNESS
-    assert report.probes_paid == 5
+    assert report.probes_paid == 6
 
 
 def test_an_order_longer_than_a_probe_allows_is_unsupported(ledger: Ledger, tmp_path: Path) -> None:
@@ -386,7 +392,7 @@ def test_a_job_run_again_replays_every_step_without_paying(ledger: Ledger, tmp_p
     script = [
         probe("restore", [2], "H2"),
         probe("restore", [2], "H1"),
-        submit("mechanism", ["E3", "E5"], "H1"),
+        submit("mechanism", ["E3", "E6"], "H1"),
     ]
     reading = ranking((STATE, DECOY))
     first = run(
@@ -406,7 +412,7 @@ def test_a_job_run_again_replays_every_step_without_paying(ledger: Ledger, tmp_p
         first.spent,
     )
     assert (again.decisions_paid, again.probes_paid) == (0, 0)
-    assert (again.decisions_reused, again.probes_reused) == (3, 5)
+    assert (again.decisions_reused, again.probes_reused) == (3, 6)
     assert not silent.requests
     assert not idle.calls
     assert len(ledger.events(first.run_id)) == events
@@ -424,8 +430,8 @@ def test_a_job_killed_mid_probe_resumes_and_pays_only_for_what_was_lost(
     probes = [a for a in ledger.attempts(report.run_id) if a.kind is AttemptKind.PROBE]
     assert [a.state for a in probes] == [AttemptState.COMMITTED] * 2 + [AttemptState.LOST] + [
         AttemptState.COMMITTED
-    ] * 2
-    assert report.spent.executions == 5
+    ] * 3
+    assert report.spent.executions == 6
 
 
 def test_another_model_is_another_job(ledger: Ledger, tmp_path: Path) -> None:
@@ -455,7 +461,7 @@ def test_a_finished_model_job_replays_from_its_ledger_with_no_model_and_no_runne
     script = [
         probe("restore", [2], "H2"),
         probe("restore", [2], "H1"),
-        submit("mechanism", ["E3", "E5"], "H1"),
+        submit("mechanism", ["E3", "E6"], "H1"),
     ]
     reading = ranking((STATE, DECOY))
     model = ScriptedProvider(script, model_id="pinned-model")
@@ -518,7 +524,7 @@ def test_a_replay_stops_where_an_unfinished_record_ends(ledger: Ledger, tmp_path
 def test_narrowing_that_runs_out_of_replays_ends_on_the_budget(
     ledger: Ledger, tmp_path: Path
 ) -> None:
-    limits = DEFAULT_BUDGET.limits.model_copy(update={"executions": 3})
+    limits = DEFAULT_BUDGET.limits.model_copy(update={"executions": 4})
     world = World()
     report = run(
         ledger,
@@ -535,6 +541,46 @@ def test_narrowing_that_runs_out_of_replays_ends_on_the_budget(
     assert len(world.calls) == 3
 
 
+def test_an_attribute_only_an_observing_replay_sees_is_restored_after_the_keys(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    world = World(writes=(DECOY,), rescuers=(SETTING,), observes=(SETTING, NOISE))
+    report = run(ledger, tmp_path, world, reading=ranking((DECOY,)))
+    assert world.observed == [3]
+    assert [c[1].handle for c in world.calls if c[1] is not None] == [DECOY, NOISE, SETTING]
+    assert (report.end, report.decided_by) == (JobEnd.SUBMITTED, Actor.POLICY)
+    assert report.submission is not None
+    assert (report.submission.claim_level, report.submission.handle) == (
+        ClaimLevel.MECHANISM,
+        SETTING,
+    )
+    assert report.probes_paid == 7
+    assert '"changed":["H2","H3"]' in report.steps[3]
+
+
+def test_nothing_is_issued_when_observing_changes_the_outcome(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    world = World(writes=(DECOY,), rescuers=(SETTING,), observes=(SETTING,), observing_fails=False)
+    report = run(ledger, tmp_path, world, reading=ranking((DECOY,)))
+    assert [c[1].handle for c in world.calls if c[1] is not None] == [DECOY]
+    assert report.stop is StopReason.INSEPARABLE
+    assert report.submission is not None
+    assert report.submission.claim_level is ClaimLevel.ORDER_WITNESS
+    assert '"outcome":"pass"' in report.steps[3]
+
+
+def test_a_model_asked_to_choose_sees_the_observed_attributes_among_the_polluters_handles(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    model = ScriptedProvider([stop("inseparable")])
+    world = World(writes=(STATE,), observes=(SETTING,))
+    run(ledger, tmp_path, world, provider=model, reading=ranking((STATE,)))
+    (request,) = model.requests
+    assert request.schema["$defs"]["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1", "H2"]
+    assert "H2 = attr:app.config:MODE, written by test 2\n" in request.messages[1].content
+
+
 def test_a_model_is_never_allowed_to_observe(ledger: Ledger, tmp_path: Path) -> None:
     model = ScriptedProvider([probe("observe", [2]), stop("inseparable")])
     world = World(writes=(STATE, DECOY), observes=(SETTING,))
@@ -543,3 +589,39 @@ def test_a_model_is_never_allowed_to_observe(ledger: Ledger, tmp_path: Path) -> 
     assert "refused, BAD_ARGS" in asked
     by_policy = [s for s in report.steps if ". policy: " in s and '"recipe":"observe"' in s]
     assert len(world.observed) == len(by_policy)
+
+
+def test_more_observed_attributes_than_the_budget_restores_end_with_the_witnessed_pair(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    limits = DEFAULT_BUDGET.limits.model_copy(update={"executions": 6})
+    world = World(writes=(DECOY,), rescuers=(), observes=(SETTING, NOISE))
+    report = run(
+        ledger,
+        tmp_path,
+        world,
+        reading=ranking((DECOY,)),
+        budget=DEFAULT_BUDGET.model_copy(update={"limits": limits}),
+    )
+    assert report.stop is StopReason.BUDGET
+    assert [c[1].handle for c in world.calls if c[1] is not None] == [DECOY, NOISE]
+    assert report.submission is not None
+    assert report.submission.claim_level is ClaimLevel.ORDER_WITNESS
+
+
+def test_a_job_that_observed_replays_and_issues_the_same_handles_without_paying(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    reading = ranking((DECOY,))
+    world = World(writes=(DECOY,), rescuers=(SETTING,), observes=(SETTING, NOISE))
+    first = run(ledger, tmp_path, world, reading=reading)
+    idle = World(writes=(DECOY,), rescuers=(SETTING,), observes=(SETTING, NOISE))
+    again = run(ledger, tmp_path, idle, reading=reading)
+    assert again.resumed
+    assert (again.steps, again.submission, again.spent) == (
+        first.steps,
+        first.submission,
+        first.spent,
+    )
+    assert (again.probes_paid, again.probes_reused) == (0, 7)
+    assert not idle.calls

@@ -18,6 +18,9 @@ projects.
 - Attribute observation, stage 1 of ADR 0020. With `--ow-observe`, the recorder reports which of the project's
   attributes changed before a node, by name only, and both runners accept `observe=`. Attributes of a module that
   was unloaded are counted, not named ([#71]).
+- Job policy 4, stage 2 of ADR 0020. After the search, a job replays the witnessed pair once more with observation
+  on, and issues each attribute that changed as a handle the polluter writes, restored after its environment keys.
+  Only the fixed policy observes: no model is offered it, and a model decision asking for it is refused ([#71]).
 
 ### Changed
 

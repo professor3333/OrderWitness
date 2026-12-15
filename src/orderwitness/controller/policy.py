@@ -3,10 +3,12 @@
 They are the blueprint's cheap path. A job first checks its references (the victim alone,
 then the captured order), then narrows the captured order to one polluter the way ranked
 search does: the static reading's suspect tiers first, then order-preserving narrowing.
-On the witnessed pair it restores the state handles the polluter writes, one at a time in
-the order :func:`restore_order` gives, and submits the mechanism when one rescues the
-victim. When the polluter writes several, a model, if the job has one, chooses which to
-restore instead; it sees every policy step.
+On the witnessed pair it first replays the pair once more, observing which of the project's
+attributes changed before the victim, and the broker issues each as a state handle (ADR
+0020). It then restores the handles the polluter writes, one at a time in the order
+:func:`restore_order` gives, and submits the mechanism when one rescues the victim. When
+the polluter writes several, a model, if the job has one, chooses which to restore
+instead; it sees every policy step.
 
 Policy decisions are typed :class:`Decision` objects and go through the same registry and
 handlers as a model's, so they are checked and paid for the same way.
@@ -22,6 +24,7 @@ from orderwitness.tools.actions import (
     AloneArgs,
     ClaimLevel,
     MechanismClaim,
+    ObserveArgs,
     PairArgs,
     ProbeDecision,
     ProbeRecipe,
@@ -88,6 +91,15 @@ def pair(polluter: int, victim: int) -> ProbeDecision:
         action=Tool.PROBE,
         args=PairArgs(recipe=ProbeRecipe.PAIR, victim_id=victim, ordered_ids=(polluter,)),
         prediction=f"the victim fails after test {polluter} alone",
+    )
+
+
+def observe(polluter: int, victim: int) -> ProbeDecision:
+    """The witnessed pair again, observing which attributes changed before the victim."""
+    return ProbeDecision(
+        action=Tool.PROBE,
+        args=ObserveArgs(recipe=ProbeRecipe.OBSERVE, victim_id=victim, ordered_ids=(polluter,)),
+        prediction=f"the victim fails after test {polluter} again, while it is observed",
     )
 
 

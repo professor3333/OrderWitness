@@ -1,7 +1,7 @@
 # ADR 0020: Attribute handles observed at run time, issued to jobs
 
-- **Status:** Accepted (by the owner, 2026-12-15). Stage 1 passed; stage 2 is next. Each later stage can still stop
-  the work.
+- **Status:** Accepted (by the owner, 2026-12-15). Stages 1 and 2 are done; stage 3 is next, and can still stop the
+  work.
 - **Date:** 2026-12-15
 - **Amends:** [ADR 0011](0011-module-attribute-handles.md), [ADR 0019](0019-restore-order.md)
 
@@ -124,6 +124,13 @@ verifier. A claim still needs the restore to rescue the victim, and the verifier
     attribute recorded in them read as changed. An attribute whose module or owner is gone by the boundary is now
     counted in the event's `unreachable` field and not named, since no restore in place could reach it. Point 2 of
     the decision reads with that exception. An attribute deleted from a module that is still loaded is still named.
+- **2026-12-15: stage 2, job policy 4.** The broker's probe tool has an `observe` recipe, the pair replayed with the
+  observation on. Only the fixed policy asks for it: no job schema offers it to a model, and the job refuses a model
+  decision naming it (`BAD_ARGS`) before anything runs. The observation is part of the probe's dispatch key, so the
+  plain pair's key, and every key written before, is unchanged. The broker issues the names as handles only when the
+  observed replay failed as the target did, and issues them again in the same order when a resumed job reuses the
+  receipt. During the search, the job keeps one replay in reserve for the observing replay. A runner that cannot
+  observe is refused before anything is reserved, and a replay of a finished job never needs one.
 
 ## Alternatives considered
 

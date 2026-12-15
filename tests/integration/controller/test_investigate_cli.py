@@ -40,18 +40,22 @@ def test_a_clear_env_key_polluter_is_claimed_by_the_fixed_policy_with_no_model(
     assert f"  polluter: {POLLUTER}" in out
     assert "  handle:   env:OW_FEATURE_FLAG" in out
     assert "  model:    none; the fixed policy only" in out
-    assert "decisions: 0 paid, 0 from the record; probes: 4 paid, 0 from the record" in out
+    assert "decisions: 0 paid, 0 from the record; probes: 5 paid, 0 from the record" in out
     assert "ow freeze --incident" in out
     report = JobReport.model_validate_json(report_path.read_text())
     assert (report.end, report.decided_by) == (JobEnd.SUBMITTED, Actor.POLICY)
     assert report.submission is not None
     assert report.submission.claim_level is ClaimLevel.MECHANISM
-    assert len(report.steps) == 5
+    assert len(report.steps) == 6
+    observing = report.steps[3]
+    assert '"recipe":"observe"' in observing
+    assert '"outcome":"target_fail"' in observing
+    assert '"changed":[]' in observing
 
     assert main([*args, "--replay"]) == 0
     replayed = capsys.readouterr().out
     assert "(run before; replayed from its receipts)" in replayed
-    assert "probes: 0 paid, 4 from the record" in replayed
+    assert "probes: 0 paid, 5 from the record" in replayed
 
 
 def test_an_order_that_does_not_reproduce_closes_the_job(
