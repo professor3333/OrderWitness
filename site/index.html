@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Every signed verdict, job, screened repository and clean-machine reproduction published by OrderWitness, with the record behind each.">
+<title>OrderWitness evidence explorer</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#/">
+      <img src="favicon.svg" alt="" width="26" height="26">
+      <span>OrderWitness <span class="brand-sub">evidence explorer</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#/">Overview</a>
+      <a href="#/verdicts">Verdicts</a>
+      <a href="#/jobs">Jobs</a>
+      <a href="#/screening">Screening</a>
+      <a href="#/reproductions">Reproductions</a>
+      <a href="https://github.com/professor3333/OrderWitness">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript>
+    <p>This page needs JavaScript to show the evidence. Every record it shows is also in the
+    repository's <a href="https://github.com/professor3333/OrderWitness/tree/main/results">results folder</a>.</p>
+  </noscript>
+  <p id="status" class="muted">Loading the evidence…</p>
+  <div id="view"></div>
+</main>
+<footer class="wrap foot">
+  <p>Built from the committed results by <code>python -m orderwitness.explorer</code>. Each verdict's signature was
+  checked against the published verifier key when the page was built. The page holds identifiers, outcomes and counts
+  only: no third-party source and no captured value. <span id="built"></span></p>
+</footer>
+</body>
+</html>

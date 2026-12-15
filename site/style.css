@@ -1,0 +1,99 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --soft: #f6f8fa;
+  --accent: #0969da;
+  --good-bg: #dafbe1;
+  --good-fg: #116329;
+  --partial-bg: #fff8c5;
+  --partial-fg: #7d4e00;
+  --none-bg: #eff2f5;
+  --none-fg: #424a53;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #9198a1;
+    --line: #3d444d;
+    --soft: #151b23;
+    --accent: #4493f8;
+    --good-bg: #12361f;
+    --good-fg: #6fdd8b;
+    --partial-bg: #3a2a00;
+    --partial-fg: #e3b341;
+    --none-bg: #212830;
+    --none-fg: #b7bdc8;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--bg); padding: 6px 10px; z-index: 2; }
+
+.top { border-bottom: 1px solid var(--line); background: var(--soft); }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 600; font-size: 17px; }
+.brand:hover { text-decoration: none; }
+.brand-sub { color: var(--muted); font-weight: 400; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { color: var(--fg); padding: 5px 10px; border-radius: 6px; }
+nav a:hover { background: var(--none-bg); text-decoration: none; }
+nav a[aria-current] { background: var(--none-bg); font-weight: 600; }
+
+main { padding-top: 8px; padding-bottom: 32px; outline: none; }
+h1 { font-size: 28px; margin: 24px 0 8px; }
+h2 { font-size: 19px; margin: 28px 0 8px; }
+.lede { font-size: 17px; max-width: 760px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.note { border-left: 3px solid var(--line); padding: 4px 12px; color: var(--muted); max-width: 820px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 20px 0; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); background: var(--soft); }
+a.stat:hover { border-color: var(--accent); text-decoration: none; }
+.stat strong { font-size: 24px; }
+.stat span { color: var(--muted); font-size: 13px; }
+
+.terms dt { margin-top: 12px; }
+.terms dd { margin: 4px 0 0; max-width: 820px; }
+
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 4px; }
+input, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+input { flex: 1 1 320px; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.badge.good { background: var(--good-bg); color: var(--good-fg); }
+.badge.partial { background: var(--partial-bg); color: var(--partial-fg); }
+.badge.none { background: var(--none-bg); color: var(--none-fg); }
+
+.arms { white-space: nowrap; }
+.arm { display: inline-block; margin: 0 4px 2px 0; padding: 0 6px; border-radius: 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.arm.ok { background: var(--good-bg); color: var(--good-fg); }
+.arm.off { background: var(--none-bg); color: var(--none-fg); }
+
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding-top: 12px; padding-bottom: 24px; }
