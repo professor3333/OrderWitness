@@ -30,12 +30,13 @@ _ENV_NAME = re.compile(r"[A-Z_][A-Z0-9_]{0,63}")
 _MAX_ENV_VARS = 32
 _MAX_ENV_VALUE = 1024
 # Names that look like credentials are denied by default; a project's test
-# configuration should never need them.
+# configuration should never need them. PASS covers PASSWORD, PASSWD, PASSPHRASE and
+# names like DB_PASS; PWD covers DB_PWD and the shell's own PWD, which no project sets.
 _CREDENTIAL_HINTS = (
     "TOKEN",
     "SECRET",
-    "PASSWORD",
-    "PASSWD",
+    "PASS",
+    "PWD",
     "KEY",
     "CREDENTIAL",
     "AUTH",

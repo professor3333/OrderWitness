@@ -129,6 +129,8 @@ def test_project_environment_is_declared_on_the_runner() -> None:
         ("GH_TOKEN", "x", "credential"),
         ("AWS_SECRET_ACCESS_KEY", "x", "credential"),
         ("DB_PASSWORD", "x", "credential"),
+        ("DB_PASS", "x", "credential"),
+        ("SMTP_PWD", "x", "credential"),
         ("PYTEST_ADDOPTS", "-p evil", "reserved"),
         ("PYTHONPATH", "/opt/evil", "reserved"),
         ("LD_PRELOAD", "/opt/evil.so", "reserved"),

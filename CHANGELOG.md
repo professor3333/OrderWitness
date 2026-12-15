@@ -22,6 +22,12 @@ projects.
 
 - The security policy names the supported versions: the latest release and `main`.
 
+### Security
+
+- The credential-name policy now denies names containing `PASS` or `PWD`, such as `DB_PASS`, `PASSPHRASE` and
+  `DB_PWD`. Before, it matched only `PASSWORD` and `PASSWD`, so a job could issue a handle like `COTTONTAIL_PASS`.
+  Values never left the guest ([#69]).
+
 ## [0.1.0] - 2026-12-14
 
 The first release: everything from the first commit to the searching job loop (pull requests #1–#66).
@@ -174,3 +180,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#64]: https://github.com/professor3333/OrderWitness/pull/64
 [#65]: https://github.com/professor3333/OrderWitness/pull/65
 [#66]: https://github.com/professor3333/OrderWitness/pull/66
+[#69]: https://github.com/professor3333/OrderWitness/issues/69
