@@ -34,6 +34,9 @@ projects.
 
 ### Changed
 
+- The `reproduce` workflow also runs every Monday, so a published bundle that stops reproducing on a clean runner,
+  or an upstream source that disappears, is seen within a week. The README's badge shows its last run
+  (ADR 0010, amended).
 - Releases are no longer marked as pre-releases, so the repository shows the newest one as its latest release. A 0.x
   version still says the interface can change, and `v1.0.0` still waits for the release gates. The release notes now
   end with the pull requests merged since the previous release (ADR 0018, amended).

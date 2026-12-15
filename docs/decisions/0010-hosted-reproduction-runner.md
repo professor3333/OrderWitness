@@ -1,6 +1,6 @@
 # ADR 0010: A hand-started GitHub-hosted runner reproduces the published evidence
 
-- **Status:** Accepted
+- **Status:** Accepted; amended 2026-12-15 (a weekly scheduled run)
 - **Date:** 2026-12-07
 
 ## Context
@@ -59,3 +59,19 @@ A run is published under `results/reproduction/` as the summary the run wrote, u
 - **Rent a cloud machine.** Rejected for now: it costs money and needs credentials, for the same evidence.
 - **Ask an outside person to run `make reproduce`.** Still the most independent option, and welcome when someone is
   available. The guide in `docs/operations/second-machine.md` is written for them.
+
+## Amendments
+
+**2026-12-15: a weekly scheduled run.** `reproduce.yml` now also runs every Monday at 06:17 UTC, on `main`. The
+alternative above was set aside because nobody would review the results. Three things changed that:
+- **A failure is seen.** A failed scheduled run notifies the owner, and the README's badge for the workflow turns
+  red.
+- **A run is cheap.** The seven runs so far took two to four minutes each.
+- **Upstream drift is real.** Screening found three of seventy repositories gone, and a recipe depends on its upstream
+  archive and its packages staying available. A weekly run notices one that disappears within a week, rather than at
+  the next hand-started run.
+
+Nothing else changes. A scheduled run uses the same privileges, runs the same code, keeps the same artifact for 90
+days, and runs only the code already on `main`, never a pull request. Scheduled runs are not committed. A run is still
+published under `results/reproduction/` when the published evidence changes. GitHub disables a public repository's
+scheduled workflows after 60 days without activity.

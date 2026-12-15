@@ -19,7 +19,8 @@ release gate asks for at least three, including a partial one.
 ## No second computer? Use a GitHub-hosted runner
 
 The `reproduce` workflow runs `make reproduce` on a fresh x86_64 Linux runner that GitHub creates for the job and
-discards afterwards ([ADR 0010](../decisions/0010-hosted-reproduction-runner.md)). It runs only when started by hand.
+discards afterwards ([ADR 0010](../decisions/0010-hosted-reproduction-runner.md)). It runs every Monday on `main`,
+and whenever it is started by hand.
 
 **When to run it:**
 - before tagging a release (required for v1);

@@ -4,11 +4,15 @@ name: reproduce
 # x86_64 Linux machine that has never seen the development machine's caches or images.
 #
 # It downloads upstream projects at their pinned revisions and runs their tests (inside
-# the offline, read-only guest containers), so it is started by hand only, never on push
-# or pull request, and it uses no secrets. See docs/decisions/0010.
+# the offline, read-only guest containers), so it runs only by hand or on a weekly schedule,
+# both on main, never on push or pull request, and it uses no secrets. The schedule catches
+# an upstream source or package that disappears. See docs/decisions/0010.
 
 on:
   workflow_dispatch:
+  schedule:
+    # Mondays at 06:17 UTC, off the hour, when scheduled runs queue up.
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: read
