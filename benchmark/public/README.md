@@ -37,6 +37,11 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `limitediterables-sleep.json` | `Poogles/limitediterables` @ `3ce3bc2` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `multiindex-session-fixture.json` | `sushobhit27/multiindex` @ `b631e60` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `knack-parser-error.json` | `microsoft/knack` @ `dc7b7d8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `engfmt-constants.json` | `kenkundert/engfmt` @ `b908ef6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `sporco-plot.json` | `bwohlberg/sporco` @ `efd9237` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `PyJsonFriendly-test-01.json` | `maboualidev/PyJsonFriendly` @ `8b1ee49` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `l293d-force-selection.json` | `jamesevickery/l293d` @ `c026a9b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `policyuniverse-expand.json` | `Netflix-Skunkworks/policyuniverse` @ `b633e57` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
@@ -48,8 +53,11 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   The first nine were held out from ranked search until they informed its revision, and three of them were used to
   develop attribute handles, so all nine are now development cases
   ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), [ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)).
-  The third to fifth batches were then used as held-out cases for both, and nothing changed after seeing them;
-  the sixth batch's five have not been used yet. *Held out* means for both.
+  The third to sixth batches were then held-out cases for both, and later for job policy 3
+  ([`results/job-loop-heldout/`](../../results/job-loop-heldout/README.md)), and nothing changed after seeing them.
+  Having been seen, they are development cases for any later policy. The seventh batch's five (engfmt to
+  policyuniverse) have been used for nothing but screening, and are held out for the next policy. *Held out* means
+  not used to develop what it is evaluated on.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two

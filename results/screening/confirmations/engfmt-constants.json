@@ -1,0 +1,130 @@
+{
+  "incident_digest": "96e6bc43ed3a7d4266bdaf18ae0cf382ce5f9edd021e9ef1a3a748512c7b00ed",
+  "victim": "test_constants.py::test_constants",
+  "order": [
+    "test_text_processing.py::test_text_processing",
+    "test_quantity.py::test_number_recognition",
+    "test_constants.py::test_constants"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test_constants.py:5",
+    "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test_constants.py::test_constants"
+      ],
+      "wall_ms": 655,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test_constants.py::test_constants"
+      ],
+      "wall_ms": 407,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test_constants.py::test_constants"
+      ],
+      "wall_ms": 446,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_constants.py:5",
+          "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+        }
+      },
+      "actual_order": [
+        "test_text_processing.py::test_text_processing",
+        "test_quantity.py::test_number_recognition",
+        "test_constants.py::test_constants"
+      ],
+      "wall_ms": 411,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_constants.py:5",
+          "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+        }
+      },
+      "actual_order": [
+        "test_text_processing.py::test_text_processing",
+        "test_quantity.py::test_number_recognition",
+        "test_constants.py::test_constants"
+      ],
+      "wall_ms": 407,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_constants.py:5",
+          "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+        }
+      },
+      "actual_order": [
+        "test_text_processing.py::test_text_processing",
+        "test_quantity.py::test_number_recognition",
+        "test_constants.py::test_constants"
+      ],
+      "wall_ms": 409,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "intervention_changed": null
+    }
+  ]
+}

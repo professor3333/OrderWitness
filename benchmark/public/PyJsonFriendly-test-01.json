@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/maboualidev/PyJsonFriendly",
+  "revision": "8b1ee498bc7a27024851b5101bf09913031e2477",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_03",
+    "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_05",
+    "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_02",
+    "tests/test_JsonFriendlyNumpyNDArray.py::TestJsonFriendlyNumpyNDArray::test_03",
+    "tests/test_JsonFriendlyNumpyNDArray.py::TestJsonFriendlyNumpyNDArray::test_02",
+    "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_04",
+    "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01"
+  ],
+  "victim": "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_pyJsonFriendly.py:66",
+    "message_fingerprint": "c64db75a74a2736b2814868fea1e19856e3af1eb328398e111ca2d99dd369492"
+  },
+  "provenance": "reconstructed"
+}

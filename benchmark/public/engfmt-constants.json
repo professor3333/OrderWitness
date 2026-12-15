@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/kenkundert/engfmt",
+  "revision": "b908ef69aa7941e561019e24f969703f3234753b",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "test_text_processing.py::test_text_processing",
+    "test_quantity.py::test_number_recognition",
+    "test_constants.py::test_constants"
+  ],
+  "victim": "test_constants.py::test_constants",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test_constants.py:5",
+    "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+  },
+  "provenance": "reconstructed"
+}

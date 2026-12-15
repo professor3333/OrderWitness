@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Netflix-Skunkworks/policyuniverse",
+  "revision": "b633e572ecdba45d70398ac034fb44e0e4e7dbf8",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_desired_actions_from_statement_1",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_prefixes_for_action",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_actions_from_statement",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_wildcard_action_3",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_wildcard_action",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_wildcard_action_2",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_2",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_desired_actions_from_statement",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_minimize_statement_actions",
+    "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+  ],
+  "victim": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+    "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+  },
+  "provenance": "reconstructed"
+}

@@ -1,0 +1,146 @@
+{
+  "incident_digest": "23f5079b5305bdbe3bc20416068f815432f93b3f324f4fc50e4401d2457ef0c3",
+  "victim": "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection",
+  "order": [
+    "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+    "tests/test_l293d.py::L293DTestCase::test_setting_config",
+    "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_2",
+    "tests/test_l293d.py::L293DTestCase::test_import",
+    "tests/test_l293d.py::L293DTestCase::test_getting_config",
+    "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_1",
+    "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_l293d.py:35",
+    "message_fingerprint": "aba97352c8423737aa4b2495de52e87c857c1ab5450b911d920a4b4348103af3"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 627,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 485,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 423,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_l293d.py:35",
+          "message_fingerprint": "aba97352c8423737aa4b2495de52e87c857c1ab5450b911d920a4b4348103af3"
+        }
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+        "tests/test_l293d.py::L293DTestCase::test_setting_config",
+        "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_2",
+        "tests/test_l293d.py::L293DTestCase::test_import",
+        "tests/test_l293d.py::L293DTestCase::test_getting_config",
+        "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_1",
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 437,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_l293d.py:35",
+          "message_fingerprint": "aba97352c8423737aa4b2495de52e87c857c1ab5450b911d920a4b4348103af3"
+        }
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+        "tests/test_l293d.py::L293DTestCase::test_setting_config",
+        "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_2",
+        "tests/test_l293d.py::L293DTestCase::test_import",
+        "tests/test_l293d.py::L293DTestCase::test_getting_config",
+        "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_1",
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 462,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_l293d.py:35",
+          "message_fingerprint": "aba97352c8423737aa4b2495de52e87c857c1ab5450b911d920a4b4348103af3"
+        }
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+        "tests/test_l293d.py::L293DTestCase::test_setting_config",
+        "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_2",
+        "tests/test_l293d.py::L293DTestCase::test_import",
+        "tests/test_l293d.py::L293DTestCase::test_getting_config",
+        "tests/test_l293d.py::L293DTestCase::test_pins_are_valid_board_1",
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 488,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    }
+  ]
+}
