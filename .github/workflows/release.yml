@@ -134,7 +134,7 @@ jobs:
           cp dist/*.whl dist/*.tar.gz release-assets/
           tar --sort=name --owner=0 --group=0 --numeric-owner \
             --mtime="@$(git log -1 --format=%ct)" -cf - \
-            results/signed results/bundles results/job-loop/signed results/job-loop-search/signed \
+            results/signed results/bundles results/*/signed \
             | gzip -n > "release-assets/orderwitness-$VERSION-evidence.tar.gz"
           (cd release-assets && sha256sum -- * > SHA256SUMS)
           {
