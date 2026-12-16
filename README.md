@@ -74,7 +74,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 
 | What | Measured |
 |:--|:--|
-| Recorded pairs that reproduce as real incidents, in a [pre-registered screening order](results/screening/) | **40 of 89** repositories |
+| Recorded pairs that reproduce as real incidents, in a [pre-registered screening order](results/screening/) | **42 of 99** repositories |
 | Polluter found by the job loop's search, with no model call | **32 of 32**, every time the one ranked search found ([policy 4](results/job-loop-policy4/README.md)) |
 | Failures explained by a mechanism the verifier supports, job loop, development incidents | **9 of 32** with observed attributes (policy 4), up from **4 of 32** (policy 3) |
 | The same, held-out incidents declared before the run | **2 of 5** (policy 4, [results](results/job-loop-policy4-heldout/README.md)), where policy 3's rule explains none; **1 of 19** (policy 3) |
@@ -320,7 +320,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 - [x] Polluter search: order-preserving delta debugging, and opt-in ranked search from a static reading
 - [x] Five-arm mechanism verification, for environment variables and module attributes holding plain data
 - [x] Independent signing verifier, and offline-replayable evidence bundles with a review log
-- [x] Pre-registered screening of the iPFlakies dataset: 89 repositories screened, 40 reproduced, every outcome
+- [x] Pre-registered screening of the iPFlakies dataset: 99 repositories screened, 42 reproduced, every outcome
   recorded
 - [x] Job ledger: worst-case reservations, fenced leases, and crash recovery that never pays twice
 - [x] Typed tool actions, a provider contract, and a pinned local model (Qwen2.5-Coder 1.5B) behind a grammar
@@ -498,7 +498,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 - **Contamination is high.** Every incident is a public iPFlakies pair, and a model's training data is unknown.
 - **The trust model is reviewed repositories.** It is not safe for untrusted pull requests, and a container shares
   the host kernel.
-- **Old projects may not build.** 10 of the 89 screened repositories declare only Python 3.5 or older.
+- **Old projects may not build.** 12 of the 99 screened repositories declare only Python 3.5 or older.
 
 ## Data and attribution
 

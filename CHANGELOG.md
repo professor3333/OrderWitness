@@ -43,6 +43,12 @@ projects.
   position 52's repository and is recorded as a duplicate. Four more repositories reproduced a pair, but the
   reconstructed orders brought in tests that clean the state. The two new incidents join the held-out set
   ([results](results/screening/README.md#ninth-batch-positions-8089), [#99]).
+- Screening positions 90–99: 2 of 10 reproduced (colltools and py_ev), so 42 of 99. Three more repositories
+  reproduced their pairs, but lost the incident to the reconstructed order: tests in the order that clean the state
+  (py-autodoc), a rescuing test drawn before the polluter (fooof), or a quarter of the suite skipping without the
+  network (firestore). ADR 0008 notes that a recorded pair outside the CI's test directory gets the whole tree
+  collected. The two new incidents join the held-out set
+  ([results](results/screening/README.md#tenth-batch-positions-9099), [#102]).
 
 ## [0.3.0] - 2026-12-15
 
@@ -313,3 +319,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#96]: https://github.com/professor3333/OrderWitness/issues/96
 [#83]: https://github.com/professor3333/OrderWitness/issues/83
 [#99]: https://github.com/professor3333/OrderWitness/issues/99
+[#102]: https://github.com/professor3333/OrderWitness/issues/102
