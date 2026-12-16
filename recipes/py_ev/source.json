@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/JBielan/py_ev",
+  "revision": "0a2d48235b8ff2268254c151a179a2ece40cbd37",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/JBielan/py_ev/tar.gz/0a2d48235b8ff2268254c151a179a2ece40cbd37",
+    "sha256": "20734a538d6fa8904f1539896836c4af66b4a3ef935b68eadf18fadaf9fedcc0"
+  },
+  "tree": {
+    "files": 14,
+    "sha256": "2e60dbc991210000c8776d11bf1a482786ae7a5ebdc91d2f536631970361dc6d",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/py_ev/requirements.txt",
+    "tag": "orderwitness-guest:py_ev-0a2d482"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "codecov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

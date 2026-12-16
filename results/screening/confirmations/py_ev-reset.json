@@ -1,0 +1,174 @@
+{
+  "incident_digest": "c9627ef38e6c71166e289aba9f908fa62f3941b6239c5e776843dcdf2ad0b8ef",
+  "victim": "tests/test_py_ev.py::test_reset",
+  "order": [
+    "tests/test_py_ev.py::test_is_fullhouse",
+    "tests/test_py_ev.py::test_set_cards",
+    "tests/test_py_ev.py::test_is_air",
+    "tests/test_py_ev.py::test_is_3_of_a_kind",
+    "tests/test_py_ev.py::test_is_2_pairs",
+    "tests/test_py_ev.py::test_is_str8_flush",
+    "tests/test_py_ev.py::test_is_str8",
+    "tests/test_py_ev.py::test_is_quad",
+    "tests/test_py_ev.py::test_is_flush",
+    "tests/test_py_ev.py::test_analyze_board",
+    "tests/test_py_ev.py::test_build_deck",
+    "tests/test_py_ev.py::test_is_pair",
+    "tests/test_py_ev.py::test_evaluate",
+    "tests/test_py_ev.py::test_reset"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_py_ev.py:9",
+    "message_fingerprint": "ef77cec964ae362c25526d7e637cef9b1f7baf1a51ee629d2d3e32710ab88cbe"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_py_ev.py::test_reset"
+      ],
+      "wall_ms": 674,
+      "image": "sha256:1b63a0240b42deaba9e1f215471b3e9c1e6cf7c7be2cab246643ac326ca4e9bf",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_py_ev.py::test_reset"
+      ],
+      "wall_ms": 603,
+      "image": "sha256:1b63a0240b42deaba9e1f215471b3e9c1e6cf7c7be2cab246643ac326ca4e9bf",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_py_ev.py::test_reset"
+      ],
+      "wall_ms": 928,
+      "image": "sha256:1b63a0240b42deaba9e1f215471b3e9c1e6cf7c7be2cab246643ac326ca4e9bf",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_py_ev.py:9",
+          "message_fingerprint": "ef77cec964ae362c25526d7e637cef9b1f7baf1a51ee629d2d3e32710ab88cbe"
+        }
+      },
+      "actual_order": [
+        "tests/test_py_ev.py::test_is_fullhouse",
+        "tests/test_py_ev.py::test_set_cards",
+        "tests/test_py_ev.py::test_is_air",
+        "tests/test_py_ev.py::test_is_3_of_a_kind",
+        "tests/test_py_ev.py::test_is_2_pairs",
+        "tests/test_py_ev.py::test_is_str8_flush",
+        "tests/test_py_ev.py::test_is_str8",
+        "tests/test_py_ev.py::test_is_quad",
+        "tests/test_py_ev.py::test_is_flush",
+        "tests/test_py_ev.py::test_analyze_board",
+        "tests/test_py_ev.py::test_build_deck",
+        "tests/test_py_ev.py::test_is_pair",
+        "tests/test_py_ev.py::test_evaluate",
+        "tests/test_py_ev.py::test_reset"
+      ],
+      "wall_ms": 542,
+      "image": "sha256:1b63a0240b42deaba9e1f215471b3e9c1e6cf7c7be2cab246643ac326ca4e9bf",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_py_ev.py:9",
+          "message_fingerprint": "ef77cec964ae362c25526d7e637cef9b1f7baf1a51ee629d2d3e32710ab88cbe"
+        }
+      },
+      "actual_order": [
+        "tests/test_py_ev.py::test_is_fullhouse",
+        "tests/test_py_ev.py::test_set_cards",
+        "tests/test_py_ev.py::test_is_air",
+        "tests/test_py_ev.py::test_is_3_of_a_kind",
+        "tests/test_py_ev.py::test_is_2_pairs",
+        "tests/test_py_ev.py::test_is_str8_flush",
+        "tests/test_py_ev.py::test_is_str8",
+        "tests/test_py_ev.py::test_is_quad",
+        "tests/test_py_ev.py::test_is_flush",
+        "tests/test_py_ev.py::test_analyze_board",
+        "tests/test_py_ev.py::test_build_deck",
+        "tests/test_py_ev.py::test_is_pair",
+        "tests/test_py_ev.py::test_evaluate",
+        "tests/test_py_ev.py::test_reset"
+      ],
+      "wall_ms": 533,
+      "image": "sha256:1b63a0240b42deaba9e1f215471b3e9c1e6cf7c7be2cab246643ac326ca4e9bf",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_py_ev.py:9",
+          "message_fingerprint": "ef77cec964ae362c25526d7e637cef9b1f7baf1a51ee629d2d3e32710ab88cbe"
+        }
+      },
+      "actual_order": [
+        "tests/test_py_ev.py::test_is_fullhouse",
+        "tests/test_py_ev.py::test_set_cards",
+        "tests/test_py_ev.py::test_is_air",
+        "tests/test_py_ev.py::test_is_3_of_a_kind",
+        "tests/test_py_ev.py::test_is_2_pairs",
+        "tests/test_py_ev.py::test_is_str8_flush",
+        "tests/test_py_ev.py::test_is_str8",
+        "tests/test_py_ev.py::test_is_quad",
+        "tests/test_py_ev.py::test_is_flush",
+        "tests/test_py_ev.py::test_analyze_board",
+        "tests/test_py_ev.py::test_build_deck",
+        "tests/test_py_ev.py::test_is_pair",
+        "tests/test_py_ev.py::test_evaluate",
+        "tests/test_py_ev.py::test_reset"
+      ],
+      "wall_ms": 500,
+      "image": "sha256:1b63a0240b42deaba9e1f215471b3e9c1e6cf7c7be2cab246643ac326ca4e9bf",
+      "intervention_changed": null
+    }
+  ]
+}

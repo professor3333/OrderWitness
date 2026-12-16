@@ -29,6 +29,7 @@ it is never redistributed. The license is the one in force at that revision, as 
 | chuda | https://github.com/Varkal/chuda | `bd4d30c0f809d5349752ab2f322f30b01ab6b4a4` | MIT |
 | clashogram | https://github.com/mehdisadeghi/clashogram | `5b8cc18adfc92ad381040ee25b750df462122939` | MIT |
 | coinbase-commerce-python | https://github.com/coinbase/coinbase-commerce-python | `d306fc562309edb909c8ace501c63327a7635975` | Apache-2.0 |
+| colltools | https://github.com/JakubTesarek/colltools | `e50f98ccda33ab409fcdba277a39f071824e24c7` | Apache-2.0 |
 | compilertools | https://github.com/JGoutin/compilertools | `7b898cb6970f5f25c5356b15a2efd0cb2e54d566` | BSD-2-Clause |
 | config-better | https://github.com/kade-robertson/config-better | `c14638da3fe95a669a04db2602e1f6ea15591c36` | MIT |
 | cornice.ext.swagger | https://github.com/Cornices/cornice.ext.swagger | `17a63e86751c7d8f1b2b75d49056161c80f4cef2` | Apache-2.0 |
@@ -52,6 +53,7 @@ it is never redistributed. The license is the one in force at that revision, as 
 | myr-base | https://github.com/Vnet-as/myr-base | `56e347b4f4d70f53a6afe55e96c1f9e35f5454eb` | MIT |
 | parse_it | https://github.com/naorlivne/parse_it | `886d7de0e74e67edc136411a5220e35c1149e743` | LGPL-3.0 |
 | policyuniverse | https://github.com/Netflix-Skunkworks/policyuniverse | `b633e572ecdba45d70398ac034fb44e0e4e7dbf8` | Apache-2.0 |
+| py_ev | https://github.com/JBielan/py_ev | `0a2d48235b8ff2268254c151a179a2ece40cbd37` | MIT |
 | pydbvolve | https://github.com/Teamworksapp/pydbvolve | `e18bb8cf98997c52de0cf30a8e106c480ba0bb57` | MIT |
 | PyJsonFriendly | https://github.com/maboualidev/PyJsonFriendly | `8b1ee498bc7a27024851b5101bf09913031e2477` | Apache-2.0 |
 | pyMeterBus | https://github.com/ganehag/pyMeterBus | `bc853aa38ac6b10301bdf97f13ac25b36985316f` | BSD-3-Clause |

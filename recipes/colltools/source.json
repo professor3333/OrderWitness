@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/JakubTesarek/colltools",
+  "revision": "e50f98ccda33ab409fcdba277a39f071824e24c7",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/JakubTesarek/colltools/tar.gz/e50f98ccda33ab409fcdba277a39f071824e24c7",
+    "sha256": "63ef2c16ec9c096372a3dc2410d77c4978b27b015a5085fdd81d3455e60721b9"
+  },
+  "tree": {
+    "files": 19,
+    "sha256": "15109170cbef0cb746c830d85fa7d6853b5ba8cbe4a215af71473d641e7b7468",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/colltools/requirements.txt",
+    "tag": "orderwitness-guest:colltools-e50f98c"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "codecov",
+    "mypy",
+    "pylint",
+    "sphinx",
+    "sphinxcontrib-spelling"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

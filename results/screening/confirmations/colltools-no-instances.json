@@ -1,0 +1,174 @@
+{
+  "incident_digest": "fa975a342ada449f4140fd659eaae9ed0fae1667b5ca305b99f0293f35e1ef93",
+  "victim": "tests/test_name_registry.py::test_name_registry_has_no_instances",
+  "order": [
+    "tests/test_batch.py::test_zero_batch_size",
+    "tests/test_name_registry.py::test_cascade",
+    "tests/test_name_registry.py::test_gets_instance",
+    "tests/test_name_registry.py::test_singleton_instances",
+    "tests/test_batch.py::test_not_iterable",
+    "tests/test_name_registry.py::test_validates_name",
+    "tests/test_name_registry.py::test_gets_instance_from_superclass",
+    "tests/test_batch.py::test_exact_batch_size_match",
+    "tests/test_batch.py::test_invalid_batch_size",
+    "tests/test_batch.py::test_empty_iterable",
+    "tests/test_batch.py::test_step_over_iterable",
+    "tests/test_name_registry.py::test_raises_error_when_name_doesnt_exist",
+    "tests/test_batch.py::test_negative_batch_size",
+    "tests/test_name_registry.py::test_name_registry_has_no_instances"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_name_registry.py:11",
+    "message_fingerprint": "de5f1c19772054b602cbe17f7631b3a905219006d4241d874bb079146b894a27"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_name_registry.py::test_name_registry_has_no_instances"
+      ],
+      "wall_ms": 841,
+      "image": "sha256:a69a9771a39bf9f499b4c78d0f05712032e2976faab279af58e9585c0764c045",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_name_registry.py::test_name_registry_has_no_instances"
+      ],
+      "wall_ms": 610,
+      "image": "sha256:a69a9771a39bf9f499b4c78d0f05712032e2976faab279af58e9585c0764c045",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_name_registry.py::test_name_registry_has_no_instances"
+      ],
+      "wall_ms": 608,
+      "image": "sha256:a69a9771a39bf9f499b4c78d0f05712032e2976faab279af58e9585c0764c045",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_name_registry.py:11",
+          "message_fingerprint": "cc213d846285f0447815cd0453c4ebfa4ad60bfe59cc00cea037de03e5efd9b1"
+        }
+      },
+      "actual_order": [
+        "tests/test_batch.py::test_zero_batch_size",
+        "tests/test_name_registry.py::test_cascade",
+        "tests/test_name_registry.py::test_gets_instance",
+        "tests/test_name_registry.py::test_singleton_instances",
+        "tests/test_batch.py::test_not_iterable",
+        "tests/test_name_registry.py::test_validates_name",
+        "tests/test_name_registry.py::test_gets_instance_from_superclass",
+        "tests/test_batch.py::test_exact_batch_size_match",
+        "tests/test_batch.py::test_invalid_batch_size",
+        "tests/test_batch.py::test_empty_iterable",
+        "tests/test_batch.py::test_step_over_iterable",
+        "tests/test_name_registry.py::test_raises_error_when_name_doesnt_exist",
+        "tests/test_batch.py::test_negative_batch_size",
+        "tests/test_name_registry.py::test_name_registry_has_no_instances"
+      ],
+      "wall_ms": 534,
+      "image": "sha256:a69a9771a39bf9f499b4c78d0f05712032e2976faab279af58e9585c0764c045",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_name_registry.py:11",
+          "message_fingerprint": "cc213d846285f0447815cd0453c4ebfa4ad60bfe59cc00cea037de03e5efd9b1"
+        }
+      },
+      "actual_order": [
+        "tests/test_batch.py::test_zero_batch_size",
+        "tests/test_name_registry.py::test_cascade",
+        "tests/test_name_registry.py::test_gets_instance",
+        "tests/test_name_registry.py::test_singleton_instances",
+        "tests/test_batch.py::test_not_iterable",
+        "tests/test_name_registry.py::test_validates_name",
+        "tests/test_name_registry.py::test_gets_instance_from_superclass",
+        "tests/test_batch.py::test_exact_batch_size_match",
+        "tests/test_batch.py::test_invalid_batch_size",
+        "tests/test_batch.py::test_empty_iterable",
+        "tests/test_batch.py::test_step_over_iterable",
+        "tests/test_name_registry.py::test_raises_error_when_name_doesnt_exist",
+        "tests/test_batch.py::test_negative_batch_size",
+        "tests/test_name_registry.py::test_name_registry_has_no_instances"
+      ],
+      "wall_ms": 521,
+      "image": "sha256:a69a9771a39bf9f499b4c78d0f05712032e2976faab279af58e9585c0764c045",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_name_registry.py:11",
+          "message_fingerprint": "cc213d846285f0447815cd0453c4ebfa4ad60bfe59cc00cea037de03e5efd9b1"
+        }
+      },
+      "actual_order": [
+        "tests/test_batch.py::test_zero_batch_size",
+        "tests/test_name_registry.py::test_cascade",
+        "tests/test_name_registry.py::test_gets_instance",
+        "tests/test_name_registry.py::test_singleton_instances",
+        "tests/test_batch.py::test_not_iterable",
+        "tests/test_name_registry.py::test_validates_name",
+        "tests/test_name_registry.py::test_gets_instance_from_superclass",
+        "tests/test_batch.py::test_exact_batch_size_match",
+        "tests/test_batch.py::test_invalid_batch_size",
+        "tests/test_batch.py::test_empty_iterable",
+        "tests/test_batch.py::test_step_over_iterable",
+        "tests/test_name_registry.py::test_raises_error_when_name_doesnt_exist",
+        "tests/test_batch.py::test_negative_batch_size",
+        "tests/test_name_registry.py::test_name_registry_has_no_instances"
+      ],
+      "wall_ms": 548,
+      "image": "sha256:a69a9771a39bf9f499b4c78d0f05712032e2976faab279af58e9585c0764c045",
+      "intervention_changed": null
+    }
+  ]
+}
