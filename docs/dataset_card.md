@@ -7,13 +7,14 @@ pinned to exact revisions, each confirmed by replaying it in fresh containers. T
 
 ## Contents
 
-[ACTUAL RESULT, 2026-12-16] **37 incidents from 35 repositories.**
+[ACTUAL RESULT, 2026-12-16] **43 incidents from 41 repositories.**
 
 | Split | Incidents | What they have been used for |
 |:--|:--:|:--|
 | Public demo | 4 (parse_it, and three from identixone-python) | screened by hand for milestone 0; case studies |
 | Development | 28 from the screening sample | building ranked search, attribute handles and job policies 1 to 4 |
 | Held out, now seen | 5 (engfmt, sporco, PyJsonFriendly, l293d, policyuniverse) | held out until policy 4's held-out run ([results](../results/job-loop-policy4-heldout/README.md)); development cases for any later policy |
+| Held out | 6 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, Verifone, pythondi) | screening only, and not read for their state, except Verifone's two tests, read during screening; kept for the next policy's held-out run |
 
 Each incident is one JSON manifest, which validates against `orderwitness.models.IncidentManifest`. It records:
 - the repository URL and revision;
@@ -46,7 +47,7 @@ shared state. The dataset's polluters are kept with the screening records and us
 3. Group the rest by repository, and shuffle the groups with seed `20261206`. The result is an order of 155
    repositories.
 4. Screen them in that order, none skipped, under the rules fixed before the first screening. Each outcome is
-   recorded with a reason. Positions 0 to 69 are done.
+   recorded with a reason. Positions 0 to 79 are done.
 
 **Screening one repository:**
 1. Fetch the source at the dataset's revision, and lock its dependencies to what existed when the dataset was
@@ -65,13 +66,13 @@ shared state. The dataset's polluters are kept with the screening records and us
 - Projects whose tests write into their own tree get a writable scratch copy of the source. The original stays
   read-only ([ADR 0009](decisions/0009-scratch-copy-workspace.md)).
 
-**Yield:** 32 of the 70 screened repositories reproduced. One more incident comes from a secondary pair: in
-scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 38 that did not reproduce are
+**Yield:** 38 of the 80 screened repositories reproduced. One more incident comes from a secondary pair: in
+scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 42 that did not reproduce are
 recorded with their reasons:
 - 9 did not confirm;
-- 8 declare only an unsupported Python;
+- 9 declare only an unsupported Python;
 - 7 gave only invalid runs, in 6 of them because the recorded polluter fails even alone;
-- 4 had a collection failure, and 4 a build failure;
+- 7 had a collection failure, and 4 a build failure;
 - 3 had source that is no longer available;
 - 2 had a victim that fails alone;
 - 1 had a pair that was not collected.
@@ -91,12 +92,12 @@ the repository. None exist yet.
   old pytest versions, from 3.5.
 - **Buildable and deterministic only.** Screening keeps projects that still build offline and fail the same way every
   time. Projects that need native compilers, external services or timing are under-represented.
-- **Mechanisms.** Of the 27 incidents read for their state, 3 are driven purely by environment variables. The rest
+- **Mechanisms.** Of the 29 incidents read for their state, 3 are driven purely by environment variables. The rest
   share state through module and class attributes, registries, caches, logging and `sys.modules`. Only environment
   variables and attributes holding plain data can be tested as mechanisms.
 - **Several polluters.** A victim can have several recorded polluters. Search results are compared against the whole
   set.
-- **Small numbers.** 37 incidents from 35 repositories cannot support precise rates. Every page that reports a rate
+- **Small numbers.** 43 incidents from 41 repositories cannot support precise rates. Every page that reports a rate
   gives its denominator.
 
 ## License

@@ -28,6 +28,10 @@ projects.
   `attr:engfmt:Spacer` and a dict in policyuniverse's test module, both reached through observed attributes; two order
   witnesses; and one job closed inconclusive when its captured order hit the 15 s replay limit twice ([#96]). Policy
   3's rule would have explained none of the five ([results](results/job-loop-policy4-heldout/README.md)).
+- Screening positions 70–79 of the pre-registered sample: 6 of 10 reproduced (impedance.py, jupyter-sigplot,
+  compilertools, python-httpproblem, Verifone and pythondi), so 38 of 80. Each became a recipe and a benchmark
+  incident, re-confirmed on an image rebuilt from its recipe. The six are the next held-out set
+  ([results](results/screening/README.md#eighth-batch-positions-7079), [#83]).
 
 ## [0.3.0] - 2026-12-15
 
@@ -296,3 +300,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#73]: https://github.com/professor3333/OrderWitness/issues/73
 [#93]: https://github.com/professor3333/OrderWitness/issues/93
 [#96]: https://github.com/professor3333/OrderWitness/issues/96
+[#83]: https://github.com/professor3333/OrderWitness/issues/83
