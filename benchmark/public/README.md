@@ -42,6 +42,12 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `PyJsonFriendly-test-01.json` | `maboualidev/PyJsonFriendly` @ `8b1ee49` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `l293d-force-selection.json` | `jamesevickery/l293d` @ `c026a9b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `policyuniverse-expand.json` | `Netflix-Skunkworks/policyuniverse` @ `b633e57` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `impedance.py-each-element.json` | `ECSHackWeek/impedance.py` @ `d1019c1` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `jupyter-sigplot-empty-object.json` | `LGSInnovations/jupyter-sigplot` @ `498cda8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `compilertools-init.json` | `JGoutin/compilertools` @ `7b898cb` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `python-httpproblem-response.json` | `cbornet/python-httpproblem` @ `0b08139` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `Verifone-defaults.json` | `vilkasgroup/Verifone` @ `5509c08` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `pythondi-configure.json` | `teamhide/pythondi` @ `913e6a6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
@@ -56,8 +62,11 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   The third to sixth batches were then held-out cases for both, and later for job policy 3
   ([`results/job-loop-heldout/`](../../results/job-loop-heldout/README.md)), and nothing changed after seeing them.
   Having been seen, they are development cases for any later policy. The seventh batch's five (engfmt to
-  policyuniverse) have been used for nothing but screening, and are held out for the next policy. *Held out* means
-  not used to develop what it is evaluated on.
+  policyuniverse) were then the held-out set for job policy 4
+  ([`results/job-loop-policy4-heldout/`](../../results/job-loop-policy4-heldout/README.md)), and are development cases
+  now. The eighth batch's six (impedance.py to pythondi) have been used for nothing but screening, and are held out
+  for the next policy; Verifone's two tests were read during screening, to judge whether they needed credentials.
+  *Held out* means not used to develop what it is evaluated on.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two

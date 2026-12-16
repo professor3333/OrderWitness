@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/cbornet/python-httpproblem",
+  "revision": "0b08139277e9cba02339eeb0996c0910d047274a",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/cbornet/python-httpproblem/tar.gz/0b08139277e9cba02339eeb0996c0910d047274a",
+    "sha256": "d0729f95c43131f26a6a61044dd2a669a0a0233a2c692034de7e4886ef3a622f"
+  },
+  "tree": {
+    "files": 12,
+    "sha256": "5363e78291717462697e7e7275bf986156d08a26ad97a93a9e5c9bb51b48b319",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 7
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/python-httpproblem/requirements.txt",
+    "tag": "orderwitness-guest:python-httpproblem-0b08139"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

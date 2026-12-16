@@ -1,0 +1,174 @@
+{
+  "incident_digest": "d2d84ed44b482752db62c3705abcfa332429d45c1bd0d6aae9b35ba736cf1d27",
+  "victim": "tests/test_configure.py::test_configure",
+  "order": [
+    "tests/test_inject.py::test_inject_with_parameter",
+    "tests/test_configure.py::test_configure_after_clear",
+    "tests/test_provider.py::test_bind_with_classes",
+    "tests/test_provider.py::test_bind_class_init",
+    "tests/test_provider.py::test_bind_class_init_with_dict",
+    "tests/test_provider.py::test_unbind",
+    "tests/test_container.py::test_set",
+    "tests/test_inject.py::test_inject_without_parameter",
+    "tests/test_container.py::test_get",
+    "tests/test_container.py::test_clear",
+    "tests/test_container.py::test_has_shared_state",
+    "tests/test_provider.py::test_bind",
+    "tests/test_provider.py::test_clear_bindings",
+    "tests/test_configure.py::test_configure"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "pythondi.InjectException",
+    "location": "pythondi/__init__.py:76",
+    "message_fingerprint": "9275aa9757e3272f0dec961764e30f47a9fdd67a8453bb2b15f14e6bf9578474"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_configure.py::test_configure"
+      ],
+      "wall_ms": 472,
+      "image": "sha256:4bbaac92c191927e227aa5b008c7eae50c4eae271cb24020b1e08c15dd3ab1c1",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_configure.py::test_configure"
+      ],
+      "wall_ms": 322,
+      "image": "sha256:4bbaac92c191927e227aa5b008c7eae50c4eae271cb24020b1e08c15dd3ab1c1",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_configure.py::test_configure"
+      ],
+      "wall_ms": 688,
+      "image": "sha256:4bbaac92c191927e227aa5b008c7eae50c4eae271cb24020b1e08c15dd3ab1c1",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pythondi.InjectException",
+          "location": "pythondi/__init__.py:76",
+          "message_fingerprint": "9275aa9757e3272f0dec961764e30f47a9fdd67a8453bb2b15f14e6bf9578474"
+        }
+      },
+      "actual_order": [
+        "tests/test_inject.py::test_inject_with_parameter",
+        "tests/test_configure.py::test_configure_after_clear",
+        "tests/test_provider.py::test_bind_with_classes",
+        "tests/test_provider.py::test_bind_class_init",
+        "tests/test_provider.py::test_bind_class_init_with_dict",
+        "tests/test_provider.py::test_unbind",
+        "tests/test_container.py::test_set",
+        "tests/test_inject.py::test_inject_without_parameter",
+        "tests/test_container.py::test_get",
+        "tests/test_container.py::test_clear",
+        "tests/test_container.py::test_has_shared_state",
+        "tests/test_provider.py::test_bind",
+        "tests/test_provider.py::test_clear_bindings",
+        "tests/test_configure.py::test_configure"
+      ],
+      "wall_ms": 539,
+      "image": "sha256:4bbaac92c191927e227aa5b008c7eae50c4eae271cb24020b1e08c15dd3ab1c1",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pythondi.InjectException",
+          "location": "pythondi/__init__.py:76",
+          "message_fingerprint": "9275aa9757e3272f0dec961764e30f47a9fdd67a8453bb2b15f14e6bf9578474"
+        }
+      },
+      "actual_order": [
+        "tests/test_inject.py::test_inject_with_parameter",
+        "tests/test_configure.py::test_configure_after_clear",
+        "tests/test_provider.py::test_bind_with_classes",
+        "tests/test_provider.py::test_bind_class_init",
+        "tests/test_provider.py::test_bind_class_init_with_dict",
+        "tests/test_provider.py::test_unbind",
+        "tests/test_container.py::test_set",
+        "tests/test_inject.py::test_inject_without_parameter",
+        "tests/test_container.py::test_get",
+        "tests/test_container.py::test_clear",
+        "tests/test_container.py::test_has_shared_state",
+        "tests/test_provider.py::test_bind",
+        "tests/test_provider.py::test_clear_bindings",
+        "tests/test_configure.py::test_configure"
+      ],
+      "wall_ms": 1091,
+      "image": "sha256:4bbaac92c191927e227aa5b008c7eae50c4eae271cb24020b1e08c15dd3ab1c1",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pythondi.InjectException",
+          "location": "pythondi/__init__.py:76",
+          "message_fingerprint": "9275aa9757e3272f0dec961764e30f47a9fdd67a8453bb2b15f14e6bf9578474"
+        }
+      },
+      "actual_order": [
+        "tests/test_inject.py::test_inject_with_parameter",
+        "tests/test_configure.py::test_configure_after_clear",
+        "tests/test_provider.py::test_bind_with_classes",
+        "tests/test_provider.py::test_bind_class_init",
+        "tests/test_provider.py::test_bind_class_init_with_dict",
+        "tests/test_provider.py::test_unbind",
+        "tests/test_container.py::test_set",
+        "tests/test_inject.py::test_inject_without_parameter",
+        "tests/test_container.py::test_get",
+        "tests/test_container.py::test_clear",
+        "tests/test_container.py::test_has_shared_state",
+        "tests/test_provider.py::test_bind",
+        "tests/test_provider.py::test_clear_bindings",
+        "tests/test_configure.py::test_configure"
+      ],
+      "wall_ms": 585,
+      "image": "sha256:4bbaac92c191927e227aa5b008c7eae50c4eae271cb24020b1e08c15dd3ab1c1",
+      "intervention_changed": null
+    }
+  ]
+}

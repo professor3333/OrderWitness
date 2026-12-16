@@ -29,6 +29,7 @@ it is never redistributed. The license is the one in force at that revision, as 
 | chuda | https://github.com/Varkal/chuda | `bd4d30c0f809d5349752ab2f322f30b01ab6b4a4` | MIT |
 | clashogram | https://github.com/mehdisadeghi/clashogram | `5b8cc18adfc92ad381040ee25b750df462122939` | MIT |
 | coinbase-commerce-python | https://github.com/coinbase/coinbase-commerce-python | `d306fc562309edb909c8ace501c63327a7635975` | Apache-2.0 |
+| compilertools | https://github.com/JGoutin/compilertools | `7b898cb6970f5f25c5356b15a2efd0cb2e54d566` | BSD-2-Clause |
 | config-better | https://github.com/kade-robertson/config-better | `c14638da3fe95a669a04db2602e1f6ea15591c36` | MIT |
 | cornice.ext.swagger | https://github.com/Cornices/cornice.ext.swagger | `17a63e86751c7d8f1b2b75d49056161c80f4cef2` | Apache-2.0 |
 | crom | https://github.com/thegetty/crom | `98bb6be4e32b4c81eb7e0b5e841a915b015abaf0` | Apache-2.0 |
@@ -38,6 +39,8 @@ it is never redistributed. The license is the one in force at that revision, as 
 | epsagon-python | https://github.com/epsagon/epsagon-python | `b985d8412848f9a0c98e2f15ae0967a6dba3517f` | MIT |
 | fissa | https://github.com/rochefort-lab/fissa | `2077a8c8a029948dcf1d4c352f785700f42aff9f` | GPL-3.0 |
 | identixone-python | https://github.com/identixone/identixone-python | `232e5dfcf98ebe91a3ed433a265be161ee965a5e` | MIT |
+| impedance.py | https://github.com/ECSHackWeek/impedance.py | `d1019c161be9e967ae227117b72acae4351e198f` | MIT |
+| jupyter-sigplot | https://github.com/LGSInnovations/jupyter-sigplot | `498cda8f3648282cba84745d97e8973d2a02ed89` | Apache-2.0 |
 | knack | https://github.com/microsoft/knack | `dc7b7d857ce3c11b2a3155b81f2470b3b579e7c9` | MIT |
 | l293d | https://github.com/jamesevickery/l293d | `c026a9b58769f23d3e999234ba9df30fb021f949` | MIT |
 | limitediterables | https://github.com/Poogles/limitediterables | `3ce3bc28d5c4092db3d5499ad60339c007f4c0e0` | MIT |
@@ -51,12 +54,15 @@ it is never redistributed. The license is the one in force at that revision, as 
 | pydbvolve | https://github.com/Teamworksapp/pydbvolve | `e18bb8cf98997c52de0cf30a8e106c480ba0bb57` | MIT |
 | PyJsonFriendly | https://github.com/maboualidev/PyJsonFriendly | `8b1ee498bc7a27024851b5101bf09913031e2477` | Apache-2.0 |
 | pyMeterBus | https://github.com/ganehag/pyMeterBus | `bc853aa38ac6b10301bdf97f13ac25b36985316f` | BSD-3-Clause |
+| python-httpproblem | https://github.com/cbornet/python-httpproblem | `0b08139277e9cba02339eeb0996c0910d047274a` | MIT |
+| pythondi | https://github.com/teamhide/pythondi | `913e6a60fc5d02c3db385ad322f970ecec36969b` | Apache-2.0 |
 | scikit-hep | https://github.com/scikit-hep/scikit-hep | `e78234da9e754e380a7d871afb56b20baa73b99b` | BSD-3-Clause |
 | sporco | https://github.com/bwohlberg/sporco | `efd9237ec0d254e2ff630ad0ac17eb8dc566c586` | BSD-3-Clause |
 | sqs-polling | https://github.com/ohke/sqs-polling | `34d1375cf73e05211c73cd43bdd120ce076181c8` | MIT |
 | terrascan | https://github.com/cesar-rodriguez/terrascan | `fd4ca9d23e694185fd5cb9ddf357b52b15adc6ca` | Apache-2.0 |
 | tokendito | https://github.com/dowjones/tokendito | `f5d8e5171ddcca0c62925263ddb80535f51aded3` | Apache-2.0 |
 | vcdriver | https://github.com/Osirium/vcdriver | `2f311df9a73c82b5837d01bac16a10eb4db955eb` | MIT |
+| Verifone | https://github.com/vilkasgroup/Verifone | `5509c08767a9b482cfe5a9572854cf4c73ad6c02` | MIT |
 | wcraas_common | https://github.com/WCraaS/wcraas_common | `af209ab412c18473edfaaf2871eef9c0357b91e9` | MIT |
 | webssh | https://github.com/huashengdun/webssh | `51d527fe75a62aed239126a6697749a30baecb30` | MIT |
 

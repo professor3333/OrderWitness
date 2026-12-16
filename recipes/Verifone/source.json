@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/vilkasgroup/Verifone",
+  "revision": "5509c08767a9b482cfe5a9572854cf4c73ad6c02",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/vilkasgroup/Verifone/tar.gz/5509c08767a9b482cfe5a9572854cf4c73ad6c02",
+    "sha256": "40f1e6bcb13262013b6816a1063bbdcfbef5bb90a6c7f3d75b9dddada373754c"
+  },
+  "tree": {
+    "files": 39,
+    "sha256": "342f3294d4fbf2020030693a16725e2153d8886fb32caa60743922b00f3f6d39",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/Verifone/requirements.txt",
+    "tag": "orderwitness-guest:Verifone-5509c08"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pyasn1",
+    "rsa"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

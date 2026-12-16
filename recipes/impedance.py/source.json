@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/ECSHackWeek/impedance.py",
+  "revision": "d1019c161be9e967ae227117b72acae4351e198f",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/ECSHackWeek/impedance.py/tar.gz/d1019c161be9e967ae227117b72acae4351e198f",
+    "sha256": "197c79c03f36a331b39faac119e9ac7ba7a099ab3ad40b645213b31686a24427"
+  },
+  "tree": {
+    "files": 72,
+    "sha256": "8834fc119648ce8e4914af2742bca7aff9290e88b15fc42c07d89f96a06342bf",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "platform": "linux/amd64",
+    "lock": "recipes/impedance.py/requirements.txt",
+    "tag": "orderwitness-guest:impedance.py-d1019c1"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "coverage",
+    "coveralls",
+    "flake8",
+    "nbsphinx",
+    "nose",
+    "numpydoc",
+    "pytest-cov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

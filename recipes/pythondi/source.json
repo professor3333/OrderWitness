@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/teamhide/pythondi",
+  "revision": "913e6a60fc5d02c3db385ad322f970ecec36969b",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/teamhide/pythondi/tar.gz/913e6a60fc5d02c3db385ad322f970ecec36969b",
+    "sha256": "7439a3e6cb73b1384004ea3b4d4cd6a83f62628c6e3073ced9b9e380c89705d3"
+  },
+  "tree": {
+    "files": 24,
+    "sha256": "bf889237ae49024d817d62123ffd79aaa3568b0f70c36a94ae81e58aaf5f4551",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/pythondi/requirements.txt",
+    "tag": "orderwitness-guest:pythondi-913e6a6"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

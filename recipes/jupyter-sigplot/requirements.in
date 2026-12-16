@@ -1,0 +1,9 @@
+pytest==7.0.1
+ipython
+notebook
+numpy
+requests
+ipywidgets
+traitlets
+six
+mock

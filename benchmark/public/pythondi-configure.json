@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/teamhide/pythondi",
+  "revision": "913e6a60fc5d02c3db385ad322f970ecec36969b",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_inject.py::test_inject_with_parameter",
+    "tests/test_configure.py::test_configure_after_clear",
+    "tests/test_provider.py::test_bind_with_classes",
+    "tests/test_provider.py::test_bind_class_init",
+    "tests/test_provider.py::test_bind_class_init_with_dict",
+    "tests/test_provider.py::test_unbind",
+    "tests/test_container.py::test_set",
+    "tests/test_inject.py::test_inject_without_parameter",
+    "tests/test_container.py::test_get",
+    "tests/test_container.py::test_clear",
+    "tests/test_container.py::test_has_shared_state",
+    "tests/test_provider.py::test_bind",
+    "tests/test_provider.py::test_clear_bindings",
+    "tests/test_configure.py::test_configure"
+  ],
+  "victim": "tests/test_configure.py::test_configure",
+  "signature": {
+    "phase": "call",
+    "exception_type": "pythondi.InjectException",
+    "location": "pythondi/__init__.py:76",
+    "message_fingerprint": "9275aa9757e3272f0dec961764e30f47a9fdd67a8453bb2b15f14e6bf9578474"
+  },
+  "provenance": "reconstructed"
+}

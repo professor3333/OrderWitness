@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/LGSInnovations/jupyter-sigplot",
+  "revision": "498cda8f3648282cba84745d97e8973d2a02ed89",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/LGSInnovations/jupyter-sigplot/tar.gz/498cda8f3648282cba84745d97e8973d2a02ed89",
+    "sha256": "bc337da4349e9c43ad0a9b0c8a5c734a0233a2fdfa3f6f7ea0778a7e885575de"
+  },
+  "tree": {
+    "files": 41,
+    "sha256": "3c1bb95c24f09484a157d5e3d6582cbd34f42f8ae57bff4da502856bc316b543",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/jupyter-sigplot/requirements.txt",
+    "tag": "orderwitness-guest:jupyter-sigplot-498cda8"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "coverage",
+    "flake8",
+    "pytest-cov",
+    "pytest-runner",
+    "typing"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

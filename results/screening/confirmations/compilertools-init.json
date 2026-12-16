@@ -1,0 +1,174 @@
+{
+  "incident_digest": "b583d1106f99aa23c072cd44a7e4de57d3e14d48945b611b046a2dd2b92d7d55",
+  "victim": "tests/test___init__.py::tests_init",
+  "order": [
+    "tests/test_compilers__core.py::tests_get_compiler",
+    "tests/test_processors_x86_32.py::tests_cpuid_nocpu",
+    "tests/test_compilers_llvm.py::tests_compiler",
+    "tests/test_imports.py::tests_update_ext_suffixes",
+    "tests/test_compilers_gcc.py::tests_compiler",
+    "tests/test_build.py::tests_get_build_link_args",
+    "tests/test_build.py::tests_find_if_current_machine",
+    "tests/test___init__.py::tests_get_compiler",
+    "tests/test__src_files.py::tests_ignore_api",
+    "tests/test_processors_x86_32.py::tests_processor_nocpu",
+    "tests/test_compilers_msvc.py::tests_compiler",
+    "tests/test__src_files.py::tests_startwith_exts",
+    "tests/test__src_files.py::tests_any_line_startswith",
+    "tests/test___init__.py::tests_init"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.Failed",
+    "location": "tests/test___init__.py:18",
+    "message_fingerprint": "7445f791512694fecc0354ec9d1baeb0119ec5d013046cbef4d0a1552df2371f"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test___init__.py::tests_init"
+      ],
+      "wall_ms": 476,
+      "image": "sha256:a07e0fe61b5ab0467f10c1f3e72a57a0fdfc839a98805746b21c66e101cacd1e",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test___init__.py::tests_init"
+      ],
+      "wall_ms": 421,
+      "image": "sha256:a07e0fe61b5ab0467f10c1f3e72a57a0fdfc839a98805746b21c66e101cacd1e",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test___init__.py::tests_init"
+      ],
+      "wall_ms": 375,
+      "image": "sha256:a07e0fe61b5ab0467f10c1f3e72a57a0fdfc839a98805746b21c66e101cacd1e",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "tests/test___init__.py:18",
+          "message_fingerprint": "7445f791512694fecc0354ec9d1baeb0119ec5d013046cbef4d0a1552df2371f"
+        }
+      },
+      "actual_order": [
+        "tests/test_compilers__core.py::tests_get_compiler",
+        "tests/test_processors_x86_32.py::tests_cpuid_nocpu",
+        "tests/test_compilers_llvm.py::tests_compiler",
+        "tests/test_imports.py::tests_update_ext_suffixes",
+        "tests/test_compilers_gcc.py::tests_compiler",
+        "tests/test_build.py::tests_get_build_link_args",
+        "tests/test_build.py::tests_find_if_current_machine",
+        "tests/test___init__.py::tests_get_compiler",
+        "tests/test__src_files.py::tests_ignore_api",
+        "tests/test_processors_x86_32.py::tests_processor_nocpu",
+        "tests/test_compilers_msvc.py::tests_compiler",
+        "tests/test__src_files.py::tests_startwith_exts",
+        "tests/test__src_files.py::tests_any_line_startswith",
+        "tests/test___init__.py::tests_init"
+      ],
+      "wall_ms": 1072,
+      "image": "sha256:a07e0fe61b5ab0467f10c1f3e72a57a0fdfc839a98805746b21c66e101cacd1e",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "tests/test___init__.py:18",
+          "message_fingerprint": "7445f791512694fecc0354ec9d1baeb0119ec5d013046cbef4d0a1552df2371f"
+        }
+      },
+      "actual_order": [
+        "tests/test_compilers__core.py::tests_get_compiler",
+        "tests/test_processors_x86_32.py::tests_cpuid_nocpu",
+        "tests/test_compilers_llvm.py::tests_compiler",
+        "tests/test_imports.py::tests_update_ext_suffixes",
+        "tests/test_compilers_gcc.py::tests_compiler",
+        "tests/test_build.py::tests_get_build_link_args",
+        "tests/test_build.py::tests_find_if_current_machine",
+        "tests/test___init__.py::tests_get_compiler",
+        "tests/test__src_files.py::tests_ignore_api",
+        "tests/test_processors_x86_32.py::tests_processor_nocpu",
+        "tests/test_compilers_msvc.py::tests_compiler",
+        "tests/test__src_files.py::tests_startwith_exts",
+        "tests/test__src_files.py::tests_any_line_startswith",
+        "tests/test___init__.py::tests_init"
+      ],
+      "wall_ms": 586,
+      "image": "sha256:a07e0fe61b5ab0467f10c1f3e72a57a0fdfc839a98805746b21c66e101cacd1e",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "tests/test___init__.py:18",
+          "message_fingerprint": "7445f791512694fecc0354ec9d1baeb0119ec5d013046cbef4d0a1552df2371f"
+        }
+      },
+      "actual_order": [
+        "tests/test_compilers__core.py::tests_get_compiler",
+        "tests/test_processors_x86_32.py::tests_cpuid_nocpu",
+        "tests/test_compilers_llvm.py::tests_compiler",
+        "tests/test_imports.py::tests_update_ext_suffixes",
+        "tests/test_compilers_gcc.py::tests_compiler",
+        "tests/test_build.py::tests_get_build_link_args",
+        "tests/test_build.py::tests_find_if_current_machine",
+        "tests/test___init__.py::tests_get_compiler",
+        "tests/test__src_files.py::tests_ignore_api",
+        "tests/test_processors_x86_32.py::tests_processor_nocpu",
+        "tests/test_compilers_msvc.py::tests_compiler",
+        "tests/test__src_files.py::tests_startwith_exts",
+        "tests/test__src_files.py::tests_any_line_startswith",
+        "tests/test___init__.py::tests_init"
+      ],
+      "wall_ms": 559,
+      "image": "sha256:a07e0fe61b5ab0467f10c1f3e72a57a0fdfc839a98805746b21c66e101cacd1e",
+      "intervention_changed": null
+    }
+  ]
+}

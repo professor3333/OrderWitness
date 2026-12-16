@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/cbornet/python-httpproblem",
+  "revision": "0b08139277e9cba02339eeb0996c0910d047274a",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_problem.py::test_exception_to_dict_with_global_traceback",
+    "tests/test_problem.py::test_set_serialize_function",
+    "tests/test_problem.py::test_exception_to_dict_with_traceback_param",
+    "tests/test_problem.py::test_str",
+    "tests/test_problem.py::test_exception_to_dict",
+    "tests/test_problem.py::test_problem[None-None-None-None-None-kwargs1-expected1]",
+    "tests/test_problem.py::test_problem[1000-None-None-None-None-kwargs4-expected4]",
+    "tests/test_problem.py::test_problem[404-None-None-None-None-kwargs2-expected2]",
+    "tests/test_problem.py::test_problem[1000-test_title-test_detail-test_type-test_instance-kwargs0-expected0]",
+    "tests/test_problem.py::test_problem[404-None-None-about:blank-None-kwargs3-expected3]",
+    "tests/test_problem.py::test_repr",
+    "tests/test_problem.py::test_exception_to_http_response"
+  ],
+  "victim": "tests/test_problem.py::test_exception_to_http_response",
+  "signature": {
+    "phase": "call",
+    "exception_type": "json.decoder.JSONDecodeError",
+    "location": "tests/test_problem.py:131",
+    "message_fingerprint": "3907c9d78564ed01790f2033302005884c4d08eef5a1655352645f3fcc76ae8e"
+  },
+  "provenance": "reconstructed"
+}

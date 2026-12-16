@@ -1,0 +1,174 @@
+{
+  "incident_digest": "69390bd9f3fc52b48d88b0075d0c767a651defb7b30c331b93f87954a069f308",
+  "victim": "impedance/tests/test_circuit_elements.py::test_each_element",
+  "order": [
+    "impedance/tests/test_preprocessing.py::test_cropFreq_maxonly",
+    "impedance/tests/test_circuits.py::test_CustomCircuit",
+    "impedance/tests/test_visualization.py::test_plot_nyquist",
+    "impedance/tests/test_preprocessing.py::test_readBioLogic",
+    "impedance/tests/test_validation.py::test_calc_mu",
+    "impedance/tests/test_preprocessing.py::test_cropFreq_both",
+    "impedance/tests/test_model_io.py::test_model_io",
+    "impedance/tests/test_preprocessing.py::test_readFile",
+    "impedance/tests/test_circuits.py::test_Randles",
+    "impedance/tests/test_validation.py::test_get_tc_distribution",
+    "impedance/tests/test_visualization.py::test_plot_altair",
+    "impedance/tests/test_validation.py::test_eval_linKK",
+    "impedance/tests/test_circuits.py::test_BaseCircuit",
+    "impedance/tests/test_circuit_elements.py::test_each_element"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "impedance/tests/test_circuit_elements.py:45",
+    "message_fingerprint": "0f62e93c731a64b0a68cfafdf1cb8c4546bf97972f691feecea76afc434e772c"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "impedance/tests/test_circuit_elements.py::test_each_element"
+      ],
+      "wall_ms": 3767,
+      "image": "sha256:7cee298417deea3ba14b675640717f2b2a74bb066780c6d88f54c8154ad1c8c4",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "impedance/tests/test_circuit_elements.py::test_each_element"
+      ],
+      "wall_ms": 2849,
+      "image": "sha256:7cee298417deea3ba14b675640717f2b2a74bb066780c6d88f54c8154ad1c8c4",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "impedance/tests/test_circuit_elements.py::test_each_element"
+      ],
+      "wall_ms": 3027,
+      "image": "sha256:7cee298417deea3ba14b675640717f2b2a74bb066780c6d88f54c8154ad1c8c4",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "impedance/tests/test_circuit_elements.py:45",
+          "message_fingerprint": "0f62e93c731a64b0a68cfafdf1cb8c4546bf97972f691feecea76afc434e772c"
+        }
+      },
+      "actual_order": [
+        "impedance/tests/test_preprocessing.py::test_cropFreq_maxonly",
+        "impedance/tests/test_circuits.py::test_CustomCircuit",
+        "impedance/tests/test_visualization.py::test_plot_nyquist",
+        "impedance/tests/test_preprocessing.py::test_readBioLogic",
+        "impedance/tests/test_validation.py::test_calc_mu",
+        "impedance/tests/test_preprocessing.py::test_cropFreq_both",
+        "impedance/tests/test_model_io.py::test_model_io",
+        "impedance/tests/test_preprocessing.py::test_readFile",
+        "impedance/tests/test_circuits.py::test_Randles",
+        "impedance/tests/test_validation.py::test_get_tc_distribution",
+        "impedance/tests/test_visualization.py::test_plot_altair",
+        "impedance/tests/test_validation.py::test_eval_linKK",
+        "impedance/tests/test_circuits.py::test_BaseCircuit",
+        "impedance/tests/test_circuit_elements.py::test_each_element"
+      ],
+      "wall_ms": 5850,
+      "image": "sha256:7cee298417deea3ba14b675640717f2b2a74bb066780c6d88f54c8154ad1c8c4",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "impedance/tests/test_circuit_elements.py:45",
+          "message_fingerprint": "0f62e93c731a64b0a68cfafdf1cb8c4546bf97972f691feecea76afc434e772c"
+        }
+      },
+      "actual_order": [
+        "impedance/tests/test_preprocessing.py::test_cropFreq_maxonly",
+        "impedance/tests/test_circuits.py::test_CustomCircuit",
+        "impedance/tests/test_visualization.py::test_plot_nyquist",
+        "impedance/tests/test_preprocessing.py::test_readBioLogic",
+        "impedance/tests/test_validation.py::test_calc_mu",
+        "impedance/tests/test_preprocessing.py::test_cropFreq_both",
+        "impedance/tests/test_model_io.py::test_model_io",
+        "impedance/tests/test_preprocessing.py::test_readFile",
+        "impedance/tests/test_circuits.py::test_Randles",
+        "impedance/tests/test_validation.py::test_get_tc_distribution",
+        "impedance/tests/test_visualization.py::test_plot_altair",
+        "impedance/tests/test_validation.py::test_eval_linKK",
+        "impedance/tests/test_circuits.py::test_BaseCircuit",
+        "impedance/tests/test_circuit_elements.py::test_each_element"
+      ],
+      "wall_ms": 5467,
+      "image": "sha256:7cee298417deea3ba14b675640717f2b2a74bb066780c6d88f54c8154ad1c8c4",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "impedance/tests/test_circuit_elements.py:45",
+          "message_fingerprint": "0f62e93c731a64b0a68cfafdf1cb8c4546bf97972f691feecea76afc434e772c"
+        }
+      },
+      "actual_order": [
+        "impedance/tests/test_preprocessing.py::test_cropFreq_maxonly",
+        "impedance/tests/test_circuits.py::test_CustomCircuit",
+        "impedance/tests/test_visualization.py::test_plot_nyquist",
+        "impedance/tests/test_preprocessing.py::test_readBioLogic",
+        "impedance/tests/test_validation.py::test_calc_mu",
+        "impedance/tests/test_preprocessing.py::test_cropFreq_both",
+        "impedance/tests/test_model_io.py::test_model_io",
+        "impedance/tests/test_preprocessing.py::test_readFile",
+        "impedance/tests/test_circuits.py::test_Randles",
+        "impedance/tests/test_validation.py::test_get_tc_distribution",
+        "impedance/tests/test_visualization.py::test_plot_altair",
+        "impedance/tests/test_validation.py::test_eval_linKK",
+        "impedance/tests/test_circuits.py::test_BaseCircuit",
+        "impedance/tests/test_circuit_elements.py::test_each_element"
+      ],
+      "wall_ms": 5571,
+      "image": "sha256:7cee298417deea3ba14b675640717f2b2a74bb066780c6d88f54c8154ad1c8c4",
+      "intervention_changed": null
+    }
+  ]
+}

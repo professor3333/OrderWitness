@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/JGoutin/compilertools",
+  "revision": "7b898cb6970f5f25c5356b15a2efd0cb2e54d566",
+  "license": "BSD-2-Clause",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/JGoutin/compilertools/tar.gz/7b898cb6970f5f25c5356b15a2efd0cb2e54d566",
+    "sha256": "22fb07bf6c053275dbc42f9889b354567b141b75dc93537a6f3a90ab8c1947c6"
+  },
+  "tree": {
+    "files": 60,
+    "sha256": "5a6afa3e45b3538123f130861f55dd1fc9aff7b383cdb43669fd10f2aa215604",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/compilertools/requirements.txt",
+    "tag": "orderwitness-guest:compilertools-7b898cb"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "codecov",
+    "coverage",
+    "pytest-cov",
+    "x86cpu"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

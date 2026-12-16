@@ -1,0 +1,174 @@
+{
+  "incident_digest": "31a175494b6d3bbc925828fa0cb7c057b3a3b02616b4af48c6a65ad07ce02a21",
+  "victim": "test/test_jupyter_sigplot.py::test_empty_object",
+  "order": [
+    "test/test_jupyter_sigplot.py::test_require_dir_good_inputs",
+    "test/test_jupyter_sigplot.py::test_split_inputs",
+    "test/test_jupyter_sigplot.py::test_local_name_for_file_local_good_inputs",
+    "test/test_jupyter_sigplot.py::test_local_name_for_file_bad_inputs",
+    "test/test_jupyter_sigplot.py::test_local_name_for_href_bad_inputs",
+    "test/test_jupyter_sigplot.py::test_overlay_array_numpy",
+    "test/test_jupyter_sigplot.py::test_overlay_array_numpy_bad_dtype",
+    "test/test_jupyter_sigplot.py::test_class_level_resolver",
+    "test/test_jupyter_sigplot.py::test_available_commands",
+    "test/test_jupyter_sigplot.py::test_uppercase_getattr_change_settings",
+    "test/test_jupyter_sigplot.py::test_instance_level_resolver",
+    "test/test_jupyter_sigplot.py::test_getattr_change_settings",
+    "test/test_jupyter_sigplot.py::test_prepare_file_input_resolver",
+    "test/test_jupyter_sigplot.py::test_empty_object"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/test_jupyter_sigplot.py:24",
+    "message_fingerprint": "0a4ca788c248b2aab6983a13eb93fd43c207e3cd9ec3d875cb6be987e2c2f752"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_jupyter_sigplot.py::test_empty_object"
+      ],
+      "wall_ms": 2205,
+      "image": "sha256:78979a2d856b967d78b44215b9c408c27649149bbb8ae788d978a7030e53706d",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_jupyter_sigplot.py::test_empty_object"
+      ],
+      "wall_ms": 1947,
+      "image": "sha256:78979a2d856b967d78b44215b9c408c27649149bbb8ae788d978a7030e53706d",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_jupyter_sigplot.py::test_empty_object"
+      ],
+      "wall_ms": 1353,
+      "image": "sha256:78979a2d856b967d78b44215b9c408c27649149bbb8ae788d978a7030e53706d",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_jupyter_sigplot.py:24",
+          "message_fingerprint": "faf1388bacd32d56a23d78e787c82c23f06699a922003fe19541ec6e13017246"
+        }
+      },
+      "actual_order": [
+        "test/test_jupyter_sigplot.py::test_require_dir_good_inputs",
+        "test/test_jupyter_sigplot.py::test_split_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_file_local_good_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_file_bad_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_href_bad_inputs",
+        "test/test_jupyter_sigplot.py::test_overlay_array_numpy",
+        "test/test_jupyter_sigplot.py::test_overlay_array_numpy_bad_dtype",
+        "test/test_jupyter_sigplot.py::test_class_level_resolver",
+        "test/test_jupyter_sigplot.py::test_available_commands",
+        "test/test_jupyter_sigplot.py::test_uppercase_getattr_change_settings",
+        "test/test_jupyter_sigplot.py::test_instance_level_resolver",
+        "test/test_jupyter_sigplot.py::test_getattr_change_settings",
+        "test/test_jupyter_sigplot.py::test_prepare_file_input_resolver",
+        "test/test_jupyter_sigplot.py::test_empty_object"
+      ],
+      "wall_ms": 1233,
+      "image": "sha256:78979a2d856b967d78b44215b9c408c27649149bbb8ae788d978a7030e53706d",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_jupyter_sigplot.py:24",
+          "message_fingerprint": "6c2502d4cfeba5d391d0dfe9f34a76b846697aabcc2b49968066c22f4ee67afc"
+        }
+      },
+      "actual_order": [
+        "test/test_jupyter_sigplot.py::test_require_dir_good_inputs",
+        "test/test_jupyter_sigplot.py::test_split_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_file_local_good_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_file_bad_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_href_bad_inputs",
+        "test/test_jupyter_sigplot.py::test_overlay_array_numpy",
+        "test/test_jupyter_sigplot.py::test_overlay_array_numpy_bad_dtype",
+        "test/test_jupyter_sigplot.py::test_class_level_resolver",
+        "test/test_jupyter_sigplot.py::test_available_commands",
+        "test/test_jupyter_sigplot.py::test_uppercase_getattr_change_settings",
+        "test/test_jupyter_sigplot.py::test_instance_level_resolver",
+        "test/test_jupyter_sigplot.py::test_getattr_change_settings",
+        "test/test_jupyter_sigplot.py::test_prepare_file_input_resolver",
+        "test/test_jupyter_sigplot.py::test_empty_object"
+      ],
+      "wall_ms": 1154,
+      "image": "sha256:78979a2d856b967d78b44215b9c408c27649149bbb8ae788d978a7030e53706d",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_jupyter_sigplot.py:24",
+          "message_fingerprint": "8f5e95bc690a7cb94775cc222ce6d97d506a8f780b90832074378d7e5e90c047"
+        }
+      },
+      "actual_order": [
+        "test/test_jupyter_sigplot.py::test_require_dir_good_inputs",
+        "test/test_jupyter_sigplot.py::test_split_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_file_local_good_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_file_bad_inputs",
+        "test/test_jupyter_sigplot.py::test_local_name_for_href_bad_inputs",
+        "test/test_jupyter_sigplot.py::test_overlay_array_numpy",
+        "test/test_jupyter_sigplot.py::test_overlay_array_numpy_bad_dtype",
+        "test/test_jupyter_sigplot.py::test_class_level_resolver",
+        "test/test_jupyter_sigplot.py::test_available_commands",
+        "test/test_jupyter_sigplot.py::test_uppercase_getattr_change_settings",
+        "test/test_jupyter_sigplot.py::test_instance_level_resolver",
+        "test/test_jupyter_sigplot.py::test_getattr_change_settings",
+        "test/test_jupyter_sigplot.py::test_prepare_file_input_resolver",
+        "test/test_jupyter_sigplot.py::test_empty_object"
+      ],
+      "wall_ms": 1196,
+      "image": "sha256:78979a2d856b967d78b44215b9c408c27649149bbb8ae788d978a7030e53706d",
+      "intervention_changed": null
+    }
+  ]
+}

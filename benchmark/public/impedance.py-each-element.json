@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/ECSHackWeek/impedance.py",
+  "revision": "d1019c161be9e967ae227117b72acae4351e198f",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "impedance/tests/test_preprocessing.py::test_cropFreq_maxonly",
+    "impedance/tests/test_circuits.py::test_CustomCircuit",
+    "impedance/tests/test_visualization.py::test_plot_nyquist",
+    "impedance/tests/test_preprocessing.py::test_readBioLogic",
+    "impedance/tests/test_validation.py::test_calc_mu",
+    "impedance/tests/test_preprocessing.py::test_cropFreq_both",
+    "impedance/tests/test_model_io.py::test_model_io",
+    "impedance/tests/test_preprocessing.py::test_readFile",
+    "impedance/tests/test_circuits.py::test_Randles",
+    "impedance/tests/test_validation.py::test_get_tc_distribution",
+    "impedance/tests/test_visualization.py::test_plot_altair",
+    "impedance/tests/test_validation.py::test_eval_linKK",
+    "impedance/tests/test_circuits.py::test_BaseCircuit",
+    "impedance/tests/test_circuit_elements.py::test_each_element"
+  ],
+  "victim": "impedance/tests/test_circuit_elements.py::test_each_element",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "impedance/tests/test_circuit_elements.py:45",
+    "message_fingerprint": "0f62e93c731a64b0a68cfafdf1cb8c4546bf97972f691feecea76afc434e772c"
+  },
+  "provenance": "reconstructed"
+}

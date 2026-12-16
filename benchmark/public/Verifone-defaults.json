@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/vilkasgroup/Verifone",
+  "revision": "5509c08767a9b482cfe5a9572854cf4c73ad6c02",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_verifone.py::TestVerifone::test_017_get_payment_status",
+    "tests/test_verifone.py::TestVerifone::test_028_process_payment",
+    "tests/test_verifone.py::TestVerifone::test_020_process_supplementary",
+    "tests/test_verifone.py::TestVerifone::test_022_save_test_mode",
+    "tests/test_verifone.py::TestVerifone::test_019_cancel_payment",
+    "tests/test_verifone.py::TestVerifone::test_012_generate_payment_link",
+    "tests/test_verifone.py::TestVerifone::test_013_get_payment_link_status",
+    "tests/test_verifone.py::TestVerifone::test_002_get_endpoint",
+    "tests/test_verifone.py::TestVerifone::test_004_create_object_currency_lower",
+    "tests/test_verifone.py::TestVerifone::test_006_is_available",
+    "tests/test_verifone.py::TestVerifone::test_027_check_currency",
+    "tests/test_verifone.py::TestVerifone::test_005_update_currency",
+    "tests/test_verifone.py::TestVerifone::test_024_build_product_data",
+    "tests/test_verifone.py::TestVerifone::test_001_create_object_with_defaults"
+  ],
+  "victim": "tests/test_verifone.py::TestVerifone::test_001_create_object_with_defaults",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_verifone.py:40",
+    "message_fingerprint": "8c083d0687f79808d8cf22c29e913fa0643cad3e9bb80d9eb653c1be174269c5"
+  },
+  "provenance": "reconstructed"
+}

@@ -1,0 +1,166 @@
+{
+  "incident_digest": "a35ad511743bf393f0a75a45d9b9f83de17e7ac9d56c7624813b6bddb2a05c3b",
+  "victim": "tests/test_problem.py::test_exception_to_http_response",
+  "order": [
+    "tests/test_problem.py::test_exception_to_dict_with_global_traceback",
+    "tests/test_problem.py::test_set_serialize_function",
+    "tests/test_problem.py::test_exception_to_dict_with_traceback_param",
+    "tests/test_problem.py::test_str",
+    "tests/test_problem.py::test_exception_to_dict",
+    "tests/test_problem.py::test_problem[None-None-None-None-None-kwargs1-expected1]",
+    "tests/test_problem.py::test_problem[1000-None-None-None-None-kwargs4-expected4]",
+    "tests/test_problem.py::test_problem[404-None-None-None-None-kwargs2-expected2]",
+    "tests/test_problem.py::test_problem[1000-test_title-test_detail-test_type-test_instance-kwargs0-expected0]",
+    "tests/test_problem.py::test_problem[404-None-None-about:blank-None-kwargs3-expected3]",
+    "tests/test_problem.py::test_repr",
+    "tests/test_problem.py::test_exception_to_http_response"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "json.decoder.JSONDecodeError",
+    "location": "tests/test_problem.py:131",
+    "message_fingerprint": "3907c9d78564ed01790f2033302005884c4d08eef5a1655352645f3fcc76ae8e"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_problem.py::test_exception_to_http_response"
+      ],
+      "wall_ms": 553,
+      "image": "sha256:9ae0df774508e1e8f35ffd80b51dcb5d9b2867c5e82986ec2f38e7116a2af5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_problem.py::test_exception_to_http_response"
+      ],
+      "wall_ms": 408,
+      "image": "sha256:9ae0df774508e1e8f35ffd80b51dcb5d9b2867c5e82986ec2f38e7116a2af5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_problem.py::test_exception_to_http_response"
+      ],
+      "wall_ms": 469,
+      "image": "sha256:9ae0df774508e1e8f35ffd80b51dcb5d9b2867c5e82986ec2f38e7116a2af5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "json.decoder.JSONDecodeError",
+          "location": "tests/test_problem.py:131",
+          "message_fingerprint": "3907c9d78564ed01790f2033302005884c4d08eef5a1655352645f3fcc76ae8e"
+        }
+      },
+      "actual_order": [
+        "tests/test_problem.py::test_exception_to_dict_with_global_traceback",
+        "tests/test_problem.py::test_set_serialize_function",
+        "tests/test_problem.py::test_exception_to_dict_with_traceback_param",
+        "tests/test_problem.py::test_str",
+        "tests/test_problem.py::test_exception_to_dict",
+        "tests/test_problem.py::test_problem[None-None-None-None-None-kwargs1-expected1]",
+        "tests/test_problem.py::test_problem[1000-None-None-None-None-kwargs4-expected4]",
+        "tests/test_problem.py::test_problem[404-None-None-None-None-kwargs2-expected2]",
+        "tests/test_problem.py::test_problem[1000-test_title-test_detail-test_type-test_instance-kwargs0-expected0]",
+        "tests/test_problem.py::test_problem[404-None-None-about:blank-None-kwargs3-expected3]",
+        "tests/test_problem.py::test_repr",
+        "tests/test_problem.py::test_exception_to_http_response"
+      ],
+      "wall_ms": 434,
+      "image": "sha256:9ae0df774508e1e8f35ffd80b51dcb5d9b2867c5e82986ec2f38e7116a2af5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "json.decoder.JSONDecodeError",
+          "location": "tests/test_problem.py:131",
+          "message_fingerprint": "3907c9d78564ed01790f2033302005884c4d08eef5a1655352645f3fcc76ae8e"
+        }
+      },
+      "actual_order": [
+        "tests/test_problem.py::test_exception_to_dict_with_global_traceback",
+        "tests/test_problem.py::test_set_serialize_function",
+        "tests/test_problem.py::test_exception_to_dict_with_traceback_param",
+        "tests/test_problem.py::test_str",
+        "tests/test_problem.py::test_exception_to_dict",
+        "tests/test_problem.py::test_problem[None-None-None-None-None-kwargs1-expected1]",
+        "tests/test_problem.py::test_problem[1000-None-None-None-None-kwargs4-expected4]",
+        "tests/test_problem.py::test_problem[404-None-None-None-None-kwargs2-expected2]",
+        "tests/test_problem.py::test_problem[1000-test_title-test_detail-test_type-test_instance-kwargs0-expected0]",
+        "tests/test_problem.py::test_problem[404-None-None-about:blank-None-kwargs3-expected3]",
+        "tests/test_problem.py::test_repr",
+        "tests/test_problem.py::test_exception_to_http_response"
+      ],
+      "wall_ms": 561,
+      "image": "sha256:9ae0df774508e1e8f35ffd80b51dcb5d9b2867c5e82986ec2f38e7116a2af5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "json.decoder.JSONDecodeError",
+          "location": "tests/test_problem.py:131",
+          "message_fingerprint": "3907c9d78564ed01790f2033302005884c4d08eef5a1655352645f3fcc76ae8e"
+        }
+      },
+      "actual_order": [
+        "tests/test_problem.py::test_exception_to_dict_with_global_traceback",
+        "tests/test_problem.py::test_set_serialize_function",
+        "tests/test_problem.py::test_exception_to_dict_with_traceback_param",
+        "tests/test_problem.py::test_str",
+        "tests/test_problem.py::test_exception_to_dict",
+        "tests/test_problem.py::test_problem[None-None-None-None-None-kwargs1-expected1]",
+        "tests/test_problem.py::test_problem[1000-None-None-None-None-kwargs4-expected4]",
+        "tests/test_problem.py::test_problem[404-None-None-None-None-kwargs2-expected2]",
+        "tests/test_problem.py::test_problem[1000-test_title-test_detail-test_type-test_instance-kwargs0-expected0]",
+        "tests/test_problem.py::test_problem[404-None-None-about:blank-None-kwargs3-expected3]",
+        "tests/test_problem.py::test_repr",
+        "tests/test_problem.py::test_exception_to_http_response"
+      ],
+      "wall_ms": 472,
+      "image": "sha256:9ae0df774508e1e8f35ffd80b51dcb5d9b2867c5e82986ec2f38e7116a2af5f4",
+      "intervention_changed": null
+    }
+  ]
+}
