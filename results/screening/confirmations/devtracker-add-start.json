@@ -1,0 +1,162 @@
+{
+  "incident_digest": "8f83da5cc361896b55ae4eac1ff4773b7abd3ec7983c040f0f47ce2a4ff34afa",
+  "victim": "devtracker/test_devtracker.py::test_add_start",
+  "order": [
+    "devtracker/test_devtracker.py::test_total_time",
+    "devtracker/test_devtracker.py::test_remove",
+    "devtracker/test_devtracker.py::test_today_report_success",
+    "devtracker/test_devtracker.py::test_get_time",
+    "devtracker/test_devtracker.py::test_get_date",
+    "devtracker/test_devtracker.py::test_mk_file_path",
+    "devtracker/test_devtracker.py::test_check_file",
+    "devtracker/test_devtracker.py::test_install_project_folder",
+    "devtracker/test_devtracker.py::test_get_sec",
+    "devtracker/test_devtracker.py::test_no_dir_error",
+    "devtracker/test_devtracker.py::test_add_start"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.FileNotFoundError",
+    "location": "devtracker/time.py:20",
+    "message_fingerprint": "68596accf6fd0729ec4275da09f67ce72f16623a31adb8b309234f8b1e7eb058"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "devtracker/test_devtracker.py::test_add_start"
+      ],
+      "wall_ms": 799,
+      "image": "sha256:5bb4ce748e296bb75a34780b601efd0b9c2a272f7f4794733ceedc710400fbfe",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "devtracker/test_devtracker.py::test_add_start"
+      ],
+      "wall_ms": 686,
+      "image": "sha256:5bb4ce748e296bb75a34780b601efd0b9c2a272f7f4794733ceedc710400fbfe",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "devtracker/test_devtracker.py::test_add_start"
+      ],
+      "wall_ms": 900,
+      "image": "sha256:5bb4ce748e296bb75a34780b601efd0b9c2a272f7f4794733ceedc710400fbfe",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.FileNotFoundError",
+          "location": "devtracker/time.py:20",
+          "message_fingerprint": "68596accf6fd0729ec4275da09f67ce72f16623a31adb8b309234f8b1e7eb058"
+        }
+      },
+      "actual_order": [
+        "devtracker/test_devtracker.py::test_total_time",
+        "devtracker/test_devtracker.py::test_remove",
+        "devtracker/test_devtracker.py::test_today_report_success",
+        "devtracker/test_devtracker.py::test_get_time",
+        "devtracker/test_devtracker.py::test_get_date",
+        "devtracker/test_devtracker.py::test_mk_file_path",
+        "devtracker/test_devtracker.py::test_check_file",
+        "devtracker/test_devtracker.py::test_install_project_folder",
+        "devtracker/test_devtracker.py::test_get_sec",
+        "devtracker/test_devtracker.py::test_no_dir_error",
+        "devtracker/test_devtracker.py::test_add_start"
+      ],
+      "wall_ms": 953,
+      "image": "sha256:5bb4ce748e296bb75a34780b601efd0b9c2a272f7f4794733ceedc710400fbfe",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.FileNotFoundError",
+          "location": "devtracker/time.py:20",
+          "message_fingerprint": "68596accf6fd0729ec4275da09f67ce72f16623a31adb8b309234f8b1e7eb058"
+        }
+      },
+      "actual_order": [
+        "devtracker/test_devtracker.py::test_total_time",
+        "devtracker/test_devtracker.py::test_remove",
+        "devtracker/test_devtracker.py::test_today_report_success",
+        "devtracker/test_devtracker.py::test_get_time",
+        "devtracker/test_devtracker.py::test_get_date",
+        "devtracker/test_devtracker.py::test_mk_file_path",
+        "devtracker/test_devtracker.py::test_check_file",
+        "devtracker/test_devtracker.py::test_install_project_folder",
+        "devtracker/test_devtracker.py::test_get_sec",
+        "devtracker/test_devtracker.py::test_no_dir_error",
+        "devtracker/test_devtracker.py::test_add_start"
+      ],
+      "wall_ms": 892,
+      "image": "sha256:5bb4ce748e296bb75a34780b601efd0b9c2a272f7f4794733ceedc710400fbfe",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.FileNotFoundError",
+          "location": "devtracker/time.py:20",
+          "message_fingerprint": "68596accf6fd0729ec4275da09f67ce72f16623a31adb8b309234f8b1e7eb058"
+        }
+      },
+      "actual_order": [
+        "devtracker/test_devtracker.py::test_total_time",
+        "devtracker/test_devtracker.py::test_remove",
+        "devtracker/test_devtracker.py::test_today_report_success",
+        "devtracker/test_devtracker.py::test_get_time",
+        "devtracker/test_devtracker.py::test_get_date",
+        "devtracker/test_devtracker.py::test_mk_file_path",
+        "devtracker/test_devtracker.py::test_check_file",
+        "devtracker/test_devtracker.py::test_install_project_folder",
+        "devtracker/test_devtracker.py::test_get_sec",
+        "devtracker/test_devtracker.py::test_no_dir_error",
+        "devtracker/test_devtracker.py::test_add_start"
+      ],
+      "wall_ms": 1137,
+      "image": "sha256:5bb4ce748e296bb75a34780b601efd0b9c2a272f7f4794733ceedc710400fbfe",
+      "intervention_changed": null
+    }
+  ]
+}

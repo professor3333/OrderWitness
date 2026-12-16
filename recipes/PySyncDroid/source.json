@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/DusanMadar/PySyncDroid",
+  "revision": "9a217a54f4286af8e7505c184eb2a6775f52d815",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/DusanMadar/PySyncDroid/tar.gz/9a217a54f4286af8e7505c184eb2a6775f52d815",
+    "sha256": "1236c0cd6fa837c896dd35168ec667ed57cdb0d541f12c673df6a1a98b2beea4"
+  },
+  "tree": {
+    "files": 21,
+    "sha256": "cc175844848b1f8cb3354402fac11dfa573a24e039cb41ea70d79ccd120970fc",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/PySyncDroid/requirements.txt",
+    "tag": "orderwitness-guest:PySyncDroid-9a217a5"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "coverage",
+    "coveralls"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

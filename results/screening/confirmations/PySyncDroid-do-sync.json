@@ -1,0 +1,174 @@
+{
+  "incident_digest": "0d321e7ff352dca52fe83a2b2af890a39b11b734cae1b0aa63eafdd5514f8bc3",
+  "victim": "tests/test_sync.py::TestSync::test_do_sync",
+  "order": [
+    "tests/test_sync.py::TestReadLink::test_readlink_nonexisting",
+    "tests/test_sync.py::TestSync::test_set_destination_abs_absolute_path",
+    "tests/test_sync.py::TestSync::test_sync_ignore_unmatched",
+    "tests/test_sync.py::TestSync::test_do_sync_overwrite",
+    "tests/test_sync.py::TestSync::test_get_source_subdir_data",
+    "tests/test_sync.py::TestSync::test_gvfs_wrapper_bash_exception_exact",
+    "tests/test_sync.py::TestSync::test_get_destination_subdir_data_",
+    "tests/test_sync.py::TestSync::test_set_destination_abs_computer_relative_path",
+    "tests/test_find_device.py::TestFindDevice::test_get_connection_details_device_exception_message",
+    "tests/test_sync.py::TestSync::test_set_destination_abs_device_relative_path",
+    "tests/test_sync.py::TestSync::test_handle_ignored_file_type",
+    "tests/test_find_device.py::TestFindDevice::test_get_connection_details_multiple_devices",
+    "tests/test_cli.py::TestCli::test_run_sync_info_exception",
+    "tests/test_sync.py::TestSync::test_do_sync"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_sync.py:518",
+    "message_fingerprint": "164342fd34da10bf5ecad9af51ad7772b8b14a28b47acc83e40ad4e1c85e0a3a"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_sync.py::TestSync::test_do_sync"
+      ],
+      "wall_ms": 1481,
+      "image": "sha256:6aa8a926e8fdc7501dec0f035aceec672503894d88776e4132fc1cb3a2e5b28e",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_sync.py::TestSync::test_do_sync"
+      ],
+      "wall_ms": 849,
+      "image": "sha256:6aa8a926e8fdc7501dec0f035aceec672503894d88776e4132fc1cb3a2e5b28e",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_sync.py::TestSync::test_do_sync"
+      ],
+      "wall_ms": 717,
+      "image": "sha256:6aa8a926e8fdc7501dec0f035aceec672503894d88776e4132fc1cb3a2e5b28e",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_sync.py:518",
+          "message_fingerprint": "164342fd34da10bf5ecad9af51ad7772b8b14a28b47acc83e40ad4e1c85e0a3a"
+        }
+      },
+      "actual_order": [
+        "tests/test_sync.py::TestReadLink::test_readlink_nonexisting",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_absolute_path",
+        "tests/test_sync.py::TestSync::test_sync_ignore_unmatched",
+        "tests/test_sync.py::TestSync::test_do_sync_overwrite",
+        "tests/test_sync.py::TestSync::test_get_source_subdir_data",
+        "tests/test_sync.py::TestSync::test_gvfs_wrapper_bash_exception_exact",
+        "tests/test_sync.py::TestSync::test_get_destination_subdir_data_",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_computer_relative_path",
+        "tests/test_find_device.py::TestFindDevice::test_get_connection_details_device_exception_message",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_device_relative_path",
+        "tests/test_sync.py::TestSync::test_handle_ignored_file_type",
+        "tests/test_find_device.py::TestFindDevice::test_get_connection_details_multiple_devices",
+        "tests/test_cli.py::TestCli::test_run_sync_info_exception",
+        "tests/test_sync.py::TestSync::test_do_sync"
+      ],
+      "wall_ms": 792,
+      "image": "sha256:6aa8a926e8fdc7501dec0f035aceec672503894d88776e4132fc1cb3a2e5b28e",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_sync.py:518",
+          "message_fingerprint": "164342fd34da10bf5ecad9af51ad7772b8b14a28b47acc83e40ad4e1c85e0a3a"
+        }
+      },
+      "actual_order": [
+        "tests/test_sync.py::TestReadLink::test_readlink_nonexisting",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_absolute_path",
+        "tests/test_sync.py::TestSync::test_sync_ignore_unmatched",
+        "tests/test_sync.py::TestSync::test_do_sync_overwrite",
+        "tests/test_sync.py::TestSync::test_get_source_subdir_data",
+        "tests/test_sync.py::TestSync::test_gvfs_wrapper_bash_exception_exact",
+        "tests/test_sync.py::TestSync::test_get_destination_subdir_data_",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_computer_relative_path",
+        "tests/test_find_device.py::TestFindDevice::test_get_connection_details_device_exception_message",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_device_relative_path",
+        "tests/test_sync.py::TestSync::test_handle_ignored_file_type",
+        "tests/test_find_device.py::TestFindDevice::test_get_connection_details_multiple_devices",
+        "tests/test_cli.py::TestCli::test_run_sync_info_exception",
+        "tests/test_sync.py::TestSync::test_do_sync"
+      ],
+      "wall_ms": 646,
+      "image": "sha256:6aa8a926e8fdc7501dec0f035aceec672503894d88776e4132fc1cb3a2e5b28e",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_sync.py:518",
+          "message_fingerprint": "164342fd34da10bf5ecad9af51ad7772b8b14a28b47acc83e40ad4e1c85e0a3a"
+        }
+      },
+      "actual_order": [
+        "tests/test_sync.py::TestReadLink::test_readlink_nonexisting",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_absolute_path",
+        "tests/test_sync.py::TestSync::test_sync_ignore_unmatched",
+        "tests/test_sync.py::TestSync::test_do_sync_overwrite",
+        "tests/test_sync.py::TestSync::test_get_source_subdir_data",
+        "tests/test_sync.py::TestSync::test_gvfs_wrapper_bash_exception_exact",
+        "tests/test_sync.py::TestSync::test_get_destination_subdir_data_",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_computer_relative_path",
+        "tests/test_find_device.py::TestFindDevice::test_get_connection_details_device_exception_message",
+        "tests/test_sync.py::TestSync::test_set_destination_abs_device_relative_path",
+        "tests/test_sync.py::TestSync::test_handle_ignored_file_type",
+        "tests/test_find_device.py::TestFindDevice::test_get_connection_details_multiple_devices",
+        "tests/test_cli.py::TestCli::test_run_sync_info_exception",
+        "tests/test_sync.py::TestSync::test_do_sync"
+      ],
+      "wall_ms": 548,
+      "image": "sha256:6aa8a926e8fdc7501dec0f035aceec672503894d88776e4132fc1cb3a2e5b28e",
+      "intervention_changed": null
+    }
+  ]
+}

@@ -48,6 +48,8 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `python-httpproblem-response.json` | `cbornet/python-httpproblem` @ `0b08139` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `Verifone-defaults.json` | `vilkasgroup/Verifone` @ `5509c08` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `pythondi-configure.json` | `teamhide/pythondi` @ `913e6a6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `PySyncDroid-do-sync.json` | `DusanMadar/PySyncDroid` @ `9a217a5` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `devtracker-add-start.json` | `ConSou/devtracker` @ `ea892d6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
@@ -64,9 +66,9 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   Having been seen, they are development cases for any later policy. The seventh batch's five (engfmt to
   policyuniverse) were then the held-out set for job policy 4
   ([`results/job-loop-policy4-heldout/`](../../results/job-loop-policy4-heldout/README.md)), and are development cases
-  now. The eighth batch's six (impedance.py to pythondi) have been used for nothing but screening, and are held out
-  for the next policy; Verifone's two tests were read during screening, to judge whether they needed credentials.
-  *Held out* means not used to develop what it is evaluated on.
+  now. The eighth batch's six (impedance.py to pythondi) and the ninth batch's two (PySyncDroid and devtracker) have
+  been used for nothing but screening, and are held out for the next policy; Verifone's two tests were read during
+  screening, to judge whether they needed credentials. *Held out* means not used to develop what it is evaluated on.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two
