@@ -165,3 +165,16 @@ These are not rule changes. They record how the rules were carried out.
 - **A pytest older than `--rootdir`.** The runner passes `--rootdir`, which pytest 3.1.3 rejects. A project pinning
   such a pytest is recorded as collection failed, like position 5 (position 63). pytest 3.5.0 accepts the option and
   runs with the recorder (position 68).
+- **Optional test packages without a Linux wheel.** A package that the project's CI installs, but that no
+  requirement file or `setup.py` names, and that the tests import only where its absence skips them, is left out
+  and recorded when it publishes no Linux wheel at all: its build needs a compiler on either platform, and the tests
+  run without it. This was decided before position 73 was built (`x86cpu`, which compilertools' Travis jobs install).
+- **Backports of standard-library modules.** On Python 3, a backport such as `typing` is left out even when the
+  package imports the module, since the import loads the standard library's own. At position 71, the backport's
+  release at the cutoff declares Python older than 3.5, and pip refuses to install it.
+- **A package that needs its own installed metadata.** The guest is built from the lock alone, and the runner tests
+  the read-only checkout without installing it. A package that reads its installed distribution at import (here
+  `pkg_resources.get_distribution`) cannot be collected, and is recorded as collection failed (position 72).
+- **A lock that pins an incompatible pair.** When the project's own lock pins packages that cannot run together, the
+  pins are used and the failure recorded, as for a pin against the cutoff: at position 74, `Pipfile.lock` pins
+  pytest 3.4.0 with attrs 19.3.0, which removed an argument that pytest passes.

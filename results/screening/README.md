@@ -1,12 +1,12 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 to 2026-12-09] The first sixty repositories of the pre-registered screening order,
-screened in order with none skipped, in six batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-16] The first eighty repositories of the pre-registered screening order,
+screened in order with none skipped, in eight batches of ten, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments.
 
 ## Primary result
 
-**32 of 70 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**38 of 80 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -19,11 +19,12 @@ fresh trial.
 | 40–49 (2026-12-09), with scratch copies | 10 | 4 |
 | 50–59 (2026-12-09), with scratch copies | 10 | 5 |
 | 60–69 (2026-12-15), with scratch copies | 10 | 5 |
-| **All** | **70** | **32** |
+| 70–79 (2026-12-16), with scratch copies | 10 | 6 |
+| **All** | **80** | **38** |
 
 The later batches ran under the scratch-copy amendment, adopted after the first batch and before the second began.
 The batches differ in their repositories too, so the difference between batches does not measure the amendment, and
-whether any of the later batches' thirty needed a scratch copy was not tested.
+whether any of the later batches' repositories needed a scratch copy was not tested.
 
 ### First batch, positions 0–9
 
@@ -130,6 +131,26 @@ whether any of the later batches' thirty needed a scratch copy was not tested.
 | 68 | `jamesevickery/l293d` | **reproduced** | all three victims confirmed, with the project's pytest 3.5.0 |
 | 69 | `Netflix-Skunkworks/policyuniverse` | **reproduced** | both victims confirmed, collecting one test file as the CI does |
 
+### Eighth batch, positions 70–79
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 70 | `ECSHackWeek/impedance.py` | **reproduced** | both victims confirmed, on the amd64 retry |
+| 71 | `LGSInnovations/jupyter-sigplot` | **reproduced** | both victims confirmed |
+| 72 | `clapeyre/h5nav` | collection failed | the package reads its own installed metadata at import, and the runner tests the checkout without installing it |
+| 73 | `JGoutin/compilertools` | **reproduced** | one victim |
+| 74 | `dvc94ch/pykicad` | collection failed | the project's own lock pins pytest 3.4.0 with attrs 19.3.0, and that pytest cannot start with it |
+| 75 | `cbornet/python-httpproblem` | **reproduced** | all three victims confirmed |
+| 76 | `vilkasgroup/Verifone` | **reproduced** | one victim, with no service credentials |
+| 77 | `nMustaki/debinterface` | collection failed | the project's frozen pytest 3.0.3 predates the runner's `--rootdir` option |
+| 78 | `teamhide/pythondi` | **reproduced** | one victim |
+| 79 | `agile4you/bottle-neck` | unsupported Python | declares only Python 3.4 and 3.5 |
+
+Every reproduced pair confirmed with its first sorted polluter, and no confirmation needed a retry. Two choices
+were set before their builds and are recorded in ADR 0008's resolution notes: compilertools' optional `x86cpu` was
+left out (the tests skip without it, and it has no Linux wheel), and jupyter-sigplot's `typing` backport too, after
+a first lock that kept it failed to build.
+
 The full reasons, environments, image IDs and every pair's outcome are in [`records.jsonl`](records.jsonl). Each
 attempt's dependency input and hash-locked resolution are in [`attempts/`](attempts/).
 
@@ -138,16 +159,17 @@ attempt's dependency input and hash-locked resolution are in [`attempts/`](attem
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
 | Upstream gone | 3 | nothing: the source is lost (#0, #29, #65) |
-| Runner and recorder limits | 14 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53); dropping `--rootdir` for old pytest (#5, #63); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48) |
+| Runner and recorder limits | 17 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79); dropping `--rootdir` for old pytest (#5, #63, #77); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48); installing the project in the guest, for a package that reads its own installed metadata (#72) |
 | Out of scope by design | 1 | nothing: external services need a different evidence contract (#2) |
 | Reconstructed order | 8 | choosing unrelated tests that neither fail nor clean the state (#6, #7, #9, #10, #11, #41, #54, #58); the drafter drops tests that fail from #7 on, but a test that cleans the state still breaks the order |
-| Environment, or the polluter itself | 9 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60 and #64), an old pin cannot start with what the cutoff resolves (#31, #40), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
+| Environment, or the polluter itself | 10 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60 and #64), an old pin cannot start with what the cutoff resolves (#31, #40) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
 | Build tools | 3 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66) |
-| Reproduced | 32 | |
+| Reproduced | 38 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third
-ten, 5 of the fourth, 5 of the fifth, 7 of the sixth and 5 of the seventh. Nine of those 41 did not survive as incidents: eight
+ten, 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh and 6 of the eighth. Nine of those 47 did not
+survive as incidents: eight
 because a random reconstructed order brought in tests that fail or clean the state (five in the first two batches,
 #41, #54 and #58), and rxpy-backpressure (#32), whose orders run at the confirmation time limit.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
@@ -185,6 +207,8 @@ Read from the source of each polluter and victim, **not yet tested by the mechan
 | `limitediterables` | the standard library's `time.sleep`, replaced by a `MagicMock` |
 | `multiindex` | session-scoped pytest fixtures: one container and the objects in it |
 | `knack` | a class attribute of knack's parser, `CLICommandParser.error`, replaced by a test helper |
+| `engfmt` | a module global, `Spacer`, rebound to an empty string by `set_preferences` |
+| `policyuniverse` | a dict in the test module, `EXPANDED_POLICY_1`, that the code under test changes in place |
 
 When the second batch was published, the mechanism check tested only single environment keys. Module-attribute
 handles for plain JSON data followed ([ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)), developed
@@ -197,8 +221,11 @@ settings are plain strings, but the incident's victim checks `okta_password`, a 
 to handle; the others are a factory counter, tornado's options object and a rebound module. Of the sixth batch,
 `clashogram`'s `LANG` is a single environment variable an environment handle can name; the others are Celery's
 task registry, a replaced standard-library function, pytest fixtures and a replaced method. The seventh batch's
-five have not been read for their state: they are the held-out set for the next job policy, whose expected outcomes
-are to be declared before it runs.
+five were not read for their state before job policy 4's held-out run, which verified the two mechanisms above
+([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)); sporco, PyJsonFriendly and l293d have not
+been read. The eighth batch's six have not been read for their state either, with one exception: Verifone's two
+tests were read during screening, to judge whether they needed the service's credentials. They are the held-out set
+for the next policy, and any held-out run will declare Verifone as seen.
 
 ### Secondary analysis after the scratch copy, 2026-12-06
 
@@ -250,6 +277,12 @@ recipe ([`confirmations/`](confirmations/)):
 | [`PyJsonFriendly-test-01.json`](../../benchmark/public/PyJsonFriendly-test-01.json) | [`recipes/PyJsonFriendly`](../../recipes/PyJsonFriendly/) | `AssertionError` at `tests/test_pyJsonFriendly.py:66` |
 | [`l293d-force-selection.json`](../../benchmark/public/l293d-force-selection.json) | [`recipes/l293d`](../../recipes/l293d/) | `AssertionError` at `tests/test_l293d.py:35` |
 | [`policyuniverse-expand.json`](../../benchmark/public/policyuniverse-expand.json) | [`recipes/policyuniverse`](../../recipes/policyuniverse/) | `AssertionError` at `policyuniverse/tests/test_expander_minimizer.py:153` |
+| [`impedance.py-each-element.json`](../../benchmark/public/impedance.py-each-element.json) | [`recipes/impedance.py`](../../recipes/impedance.py/) | `AttributeError` at `impedance/tests/test_circuit_elements.py:45` |
+| [`jupyter-sigplot-empty-object.json`](../../benchmark/public/jupyter-sigplot-empty-object.json) | [`recipes/jupyter-sigplot`](../../recipes/jupyter-sigplot/) | `AssertionError` at `test/test_jupyter_sigplot.py:24` |
+| [`compilertools-init.json`](../../benchmark/public/compilertools-init.json) | [`recipes/compilertools`](../../recipes/compilertools/) | `Failed` at `tests/test___init__.py:18` |
+| [`python-httpproblem-response.json`](../../benchmark/public/python-httpproblem-response.json) | [`recipes/python-httpproblem`](../../recipes/python-httpproblem/) | `JSONDecodeError` at `tests/test_problem.py:131` |
+| [`Verifone-defaults.json`](../../benchmark/public/Verifone-defaults.json) | [`recipes/Verifone`](../../recipes/Verifone/) | `AssertionError` at `tests/test_verifone.py:40` |
+| [`pythondi-configure.json`](../../benchmark/public/pythondi-configure.json) | [`recipes/pythondi`](../../recipes/pythondi/) | `InjectException` at `pythondi/__init__.py:76` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
@@ -260,7 +293,10 @@ The third batch's six were the held-out set for revised ranked search and for at
 ([`../search-heldout/`](../search-heldout/), [`../attribute-handles/`](../attribute-handles/)); nothing was changed
 after seeing them; the fourth to sixth batches followed the same way. All nineteen of the third to sixth batches
 were then the held-out set for job policy 3 ([`../job-loop-heldout/`](../job-loop-heldout/README.md)), so they are now
-development cases too. The seventh batch's five have informed nothing yet and are the next held-out set.
+development cases too. The seventh batch's five were the held-out set for job policy 4
+([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)) and are development cases now. The eighth
+batch's six have informed nothing but screening and are the next held-out set; Verifone's two tests were read during
+screening (above), so a held-out run will declare it as seen.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,
@@ -270,16 +306,17 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **Seventy repositories is a rough estimate.** Thirty-two of seventy is consistent with a wide range of true rates.
+- **Eighty repositories is a rough estimate.** Thirty-eight of eighty is consistent with a wide range of true rates.
   The ledger continues in the same order.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
-- **Builds ran on arm64,** with nine amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52).
+- **Builds ran on arm64,** with eleven amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
+  #72).
 - **Image IDs** in the ledger are those of the original screening builds. The published locks had local path
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
   reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost
   uv's header instead, a comment naming the local interpreter path, with the same effect; all six re-confirmed on
-  the first attempt. The fourth to seventh batches' locks were compiled without the header, and their incidents also
+  the first attempt. The fourth to eighth batches' locks were compiled without the header, and their incidents also
   re-confirmed on the first attempt.
 - **Contamination:** these are public historical pairs, graded HIGH.
 
