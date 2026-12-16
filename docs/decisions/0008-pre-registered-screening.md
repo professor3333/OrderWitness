@@ -186,3 +186,9 @@ These are not rule changes. They record how the rules were carried out.
 - **A lock that pins an incompatible pair.** When the project's own lock pins packages that cannot run together, the
   pins are used and the failure recorded, as for a pin against the cutoff: at position 74, `Pipfile.lock` pins
   pytest 3.4.0 with attrs 19.3.0, which removed an argument that pytest passes.
+- **A development entry names its version.** A CI entry such as Travis's `3.7-dev` is a pre-release of 3.7, so it
+  declares 3.7, which the guest gets as the released version (positions 48, 82, 84 and 88). Unlike `nightly`, it names
+  a release.
+- **A suite that needs the network to collect.** Guests have no network, by design. When a test module or
+  `conftest.py` downloads data at import, collection fails, and the repository is recorded as collection failed
+  (position 89). The network is never opened for it.
