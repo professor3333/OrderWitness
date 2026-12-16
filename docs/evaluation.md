@@ -69,10 +69,10 @@ That is why attribute handles ([ADR 0011](decisions/0011-module-attribute-handle
 |:--|:--|:--|
 | Order-preserving delta debugging (`ow search`) | 4 development | a recorded polluter on all 4, in 7–8 replays ([results](../results/search/)) |
 | Ranked search (`--strategy ranked`) | the same 4 | the same polluters, in 3 replays each ([results](../results/search-ranked/)) |
-| Ranked against plain, held-out | 28, in six batches | 8 wins, 19 ties, 1 loss by one replay ([results](../results/search-heldout/)) |
+| Ranked against plain, held-out | 33, in seven batches | 8 wins, 24 ties, 1 loss by one replay ([results](../results/search-heldout/)) |
 | The job loop's search (policies 3 and 4) | 32 | the same polluter as ranked search on all 32 |
 
-Ranked search stays opt-in: 28 held-out cases cannot show that it is better, and most ties are state changed inside
+Ranked search stays opt-in: 33 held-out cases cannot show that it is better, and most ties are state changed inside
 the code under test.
 
 ## Explaining the failure: the job loop, version by version

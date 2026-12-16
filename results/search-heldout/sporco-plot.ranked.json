@@ -1,0 +1,310 @@
+{
+  "victim": "tests/test_plot.py::TestSet01::test_09",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.TypeError",
+    "location": "tests/test_plot.py:95",
+    "message_fingerprint": "6a1e4577f5643fa9e2910882dbfcf20ebe89e161f6a772ee8a2415142cf23279"
+  },
+  "captured": [
+    "tests/admm/test_ccmod.py::TestSet01::test_04",
+    "tests/dictlrn/test_cbpdndlmd.py::TestSet01::test_02",
+    "tests/admm/test_parcbpdn.py::TestSet01::test_08",
+    "tests/admm/test_spline.py::TestSet01::test_04",
+    "tests/admm/test_ccmodmd.py::TestSet01::test_20",
+    "tests/dictlrn/test_onlinecdl.py::TestSet02::test_03",
+    "tests/test_util.py::TestSet01::test_19",
+    "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+    "tests/test_plot.py::TestSet01::test_15",
+    "tests/dictlrn/test_cbpdndl.py::TestSet01::test_10",
+    "tests/admm/test_bpdn.py::TestSet01::test_02",
+    "tests/test_linalg.py::TestSet01::test_16",
+    "tests/test_util.py::TestSet01::test_23",
+    "tests/test_plot.py::TestSet01::test_09"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "tests/test_plot.py::TestSet01::test_15"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/admm/test_ccmod.py::TestSet01::test_04",
+        "tests/dictlrn/test_cbpdndlmd.py::TestSet01::test_02",
+        "tests/admm/test_parcbpdn.py::TestSet01::test_08",
+        "tests/admm/test_spline.py::TestSet01::test_04",
+        "tests/admm/test_ccmodmd.py::TestSet01::test_20",
+        "tests/dictlrn/test_onlinecdl.py::TestSet02::test_03",
+        "tests/test_util.py::TestSet01::test_19",
+        "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+        "tests/test_plot.py::TestSet01::test_15",
+        "tests/dictlrn/test_cbpdndl.py::TestSet01::test_10",
+        "tests/admm/test_bpdn.py::TestSet01::test_02",
+        "tests/test_linalg.py::TestSet01::test_16",
+        "tests/test_util.py::TestSet01::test_23",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/test_plot.py:95",
+          "message_fingerprint": "6a1e4577f5643fa9e2910882dbfcf20ebe89e161f6a772ee8a2415142cf23279"
+        }
+      },
+      "wall_ms": 13320,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    },
+    {
+      "index": 1,
+      "order": [
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 4019,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    },
+    {
+      "index": 2,
+      "order": [
+        "tests/admm/test_ccmod.py::TestSet01::test_04",
+        "tests/dictlrn/test_cbpdndlmd.py::TestSet01::test_02",
+        "tests/admm/test_parcbpdn.py::TestSet01::test_08",
+        "tests/admm/test_spline.py::TestSet01::test_04",
+        "tests/admm/test_ccmodmd.py::TestSet01::test_20",
+        "tests/dictlrn/test_onlinecdl.py::TestSet02::test_03",
+        "tests/test_util.py::TestSet01::test_19",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 8081,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    },
+    {
+      "index": 3,
+      "order": [
+        "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+        "tests/test_plot.py::TestSet01::test_15",
+        "tests/dictlrn/test_cbpdndl.py::TestSet01::test_10",
+        "tests/admm/test_bpdn.py::TestSet01::test_02",
+        "tests/test_linalg.py::TestSet01::test_16",
+        "tests/test_util.py::TestSet01::test_23",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/test_plot.py:95",
+          "message_fingerprint": "6a1e4577f5643fa9e2910882dbfcf20ebe89e161f6a772ee8a2415142cf23279"
+        }
+      },
+      "wall_ms": 9383,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    },
+    {
+      "index": 4,
+      "order": [
+        "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+        "tests/test_plot.py::TestSet01::test_15",
+        "tests/dictlrn/test_cbpdndl.py::TestSet01::test_10",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/test_plot.py:95",
+          "message_fingerprint": "6a1e4577f5643fa9e2910882dbfcf20ebe89e161f6a772ee8a2415142cf23279"
+        }
+      },
+      "wall_ms": 3205,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    },
+    {
+      "index": 5,
+      "order": [
+        "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+        "tests/test_plot.py::TestSet01::test_15",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/test_plot.py:95",
+          "message_fingerprint": "6a1e4577f5643fa9e2910882dbfcf20ebe89e161f6a772ee8a2415142cf23279"
+        }
+      },
+      "wall_ms": 2942,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    },
+    {
+      "index": 6,
+      "order": [
+        "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 3684,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    },
+    {
+      "index": 7,
+      "order": [
+        "tests/test_plot.py::TestSet01::test_15",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "tests/test_plot.py:95",
+          "message_fingerprint": "6a1e4577f5643fa9e2910882dbfcf20ebe89e161f6a772ee8a2415142cf23279"
+        }
+      },
+      "wall_ms": 2867,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "tests/admm/test_ccmod.py::TestSet01::test_04",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/dictlrn/test_cbpdndlmd.py::TestSet01::test_02",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/admm/test_parcbpdn.py::TestSet01::test_08",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/admm/test_spline.py::TestSet01::test_04",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/admm/test_ccmodmd.py::TestSet01::test_20",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/dictlrn/test_onlinecdl.py::TestSet02::test_03",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_util.py::TestSet01::test_19",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_plot.py::TestSet01::test_15",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/dictlrn/test_cbpdndl.py::TestSet01::test_10",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/admm/test_bpdn.py::TestSet01::test_02",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_linalg.py::TestSet01::test_16",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "tests/test_util.py::TestSet01::test_23",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

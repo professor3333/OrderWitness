@@ -1,0 +1,60 @@
+{
+  "victim": "tests/test_plot.py::TestSet01::test_09",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.TypeError",
+    "location": "tests/test_plot.py:95",
+    "message_fingerprint": "6a1e4577f5643fa9e2910882dbfcf20ebe89e161f6a772ee8a2415142cf23279"
+  },
+  "captured": [
+    "tests/admm/test_ccmod.py::TestSet01::test_04",
+    "tests/dictlrn/test_cbpdndlmd.py::TestSet01::test_02",
+    "tests/admm/test_parcbpdn.py::TestSet01::test_08",
+    "tests/admm/test_spline.py::TestSet01::test_04",
+    "tests/admm/test_ccmodmd.py::TestSet01::test_20",
+    "tests/dictlrn/test_onlinecdl.py::TestSet02::test_03",
+    "tests/test_util.py::TestSet01::test_19",
+    "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+    "tests/test_plot.py::TestSet01::test_15",
+    "tests/dictlrn/test_cbpdndl.py::TestSet01::test_10",
+    "tests/admm/test_bpdn.py::TestSet01::test_02",
+    "tests/test_linalg.py::TestSet01::test_16",
+    "tests/test_util.py::TestSet01::test_23",
+    "tests/test_plot.py::TestSet01::test_09"
+  ],
+  "budget": 24,
+  "status": "not_reproducible",
+  "minimal": [],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "tests/admm/test_ccmod.py::TestSet01::test_04",
+        "tests/dictlrn/test_cbpdndlmd.py::TestSet01::test_02",
+        "tests/admm/test_parcbpdn.py::TestSet01::test_08",
+        "tests/admm/test_spline.py::TestSet01::test_04",
+        "tests/admm/test_ccmodmd.py::TestSet01::test_20",
+        "tests/dictlrn/test_onlinecdl.py::TestSet02::test_03",
+        "tests/test_util.py::TestSet01::test_19",
+        "tests/dictlrn/test_prlcnscdl.py::TestSet01::test_08",
+        "tests/test_plot.py::TestSet01::test_15",
+        "tests/dictlrn/test_cbpdndl.py::TestSet01::test_10",
+        "tests/admm/test_bpdn.py::TestSet01::test_02",
+        "tests/test_linalg.py::TestSet01::test_16",
+        "tests/test_util.py::TestSet01::test_23",
+        "tests/test_plot.py::TestSet01::test_09"
+      ],
+      "observation": {
+        "result": "invalid",
+        "reason": "timed_out",
+        "victim_signature": null
+      },
+      "wall_ms": 15520,
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "reused": false
+    }
+  ],
+  "strategy": "ddmin",
+  "ranking": [],
+  "hypotheses": []
+}

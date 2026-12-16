@@ -6,7 +6,7 @@
 each project's recipe image, with the default budget of 24 replays.
 
 **Original ranking, nine held-out incidents from nine repositories: two wins, seven ties, no loss. Revised ranking,
-nineteen fresh incidents from nineteen more repositories: six wins, twelve ties, one loss.** Every polluter either strategy named
+twenty-four fresh incidents from twenty-four more repositories: six wins, seventeen ties, one loss.** Every polluter either strategy named
 was confirmed by a three-trial order witness and is among the dataset's recorded polluters for that victim. Search
 never sees those labels.
 
@@ -113,6 +113,27 @@ Positions 50–59, with the same ranking and procedure.
 
 Every polluter found is a recorded one and was witnessed 3/3. clashogram shows the ranking recover from a wrong
 first hypothesis and still save replays.
+
+### Seventh batch (2026-12-16)
+
+Positions 60–69, with the same ranking and procedure. These five are also the held-out incidents of job policy 4
+([ADR 0020](../../docs/decisions/0020-observed-attribute-handles.md), stage 4). Their kind of state is left out here:
+nobody read their sources for it before that run.
+
+| Incident | Plain narrowing | Ranked | Ranking | Polluter found |
+|:--|:--:|:--:|:--|:--|
+| `engfmt-constants` | 3 replays | 3 replays | no visible write: plain narrowing | `test_text_processing` |
+| `sporco-plot` | 8 replays | 8 replays | no visible write: plain narrowing | `test_15` |
+| `PyJsonFriendly-test-01` | 6 replays | 6 replays | no visible write: plain narrowing | `test_04` |
+| `l293d-force-selection` | 5 replays | 5 replays | no visible write: plain narrowing | `test_pins_string_list` |
+| `policyuniverse-expand` | 7 replays | 7 replays | no visible write: plain narrowing | `test_expand_minimize_over_policies_1` |
+
+- **Five ties.** The reading found no shared-state write in any test before any of the five victims, so ranked search
+  had no hypotheses and was plain narrowing. Every polluter found is a recorded one and was witnessed 3/3.
+- **sporco's first searches timed out, and were rerun once.** On the first sporco container in a day, the opening
+  replay of the 14-test captured order passed the 15 s limit in both strategies (15.5 s and 15.3 s), so neither
+  search started. Rerun straight after, the same replay took 12.8 s and 13.3 s, and both searches finished. The
+  timed-out attempts are kept in [`timed-out/`](timed-out/).
 
 ## A partial verdict: one key cannot explain four
 

@@ -1,0 +1,96 @@
+{
+  "victim": "test_constants.py::test_constants",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test_constants.py:5",
+    "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+  },
+  "captured": [
+    "test_text_processing.py::test_text_processing",
+    "test_quantity.py::test_number_recognition",
+    "test_constants.py::test_constants"
+  ],
+  "budget": 24,
+  "status": "polluter_found",
+  "minimal": [
+    "test_text_processing.py::test_text_processing"
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "order": [
+        "test_text_processing.py::test_text_processing",
+        "test_quantity.py::test_number_recognition",
+        "test_constants.py::test_constants"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_constants.py:5",
+          "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+        }
+      },
+      "wall_ms": 606,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "reused": false
+    },
+    {
+      "index": 1,
+      "order": [
+        "test_constants.py::test_constants"
+      ],
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "wall_ms": 452,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "reused": false
+    },
+    {
+      "index": 2,
+      "order": [
+        "test_text_processing.py::test_text_processing",
+        "test_constants.py::test_constants"
+      ],
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_constants.py:5",
+          "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+        }
+      },
+      "wall_ms": 469,
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "reused": false
+    }
+  ],
+  "strategy": "ranked",
+  "ranking": [
+    {
+      "nodeid": "test_text_processing.py::test_text_processing",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    },
+    {
+      "nodeid": "test_quantity.py::test_number_recognition",
+      "score": 0,
+      "reasons": [
+        "no shared-state write found"
+      ],
+      "writes": []
+    }
+  ],
+  "hypotheses": []
+}

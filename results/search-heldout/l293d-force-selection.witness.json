@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+  "victim": "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_l293d.py:35",
+    "message_fingerprint": "aba97352c8423737aa4b2495de52e87c857c1ab5450b911d920a4b4348103af3"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 1025,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 1555,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 1289,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_l293d.py:35",
+          "message_fingerprint": "9d880995605709839baac1682fab76d7a5d5c50767023c1277b745d86e783f67"
+        }
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 1292,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_l293d.py:35",
+          "message_fingerprint": "9d880995605709839baac1682fab76d7a5d5c50767023c1277b745d86e783f67"
+        }
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 1319,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_l293d.py:35",
+          "message_fingerprint": "9d880995605709839baac1682fab76d7a5d5c50767023c1277b745d86e783f67"
+        }
+      },
+      "actual_order": [
+        "tests/test_l293d.py::L293DTestCase::test_pins_string_list",
+        "tests/test_l293d.py::L293DTestCase::test_create_motor_with_force_selection"
+      ],
+      "wall_ms": 1029,
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "intervention_changed": null
+    }
+  ]
+}

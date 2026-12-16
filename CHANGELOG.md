@@ -21,6 +21,9 @@ projects.
 
 - An eighth hosted run reproduced all 16 published bundles at the commit tagged `v0.3.0`
   ([record](results/reproduction/2026-12-15-github-hosted.json)).
+- Held-out search on screening batch 7: five ties, since no test before any of the five victims writes shared state
+  that the static reading can see. Across 33 held-out incidents, ranked search has 8 wins, 24 ties and 1 loss
+  ([results](results/search-heldout/README.md#seventh-batch-2026-12-16)).
 
 ## [0.3.0] - 2026-12-15
 

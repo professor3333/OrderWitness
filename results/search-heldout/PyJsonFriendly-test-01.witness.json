@@ -1,0 +1,122 @@
+{
+  "polluter": "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_04",
+  "victim": "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01",
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_pyJsonFriendly.py:66",
+    "message_fingerprint": "c64db75a74a2736b2814868fea1e19856e3af1eb328398e111ca2d99dd369492"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01"
+      ],
+      "wall_ms": 604,
+      "image": "sha256:31cd23e23ec185b2fc71a13333b3b64d368f6c1fc6801ba8cbb2cc4262b4d1a7",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01"
+      ],
+      "wall_ms": 635,
+      "image": "sha256:31cd23e23ec185b2fc71a13333b3b64d368f6c1fc6801ba8cbb2cc4262b4d1a7",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01"
+      ],
+      "wall_ms": 1380,
+      "image": "sha256:31cd23e23ec185b2fc71a13333b3b64d368f6c1fc6801ba8cbb2cc4262b4d1a7",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_pyJsonFriendly.py:66",
+          "message_fingerprint": "c64db75a74a2736b2814868fea1e19856e3af1eb328398e111ca2d99dd369492"
+        }
+      },
+      "actual_order": [
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_04",
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01"
+      ],
+      "wall_ms": 1169,
+      "image": "sha256:31cd23e23ec185b2fc71a13333b3b64d368f6c1fc6801ba8cbb2cc4262b4d1a7",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_pyJsonFriendly.py:66",
+          "message_fingerprint": "c64db75a74a2736b2814868fea1e19856e3af1eb328398e111ca2d99dd369492"
+        }
+      },
+      "actual_order": [
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_04",
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01"
+      ],
+      "wall_ms": 768,
+      "image": "sha256:31cd23e23ec185b2fc71a13333b3b64d368f6c1fc6801ba8cbb2cc4262b4d1a7",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "pair",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_pyJsonFriendly.py:66",
+          "message_fingerprint": "c64db75a74a2736b2814868fea1e19856e3af1eb328398e111ca2d99dd369492"
+        }
+      },
+      "actual_order": [
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_04",
+        "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01"
+      ],
+      "wall_ms": 1010,
+      "image": "sha256:31cd23e23ec185b2fc71a13333b3b64d368f6c1fc6801ba8cbb2cc4262b4d1a7",
+      "intervention_changed": null
+    }
+  ]
+}
