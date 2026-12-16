@@ -39,6 +39,10 @@ projects.
   compilertools, python-httpproblem, Verifone and pythondi), so 38 of 80. Each became a recipe and a benchmark
   incident, re-confirmed on an image rebuilt from its recipe. The six are the next held-out set
   ([results](results/screening/README.md#eighth-batch-positions-7079), [#83]).
+- Screening positions 80–89: 2 of 9 reproduced (PySyncDroid and devtracker), so 40 of 89; position 86 repeats
+  position 52's repository and is recorded as a duplicate. Four more repositories reproduced a pair, but the
+  reconstructed orders brought in tests that clean the state. The two new incidents join the held-out set
+  ([results](results/screening/README.md#ninth-batch-positions-8089), [#99]).
 
 ## [0.3.0] - 2026-12-15
 
