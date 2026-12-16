@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/kenkundert/engfmt",
+    "revision": "b908ef69aa7941e561019e24f969703f3234753b",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.6",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "test_text_processing.py::test_text_processing",
+      "test_quantity.py::test_number_recognition",
+      "test_constants.py::test_constants"
+    ],
+    "victim": "test_constants.py::test_constants",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "test_constants.py:5",
+      "message_fingerprint": "b3567a90935404c4dad3c5073e90ad032aaa57dce75531b1865a90db3a656a28"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "test_text_processing.py::test_text_processing",
+  "handle": {
+    "kind": "attr",
+    "name": "engfmt:Spacer"
+  },
+  "project_tree": "93a8a5d452f7c8bb9751b551639c07b96418b01e0a074a988cce002ca8d631d3",
+  "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af"
+}

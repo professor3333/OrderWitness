@@ -17,6 +17,7 @@ const RUN_TEXT = {
   "job-loop-policy3": "job loop, policy 3",
   "job-loop-heldout": "job loop, policy 3, held-out",
   "job-loop-policy4": "job loop, policy 4",
+  "job-loop-policy4-heldout": "job loop, policy 4, held-out",
 };
 const STATUS_TEXT = {
   reproduced: "reproduced",

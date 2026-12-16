@@ -23,6 +23,7 @@ from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.mechanism import MechanismReport
 from orderwitness.probe.search import SearchReport, Strategy
 from orderwitness.probe.witness import Recipe, WitnessReport
+from orderwitness.tools.actions import StopReason
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
 
@@ -278,6 +279,7 @@ JOB_LOOP_SEARCH = REPO / "results" / "job-loop-search"
 JOB_LOOP_POLICY3 = REPO / "results" / "job-loop-policy3"
 JOB_LOOP_HELDOUT = REPO / "results" / "job-loop-heldout"
 JOB_LOOP_POLICY4 = REPO / "results" / "job-loop-policy4"
+JOB_LOOP_POLICY4_HELDOUT = REPO / "results" / "job-loop-policy4-heldout"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
@@ -285,6 +287,7 @@ JOB_RESULTS = {
     JOB_LOOP_POLICY3: ({"fixed": (3, 10, 0), "model": (2, 11, 0)}, {"fixed": 0, "model": 6}),
     JOB_LOOP_HELDOUT: ({"fixed": (1, 18, 0)}, {"fixed": 0}),
     JOB_LOOP_POLICY4: ({"fixed": (10, 22, 0)}, {"fixed": 0}),
+    JOB_LOOP_POLICY4_HELDOUT: ({"fixed": (2, 2, 1)}, {"fixed": 0}),
 }
 SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4]
 """The runs whose policy searches for the polluter first."""
@@ -379,7 +382,7 @@ def test_the_job_loop_mechanism_claims_were_verified_and_signed(candidate_path: 
     assert (candidate.image, candidate.project_tree) == (job["image"], job["source_tree"])
 
 
-@pytest.mark.parametrize("results", SEARCHING, ids=lambda p: p.name)
+@pytest.mark.parametrize("results", [*SEARCHING, JOB_LOOP_POLICY4_HELDOUT], ids=lambda p: p.name)
 def test_every_mechanism_the_fixed_searching_policy_claimed_was_signed(results: Path) -> None:
     claimed = {
         job["incident"]
@@ -498,3 +501,48 @@ def test_policy_4_jobs_lost_to_an_expired_lease_are_reported_with_their_rerun() 
         assert entry["exit"] == 2
         assert entry["message"].endswith("[STALE]")
         assert entry["stale_attempt"].startswith(f"{entry['run_id']}/probe/")
+
+
+def test_policy_4_held_out_run_against_its_declaration() -> None:
+    """DECLARED.md: batch 7's five incidents, the search's polluters, its replays plus observing."""
+    declared = (JOB_LOOP_POLICY4_HELDOUT / "DECLARED.md").read_text(encoding="utf-8")
+    listed = declared.split("screening positions 60\u201369:\n\n", 1)[1].split("\n\n", 1)[0]
+    names = {name.strip().rstrip(".") for name in listed.split(",")}
+    reports = {
+        job["incident"]: _job_report(JOB_LOOP_POLICY4_HELDOUT, "fixed", job["incident"])
+        for job in _jobs(JOB_LOOP_POLICY4_HELDOUT)
+    }
+    assert set(reports) == names
+    assert len(names) == 5
+    seen = {
+        job["incident"]
+        for results in (JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4)
+        for job in _jobs(results)
+    }
+    assert not names & seen
+    # sporco's two replays of its captured order hit the 15 s limit, and the job closed (#96).
+    sporco = reports.pop("sporco-plot")
+    assert sporco.submission is None
+    assert not sporco.references_held
+    assert sporco.stop is StopReason.NOT_REPRODUCIBLE
+    assert [step for step in sporco.steps if "TIMEOUT" in step] == list(sporco.steps[1:])
+    assert sporco.probes_paid == len(sporco.steps) == 3
+    # Elsewhere: the search's polluter and replays, one observing replay, one per attribute restore.
+    restores = {"engfmt-constants": 1, "policyuniverse-expand": 2}
+    for incident, report in reports.items():
+        search = SearchReport.model_validate_json((HELDOUT / f"{incident}.ranked.json").read_text())
+        assert report.submission is not None
+        assert report.submission.polluter == search.polluter
+        assert report.references_held
+        assert report.probes_paid == len(search.probes) + 1 + restores.get(incident, 0)
+    mechanisms = {
+        incident: report.submission.handle
+        for incident, report in reports.items()
+        if report.submission is not None and report.submission.handle is not None
+    }
+    assert mechanisms == {
+        "engfmt-constants": StateHandle(kind="attr", name="engfmt:Spacer"),
+        "policyuniverse-expand": StateHandle(
+            kind="attr", name="policyuniverse.tests.test_expander_minimizer:EXPANDED_POLICY_1"
+        ),
+    }

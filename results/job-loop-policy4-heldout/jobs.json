@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-16",
+  "code_commit": "d03ff9de4800c142b68788139114f7316af3ce2a",
+  "prompts": {
+    "system/v2": "c8cc38b10cf7267fa733e0d067adbbc5f8452498291846522c70643f94211678",
+    "task/v2": "02d703f1df15a4e9f04184be4d3bb6739691c7322f55d4743808c7fced93dcbc"
+  },
+  "jobs": [
+    {
+      "arm": "fixed",
+      "incident": "engfmt-constants",
+      "exit": 0,
+      "wall_s": 10,
+      "run_id": "r743c68a7dc0ff439",
+      "image": "sha256:4c8a239c8168e62d509c163e528fcf499464e47627465fe22ac9c42e74cd17af",
+      "source_tree": "93a8a5d452f7c8bb9751b551639c07b96418b01e0a074a988cce002ca8d631d3",
+      "policy_hash": "56e96469666674fe750827c47d1a57598d9182085c9b63570d69ad7d068ec11f",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "sporco-plot",
+      "exit": 1,
+      "wall_s": 61,
+      "run_id": "rf8cc62662d12dcc7",
+      "image": "sha256:0f0cdab50accb7c0425aa9d665aa7523207f79e54ba055369cb01a95a5244527",
+      "source_tree": "9ffe239cb3b177ffc915e3da7e6a129377ffccfec2a81c6a507742d09b608201",
+      "policy_hash": "56e96469666674fe750827c47d1a57598d9182085c9b63570d69ad7d068ec11f",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "PyJsonFriendly-test-01",
+      "exit": 0,
+      "wall_s": 21,
+      "run_id": "reaf315e37d87454c",
+      "image": "sha256:31cd23e23ec185b2fc71a13333b3b64d368f6c1fc6801ba8cbb2cc4262b4d1a7",
+      "source_tree": "463c6ff74b72af8ad1941992a01e9e2cc076fdb9c824c50b7e0c6a4e84b056a8",
+      "policy_hash": "56e96469666674fe750827c47d1a57598d9182085c9b63570d69ad7d068ec11f",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "l293d-force-selection",
+      "exit": 0,
+      "wall_s": 16,
+      "run_id": "r5e40dfe86a59cab6",
+      "image": "sha256:5a4ff8a31b7d24981c8379085a646cd9319c0679a1ad11ff111839420a738c12",
+      "source_tree": "08a6ce9064fd4665d37b5fa88183e4f308bda5d14238d8c6d75339424e47fb51",
+      "policy_hash": "56e96469666674fe750827c47d1a57598d9182085c9b63570d69ad7d068ec11f",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "policyuniverse-expand",
+      "exit": 0,
+      "wall_s": 28,
+      "run_id": "rd957a9a337f3bcf1",
+      "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+      "source_tree": "11addaabcce601e6a7ac91fd6ef7caba2429a0e63ac6e5f37a3e7b88231a1602",
+      "policy_hash": "56e96469666674fe750827c47d1a57598d9182085c9b63570d69ad7d068ec11f",
+      "model": null
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "statement": {
+    "schema_version": 1,
+    "candidate": {
+      "schema_version": 1,
+      "incident": {
+        "schema_version": 1,
+        "repository": "https://github.com/Netflix-Skunkworks/policyuniverse",
+        "revision": "b633e572ecdba45d70398ac034fb44e0e4e7dbf8",
+        "image_digest": null,
+        "runner": {
+          "python_version": "3.8",
+          "pytest_version": "7.0.1",
+          "disabled_plugins": [],
+          "hash_seed": "0",
+          "environment": {},
+          "workspace": "scratch_copy"
+        },
+        "order": [
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_desired_actions_from_statement_1",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_prefixes_for_action",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_actions_from_statement",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_wildcard_action_3",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_wildcard_action",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_wildcard_action_2",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_2",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_get_desired_actions_from_statement",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_minimize_statement_actions",
+          "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+        ],
+        "victim": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1",
+        "signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+          "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+        },
+        "provenance": "reconstructed"
+      },
+      "polluter": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+      "handle": {
+        "kind": "attr",
+        "name": "policyuniverse.tests.test_expander_minimizer:EXPANDED_POLICY_1"
+      },
+      "project_tree": "11addaabcce601e6a7ac91fd6ef7caba2429a0e63ac6e5f37a3e7b88231a1602",
+      "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0"
+    },
+    "candidate_digest": "9b007dbfc8ef306f50078ea37ab7499f0d820ecd0bdfd1d5b07cdee21485a56f",
+    "verdict": "mechanism_supported",
+    "stale_reasons": [],
+    "project_tree_before": "11addaabcce601e6a7ac91fd6ef7caba2429a0e63ac6e5f37a3e7b88231a1602",
+    "project_tree_after": "11addaabcce601e6a7ac91fd6ef7caba2429a0e63ac6e5f37a3e7b88231a1602",
+    "report": {
+      "polluter": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+      "victim": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1",
+      "target": {
+        "phase": "call",
+        "exception_type": "builtins.AssertionError",
+        "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+        "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+      },
+      "handle": {
+        "kind": "attr",
+        "name": "policyuniverse.tests.test_expander_minimizer:EXPANDED_POLICY_1"
+      },
+      "seed": 1581349818,
+      "trials_per_arm": 3,
+      "trials": [
+        {
+          "index": 0,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 2049,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": null
+        },
+        {
+          "index": 1,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 2292,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": false
+        },
+        {
+          "index": 2,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 2774,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": true
+        },
+        {
+          "index": 3,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 2730,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": true
+        },
+        {
+          "index": 4,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 2155,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": null
+        },
+        {
+          "index": 5,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1410,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": false
+        },
+        {
+          "index": 6,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1015,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": null
+        },
+        {
+          "index": 7,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1044,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": true
+        },
+        {
+          "index": 8,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1554,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": null
+        },
+        {
+          "index": 9,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1067,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": null
+        },
+        {
+          "index": 10,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1251,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": true
+        },
+        {
+          "index": 11,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1180,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": false
+        },
+        {
+          "index": 12,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 1003,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": null
+        },
+        {
+          "index": 13,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 2409,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": true
+        },
+        {
+          "index": 14,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "policyuniverse/tests/test_expander_minimizer.py:153",
+              "message_fingerprint": "1de75e649acf5449cea24dff2ae2812eeafadeb350fdf09630a0eeaee43885a4"
+            }
+          },
+          "actual_order": [
+            "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1"
+          ],
+          "wall_ms": 3611,
+          "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+          "intervention_changed": true
+        }
+      ]
+    },
+    "verifier": {
+      "key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+      "software": "orderwitness 0.3.0",
+      "os_uid": 501
+    },
+    "issued_at": "2026-12-16T02:40:40Z"
+  },
+  "signature": "qdZBRpBos8PSsZbMJWmsKHxNd2jfFWGkLKzYOiyqtzaBrs0ZiV7G64QilIEYXzUKVmfUHEaMeaqiJ2x4/GwXDg=="
+}

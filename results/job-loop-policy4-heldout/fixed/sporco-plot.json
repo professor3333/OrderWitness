@@ -1,0 +1,37 @@
+{
+  "run_id": "rf8cc62662d12dcc7",
+  "resumed": false,
+  "policy_hash": "56e96469666674fe750827c47d1a57598d9182085c9b63570d69ad7d068ec11f",
+  "model_id": null,
+  "end": "closed",
+  "references_held": false,
+  "submission": null,
+  "decided_by": null,
+  "stop": "not_reproducible",
+  "verdict": "inconclusive",
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"duration_ms\":3587,\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0}",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> TIMEOUT: the replay hit its time limit (receipt E2)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> TIMEOUT: the replay hit its time limit (receipt E3)"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 3,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 3,
+    "tool_calls": 3,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}
