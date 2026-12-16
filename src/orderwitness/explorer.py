@@ -140,6 +140,7 @@ def screening(results: Path) -> list[dict[str, Any]]:
                 "revision": record["revision"],
                 "status": record["status"],
                 "reason": record["reason"],
+                **({"duplicate_of": record["duplicate_of"]} if "duplicate_of" in record else {}),
             }
         )
     return sorted(rows, key=lambda row: row["position"])
@@ -185,7 +186,7 @@ def build(results: Path, page: Path, out: Path, *, commit: str | None) -> dict[s
         "verdicts": len(signed),
         "supported": sum(row["verdict"] == Verdict.MECHANISM_SUPPORTED.value for row in signed),
         "jobs": len(job_rows),
-        "screened": len(screened),
+        "screened": sum(row["status"] != "duplicate" for row in screened),
         "reproductions": len(replays),
     }
     out.mkdir(parents=True, exist_ok=True)

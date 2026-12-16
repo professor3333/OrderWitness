@@ -124,6 +124,12 @@ def build_parser() -> argparse.ArgumentParser:
     note.add_argument("--pytest-version")
     note.add_argument("--image")
     note.add_argument(
+        "--duplicate-of",
+        type=int,
+        metavar="POSITION",
+        help="for --status duplicate: the earlier position with the same repository and revision",
+    )
+    note.add_argument(
         "--pair",
         nargs=4,
         action="append",
@@ -274,6 +280,7 @@ def _run_record(args: argparse.Namespace) -> int:
             for victim, polluter, status, reason in args.pair
         ),
         recorded_on=args.date or datetime.now(UTC).strftime("%Y-%m-%d"),
+        duplicate_of=args.duplicate_of,
     )
     append_record(args.ledger, drawn, record)
     print(f"recorded position {record.position}: {repo.url} {record.status.value}")
@@ -285,7 +292,10 @@ def _run_summary(args: argparse.Namespace) -> int:
     records = read_records(args.ledger)
     counts = summary(drawn, records)
     reproduced = counts[ScreeningStatus.REPRODUCED.value]
-    print(f"screened {counts['screened']} of {counts['sampled']} sampled repositories")
+    print(
+        f"screened {counts['screened']} of {counts['repositories']} sampled repositories"
+        f" ({counts['sampled']} positions)"
+    )
     for status in ScreeningStatus:
         if counts[status.value]:
             print(f"  {status.value:<20}{counts[status.value]}")

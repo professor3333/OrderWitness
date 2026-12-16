@@ -29,6 +29,7 @@ const STATUS_TEXT = {
   build_failed: "build failed",
   unsupported_python: "unsupported Python",
   source_unavailable: "source gone",
+  duplicate: "duplicate",
 };
 
 let evidence = null;
@@ -112,7 +113,7 @@ function overview() {
   const verdicts = evidence.verdicts;
   const supported = verdicts.filter((v) => v.verdict === "mechanism_supported");
   const controls = verdicts.filter((v) => v.role === "control");
-  const screened = evidence.screening;
+  const screened = evidence.screening.filter((s) => s.status !== "duplicate");
   const reproduced = screened.filter((s) => s.status === "reproduced");
   const hosted = evidence.reproductions.filter((r) => r.where === "GitHub-hosted runner");
   const lastHosted = hosted[hosted.length - 1];
@@ -234,7 +235,7 @@ function screeningView() {
       el("td", { class: "num" }, String(s.position)),
       el("td", {}, repoAt(s.repository, s.revision)),
       el("td", {}, badge(STATUS_TEXT[s.status] || s.status, s.status === "reproduced" ? "good" : "none")),
-      el("td", { class: "small" }, s.reason)))),
+      el("td", { class: "small" }, s.duplicate_of === undefined ? s.reason : `Same repository and revision as #${s.duplicate_of}. ${s.reason}`)))),
   ];
 }
 

@@ -37,6 +37,12 @@ def test_record_and_summary_report_the_yield(
     assert main([*base, "--position=0", "--status=build_failed", "--reason=no wheel"]) == 0
     assert main([*base, "--position=0", "--status=pair_passes", "--reason=dup"]) == 2
     assert "no gaps" in capsys.readouterr().err
+    assert main([*base, "--position=1", "--status=duplicate", "--reason=again"]) == 2
+    assert "names an earlier position" in capsys.readouterr().err
+    assert (
+        main([*base, "--position=1", "--status=duplicate", "--duplicate-of=0", "--reason=x"]) == 2
+    )
+    assert "repeats no earlier position" in capsys.readouterr().err
     order = json.loads(drawn.read_text())["order"]
     victim = order[1]["pairs"][0]
     pair = [victim["victim"], victim["polluters"][0], "reproduced", "confirmed 3/3"]
@@ -45,7 +51,7 @@ def test_record_and_summary_report_the_yield(
     capsys.readouterr()
     assert main(["summary", f"--sample={drawn}", f"--ledger={ledger}"]) == 0
     out = capsys.readouterr().out
-    assert "screened 2 of 2 sampled repositories" in out
+    assert "screened 2 of 2 sampled repositories (2 positions)" in out
     assert "yield: 1 of 2 screened repositories reproduced" in out
 
 
