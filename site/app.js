@@ -235,7 +235,7 @@ function screeningView() {
       el("td", { class: "num" }, String(s.position)),
       el("td", {}, repoAt(s.repository, s.revision)),
       el("td", {}, badge(STATUS_TEXT[s.status] || s.status, s.status === "reproduced" ? "good" : "none")),
-      el("td", { class: "small" }, s.duplicate_of === undefined ? s.reason : `Same repository and revision as #${s.duplicate_of}. ${s.reason}`)))),
+      el("td", { class: "small" }, s.reason)))),
   ];
 }
 
