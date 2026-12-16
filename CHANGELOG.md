@@ -11,6 +11,13 @@ projects.
 
 ## [Unreleased]
 
+### Changed
+
+- The screening ledger records a sample position that repeats an earlier repository and revision as a `duplicate`
+  of it, which is not screened again and stays out of the yield. The sample has one: serpextract appears at positions
+  52 and 86, spelled once with a trailing slash ([ADR 0008](docs/decisions/0008-pre-registered-screening.md#amendments),
+  [#99]).
+
 ### Fixed
 
 - The container tests give each trial 60 s, not the product's 15 s, so a slow container start on a busy CI runner no
@@ -301,3 +308,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#93]: https://github.com/professor3333/OrderWitness/issues/93
 [#96]: https://github.com/professor3333/OrderWitness/issues/96
 [#83]: https://github.com/professor3333/OrderWitness/issues/83
+[#99]: https://github.com/professor3333/OrderWitness/issues/99

@@ -92,6 +92,14 @@ before an amendment keep their outcome.
   ([ADR 0009](0009-scratch-copy-workspace.md)), so tests that write into their working directory can run while the
   source stays read-only. Position 1 was recorded as victim fails alone for exactly that reason, and keeps its
   outcome.
+- **2026-12-16, from position 80: a repeated repository is a duplicate.** Position 86 is
+  `Parsely/serpextract` at the same revision as position 52; the dataset spells its URL once with a trailing slash,
+  and the sample grouped the two spellings apart. It is the only repetition in the sample's 155 positions, which
+  hold 154 distinct repositories. A position whose repository and revision repeat an earlier position's (URLs
+  compared without case, trailing slash or `.git`) is recorded as `duplicate`, naming the earlier position. It is
+  not screened again, and it is left out of the yield, so the denominator counts repositories, not spellings. The
+  sample itself is unchanged. This was found while listing positions 80–89, before any of them was screened; no
+  earlier record is affected.
 
 ## Resolution notes
 
