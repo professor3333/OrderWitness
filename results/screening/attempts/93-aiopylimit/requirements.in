@@ -1,0 +1,9 @@
+pytest==3.4.2
+attrs==17.4.0
+pluggy==0.6.0
+py==1.5.2
+six==1.11.0
+aioredis==1.1.0
+async-timeout==2.0.1
+hiredis==0.2.0
+asynctest==0.12.0

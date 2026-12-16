@@ -1,13 +1,13 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 to 2026-12-16] The first ninety positions of the pre-registered screening order,
-screened in order with none skipped, in nine batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-16] The first hundred positions of the pre-registered screening order,
+screened in order with none skipped, in ten batches of ten, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments. Position 86 repeats
-position 52's repository and revision, so it is recorded as a duplicate, and 89 repositories were screened.
+position 52's repository and revision, so it is recorded as a duplicate, and 99 repositories were screened.
 
 ## Primary result
 
-**40 of 89 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**42 of 99 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -22,7 +22,8 @@ fresh trial.
 | 60–69 (2026-12-15), with scratch copies | 10 | 5 |
 | 70–79 (2026-12-16), with scratch copies | 10 | 6 |
 | 80–89 (2026-12-16), with scratch copies | 9 | 2 |
-| **All** | **89** | **40** |
+| 90–99 (2026-12-16), with scratch copies | 10 | 2 |
+| **All** | **99** | **42** |
 
 Positions 80–89 count nine: position 86 is a duplicate and is left out of the yield.
 
@@ -176,6 +177,33 @@ duplicate. Six of the seven repositories that got as far as a pair run saw a pai
 reconstructed order brought in tests that clean the state. The cleaning tests were found by running each sampled
 test alone between the polluter and the victim.
 
+### Tenth batch, positions 90–99
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 90 | `earthreader/libearth` | unsupported Python | declares Python 2.6 to 3.5 |
+| 91 | `workenvoy/firestore` | not confirmed | both pairs reproduce, but 28 of the 77 tests skip without the network, and every drawn order kept skipping some after three redraws |
+| 92 | `JakubTesarek/colltools` | **reproduced** | one victim |
+| 93 | `dmarkey/aiopylimit` | collection failed | its pinned pytest 3.4.2 rejects the runner's `--rootdir` option |
+| 94 | `voytekresearch/fooof` | not confirmed | all five pairs reproduce, but every reconstructed order passes: a sampled test rescues the victim |
+| 95 | `kivio/pysllo` | unsupported Python | declares Python 2.6 to 3.5 |
+| 96 | `matlink/gplaycli` | invalid run | the only recorded polluter downloads from Google Play, so it fails alone without the network |
+| 97 | `JBielan/py_ev` | **reproduced** | one victim |
+| 98 | `heavenshell/py-autodoc` | not confirmed | all nine pairs reproduce, but in every order one of the 11 sampled tests between polluter and victim cleans the state |
+| 99 | `ElementAI/greensim` | source gone | the repository returns 404; its owner, an organization, still exists |
+
+Both reproduced repositories confirmed with their first sorted polluter, and no confirmation needed a retry. One rule
+was set before its draft and is recorded in ADR 0008's resolution notes: py-autodoc's CI runs only `tests`, but every
+recorded victim is in `examples`, so the whole tree was collected. Five of the six repositories that got as far as a
+pair run saw a pair reproduce, and three of those five lost the incident to the reconstructed order:
+- at py-autodoc, one sampled test cleans the state in every order;
+- at fooof, a sampled test rescues the victim in every order. In four orders the rescuer sits between the polluter and
+  the victim. In the fifth it is `test_param_jitter`, the victim's second recorded polluter, drawn before the first
+  one; run before it, it alone makes the victim pass;
+- at firestore, the skipped tests come from the project's `online` mark, which skips a test unless the network is up
+  and a Firebase configuration is set. The drafter counts a skipped unrelated test as not clean, as it does a failing
+  one.
+
 The full reasons, environments, image IDs and every pair's outcome are in [`records.jsonl`](records.jsonl). Each
 attempt's dependency input and hash-locked resolution are in [`attempts/`](attempts/).
 
@@ -183,19 +211,20 @@ attempt's dependency input and hash-locked resolution are in [`attempts/`](attem
 
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
-| Upstream gone | 3 | nothing: the source is lost (#0, #29, #65) |
-| Runner and recorder limits | 18 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87); dropping `--rootdir` for old pytest (#5, #63, #77); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48); installing the project in the guest, for a package that reads its own installed metadata (#72) |
-| Out of scope by design | 2 | nothing: external services need a different evidence contract (#2, a live API; #89, data downloaded at import) |
-| Reconstructed order | 12 | choosing unrelated tests that neither fail nor clean the state (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88); the drafter drops tests that fail from #7 on, but a test that cleans the state still breaks the order |
+| Upstream gone | 4 | nothing: the source is lost (#0, #29, #65, #99) |
+| Runner and recorder limits | 21 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95); dropping `--rootdir` for old pytest (#5, #63, #77, #93); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48); installing the project in the guest, for a package that reads its own installed metadata (#72) |
+| Out of scope by design | 3 | nothing: external services need a different evidence contract (#2, a live API; #89, data downloaded at import; #96, a polluter that downloads from Google Play) |
+| Reconstructed order | 15 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91 too many tests skip without the network for three redraws |
 | Environment, or the polluter itself | 11 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64 and #85), an old pin cannot start with what the cutoff resolves (#31, #40) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
 | Build tools | 3 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66) |
-| Reproduced | 40 | |
+| Reproduced | 42 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third
-ten, 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth and 6 of the ninth. Thirteen
-of those 53 did not survive as incidents: twelve because a random reconstructed order brought in tests that fail or
-clean the state (five in the first two batches, #41, #54, #58, #81, #82, #83 and #88), and rxpy-backpressure (#32),
+ten, 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth, 6 of the ninth and 5 of the tenth.
+Sixteen of those 58 did not survive as incidents: fifteen because a random reconstructed order brought in tests that
+fail, skip or change the state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94 and #98),
+and rxpy-backpressure (#32),
 whose orders run at the confirmation time limit.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
 
@@ -310,6 +339,8 @@ recipe ([`confirmations/`](confirmations/)):
 | [`pythondi-configure.json`](../../benchmark/public/pythondi-configure.json) | [`recipes/pythondi`](../../recipes/pythondi/) | `InjectException` at `pythondi/__init__.py:76` |
 | [`PySyncDroid-do-sync.json`](../../benchmark/public/PySyncDroid-do-sync.json) | [`recipes/PySyncDroid`](../../recipes/PySyncDroid/) | `AssertionError` at `tests/test_sync.py:518` |
 | [`devtracker-add-start.json`](../../benchmark/public/devtracker-add-start.json) | [`recipes/devtracker`](../../recipes/devtracker/) | `FileNotFoundError` at `devtracker/time.py:20` |
+| [`colltools-no-instances.json`](../../benchmark/public/colltools-no-instances.json) | [`recipes/colltools`](../../recipes/colltools/) | `AssertionError` at `tests/test_name_registry.py:11` |
+| [`py_ev-reset.json`](../../benchmark/public/py_ev-reset.json) | [`recipes/py_ev`](../../recipes/py_ev/) | `AssertionError` at `tests/test_py_ev.py:9` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
@@ -322,8 +353,8 @@ after seeing them; the fourth to sixth batches followed the same way. All ninete
 were then the held-out set for job policy 3 ([`../job-loop-heldout/`](../job-loop-heldout/README.md)), so they are now
 development cases too. The seventh batch's five were the held-out set for job policy 4
 ([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)) and are development cases now. The eighth
-batch's six and the ninth batch's two have informed nothing but screening; together, eight incidents from eight
-repositories, they are the next held-out set. Verifone's two tests were read during screening (above), so a held-out
+batch's six and the ninth and tenth batches' two each have informed nothing but screening; together, ten incidents
+from ten repositories, they are the next held-out set. Verifone's two tests were read during screening (above), so a held-out
 run will declare it as seen.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
@@ -334,18 +365,18 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **Eighty-nine repositories is a rough estimate.** Forty of eighty-nine is consistent with a wide range of true
+- **Ninety-nine repositories is a rough estimate.** Forty-two of ninety-nine is consistent with a wide range of true
   rates.
   The ledger continues in the same order.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
-- **Builds ran on arm64,** with twelve amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
-  #72, #89).
+- **Builds ran on arm64,** with thirteen amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
+  #72, #89, #93).
 - **Image IDs** in the ledger are those of the original screening builds. The published locks had local path
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
   reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost
   uv's header instead, a comment naming the local interpreter path, with the same effect; all six re-confirmed on
-  the first attempt. The fourth to ninth batches' locks were compiled without the header, and their incidents also
+  the first attempt. The fourth to tenth batches' locks were compiled without the header, and their incidents also
   re-confirmed on the first attempt.
 - **Contamination:** these are public historical pairs, graded HIGH.
 
