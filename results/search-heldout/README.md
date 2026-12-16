@@ -118,7 +118,8 @@ first hypothesis and still save replays.
 
 Positions 60–69, with the same ranking and procedure. These five are also the held-out incidents of job policy 4
 ([ADR 0020](../../docs/decisions/0020-observed-attribute-handles.md), stage 4). Their kind of state is left out here:
-nobody read their sources for it before that run.
+nobody read their sources for it before that run. Its results describe the two mechanisms it found
+([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)).
 
 | Incident | Plain narrowing | Ranked | Ranking | Polluter found |
 |:--|:--:|:--:|:--|:--|

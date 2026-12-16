@@ -24,6 +24,10 @@ projects.
 - Held-out search on screening batch 7: five ties, since no test before any of the five victims writes shared state
   that the static reading can see. Across 33 held-out incidents, ranked search has 8 wins, 24 ties and 1 loss
   ([results](results/search-heldout/README.md#seventh-batch-2026-12-16)).
+- Job policy 4 on those five held-out incidents, declared before the run (ADR 0020, stage 4): two mechanisms verified,
+  `attr:engfmt:Spacer` and a dict in policyuniverse's test module, both reached through observed attributes; two order
+  witnesses; and one job closed inconclusive when its captured order hit the 15 s replay limit twice ([#96]). Policy
+  3's rule would have explained none of the five ([results](results/job-loop-policy4-heldout/README.md)).
 
 ## [0.3.0] - 2026-12-15
 
@@ -291,3 +295,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#72]: https://github.com/professor3333/OrderWitness/issues/72
 [#73]: https://github.com/professor3333/OrderWitness/issues/73
 [#93]: https://github.com/professor3333/OrderWitness/issues/93
+[#96]: https://github.com/professor3333/OrderWitness/issues/96

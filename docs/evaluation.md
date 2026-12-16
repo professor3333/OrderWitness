@@ -90,10 +90,12 @@ verifier supports it. All times are whole commands.
 | | | 1.5B model | 2 | 11 | 0 | 81 | 6 | 267 s (42 s) |
 | [Policy 3, held-out](../results/job-loop-heldout/README.md) | 19 held-out | fixed | 1 | 18 | 0 | 110 | 0 | 198 s (32 s) |
 | [Policy 4](../results/job-loop-policy4/README.md), observed attributes | 32 development | fixed | 9 | 22 | 0 | 247 | 0 | 1,325 s (499 s) |
+| [Policy 4, held-out](../results/job-loop-policy4-heldout/README.md) | 5 held-out | fixed | 2 | 2 | 1 | 31 | 0 | 136 s (61 s) |
 
 <sub>The model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed a second
-time. In policy 4, 10 claims were made and the verifier refused one, ljson's, whose transfer could not be tested. The
-32 incidents of policy 4 are the 13 development incidents plus the 19 held-out ones, which were seen by then.</sub>
+time. In policy 4's development run, 10 claims were made and the verifier refused one, ljson's, whose transfer could
+not be tested; in its held-out run, it supported both. The 32 incidents of policy 4 are the 13 development incidents
+plus the 19 held-out ones, which were seen by then.</sub>
 
 - **The fixed policy does the work.** Every claim above that the verifier supported came from the fixed policy, with
   no model call.
@@ -102,9 +104,11 @@ time. In policy 4, 10 claims were made and the verifier refused one, ljson's, wh
 - **Under policies 2 and 3, the model was asked only when a polluter wrote several keys.** That happened twice. Both
   times the model claimed a key whose restore had failed, the submission gate rejected the claim, and on
   config-better it never tried the key that explains the failure.
-- **Policy 4's gain is development-only.** It raised the supported mechanisms on the same incidents from 4 to 9, at
-  28% more replays. A held-out run on fresh incidents is the next gate
-  ([#71](https://github.com/professor3333/OrderWitness/issues/71)).
+- **Policy 4 raised the supported mechanisms on the development incidents from 4 to 9,** at 28% more replays.
+- **On five held-out incidents, policy 4 verified two mechanisms,** declared before the run: engfmt and policyuniverse,
+  both through observed attributes. Policy 3's rule would have verified none, since the static reading names no
+  state in any of the five orders. A third job closed inconclusive, when its 14-test captured order hit the 15 s replay
+  limit twice ([#96](https://github.com/professor3333/OrderWitness/issues/96)). Five incidents cannot measure a rate.
 
 ## Signed findings
 
@@ -114,7 +118,7 @@ seed it draws, and signs the verdict.
 | Where | Supported | Order witness only |
 |:--|:--:|:--:|
 | [Declared claims and near-miss controls](../results/signed/README.md), 8 repositories | 8 | 8 |
-| Job-loop claims (5 runs) | 18 | 1 |
+| Job-loop claims (6 runs) | 20 | 1 |
 
 The 16 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
 replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.3.0`

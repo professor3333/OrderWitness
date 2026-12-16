@@ -7,13 +7,13 @@ pinned to exact revisions, each confirmed by replaying it in fresh containers. T
 
 ## Contents
 
-[ACTUAL RESULT, 2026-12-15] **37 incidents from 35 repositories.**
+[ACTUAL RESULT, 2026-12-16] **37 incidents from 35 repositories.**
 
 | Split | Incidents | What they have been used for |
 |:--|:--:|:--|
 | Public demo | 4 (parse_it, and three from identixone-python) | screened by hand for milestone 0; case studies |
 | Development | 28 from the screening sample | building ranked search, attribute handles and job policies 1 to 4 |
-| Held out | 5 (engfmt, sporco, PyJsonFriendly, l293d, policyuniverse) | screening only, and not read for their state; kept for the next policy's held-out run |
+| Held out, now seen | 5 (engfmt, sporco, PyJsonFriendly, l293d, policyuniverse) | held out until policy 4's held-out run ([results](../results/job-loop-policy4-heldout/README.md)); development cases for any later policy |
 
 Each incident is one JSON manifest, which validates against `orderwitness.models.IncidentManifest`. It records:
 - the repository URL and revision;

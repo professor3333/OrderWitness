@@ -77,14 +77,14 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | Recorded pairs that reproduce as real incidents, in a [pre-registered screening order](results/screening/) | **32 of 70** repositories |
 | Polluter found by the job loop's search, with no model call | **32 of 32**, every time the one ranked search found ([policy 4](results/job-loop-policy4/README.md)) |
 | Failures explained by a mechanism the verifier supports, job loop, development incidents | **9 of 32** with observed attributes (policy 4), up from **4 of 32** (policy 3) |
-| The same, held-out incidents declared before the run | **1 of 19** (policy 3); policy 4's held-out run is next |
-| Job claims the verifier refused | **1 of 10** in policy 4's run (ljson: the transfer could not be tested) |
+| The same, held-out incidents declared before the run | **2 of 5** (policy 4, [results](results/job-loop-policy4-heldout/README.md)), where policy 3's rule explains none; **1 of 19** (policy 3) |
+| Job claims the verifier refused | **1 of 12** in policy 4's two runs (ljson: the transfer could not be tested) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
 | Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 8th clean-machine run, at the 0.3.0 release commit ([record](results/reproduction/2026-12-15-github-hosted.json)) |
 | Container boundaries that hold, probed from inside the guest | **16 of 16**; 13 of them fail without isolation (negative control) |
 | What the pinned 1.5B local model added over the fixed policy | **nothing yet**: one mechanism fewer on 13 incidents ([results](results/job-loop-search/README.md)) |
 
-<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-15.] All incidents are public, so contamination is graded HIGH. "Development"
+<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-16.] All incidents are public, so contamination is graded HIGH. "Development"
 incidents were seen while the policy was built. The [evaluation page](docs/evaluation.md) sets every acceptance gate
 from the design against these numbers, with the source of each, and lists what is not measured yet: above all, the
 paired comparison against strong deterministic baselines. Every verdict, job, screened repository and reproduction

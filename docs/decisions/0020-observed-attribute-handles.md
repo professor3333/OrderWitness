@@ -1,7 +1,7 @@
 # ADR 0020: Attribute handles observed at run time, issued to jobs
 
-- **Status:** Accepted (by the owner, 2026-12-15). Stages 1–3 are done, and stage 3's stop rule passed. Stage 4,
-  the held-out run, is next.
+- **Status:** Accepted (by the owner, 2026-12-15). All four stages are done: stage 3's stop rule passed, and the
+  held-out run of stage 4 verified two mechanisms on five fresh incidents.
 - **Date:** 2026-12-15
 - **Amends:** [ADR 0011](0011-module-attribute-handles.md), [ADR 0019](0019-restore-order.md)
 
@@ -149,6 +149,20 @@ verifier. A claim still needs the restore to rescue the victim, and the verifier
     - Letting the donor load the victim's modules would change the verifier, and needs its own decision.
   - Six jobs lost their 5-minute lease while the host slept, and the ledger refused their commits (`STALE`). They were
     rerun as an infrastructure failure, as the declaration allows, and the lost attempts are published.
+- **2026-12-16: stage 4, the held-out run.** Policy 4 ran on the five incidents of screening positions 60–69, at
+  `d03ff9d`, with no model. Their expected outcomes were committed and pushed before the first job started, and
+  nothing but screening and the held-out search had run on them
+  ([`results/job-loop-policy4-heldout/`](../../results/job-loop-policy4-heldout/README.md)). [ACTUAL RESULT, held-out
+  incidents]
+  - Two mechanisms were claimed and verified, each with 15/15 arm outcomes: `attr:engfmt:Spacer`, a module global
+    rebound inside the package, and a dict in policyuniverse's test module that the code under test changes in place.
+    The static reading names no state in any of the five orders, so policy 3's rule would have explained neither.
+  - Two jobs ended as order witnesses; their observing replays named nothing.
+  - sporco's job closed inconclusive: both replays of its 14-test captured order hit the 15 s limit, though the
+    held-out search had reproduced it minutes before, at 12.8–13.3 s. The job labels this `not_reproducible`, which
+    overstates it ([#96](https://github.com/professor3333/OrderWitness/issues/96)).
+  - Every polluter the jobs found was the held-out search's, and every replay count was the declared one, except
+    sporco's. Five incidents cannot measure a rate. These five are now development cases.
 
 ## Alternatives considered
 
