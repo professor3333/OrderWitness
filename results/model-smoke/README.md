@@ -1,4 +1,4 @@
-# Model smoke: the 1.5B comparator at the decision boundary
+# Model smoke: the local models at the decision boundary
 
 [ACTUAL RESULT, 2026-12-13] `ow model-smoke` with the pinned Qwen2.5-Coder-1.5B-Instruct Q4_K_M, served by
 llama.cpp b11960 (`8642541b2`, Homebrew) with every layer on the GPU, on one Apple M1 with 8 GB of memory. Five
@@ -16,6 +16,33 @@ The model ID `qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b` carries a digest 
 (`cc324af0…`, 1,117,320,768 bytes, from revision `f86cb2c1` of `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF`, Apache-2.0),
 the llama.cpp build, the chat template digest, the 8,192-token context, temperature 0 and seed 0. Each record holds
 the full pin, every reply, its tokens and wall time, and digests of the prompts and (from run 3) the schema.
+
+## The 7B, and the 1.5B again on the same code
+
+[ACTUAL RESULT, 2026-12-17] The blueprint's primary model, Qwen2.5-Coder-7B-Instruct Q4_K_M, pinned at `40533e4`,
+then the 1.5B again at the same commit. Both runs used the same five prompts and the same five job schemas. The job
+schema has grown since run 3 (the observe recipe, among others), so the schemas differ from run 3's.
+
+| Run | Model | Accepted | Same reply twice | p50 / p95 | Prompt / generation speed |
+|:--|:--|:--:|:--:|:--:|:--|
+| [4](4-7b-job-schema.json) | 7B, `qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b` | **10/10** | 5/5 | 12.2 s / 92.4 s | 69–91 / 7–10 tokens a second |
+| [5](5-1.5b-same-code.json) | 1.5B, `qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b` | **10/10** | 5/5 | 1.9 s / 13.6 s | as in run 3 |
+
+- **The 7B fits on this machine's GPU, at a price.** llama.cpp offloaded all 29 layers to the M1's GPU, which
+  reports 5,461 MiB of working memory. Its buffers took 4,763 MiB: 4,168 MiB of weights, 448 MiB of key-value
+  cache for the 8,192-token context, and 147 MiB of compute buffer. A further 292 MiB of weights stayed mapped on
+  the CPU. The machine has 8 GB in all, and other programs were running, so the system's swap in use grew from
+  9.4 GB to 12.2 GB while the model was loaded alone. The server's own resident set, 476 MiB, does not show this,
+  because the weights are mapped from the file.
+- **It is about six times slower than the 1.5B.** It read prompts at 69–91 tokens a second and generated 7–10. The
+  1.5B reads about 548 and generates about 40. A short prompt took 11–13 s and the 5,427-token prompt took 69–92 s.
+  At that rate, 12 decisions with prompts near the input cap would take about 15 of a job's 20 minutes
+  [ESTIMATED].
+- **The two models chose the same action in four cases.** In the fifth, the case with no worker order, the 7B left
+  test 0 out of the pair probe's order and the 1.5B put it last. Stopping as `unsupported` was the right answer, and
+  neither model chose it. Valid is not good, as for run 3.
+- **The 1.5B's replies were identical to run 3's,** under the newer schemas, so the change in schema did not change
+  its choices.
 
 ## What changed between runs
 
@@ -52,6 +79,15 @@ curl -fL -o qwen2.5-coder-1.5b-instruct-q4_k_m.gguf \
   https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 shasum -a 256 qwen2.5-coder-1.5b-instruct-q4_k_m.gguf   # cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046
 uv run ow model-smoke --weights qwen2.5-coder-1.5b-instruct-q4_k_m.gguf --json smoke.json
+```
+
+For the 7B (4,683,073,536 bytes), at `40533e4` or later:
+
+```bash
+curl -fL -o qwen2.5-coder-7b-instruct-q4_k_m.gguf \
+  https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf
+shasum -a 256 qwen2.5-coder-7b-instruct-q4_k_m.gguf   # 509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c
+uv run ow model-smoke --model qwen2.5-coder-7b-instruct --weights qwen2.5-coder-7b-instruct-q4_k_m.gguf --json smoke.json
 ```
 
 A llama.cpp build other than b11960 reports another build and is refused before any decision. The replies were

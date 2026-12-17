@@ -14,6 +14,7 @@ from orderwitness.bundle.replay import ReplayReport, ReplayStatus
 from orderwitness.controller.job import JobReport
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
+from orderwitness.model_smoke import SmokeRecord
 from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult
@@ -23,6 +24,7 @@ from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.mechanism import MechanismReport
 from orderwitness.probe.search import SearchReport, Strategy
 from orderwitness.probe.witness import Recipe, WitnessReport
+from orderwitness.providers.pins import PINS
 from orderwitness.tools.actions import StopReason
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
@@ -548,3 +550,30 @@ def test_policy_4_held_out_run_against_its_declaration() -> None:
             kind="attr", name="policyuniverse.tests.test_expander_minimizer:EXPANDED_POLICY_1"
         ),
     }
+
+
+def test_the_model_smoke_records_compare_the_two_models_on_the_same_asks() -> None:
+    smoke = REPO / "results" / "model-smoke"
+    records = {
+        name: SmokeRecord.model_validate_json((smoke / f"{name}.json").read_text())
+        for name in ("3-job-schema", "4-7b-job-schema", "5-1.5b-same-code")
+    }
+    small, large, again = (
+        records["3-job-schema"],
+        records["4-7b-job-schema"],
+        records["5-1.5b-same-code"],
+    )
+    assert large.pin == PINS["qwen2.5-coder-7b-instruct"]
+    assert again.pin == small.pin == PINS["qwen2.5-coder-1.5b-instruct"]
+    assert large.model_id == PINS["qwen2.5-coder-7b-instruct"].model_id
+    for record in records.values():
+        assert record.summary.accepted == record.summary.decisions == 10
+        assert record.summary.identical_cases == len(record.cases) == 5
+    # Runs 4 and 5 asked the same prompts under the same schemas.
+    assert [(c.prompt_sha256, c.schema_sha256) for c in large.cases] == [
+        (c.prompt_sha256, c.schema_sha256) for c in again.cases
+    ]
+    # The 1.5B answered exactly as in run 3, under the newer schemas.
+    assert [[a.reply for a in c.asks] for c in again.cases] == [
+        [a.reply for a in c.asks] for c in small.cases
+    ]
