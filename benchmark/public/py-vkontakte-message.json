@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/sgaynetdinov/py-vkontakte",
+  "revision": "b03246b8d4b6f5ee5ab7e5c67e09e1f14b85fd9c",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_user.py::test_relation[4-married]",
+    "tests/test_user_career.py::test_user_career",
+    "tests/test_message.py::test_is_updated[100500-100500]",
+    "tests/test_user.py::test_get_career",
+    "tests/test_user.py::test_get[get_music-music-]",
+    "tests/test_user.py::test_sex[None-None]",
+    "tests/test_user.py::test_get_career_empty[career1-expected1]",
+    "tests/test_user.py::test_get[get_quotes-quotes-Quotes]",
+    "tests/test_user.py::test_get[get_movies-movies-]",
+    "tests/test_user.py::test_platform[1-m.vk.com]",
+    "tests/test_group.py::test_contains[100500]",
+    "tests/test_user.py::test_is_friend[0-False]",
+    "tests/test_user.py::test_get[get_about-about-]",
+    "tests/test_message.py::test_message"
+  ],
+  "victim": "tests/test_message.py::test_message",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_message.py:26",
+    "message_fingerprint": "9fe3823e76e28dab8082301e4823cfa5788732158df56576dc22a7f69ecaac75"
+  },
+  "provenance": "reconstructed"
+}

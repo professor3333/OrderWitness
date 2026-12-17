@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/matheusbsilva/plai",
+  "revision": "1d3bfb0438bb6bd2f8d8e42f17207f9449319763",
+  "license": "NONE",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/matheusbsilva/plai/tar.gz/1d3bfb0438bb6bd2f8d8e42f17207f9449319763",
+    "sha256": "31d34ea08126ee8effbfac1822cb087e46965dc122e4dbf4e8486ec31d37593a"
+  },
+  "tree": {
+    "files": 20,
+    "sha256": "d01ef8f477302b3f5a0e9185c03904fb7c4f6ba86ccd8f72a8c9a674bb8ad673",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "platform": "linux/amd64",
+    "lock": "recipes/plai/requirements.txt",
+    "tag": "orderwitness-guest:plai-1d3bfb0"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "jupyter",
+    "ipython",
+    "notebook",
+    "flake8"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

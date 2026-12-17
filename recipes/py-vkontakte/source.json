@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/sgaynetdinov/py-vkontakte",
+  "revision": "b03246b8d4b6f5ee5ab7e5c67e09e1f14b85fd9c",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/sgaynetdinov/py-vkontakte/tar.gz/b03246b8d4b6f5ee5ab7e5c67e09e1f14b85fd9c",
+    "sha256": "198b6006b4deb465534c04545faad65436377ee359a3880c2c1e6d2decad437d"
+  },
+  "tree": {
+    "files": 34,
+    "sha256": "fcf8c50c498e4b741e2906a5a561dc39885515820377a245415c4c0ec107bc4f",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/py-vkontakte/requirements.txt",
+    "tag": "orderwitness-guest:py-vkontakte-b03246b"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "isort",
+    "pylint"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "incident_digest": "741f045689cd78863df65fbbf2d5f46a468d1279cfdcffd3674c70074b3aa294",
+  "victim": "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe",
+  "order": [
+    "tests/test_grammar.py::TestBasicExp::test_multiplication",
+    "tests/test_grammar.py::TestFunctionCall::test_funcion_call_attr_call_as_argument",
+    "tests/test_modules.py::TestCol::test_col_call_on_dataframe",
+    "tests/test_evaluation.py::TestAttrCall::test_attr_call_on_var",
+    "tests/test_grammar.py::TestBasicExp::test_sum_using_functions",
+    "tests/test_grammar.py::TestBasicExp::test_sum_using_attr_call",
+    "tests/test_grammar.py::TestBasicExp::test_precedence_using_parentheses",
+    "tests/test_grammar.py::TestFunctionCall::test_function_call_function_as_argument",
+    "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_instance",
+    "tests/test_grammar.py::TestFunctionCall::test_function_call_mixed_arguments",
+    "tests/test_grammar.py::TestFunctionCall::test_function_call_sugar_column_as_argument",
+    "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_with_right_name",
+    "tests/test_evaluation.py::TestExpressions::test_number_sum_expressions",
+    "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.Failed",
+    "location": "tests/test_evaluation.py:53",
+    "message_fingerprint": "ba17dbeccee4175d2abff27e5632a24617557a2da5a637448a2e94b85c7e9463"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe"
+      ],
+      "wall_ms": 1850,
+      "image": "sha256:08c26760a413a236e1fdb8351522543ffb2fdc030ba990f76633aa2737ee31df",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe"
+      ],
+      "wall_ms": 1485,
+      "image": "sha256:08c26760a413a236e1fdb8351522543ffb2fdc030ba990f76633aa2737ee31df",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe"
+      ],
+      "wall_ms": 1443,
+      "image": "sha256:08c26760a413a236e1fdb8351522543ffb2fdc030ba990f76633aa2737ee31df",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "tests/test_evaluation.py:53",
+          "message_fingerprint": "ba17dbeccee4175d2abff27e5632a24617557a2da5a637448a2e94b85c7e9463"
+        }
+      },
+      "actual_order": [
+        "tests/test_grammar.py::TestBasicExp::test_multiplication",
+        "tests/test_grammar.py::TestFunctionCall::test_funcion_call_attr_call_as_argument",
+        "tests/test_modules.py::TestCol::test_col_call_on_dataframe",
+        "tests/test_evaluation.py::TestAttrCall::test_attr_call_on_var",
+        "tests/test_grammar.py::TestBasicExp::test_sum_using_functions",
+        "tests/test_grammar.py::TestBasicExp::test_sum_using_attr_call",
+        "tests/test_grammar.py::TestBasicExp::test_precedence_using_parentheses",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_function_as_argument",
+        "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_instance",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_mixed_arguments",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_sugar_column_as_argument",
+        "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_with_right_name",
+        "tests/test_evaluation.py::TestExpressions::test_number_sum_expressions",
+        "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe"
+      ],
+      "wall_ms": 1947,
+      "image": "sha256:08c26760a413a236e1fdb8351522543ffb2fdc030ba990f76633aa2737ee31df",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "tests/test_evaluation.py:53",
+          "message_fingerprint": "ba17dbeccee4175d2abff27e5632a24617557a2da5a637448a2e94b85c7e9463"
+        }
+      },
+      "actual_order": [
+        "tests/test_grammar.py::TestBasicExp::test_multiplication",
+        "tests/test_grammar.py::TestFunctionCall::test_funcion_call_attr_call_as_argument",
+        "tests/test_modules.py::TestCol::test_col_call_on_dataframe",
+        "tests/test_evaluation.py::TestAttrCall::test_attr_call_on_var",
+        "tests/test_grammar.py::TestBasicExp::test_sum_using_functions",
+        "tests/test_grammar.py::TestBasicExp::test_sum_using_attr_call",
+        "tests/test_grammar.py::TestBasicExp::test_precedence_using_parentheses",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_function_as_argument",
+        "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_instance",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_mixed_arguments",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_sugar_column_as_argument",
+        "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_with_right_name",
+        "tests/test_evaluation.py::TestExpressions::test_number_sum_expressions",
+        "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe"
+      ],
+      "wall_ms": 2179,
+      "image": "sha256:08c26760a413a236e1fdb8351522543ffb2fdc030ba990f76633aa2737ee31df",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Failed",
+          "location": "tests/test_evaluation.py:53",
+          "message_fingerprint": "ba17dbeccee4175d2abff27e5632a24617557a2da5a637448a2e94b85c7e9463"
+        }
+      },
+      "actual_order": [
+        "tests/test_grammar.py::TestBasicExp::test_multiplication",
+        "tests/test_grammar.py::TestFunctionCall::test_funcion_call_attr_call_as_argument",
+        "tests/test_modules.py::TestCol::test_col_call_on_dataframe",
+        "tests/test_evaluation.py::TestAttrCall::test_attr_call_on_var",
+        "tests/test_grammar.py::TestBasicExp::test_sum_using_functions",
+        "tests/test_grammar.py::TestBasicExp::test_sum_using_attr_call",
+        "tests/test_grammar.py::TestBasicExp::test_precedence_using_parentheses",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_function_as_argument",
+        "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_instance",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_mixed_arguments",
+        "tests/test_grammar.py::TestFunctionCall::test_function_call_sugar_column_as_argument",
+        "tests/test_evaluation.py::TestColEvaluation::test_sugar_col_returns_Col_with_right_name",
+        "tests/test_evaluation.py::TestExpressions::test_number_sum_expressions",
+        "tests/test_evaluation.py::TestPipeline::test_pipeline_raise_error_on_undeclared_dataframe"
+      ],
+      "wall_ms": 2023,
+      "image": "sha256:08c26760a413a236e1fdb8351522543ffb2fdc030ba990f76633aa2737ee31df",
+      "intervention_changed": null
+    }
+  ]
+}

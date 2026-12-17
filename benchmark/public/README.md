@@ -52,6 +52,8 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `devtracker-add-start.json` | `ConSou/devtracker` @ `ea892d6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `colltools-no-instances.json` | `JakubTesarek/colltools` @ `e50f98c` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `py_ev-reset.json` | `JBielan/py_ev` @ `0a2d482` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `py-vkontakte-message.json` | `sgaynetdinov/py-vkontakte` @ `b03246b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `plai-undeclared.json` | `matheusbsilva/plai` @ `1d3bfb0` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
@@ -68,8 +70,9 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   Having been seen, they are development cases for any later policy. The seventh batch's five (engfmt to
   policyuniverse) were then the held-out set for job policy 4
   ([`results/job-loop-policy4-heldout/`](../../results/job-loop-policy4-heldout/README.md)), and are development cases
-  now. The eighth batch's six (impedance.py to pythondi) and the ninth and tenth batches' two each (PySyncDroid,
-  devtracker, colltools and py_ev) have been used for nothing but screening, and are held out for the next policy;
+  now. The eighth batch's six (impedance.py to pythondi) and the ninth, tenth and eleventh batches' two each
+  (PySyncDroid, devtracker, colltools, py_ev, py-vkontakte and plai) have been used for nothing but screening, and are
+  held out for the next policy;
   Verifone's two tests were read during screening, to judge whether they needed credentials. *Held out* means not used to develop what it is evaluated on.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.

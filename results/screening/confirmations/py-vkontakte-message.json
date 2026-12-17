@@ -1,0 +1,174 @@
+{
+  "incident_digest": "efa65635b614a27ac35746e14c964c029d3d4da34a14fac8901d72c9bdaf4165",
+  "victim": "tests/test_message.py::test_message",
+  "order": [
+    "tests/test_user.py::test_relation[4-married]",
+    "tests/test_user_career.py::test_user_career",
+    "tests/test_message.py::test_is_updated[100500-100500]",
+    "tests/test_user.py::test_get_career",
+    "tests/test_user.py::test_get[get_music-music-]",
+    "tests/test_user.py::test_sex[None-None]",
+    "tests/test_user.py::test_get_career_empty[career1-expected1]",
+    "tests/test_user.py::test_get[get_quotes-quotes-Quotes]",
+    "tests/test_user.py::test_get[get_movies-movies-]",
+    "tests/test_user.py::test_platform[1-m.vk.com]",
+    "tests/test_group.py::test_contains[100500]",
+    "tests/test_user.py::test_is_friend[0-False]",
+    "tests/test_user.py::test_get[get_about-about-]",
+    "tests/test_message.py::test_message"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_message.py:26",
+    "message_fingerprint": "9fe3823e76e28dab8082301e4823cfa5788732158df56576dc22a7f69ecaac75"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_message.py::test_message"
+      ],
+      "wall_ms": 938,
+      "image": "sha256:4cbfd526a2910d226fef08a38bcf19047d5a638c8cec921281e556e7d1aa5b38",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_message.py::test_message"
+      ],
+      "wall_ms": 530,
+      "image": "sha256:4cbfd526a2910d226fef08a38bcf19047d5a638c8cec921281e556e7d1aa5b38",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_message.py::test_message"
+      ],
+      "wall_ms": 424,
+      "image": "sha256:4cbfd526a2910d226fef08a38bcf19047d5a638c8cec921281e556e7d1aa5b38",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_message.py:26",
+          "message_fingerprint": "9fe3823e76e28dab8082301e4823cfa5788732158df56576dc22a7f69ecaac75"
+        }
+      },
+      "actual_order": [
+        "tests/test_user.py::test_relation[4-married]",
+        "tests/test_user_career.py::test_user_career",
+        "tests/test_message.py::test_is_updated[100500-100500]",
+        "tests/test_user.py::test_get_career",
+        "tests/test_user.py::test_get[get_music-music-]",
+        "tests/test_user.py::test_sex[None-None]",
+        "tests/test_user.py::test_get_career_empty[career1-expected1]",
+        "tests/test_user.py::test_get[get_quotes-quotes-Quotes]",
+        "tests/test_user.py::test_get[get_movies-movies-]",
+        "tests/test_user.py::test_platform[1-m.vk.com]",
+        "tests/test_group.py::test_contains[100500]",
+        "tests/test_user.py::test_is_friend[0-False]",
+        "tests/test_user.py::test_get[get_about-about-]",
+        "tests/test_message.py::test_message"
+      ],
+      "wall_ms": 510,
+      "image": "sha256:4cbfd526a2910d226fef08a38bcf19047d5a638c8cec921281e556e7d1aa5b38",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_message.py:26",
+          "message_fingerprint": "9fe3823e76e28dab8082301e4823cfa5788732158df56576dc22a7f69ecaac75"
+        }
+      },
+      "actual_order": [
+        "tests/test_user.py::test_relation[4-married]",
+        "tests/test_user_career.py::test_user_career",
+        "tests/test_message.py::test_is_updated[100500-100500]",
+        "tests/test_user.py::test_get_career",
+        "tests/test_user.py::test_get[get_music-music-]",
+        "tests/test_user.py::test_sex[None-None]",
+        "tests/test_user.py::test_get_career_empty[career1-expected1]",
+        "tests/test_user.py::test_get[get_quotes-quotes-Quotes]",
+        "tests/test_user.py::test_get[get_movies-movies-]",
+        "tests/test_user.py::test_platform[1-m.vk.com]",
+        "tests/test_group.py::test_contains[100500]",
+        "tests/test_user.py::test_is_friend[0-False]",
+        "tests/test_user.py::test_get[get_about-about-]",
+        "tests/test_message.py::test_message"
+      ],
+      "wall_ms": 560,
+      "image": "sha256:4cbfd526a2910d226fef08a38bcf19047d5a638c8cec921281e556e7d1aa5b38",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_message.py:26",
+          "message_fingerprint": "9fe3823e76e28dab8082301e4823cfa5788732158df56576dc22a7f69ecaac75"
+        }
+      },
+      "actual_order": [
+        "tests/test_user.py::test_relation[4-married]",
+        "tests/test_user_career.py::test_user_career",
+        "tests/test_message.py::test_is_updated[100500-100500]",
+        "tests/test_user.py::test_get_career",
+        "tests/test_user.py::test_get[get_music-music-]",
+        "tests/test_user.py::test_sex[None-None]",
+        "tests/test_user.py::test_get_career_empty[career1-expected1]",
+        "tests/test_user.py::test_get[get_quotes-quotes-Quotes]",
+        "tests/test_user.py::test_get[get_movies-movies-]",
+        "tests/test_user.py::test_platform[1-m.vk.com]",
+        "tests/test_group.py::test_contains[100500]",
+        "tests/test_user.py::test_is_friend[0-False]",
+        "tests/test_user.py::test_get[get_about-about-]",
+        "tests/test_message.py::test_message"
+      ],
+      "wall_ms": 481,
+      "image": "sha256:4cbfd526a2910d226fef08a38bcf19047d5a638c8cec921281e556e7d1aa5b38",
+      "intervention_changed": null
+    }
+  ]
+}
