@@ -49,6 +49,13 @@ projects.
   network (firestore). ADR 0008 notes that a recorded pair outside the CI's test directory gets the whole tree
   collected. The two new incidents join the held-out set
   ([results](results/screening/README.md#tenth-batch-positions-9099), [#102]).
+- Screening positions 100–109: 2 of 10 reproduced (py-vkontakte and plai), so 44 of 109. Three more repositories
+  reproduced their pairs, but lost the incident to the reconstructed order: rescuing tests (feature_engine and
+  pyatlasclient, a fork of position 81's repository) and Mattermost tests that fail offline (mmpy_bot). Four failed on
+  runner limits: no `git` in the guest, a package only under `src/`, the recorder's options read by a test's own
+  argument parser, and pytest 3.7's `::()::` node IDs. ADR 0008 notes that a fork is screened as its own repository
+  and that a package only under `src/` cannot be imported in the guest. The two new incidents join the held-out set
+  ([results](results/screening/README.md#eleventh-batch-positions-100109), [#104]).
 
 ## [0.3.0] - 2026-12-15
 
@@ -320,3 +327,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#83]: https://github.com/professor3333/OrderWitness/issues/83
 [#99]: https://github.com/professor3333/OrderWitness/issues/99
 [#102]: https://github.com/professor3333/OrderWitness/issues/102
+[#104]: https://github.com/professor3333/OrderWitness/issues/104

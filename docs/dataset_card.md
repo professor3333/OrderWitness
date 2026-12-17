@@ -7,14 +7,14 @@ pinned to exact revisions, each confirmed by replaying it in fresh containers. T
 
 ## Contents
 
-[ACTUAL RESULT, 2026-12-16] **47 incidents from 45 repositories.**
+[ACTUAL RESULT, 2026-12-17] **49 incidents from 47 repositories.**
 
 | Split | Incidents | What they have been used for |
 |:--|:--:|:--|
 | Public demo | 4 (parse_it, and three from identixone-python) | screened by hand for milestone 0; case studies |
 | Development | 28 from the screening sample | building ranked search, attribute handles and job policies 1 to 4 |
 | Held out, now seen | 5 (engfmt, sporco, PyJsonFriendly, l293d, policyuniverse) | held out until policy 4's held-out run ([results](../results/job-loop-policy4-heldout/README.md)); development cases for any later policy |
-| Held out | 10 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, Verifone, pythondi, PySyncDroid, devtracker, colltools, py_ev) | screening only, and not read for their state, except Verifone's two tests, read during screening; kept for the next policy's held-out run |
+| Held out | 12 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, Verifone, pythondi, PySyncDroid, devtracker, colltools, py_ev, py-vkontakte, plai) | screening only, and not read for their state, except Verifone's two tests, read during screening; kept for the next policy's held-out run |
 
 Each incident is one JSON manifest, which validates against `orderwitness.models.IncidentManifest`. It records:
 - the repository URL and revision;
@@ -33,7 +33,8 @@ shared state. The dataset's polluters are kept with the screening records and us
   `Minimized.csv`, checked by MD5 (`a296824cde2407393867140f2ddb9f2b`) before use. The CSVs are not committed.
 - **IDoFT** is planned for discovering new cases only, and has not been used.
 - **Each upstream repository** keeps its own license. Every recipe's `source.json` names the license at the pinned
-  revision, and [ATTRIBUTION.md](../ATTRIBUTION.md) lists them all.
+  revision, and [ATTRIBUTION.md](../ATTRIBUTION.md) lists them all. One, plai, declares no license at its
+  revision, which is recorded as `NONE`.
 
 ## How the incidents were made
 
@@ -47,7 +48,7 @@ shared state. The dataset's polluters are kept with the screening records and us
 3. Group the rest by repository, and shuffle the groups with seed `20261206`. The result is an order of 155
    repositories.
 4. Screen them in that order, none skipped, under the rules fixed before the first screening. Each outcome is
-   recorded with a reason. Positions 0 to 99 are done; position 86 repeats position 52's repository and revision, so
+   recorded with a reason. Positions 0 to 109 are done; position 86 repeats position 52's repository and revision, so
    it is recorded as a duplicate and not counted.
 
 **Screening one repository:**
@@ -67,16 +68,16 @@ shared state. The dataset's polluters are kept with the screening records and us
 - Projects whose tests write into their own tree get a writable scratch copy of the source. The original stays
   read-only ([ADR 0009](decisions/0009-scratch-copy-workspace.md)).
 
-**Yield:** 42 of the 99 screened repositories reproduced. One more incident comes from a secondary pair: in
-scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 57 that did not reproduce are
+**Yield:** 44 of the 109 screened repositories reproduced. One more incident comes from a secondary pair: in
+scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 65 that did not reproduce are
 recorded with their reasons:
-- 16 did not confirm;
+- 19 did not confirm;
 - 12 declare only an unsupported Python;
-- 9 gave only invalid runs, in 8 of them because the recorded polluter fails even alone;
-- 9 had a collection failure, and 4 a build failure;
-- 4 had source that is no longer available;
-- 2 had a victim that fails alone;
-- 1 had a pair that was not collected.
+- 10 gave only invalid runs, in 9 of them because the recorded polluter fails even alone;
+- 10 had a collection failure, and 4 a build failure;
+- 5 had source that is no longer available;
+- 3 had a victim that fails alone;
+- 2 had a pair that was not collected.
 
 The [evaluation page](evaluation.md#reproducing-recorded-pairs) breaks this down by batch.
 
@@ -98,7 +99,7 @@ the repository. None exist yet.
   variables and attributes holding plain data can be tested as mechanisms.
 - **Several polluters.** A victim can have several recorded polluters. Search results are compared against the whole
   set.
-- **Small numbers.** 47 incidents from 45 repositories cannot support precise rates. Every page that reports a rate
+- **Small numbers.** 49 incidents from 47 repositories cannot support precise rates. Every page that reports a rate
   gives its denominator.
 
 ## License
