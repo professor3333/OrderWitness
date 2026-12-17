@@ -1,13 +1,13 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 to 2026-12-16] The first hundred positions of the pre-registered screening order,
-screened in order with none skipped, in ten batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-17] The first 110 positions of the pre-registered screening order,
+screened in order with none skipped, in eleven batches of ten, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments. Position 86 repeats
-position 52's repository and revision, so it is recorded as a duplicate, and 99 repositories were screened.
+position 52's repository and revision, so it is recorded as a duplicate, and 109 repositories were screened.
 
 ## Primary result
 
-**42 of 99 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**44 of 109 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -23,7 +23,8 @@ fresh trial.
 | 70–79 (2026-12-16), with scratch copies | 10 | 6 |
 | 80–89 (2026-12-16), with scratch copies | 9 | 2 |
 | 90–99 (2026-12-16), with scratch copies | 10 | 2 |
-| **All** | **99** | **42** |
+| 100–109 (2026-12-17), with scratch copies | 10 | 2 |
+| **All** | **109** | **44** |
 
 Positions 80–89 count nine: position 86 is a duplicate and is left out of the yield.
 
@@ -207,23 +208,64 @@ pair run saw a pair reproduce, and three of those five lost the incident to the 
 The full reasons, environments, image IDs and every pair's outcome are in [`records.jsonl`](records.jsonl). Each
 attempt's dependency input and hash-locked resolution are in [`attempts/`](attempts/).
 
+### Eleventh batch, positions 100–109
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 100 | `sgaynetdinov/py-vkontakte` | **reproduced** | one victim |
+| 101 | `oskar456/dzonegit` | victim fails alone | its session fixture runs `git`, which the guest image does not have |
+| 102 | `Erik-White/ColonyScanalyser` | collection failed | the package lives only under `src/`, and the guest does not install the project |
+| 103 | `jyn514/configparse` | invalid run | both recorded polluters fail alone: each parses the process's command line, which holds the runner's pytest options |
+| 104 | `solegalli/feature_engine` | not confirmed | two pairs reproduce, but in each order every sampled test between polluter and victim rescues the victim; the third victim fails alone |
+| 105 | `verdan/pyatlasclient` | not confirmed | a fork of #81's repository, 30 commits later; all three pairs reproduce, but 7 of the 9 sampled tests between polluter and victim clean the state, as at #81 |
+| 106 | `matheusbsilva/plai` | **reproduced** | one victim; built for amd64 |
+| 107 | `ljvmiranda921/pyswarms` | pair not collected | its pinned pytest 3.7.1 names class methods with an instance segment, `::()::`, so no recorded node ID is collected |
+| 108 | `attzonko/mmpy_bot` | not confirmed | both pairs reproduce, but 17 of the 35 tests need a live Mattermost server, and every drawn order kept failing some after three redraws |
+| 109 | `optiflows/tukio` | source gone | the repository returns 404; its owner, an organization, still exists |
+
+Both reproduced repositories confirmed with their first sorted polluter, and no confirmation needed a retry. Two
+rules were set before their drafts and are recorded in ADR 0008's resolution notes:
+- a fork that the dataset lists under its own URL is screened as its own repository. pyatlasclient's record names its
+  parent, #81, and an incident from it would share the parent's fault family;
+- a package found only under `src/` cannot be imported in the guest, which does not install the project, and the
+  collection failure is a runner limit (ColonyScanalyser). configparse reaches its `src/` through a symlink at its
+  root, so it imports.
+
+Two builds needed the amd64 retry: plai (`pandas` 0.25.3 needs a compiler) and pyswarms (`matplotlib` 3.0.2 needs
+the freetype headers). Five of the nine repositories with source saw a pair reproduce, and three of those five lost
+the incident to the reconstructed order:
+- at feature_engine, each of the four sampled tests between the polluter and the victim rescues the victim on its
+  own;
+- at pyatlasclient, as at its parent, most sampled tests clean the state; the two that do not are recorded polluters
+  of the same victim;
+- at mmpy_bot, the behavior tests need a live Mattermost server, so without the network 15 fail in setup and 2 skip.
+
+Three other failures come from how the guest runs a suite rather than from the project: it has no `git` (dzonegit),
+it does not install the project (ColonyScanalyser), and it passes the recorder's options on pytest's command line,
+which configparse's tests read through `parse_args()` (configparse). plai's repository declares no license; its recipe
+records `NONE` ([ATTRIBUTION.md](../../ATTRIBUTION.md)).
+
+The full reasons, environments, image IDs and every pair's outcome are in [`records.jsonl`](records.jsonl). Each
+attempt's dependency input and hash-locked resolution are in [`attempts/`](attempts/).
+
 ## What the failures say
 
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
-| Upstream gone | 4 | nothing: the source is lost (#0, #29, #65, #99) |
-| Runner and recorder limits | 21 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95); dropping `--rootdir` for old pytest (#5, #63, #77, #93); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48); installing the project in the guest, for a package that reads its own installed metadata (#72) |
+| Upstream gone | 5 | nothing: the source is lost (#0, #29, #65, #99, #109) |
+| Runner and recorder limits | 25 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95); dropping `--rootdir` for old pytest (#5, #63, #77, #93); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48, #107); installing the project in the guest, for a package that reads its own installed metadata (#72) or lives only under `src/` (#102); system programs such as `git` in the guest image (#101); passing the recorder's options other than on the command line, which a test's own argument parser reads (#103) |
 | Out of scope by design | 3 | nothing: external services need a different evidence contract (#2, a live API; #89, data downloaded at import; #96, a polluter that downloads from Google Play) |
-| Reconstructed order | 15 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91 too many tests skip without the network for three redraws |
+| Reconstructed order | 18 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91 and #108 too many tests skip or fail without the network for three redraws |
 | Environment, or the polluter itself | 11 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64 and #85), an old pin cannot start with what the cutoff resolves (#31, #40) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
 | Build tools | 3 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66) |
-| Reproduced | 42 | |
+| Reproduced | 44 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third
-ten, 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth, 6 of the ninth and 5 of the tenth.
-Sixteen of those 58 did not survive as incidents: fifteen because a random reconstructed order brought in tests that
-fail, skip or change the state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94 and #98),
+ten, 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth, 6 of the ninth, 5 of the tenth and 5 of the eleventh.
+Nineteen of those 63 did not survive as incidents: eighteen because a random reconstructed order brought in tests that
+fail, skip or change the state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104,
+#105 and #108),
 and rxpy-backpressure (#32),
 whose orders run at the confirmation time limit.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
@@ -341,6 +383,8 @@ recipe ([`confirmations/`](confirmations/)):
 | [`devtracker-add-start.json`](../../benchmark/public/devtracker-add-start.json) | [`recipes/devtracker`](../../recipes/devtracker/) | `FileNotFoundError` at `devtracker/time.py:20` |
 | [`colltools-no-instances.json`](../../benchmark/public/colltools-no-instances.json) | [`recipes/colltools`](../../recipes/colltools/) | `AssertionError` at `tests/test_name_registry.py:11` |
 | [`py_ev-reset.json`](../../benchmark/public/py_ev-reset.json) | [`recipes/py_ev`](../../recipes/py_ev/) | `AssertionError` at `tests/test_py_ev.py:9` |
+| [`py-vkontakte-message.json`](../../benchmark/public/py-vkontakte-message.json) | [`recipes/py-vkontakte`](../../recipes/py-vkontakte/) | `AssertionError` at `tests/test_message.py:26` |
+| [`plai-undeclared.json`](../../benchmark/public/plai-undeclared.json) | [`recipes/plai`](../../recipes/plai/) | pytest's `Failed` at `tests/test_evaluation.py:53` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
@@ -353,8 +397,8 @@ after seeing them; the fourth to sixth batches followed the same way. All ninete
 were then the held-out set for job policy 3 ([`../job-loop-heldout/`](../job-loop-heldout/README.md)), so they are now
 development cases too. The seventh batch's five were the held-out set for job policy 4
 ([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)) and are development cases now. The eighth
-batch's six and the ninth and tenth batches' two each have informed nothing but screening; together, ten incidents
-from ten repositories, they are the next held-out set. Verifone's two tests were read during screening (above), so a held-out
+batch's six and the ninth, tenth and eleventh batches' two each have informed nothing but screening; together, twelve
+incidents from twelve repositories, they are the next held-out set. Verifone's two tests were read during screening (above), so a held-out
 run will declare it as seen.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
@@ -365,18 +409,17 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **Ninety-nine repositories is a rough estimate.** Forty-two of ninety-nine is consistent with a wide range of true
-  rates.
+- **109 repositories is a rough estimate.** 44 of 109 is consistent with a wide range of true rates.
   The ledger continues in the same order.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
-- **Builds ran on arm64,** with thirteen amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
-  #72, #89, #93).
+- **Builds ran on arm64,** with fifteen amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
+  #72, #89, #93, #106, #107).
 - **Image IDs** in the ledger are those of the original screening builds. The published locks had local path
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
   reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost
   uv's header instead, a comment naming the local interpreter path, with the same effect; all six re-confirmed on
-  the first attempt. The fourth to tenth batches' locks were compiled without the header, and their incidents also
+  the first attempt. The fourth to eleventh batches' locks were compiled without the header, and their incidents also
   re-confirmed on the first attempt.
 - **Contamination:** these are public historical pairs, graded HIGH.
 

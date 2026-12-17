@@ -120,17 +120,17 @@ def test_the_published_screening_ledger_follows_its_sample() -> None:
     assert counts == {
         "sampled": 155,
         "repositories": 154,
-        "screened": 99,
+        "screened": 109,
         "duplicate": 1,
-        "source_unavailable": 4,
+        "source_unavailable": 5,
         "unsupported_python": 12,
         "build_failed": 4,
-        "collection_failed": 9,
-        "pair_not_collected": 1,
-        "victim_fails_alone": 2,
-        "invalid_run": 9,
-        "not_confirmed": 16,
-        "reproduced": 42,
+        "collection_failed": 10,
+        "pair_not_collected": 2,
+        "victim_fails_alone": 3,
+        "invalid_run": 10,
+        "not_confirmed": 19,
+        "reproduced": 44,
     }
 
 
