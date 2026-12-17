@@ -18,9 +18,9 @@ deterministic baselines, which is the gate that would support any claim that the
 
 | Gate | Asked for | Measured | Status |
 |:--|:--|:--|:--|
-| **Evidence integrity** | Every published mechanism carries the 15 required arm outcomes and an independently issued verdict. No known-negative control is accepted. | Each of the 26 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it drew itself. 8 declared near-miss controls were all refused as `order_witness_only`: 0 of 8 accepted. | **Met for what is published.** With 0 of 8, the one-sided 95% upper bound on false acceptance is still 31%. The design asks for 12 labelled negatives in a locked set. |
-| **Capability** | Results on at least 24 locked positives from 8 or more new repositories, plus 12 controls. To claim an AI benefit, beat the strongest fixed method at a matched budget. | 37 incidents seen in development or held-out runs, from 35 repositories. 12 more are held out; one of them was read during screening. The pinned 1.5B model never beat the fixed policy: on 13 development incidents it lost one mechanism. | **Not started.** No locked set exists, and there is no superiority claim. |
-| **Reproducibility** | An independent clean machine reproduces 3 of 3 selected bundles, including a partial verdict. Crash, duplicate, stale and cancellation fixtures pass. | 7 runs on fresh GitHub-hosted runners reproduced every bundle published at the time. The last run reproduced 16 of 16, including 8 `order_witness_only` controls. Ledger crash and resume tests run on every commit. In policy 4's run, the ledger refused 6 stale commits after host sleep. | **Met for bundles,** on hosted runners. Cancellation and duplicate webhooks are not built. |
+| **Evidence integrity** | Every published mechanism carries the 15 required arm outcomes and an independently issued verdict. No known-negative control is accepted. | Each of the 28 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it drew itself. 8 declared near-miss controls were all refused as `order_witness_only`: 0 of 8 accepted. | **Met for what is published.** With 0 of 8, the one-sided 95% upper bound on false acceptance is still 31%. The design asks for 12 labelled negatives in a locked set. |
+| **Capability** | Results on at least 24 locked positives from 8 or more new repositories, plus 12 controls. To claim an AI benefit, beat the strongest fixed method at a matched budget. | 37 incidents seen in development or held-out runs, from 35 repositories. 12 more are held out; one of them was read during screening. Neither pinned local model beat the fixed policy. On the 8 development incidents that policy 4 asks a model about, the 7B claimed the same 3 verified mechanisms and the 1.5B none of them. | **Not started.** No locked set exists, and there is no superiority claim. |
+| **Reproducibility** | An independent clean machine reproduces 3 of 3 selected bundles, including a partial verdict. Crash, duplicate, stale and cancellation fixtures pass. | 8 runs on fresh GitHub-hosted runners reproduced every bundle published at the time. The last run reproduced 16 of 16, including 8 `order_witness_only` controls. Ledger crash and resume tests run on every commit. In policy 4's run, the ledger refused 6 stale commits after host sleep. | **Met for bundles,** on hosted runners. Cancellation and duplicate webhooks are not built. |
 | **Security** | Every declared deny case is blocked. No canary leaks, unauthorised publication, hidden-label read or source change. | 16 of 16 boundary probes hold inside the container, and 13 of them fail without it (negative control). 17 hostile model decisions are refused before dispatch. Credential-like names are refused as handles. | **Partly.** There is no VM layer yet, and the verifier has its own key but not yet its own OS account. |
 | **Efficiency** | Every job ends within the 20-minute deadline plus 10 s, and every cost cap is enforced. | Policy 4's 32 jobs took a median of 23.5 s. The longest took 499 s, most of it host sleep; the next longest took 72 s. No paid inference was used. | **Met** on these incidents. |
 | **Practical usefulness** | A maintainer replays from the report without manual reconstruction. Pilot net value is above zero. Median review takes 5 minutes or less. | Bundles replay offline from their manifests (`ow replay`, `make reproduce`). No maintainer review has been recorded. | **Not measured.** |
@@ -28,7 +28,7 @@ deterministic baselines, which is the gate that would support any claim that the
 Sources for the table:
 - Supported verdicts: [`results/signed/`](../results/signed/) and the `signed/` folder of each job-loop run.
 - Controls: [`results/signed/README.md`](../results/signed/README.md).
-- Model: [job loop, policy 2](../results/job-loop-search/README.md).
+- Models: [both local models in policy 4](../results/job-loop-models/README.md).
 - Reproduction: [`results/reproduction/`](../results/reproduction/).
 - Stale commits: [policy 4](../results/job-loop-policy4/README.md#six-jobs-lost-to-host-sleep-and-rerun).
 - Probes: [ADR 0002](decisions/0002-container-isolation-for-replays.md) and the [README](../README.md#isolation-tested-from-inside).
@@ -94,16 +94,23 @@ verifier supports it. All times are whole commands.
 | | | 1.5B model | 2 | 11 | 0 | 81 | 6 | 267 s (42 s) |
 | [Policy 3, held-out](../results/job-loop-heldout/README.md) | 19 held-out | fixed | 1 | 18 | 0 | 110 | 0 | 198 s (32 s) |
 | [Policy 4](../results/job-loop-policy4/README.md), observed attributes | 32 development | fixed | 9 | 22 | 0 | 247 | 0 | 1,325 s (499 s) |
+| [Policy 4, two models](../results/job-loop-models/README.md) | the same 32 | 1.5B model | 6 | 25 | 0 | 230 | 21 | 410 s (28 s) |
+| | | 7B model | 8 | 22 | 2 | 254 | 52 | 3,445 s (454 s) |
 | [Policy 4, held-out](../results/job-loop-policy4-heldout/README.md) | 5 held-out | fixed | 2 | 2 | 1 | 31 | 0 | 136 s (61 s) |
 
-<sub>The model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed a second
-time. In policy 4's development run, 10 claims were made and the verifier refused one, ljson's, whose transfer could
-not be tested; in its held-out run, it supported both. The 32 incidents of policy 4 are the 13 development incidents
+<sub>All but one of the model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed
+a second time. The exception is the 1.5B's claim on ljson in policy 4, which the verifier refused: the transferred value
+gave a different failure. In policy 4's development run, the fixed arm made 10 claims and the verifier refused one, also
+ljson's, whose transfer could not be tested; in its held-out run, it supported both. The 32 incidents of policy 4 are the 13 development incidents
 plus the 19 held-out ones, which were seen by then.</sub>
 
-- **The fixed policy does the work.** Every claim above that the verifier supported came from the fixed policy, with
-  no model call.
-- **The 1.5B model has added nothing.** In the first loop, it was asked on 11 jobs, and each ended without progress
+- **The fixed policy does the work.** Every mechanism above that the verifier supported was found by the fixed policy,
+  with no model call. A model has found some of them too, and none of its own.
+- **The 7B chose as well as the fixed policy, at a much higher cost.** Policy 4 asks a model on 8 of the 32 incidents.
+  On those, the 7B claimed the same 3 verified mechanisms, with 37 restore replays against 22 and about 21 minutes of
+  inference. Loading it also slowed the replays on this 8 GB machine, and two jobs that never reach a model timed out,
+  which cost the arm parse_it's mechanism.
+- **The 1.5B model has added nothing.** On the same 8 incidents it claimed none of the 3. In the first loop, it was asked on 11 jobs, and each ended without progress
   after two or three decisions.
 - **Under policies 2 and 3, the model was asked only when a polluter wrote several keys.** That happened twice. Both
   times the model claimed a key whose restore had failed, the submission gate rejected the claim, and on
@@ -122,7 +129,7 @@ seed it draws, and signs the verdict.
 | Where | Supported | Order witness only |
 |:--|:--:|:--:|
 | [Declared claims and near-miss controls](../results/signed/README.md), 8 repositories | 8 | 8 |
-| Job-loop claims (6 runs) | 20 | 1 |
+| Job-loop claims (7 runs) | 20 | 2 |
 
 The 16 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
 replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.3.0`
@@ -135,5 +142,6 @@ replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the 
   agent, and the adaptive loop, on a locked set at matched budgets (milestone 5).
 - **A locked held-out set of 24 positives from 8 or more repositories, plus 12 negative controls.**
 - **Writer recall@5.** Retrieval cannot be scored until there is a code index (`locate` and `read` are planned).
-- **The 7B model,** and model variability over three seeds ([#75](https://github.com/professor3333/OrderWitness/issues/75)).
+- **Model variability over three seeds.** One source of it is known: the 1.5B's first choice can change with the replay
+  times in its prompt ([#108](https://github.com/professor3333/OrderWitness/issues/108)).
 - **Review time, maintainer acceptance, and any productivity effect.** These need a pilot with people.

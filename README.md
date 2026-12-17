@@ -78,13 +78,13 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | Polluter found by the job loop's search, with no model call | **32 of 32**, every time the one ranked search found ([policy 4](results/job-loop-policy4/README.md)) |
 | Failures explained by a mechanism the verifier supports, job loop, development incidents | **9 of 32** with observed attributes (policy 4), up from **4 of 32** (policy 3) |
 | The same, held-out incidents declared before the run | **2 of 5** (policy 4, [results](results/job-loop-policy4-heldout/README.md)), where policy 3's rule explains none; **1 of 19** (policy 3) |
-| Job claims the verifier refused | **1 of 12** in policy 4's two runs (ljson: the transfer could not be tested) |
+| Job claims the verifier refused | **1 of 12** from the fixed policy in policy 4's two runs (ljson: the transfer could not be tested) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
 | Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 8th clean-machine run, at the 0.3.0 release commit ([record](results/reproduction/2026-12-15-github-hosted.json)) |
 | Container boundaries that hold, probed from inside the guest | **16 of 16**; 13 of them fail without isolation (negative control) |
-| What the pinned 1.5B local model added over the fixed policy | **nothing yet**: one mechanism fewer on 13 incidents ([results](results/job-loop-search/README.md)) |
+| What a pinned local model added over the fixed policy | **nothing yet**: on the 8 incidents that reach a model, the 7B claimed the same **3 of 3** verified mechanisms, and the 1.5B **0 of 3** ([results](results/job-loop-models/README.md)) |
 
-<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-16.] All incidents are public, so contamination is graded HIGH. "Development"
+<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-17.] All incidents are public, so contamination is graded HIGH. "Development"
 incidents were seen while the policy was built. The [evaluation page](docs/evaluation.md) sets every acceptance gate
 from the design against these numbers, with the source of each, and lists what is not measured yet: above all, the
 paired comparison against strong deterministic baselines. Every verdict, job, screened repository and reproduction
@@ -323,28 +323,33 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 - [x] Pre-registered screening of the iPFlakies dataset: 109 repositories screened, 44 reproduced, every outcome
   recorded
 - [x] Job ledger: worst-case reservations, fenced leases, and crash recovery that never pays twice
-- [x] Typed tool actions, a provider contract, and a pinned local model (Qwen2.5-Coder 1.5B) behind a grammar
+- [x] Typed tool actions, a provider contract, and two pinned local models (Qwen2.5-Coder 1.5B and 7B) behind a
+  grammar
 - [x] Job loop (`ow investigate`): references, search, observed attributes and restores, with claims only on the job's
   own receipts
 - [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 8 runs, and weekly
 - [x] Versioned releases with a manifest and an evidence archive, a changelog and a citation file
 - [x] An [evidence explorer](https://professor3333.github.io/OrderWitness/) that lists every published record, with
   each verdict's signature checked when it is built
-- [ ] Held-out run of job policy 4 on fresh incidents ([#71](https://github.com/professor3333/OrderWitness/issues/71),
-  [#73](https://github.com/professor3333/OrderWitness/issues/73))
+- [x] Held-out run of job policy 4 on five fresh incidents
+  ([#71](https://github.com/professor3333/OrderWitness/issues/71)): two mechanisms verified
+- [x] The 7B model in the job loop ([#75](https://github.com/professor3333/OrderWitness/issues/75)): as good as the
+  fixed policy on the incidents it was asked about, and no better
 - [ ] The paired comparison against deterministic baselines and flakehound, on a locked set (milestone 5)
-- [ ] The 7B model ([#75](https://github.com/professor3333/OrderWitness/issues/75)), and a code index for `locate`
-  and `read`
+- [ ] Policy 5: no replay times in the prompt, and only the polluter's own handles on offer
+  ([#108](https://github.com/professor3333/OrderWitness/issues/108),
+  [#109](https://github.com/professor3333/OrderWitness/issues/109))
+- [ ] A code index for `locate` and `read`
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
 - [ ] GitHub check, webhook intake, backup and restore (milestone 6)
 
 > [!WARNING]
-> **The model does not add value yet.** Every mechanism the verifier has supported came from the fixed policy, with no
-> model call. Asked on 13 development incidents, the pinned 1.5B model made two claims whose restores had failed;
-> the gate refused both, and the model arm ended with one mechanism fewer. Until a paired comparison on a locked set
-> shows otherwise, the fixed policy stays the default
-> ([job loop results](results/job-loop-search/README.md), [model card](docs/model_card.md)).
+> **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
+> call. Of 32 development incidents, 8 leave a model something to choose. There the 7B claimed the same three verified
+> mechanisms as the fixed policy, with more replays and about 21 minutes of inference, and the 1.5B claimed none of
+> them. Until a paired comparison on a locked set shows otherwise, the fixed policy stays the default
+> ([results](results/job-loop-models/README.md), [model card](docs/model_card.md)).
 
 <details>
 <summary><b>Milestones</b></summary>

@@ -163,6 +163,10 @@ verifier. A claim still needs the restore to rescue the victim, and the verifier
     overstates it ([#96](https://github.com/professor3333/OrderWitness/issues/96)).
   - Every polluter the jobs found was the held-out search's, and every replay count was the declared one, except
     sporco's. Five incidents cannot measure a rate. These five are now development cases.
+- **2026-12-17: with more handles to choose among, a model did not help.** Policy 4 leaves a choice on 8 of the 32
+  development incidents. On those, the pinned 7B made the same three verified mechanism claims as the fixed restore
+  order, and the pinned 1.5B made none of them ([results](../../results/job-loop-models/README.md)). [ACTUAL RESULT,
+  development cases]
 
 ## Alternatives considered
 

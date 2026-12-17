@@ -11,7 +11,16 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- A second pinned local model, Qwen2.5-Coder-7B-Instruct Q4_K_M, the blueprint's primary model. `ow model-smoke` and
+  `ow investigate --model` accept it like the 1.5B ([ADR 0015](docs/decisions/0015-local-inference.md#amendments),
+  [#75]).
+
 ### Changed
+
+- The evidence explorer names the model behind each job, and shows a signed verdict on the job whose claim was signed,
+  whichever arm made it. A signed verdict that no job claimed now stops the build.
 
 - The screening ledger records a sample position that repeats an earlier repository and revision as a `duplicate`
   of it, which is not screened again and stays out of the yield. The sample has one: serpextract appears at positions
@@ -26,6 +35,14 @@ projects.
 
 ### Results
 
+- Both local models in job policy 4, declared before the run: on the 8 of 32 development incidents that reach a model,
+  the 7B made the fixed policy's three verified mechanism claims and the 1.5B none of them. Neither found one the policy
+  had missed, so the fixed policy stays the default. With the 7B loaded, replays on the 8 GB host slowed, and two jobs
+  closed on timeouts ([results](results/job-loop-models/README.md), [#75]).
+- Changing only the replay times in a prompt changed 4 of 80 first choices by the 1.5B and 0 of 40 by the 7B
+  ([results](results/job-loop-models/README.md#replay-times-can-change-what-the-15b-decides), [#108]).
+- The 7B at the decision boundary: 10 of 10 replies accepted, at a median of 12.2 s against the 1.5B's 1.9 s
+  ([results](results/model-smoke/README.md)).
 - An eighth hosted run reproduced all 16 published bundles at the commit tagged `v0.3.0`
   ([record](results/reproduction/2026-12-15-github-hosted.json)).
 - Held-out search on screening batch 7: five ties, since no test before any of the five victims writes shared state
@@ -322,9 +339,11 @@ The first release: everything from the first commit to the searching job loop (p
 [#71]: https://github.com/professor3333/OrderWitness/issues/71
 [#72]: https://github.com/professor3333/OrderWitness/issues/72
 [#73]: https://github.com/professor3333/OrderWitness/issues/73
+[#75]: https://github.com/professor3333/OrderWitness/issues/75
 [#93]: https://github.com/professor3333/OrderWitness/issues/93
 [#96]: https://github.com/professor3333/OrderWitness/issues/96
 [#83]: https://github.com/professor3333/OrderWitness/issues/83
 [#99]: https://github.com/professor3333/OrderWitness/issues/99
 [#102]: https://github.com/professor3333/OrderWitness/issues/102
 [#104]: https://github.com/professor3333/OrderWitness/issues/104
+[#108]: https://github.com/professor3333/OrderWitness/issues/108

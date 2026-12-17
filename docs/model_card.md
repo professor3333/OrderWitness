@@ -1,8 +1,9 @@
-# Model card: the job loop's decision model
+# Model card: the job loop's decision models
 
 OrderWitness trains nothing. A job can ask a pinned, frozen local model to choose its next action when the fixed
-policy has more than one plausible move. This card describes that model, what it is used for, and what has been
-measured about it so far. In short: **on every incident measured so far, it has added nothing over the fixed policy.**
+policy has more than one plausible move. Two are pinned, Qwen2.5-Coder 1.5B and 7B. This card describes them, what they
+are used for, and what has been measured about them so far. In short: **neither has added anything over the fixed policy
+on any incident measured so far. The 7B matches the policy's choices, at a much higher cost; the 1.5B does not.**
 
 ## Intended use
 
@@ -22,22 +23,27 @@ measured about it so far. In short: **on every incident measured so far, it has 
 - hostile or unreviewed code;
 - sending private source to a hosted provider.
 
-## The pinned model
+## The pinned models
 
-| | |
-|:--|:--|
-| Model | Qwen2.5-Coder-1.5B-Instruct, GGUF, Q4_K_M, the blueprint's small comparator |
-| Source | `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF` on Hugging Face, revision `f86cb2c1fa58255f8052cc32aeede1b7482d4361` |
-| Weights | `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf`, 1,117,320,768 bytes, SHA-256 `cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046`, checked byte for byte before a server starts |
-| License | Apache-2.0. The weights are downloaded by the user and never redistributed. |
-| Runtime | llama.cpp `llama-server`, build `b11960-8642541b2`, on a private UNIX socket. Another build is refused. |
-| Chat template | SHA-256 `4e9918361c284a93880606d182d64da6a9fe97cdc1f5c5a78c1c8840444246fc`, reported by the server and checked |
-| Decoding | temperature 0, seed 0, 8,192-token context, at most 1,536 output tokens a call |
-| Model ID | `qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b`: the name and a digest of the whole pin, so a change to any part is a different model and starts a distinct run |
-| Prompts | `src/orderwitness/prompts/{system,task}/v2.txt` by default; `v1` stays because earlier results cite it. Each job records the digests of the prompts it used. |
+| | 1.5B | 7B |
+|:--|:--|:--|
+| Model | Qwen2.5-Coder-1.5B-Instruct, GGUF, Q4_K_M, the blueprint's small comparator | Qwen2.5-Coder-7B-Instruct, GGUF, Q4_K_M, the blueprint's primary model |
+| Source, on Hugging Face | `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF`, revision `f86cb2c1fa58255f8052cc32aeede1b7482d4361` | `Qwen/Qwen2.5-Coder-7B-Instruct-GGUF`, revision `13fb94bfda8c8cf22497dc57b78f391a9acb426a` |
+| Weights | `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf`, 1,117,320,768 bytes, SHA-256 `cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046` | `qwen2.5-coder-7b-instruct-q4_k_m.gguf`, 4,683,073,536 bytes, SHA-256 `509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c` |
+| Model ID | `qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b` | `qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b` |
 
-The pin lives in [`src/orderwitness/providers/pins.py`](../src/orderwitness/providers/pins.py). The blueprint's
-primary model, the 7B, is not pinned yet ([#75](https://github.com/professor3333/OrderWitness/issues/75)).
+The same for both:
+- **License:** Apache-2.0. The user downloads the weights, which are never redistributed. The file is checked byte for
+  byte before a server starts.
+- **Runtime:** llama.cpp `llama-server`, build `b11960-8642541b2`, on a private UNIX socket. Another build is refused.
+- **Chat template:** SHA-256 `4e9918361c284a93880606d182d64da6a9fe97cdc1f5c5a78c1c8840444246fc`, reported by the server
+  and checked.
+- **Decoding:** temperature 0, seed 0, an 8,192-token context, at most 1,536 output tokens a call.
+- **Prompts:** `src/orderwitness/prompts/{system,task}/v2.txt` by default. `v1` stays because earlier results cite it.
+  Each job records the digests of the prompts it used.
+
+A model ID ends in a digest of the whole pin, so a change to any part is a different model and starts a distinct run.
+The pins live in [`src/orderwitness/providers/pins.py`](../src/orderwitness/providers/pins.py).
 
 ## What goes into a prompt, and what never does
 
@@ -61,27 +67,35 @@ Source, test output and logs are marked as data. Permissions are enforced in cod
 **At the decision boundary** ([model smoke](../results/model-smoke/README.md): five synthetic cases, each asked
 twice):
 
-| Grammar compiled from | Replies accepted | Same reply twice | p50 / p95 latency |
+| Model and grammar | Replies accepted | Same reply twice | p50 / p95 latency |
 |:--|:--:|:--:|:--:|
-| the general schema | 0 of 10 | 5 of 5 | 2.3 s / 15.2 s |
-| one variant per recipe and claim level | 0 of 10 | 5 of 5 | 2.7 s / 22.1 s |
-| the schema narrowed to the job's issued handles | **10 of 10** | 5 of 5 | 1.9 s / 14.0 s |
+| 1.5B, the general schema | 0 of 10 | 5 of 5 | 2.3 s / 15.2 s |
+| 1.5B, one variant per recipe and claim level | 0 of 10 | 5 of 5 | 2.7 s / 22.1 s |
+| 1.5B, the schema narrowed to the job's issued handles | **10 of 10** | 5 of 5 | 1.9 s / 14.0 s |
+| 7B, the narrowed schema | **10 of 10** | 5 of 5 | 12.2 s / 92.4 s |
 
-A valid reply is not a good one. With the narrowed schema, the model chose the same probe in all five cases. In one
-of them the right move was to stop.
+A valid reply is not a good one. With the narrowed schema, the 1.5B chose the same probe in all five cases, and the 7B
+in four of them. In one case the right move was to stop, and neither did.
 
-**In the job loop**, on 13 development incidents with the same tools and budgets as the fixed policy:
+**In the job loop**, on development incidents, with the same tools and budgets as the fixed policy. Supported mechanisms
+count the whole arm, including jobs that never reach a model:
 
-| Run | Fixed policy: supported mechanisms | Model: supported mechanisms | Model decisions |
-|:--|:--:|:--:|:--:|
-| [First loop](../results/job-loop/README.md) | 2 | 2 | 25; every job it was asked on ended without progress |
-| [Policy 2](../results/job-loop-search/README.md) | 3 | 2 | 6 |
-| [Policy 3](../results/job-loop-policy3/README.md) | 3 | 2 | 6 |
+| Run | Incidents | Fixed policy: supported | Model arm | Model arm: supported | Model decisions |
+|:--|:--:|:--:|:--|:--:|:--:|
+| [First loop](../results/job-loop/README.md) | 13 | 2 | 1.5B | 2 | 25; every job it was asked on ended without progress |
+| [Policy 2](../results/job-loop-search/README.md) | 13 | 3 | 1.5B | 2 | 6 |
+| [Policy 3](../results/job-loop-policy3/README.md) | 13 | 3 | 1.5B | 2 | 6 |
+| [Policy 4](../results/job-loop-models/README.md) | 32 | 9 | 1.5B | 6 | 21 |
+| | | | 7B | 8 | 52 |
 
-Under policies 2 and 3, the model was asked twice per run, each time when a polluter had written several keys. Each
-time, it claimed a key whose restore had failed, and the submission gate refused the claim. On config-better it never
-tried the key that explains the failure. Every mechanism in the model arms came from the fixed path, which runs
-before the model is asked. Policy 4's runs had no model arm.
+- **The 1.5B claims too early.** Under policies 2 to 4 it was asked 12 times in all. Each time it claimed a mechanism
+  after one restore or none. The submission gate refused 11 of those claims, whose handle no restore had shown to
+  rescue the victim. The verifier refused the twelfth.
+- **The 7B tests first.** Asked on 8 incidents under policy 4, it made the fixed policy's three verified mechanism
+  claims, and no mechanism claim of its own got past the gate. It used 37 restore replays where the fixed policy used
+  22, and about 21 minutes of inference.
+- **The 7B is heavy for this machine.** Replays took a median of 2.8 times as long as beside the 1.5B. Two jobs that
+  never reach a model closed on timeouts, which cost the arm one mechanism the fixed policy has.
 
 ## Known failure modes
 
@@ -89,10 +103,15 @@ Seen in the results above:
 - breaking a rule that lived in a validator and not in the schema, until the grammar said it;
 - claiming a mechanism its own restore had refuted;
 - the same action whatever the case, including where stopping was right;
-- repeating an action with nothing new to learn from it, which the loop's no-progress rule ends.
+- repeating an action with nothing new to learn from it, which the loop's no-progress rule ends;
+- confusing a value whose restore rescues the victim with one that is sufficient: the 1.5B's claim on ljson, which the
+  transfer arm refuted;
+- restoring keys the polluter never writes, when the job offers them
+  ([#109](https://github.com/professor3333/OrderWitness/issues/109), the 7B);
+- choosing differently when only the replay times in its prompt change
+  ([#108](https://github.com/professor3333/OrderWitness/issues/108), the 1.5B).
 
 From the design, and not yet measured:
-- confusing a value that changed with one that is sufficient;
 - a cleaner test masking a failure;
 - prompt injection through source, test output or logs. The one injection case offered no shell action to choose, so
   it shows little;
@@ -104,5 +123,5 @@ Agreement between the model and the fixed policy is not correctness. Only the ve
 
 - A model is qualified on synthetic smoke cases and development incidents, never on a held-out or sealed set.
 - A model, quantization, template, runtime or prompt change is a new model ID and a distinct, labelled run.
-- Until a paired comparison on a locked set shows the model adds value at a matched budget, the fixed policy is the
+- Until a paired comparison on a locked set shows a model adds value at a matched budget, the fixed policy is the
   default and the model is opt-in.

@@ -1,6 +1,6 @@
 # ADR 0015: A pinned local model, served on a private socket, held to a grammar per job
 
-- **Status:** Accepted
+- **Status:** Accepted; amended 2026-12-17 (the 7B is pinned and measured)
 - **Date:** 2026-12-13
 
 ## Context
@@ -72,3 +72,19 @@ and 6.
   unchanged.
 - Not decided here: the agent's own prompt templates, the controller loop, and a hosted adapter. The smoke's system
   text is a fixture for the check, not the agent's prompt.
+
+## Amendments
+
+- **2026-12-17: the 7B is pinned, and the fixed policy stays the default.** Qwen2.5-Coder-7B-Instruct Q4_K_M is the
+  second pin, under the same runtime build, chat template, context and decoding. The launcher and the smoke check needed
+  no change. [ACTUAL RESULT, development cases]
+  - **Memory:** it fits on the M1's GPU with 4,763 MiB of buffers. At the decision boundary, 10/10 replies were
+    accepted, at about six times the 1.5B's latency ([model smoke](../../results/model-smoke/README.md)).
+  - **In the job loop** ([results](../../results/job-loop-models/README.md)), on the 8 of 32 incidents that reach a
+    model, it made the fixed policy's three verified mechanism claims. The 1.5B made none of them. The 7B used more
+    restores than the fixed policy, about 21 minutes of inference, and found nothing the policy had missed.
+  - **On this 8 GB machine,** replays took a median of 2.8 times as long with the 7B loaded as with the 1.5B, and two
+    jobs that never reach a model closed on timeouts.
+  - **Repeatability:** temperature 0 and a fixed seed gave the same reply to the same prompt, 16 of 16. The prompt holds
+    each replay's wall time, though, and changing only those times changed 4 of the 1.5B's 80 first choices
+    ([#108](https://github.com/professor3333/OrderWitness/issues/108)).
