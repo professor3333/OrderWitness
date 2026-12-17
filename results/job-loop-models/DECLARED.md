@@ -70,3 +70,25 @@ claim goes to the independent verifier, and its verdict is published, including 
 No job is dropped or rerun after its result is seen, except for an infrastructure failure: an engine or container
 error, a model server that fails to start, or a ledger that refuses stale commits after the host slept. Any rerun is
 reported with the failed attempt. A replay that hits the 15 s limit is a result, not an infrastructure failure.
+
+## Amendment, 2026-12-17, before the rerun
+
+**The first attempt's records are lost.** The 1.5B arm ran at `466c9c9` from 03:29:11 to 03:39:12 UTC. All 32 jobs
+exited 0, and its outcomes were read. The 7B arm started right after it and was interrupted: the shell waiting on it
+was killed at 03:49:47 UTC. How many of its jobs had finished is unknown, and none of its outcomes was read. The
+machine restarted at 04:51 UTC, which cleared the temporary directory holding both arms' ledgers, receipts, reports
+and candidates. What killed the shell is not known. The system kept no memory-kill or crash report for that time.
+
+**Both arms are rerun in full.** Lost records are not among the failures listed above, so this adds one. The published
+results are made from those records, and the verifier needs a job's candidate file. Each arm gets a fresh ledger, the
+1.5B first, and the jobs run at `466c9c9`, as declared. Nothing else in the declaration changes.
+
+**The 1.5B arm's outcomes are already known.** [`first-attempt.json`](first-attempt.json) holds what its printed
+output shows: each job's claim, stop and wall time, and on the 8 incidents the model was asked on, its paid
+decisions, replays and steps. It claimed an order witness on config-better, chuda and terrascan, and a mechanism on
+ljson whose handle (`attr:test.data:data`) differs from the fixed arm's. So expectation 4 was met before the rerun,
+and the rerun does not confirm it independently. The rerun is compared with this file job by job, and any difference
+is reported. The rerun's outcome is the one that counts.
+
+**If the machine fails again**, jobs that have written their report are kept, and the arm continues in the same ledger
+from the first job without one. The records now go to a directory that survives a restart.

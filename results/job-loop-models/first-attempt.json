@@ -1,0 +1,432 @@
+{
+  "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+  "code_commit": "466c9c9925f1b1e45fae2bd66f0e352b414db33a",
+  "started": "2026-12-17T03:29:11Z",
+  "finished": "2026-12-17T03:39:12Z",
+  "swap_used_mib": [
+    8520.94,
+    9873.25
+  ],
+  "jobs": [
+    {
+      "incident": "parse_it-envvar",
+      "exit": 0,
+      "wall_s": 14,
+      "claim": "mechanism",
+      "decided_by": "policy",
+      "stop": null
+    },
+    {
+      "incident": "identixone-version",
+      "exit": 0,
+      "wall_s": 8,
+      "claim": "mechanism",
+      "decided_by": "policy",
+      "stop": null
+    },
+    {
+      "incident": "identixone-token",
+      "exit": 0,
+      "wall_s": 7,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "identixone-environ",
+      "exit": 0,
+      "wall_s": 6,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "wcraas_common-env",
+      "exit": 0,
+      "wall_s": 25,
+      "claim": "order_witness",
+      "decided_by": "model",
+      "stop": null,
+      "decisions_paid": 3,
+      "probes_paid": 5,
+      "model_steps": [
+        {
+          "action": "probe",
+          "handle": "H3",
+          "recipe": "restore",
+          "result": "target_fail"
+        },
+        {
+          "action": "submit",
+          "handle": "H3",
+          "claim_level": "mechanism",
+          "result": "MISSING_EVIDENCE"
+        },
+        {
+          "action": "submit",
+          "handle": null,
+          "claim_level": "order_witness",
+          "result": "accepted"
+        }
+      ]
+    },
+    {
+      "incident": "cornice.ext.swagger-spec",
+      "exit": 0,
+      "wall_s": 18,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "scikit-hep-numpydataset",
+      "exit": 0,
+      "wall_s": 35,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "ljson-delete",
+      "exit": 0,
+      "wall_s": 34,
+      "claim": "mechanism",
+      "decided_by": "model",
+      "stop": null,
+      "decisions_paid": 2,
+      "probes_paid": 10,
+      "model_steps": [
+        {
+          "action": "probe",
+          "handle": "H1",
+          "recipe": "restore",
+          "result": "pass"
+        },
+        {
+          "action": "submit",
+          "handle": "H1",
+          "claim_level": "mechanism",
+          "result": "accepted"
+        }
+      ]
+    },
+    {
+      "incident": "vcdriver-config",
+      "exit": 0,
+      "wall_s": 34,
+      "claim": "order_witness",
+      "decided_by": "model",
+      "stop": null,
+      "decisions_paid": 3,
+      "probes_paid": 8,
+      "model_steps": [
+        {
+          "action": "probe",
+          "handle": "H8",
+          "recipe": "restore",
+          "result": "other_fail"
+        },
+        {
+          "action": "submit",
+          "handle": "H8",
+          "claim_level": "mechanism",
+          "result": "MISSING_EVIDENCE"
+        },
+        {
+          "action": "submit",
+          "handle": null,
+          "claim_level": "order_witness",
+          "result": "accepted"
+        }
+      ]
+    },
+    {
+      "incident": "easypy-multiexception",
+      "exit": 0,
+      "wall_s": 16,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "config-better-xdg-cache",
+      "exit": 0,
+      "wall_s": 31,
+      "claim": "order_witness",
+      "decided_by": "model",
+      "stop": null,
+      "decisions_paid": 3,
+      "probes_paid": 11,
+      "model_steps": [
+        {
+          "action": "probe",
+          "handle": "H3",
+          "recipe": "restore",
+          "result": "target_fail"
+        },
+        {
+          "action": "submit",
+          "handle": "H3",
+          "claim_level": "mechanism",
+          "result": "MISSING_EVIDENCE"
+        },
+        {
+          "action": "submit",
+          "handle": null,
+          "claim_level": "order_witness",
+          "result": "accepted"
+        }
+      ]
+    },
+    {
+      "incident": "chuda-verbose",
+      "exit": 0,
+      "wall_s": 27,
+      "claim": "order_witness",
+      "decided_by": "model",
+      "stop": null,
+      "decisions_paid": 3,
+      "probes_paid": 9,
+      "model_steps": [
+        {
+          "action": "probe",
+          "handle": "H1",
+          "recipe": "restore",
+          "result": "target_fail"
+        },
+        {
+          "action": "submit",
+          "handle": "H1",
+          "claim_level": "mechanism",
+          "result": "MISSING_EVIDENCE"
+        },
+        {
+          "action": "submit",
+          "handle": null,
+          "claim_level": "order_witness",
+          "result": "accepted"
+        }
+      ]
+    },
+    {
+      "incident": "django-hug-camelcase",
+      "exit": 0,
+      "wall_s": 16,
+      "claim": "mechanism",
+      "decided_by": "policy",
+      "stop": null
+    },
+    {
+      "incident": "anonapi-factory-sequence",
+      "exit": 0,
+      "wall_s": 14,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "authnzerver-create-user",
+      "exit": 0,
+      "wall_s": 25,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "clashogram-lang",
+      "exit": 0,
+      "wall_s": 15,
+      "claim": "mechanism",
+      "decided_by": "policy",
+      "stop": null
+    },
+    {
+      "incident": "coinbase-commerce-python-resource-map",
+      "exit": 0,
+      "wall_s": 13,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "crom-auto-id",
+      "exit": 0,
+      "wall_s": 10,
+      "claim": "mechanism",
+      "decided_by": "policy",
+      "stop": null
+    },
+    {
+      "incident": "epsagon-python-disable",
+      "exit": 0,
+      "wall_s": 32,
+      "claim": "order_witness",
+      "decided_by": "model",
+      "stop": null,
+      "decisions_paid": 2,
+      "probes_paid": 9,
+      "model_steps": [
+        {
+          "action": "submit",
+          "handle": "H1",
+          "claim_level": "mechanism",
+          "result": "MISSING_EVIDENCE"
+        },
+        {
+          "action": "submit",
+          "handle": null,
+          "claim_level": "order_witness",
+          "result": "accepted"
+        }
+      ]
+    },
+    {
+      "incident": "fissa-lowmemory",
+      "exit": 0,
+      "wall_s": 42,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "knack-parser-error",
+      "exit": 0,
+      "wall_s": 7,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "limitediterables-sleep",
+      "exit": 0,
+      "wall_s": 8,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "logx-plain-output",
+      "exit": 0,
+      "wall_s": 11,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "metcli-met-request",
+      "exit": 0,
+      "wall_s": 12,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "multiindex-session-fixture",
+      "exit": 0,
+      "wall_s": 11,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "myr-base-shared-task",
+      "exit": 0,
+      "wall_s": 13,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "pydbvolve-load-config",
+      "exit": 0,
+      "wall_s": 15,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "pyMeterBus-debug",
+      "exit": 0,
+      "wall_s": 21,
+      "claim": "mechanism",
+      "decided_by": "policy",
+      "stop": null
+    },
+    {
+      "incident": "sqs-polling-session",
+      "exit": 0,
+      "wall_s": 9,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "terrascan-failures",
+      "exit": 0,
+      "wall_s": 29,
+      "claim": "order_witness",
+      "decided_by": "model",
+      "stop": null,
+      "decisions_paid": 3,
+      "probes_paid": 6,
+      "model_steps": [
+        {
+          "action": "probe",
+          "handle": "H1",
+          "recipe": "restore",
+          "result": "target_fail"
+        },
+        {
+          "action": "submit",
+          "handle": "H1",
+          "claim_level": "mechanism",
+          "result": "MISSING_EVIDENCE"
+        },
+        {
+          "action": "submit",
+          "handle": null,
+          "claim_level": "order_witness",
+          "result": "accepted"
+        }
+      ]
+    },
+    {
+      "incident": "tokendito-settings",
+      "exit": 0,
+      "wall_s": 14,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "inseparable"
+    },
+    {
+      "incident": "webssh-maxconn",
+      "exit": 0,
+      "wall_s": 29,
+      "claim": "order_witness",
+      "decided_by": "policy",
+      "stop": "no_progress",
+      "decisions_paid": 3,
+      "probes_paid": 7,
+      "model_steps": [
+        {
+          "action": "probe",
+          "handle": "H1",
+          "recipe": "restore",
+          "result": "target_fail"
+        },
+        {
+          "action": "submit",
+          "handle": "H1",
+          "claim_level": "mechanism",
+          "result": "MISSING_EVIDENCE"
+        },
+        {
+          "action": "submit",
+          "handle": null,
+          "claim_level": "order_witness",
+          "result": "MISSING_EVIDENCE"
+        }
+      ]
+    }
+  ]
+}
