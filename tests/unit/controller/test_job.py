@@ -8,8 +8,9 @@ from typing import Any
 import pytest
 
 from orderwitness.context.rank import RankedTest
-from orderwitness.controller.job import JobEnd, JobReport, JobStores, investigate
+from orderwitness.controller.job import JobEnd, JobReport, JobStores, LoopStop, investigate
 from orderwitness.controller.steps import Actor
+from orderwitness.controller.summary import summarize
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget
 from orderwitness.ledger.errors import LedgerError, UnknownRunError
 from orderwitness.ledger.records import AttemptKind, AttemptState, RunPhase
@@ -251,6 +252,43 @@ def test_two_disagreeing_references_close_the_run_as_inconclusive(
     assert not model.requests
     state = ledger.run(report.run_id)
     assert (state.phase, state.verdict) == (RunPhase.CLOSED, Verdict.INCONCLUSIVE)
+
+
+@pytest.mark.parametrize("late", [(0, 1), (1, 2)], ids=["alone", "captured-order"])
+def test_references_that_only_time_out_close_the_run_as_timed_out(
+    late: tuple[int, int], ledger: Ledger, tmp_path: Path
+) -> None:
+    world = World(times_out=late)
+    report = run(ledger, tmp_path, world)
+    assert (report.end, report.stop, report.verdict) == (
+        JobEnd.CLOSED,
+        LoopStop.TIMED_OUT,
+        Verdict.INCONCLUSIVE,
+    )
+    assert len(world.calls) == late[1] + 1
+    assert JobReport.model_validate_json(report.model_dump_json()) == report
+    assert summarize(report).startswith(
+        "job closed: inconclusive (timed_out): the replays hit their time limit"
+    )
+
+
+def test_a_timeout_and_a_contradiction_close_the_run_as_not_reproducible(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    """One replay showed the victim failing alone, so the reason is not the time limit."""
+    report = run(ledger, tmp_path, World(times_out=(0,), alone_fails=1))
+    assert (report.stop, report.verdict) == (StopReason.NOT_REPRODUCIBLE, Verdict.INCONCLUSIVE)
+
+
+def test_one_reference_that_times_out_is_run_once_more(ledger: Ledger, tmp_path: Path) -> None:
+    report = run(ledger, tmp_path, World(times_out=(0,)))
+    assert report.references_held
+    assert report.submission is not None
+    assert report.probes_paid == 6
+
+
+def test_a_model_is_never_offered_the_loops_own_stop_reason() -> None:
+    assert not {reason.value for reason in StopReason} & {reason.value for reason in LoopStop}
 
 
 def test_one_disagreeing_reference_is_run_once_more(ledger: Ledger, tmp_path: Path) -> None:

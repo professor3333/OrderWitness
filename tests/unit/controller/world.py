@@ -80,6 +80,7 @@ class World:
         together: Sequence[str] = (POLLUTER,),
         observes: Sequence[StateHandle] = (),
         observing_fails: bool = True,
+        times_out: Sequence[int] = (),
     ) -> None:
         self.together = frozenset(together)
         self.writes = frozenset(writes)
@@ -90,6 +91,8 @@ class World:
         """Attributes the polluter changes that an observing replay names."""
         self.observing_fails = observing_fails
         """Whether the target failure survives being observed."""
+        self.times_out = frozenset(times_out)
+        """The indices of the calls that hit their time limit before the victim ran."""
         self.calls: list[tuple[tuple[str, ...], Intervention | None]] = []
         self.observed: list[int] = []
         """The indices of the calls that observed."""
@@ -104,11 +107,15 @@ class World:
     ) -> RunReceipt:
         if len(self.calls) == self.stop_at:
             raise WorkerStoppedError
+        late = len(self.calls) in self.times_out
         requested = tuple(order)
         if observe is not None:
             self.observed.append(len(self.calls))
         self.calls.append((requested, intervention))
         victim = requested[-1]
+        if late:
+            cut = receipt(requested, [], timed_out=True, finished=False)
+            return cut.model_copy(update={"wall_ms": 100 + len(self.calls)})
         phases: list[dict[str, Any]] = []
         for nodeid in requested[:-1]:
             phases += clean(nodeid)

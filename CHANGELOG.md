@@ -29,6 +29,9 @@ projects.
 
 ### Fixed
 
+- A job whose references only hit the replay time limit now closes as `timed_out`. It used to close as
+  `not_reproducible`, which says the failure was checked when it was not. It is still inconclusive, and published
+  records keep their reason (ADR 0016, amended, [#96]).
 - The container tests give each trial 60 s, not the product's 15 s, so a slow container start on a busy CI runner no
   longer fails a test about verdicts ([#93]). The tests of the limit itself keep their own limits, and a test requires
   every module that builds a container runner to get the test limit.

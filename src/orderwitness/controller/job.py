@@ -49,6 +49,7 @@ from orderwitness.controller.rules import (
     NoProgress,
     holds,
     restored,
+    timed_out,
     witnessed_pair,
 )
 from orderwitness.controller.steps import OUTAGE, Actor, Step, action_key
@@ -130,6 +131,14 @@ class JobEnd(StrEnum):
     """No claim: the run closed as inconclusive or unsupported."""
 
 
+class LoopStop(StrEnum):
+    """Why the loop itself stopped, for a reason a model is never offered as its own."""
+
+    TIMED_OUT = "timed_out"
+    """The references did not hold, and each replay that failed to hold one hit its time limit.
+    It showed nothing, so nothing says whether the failure reproduces."""
+
+
 class SubmissionStore(DurableStore[Submission]):
     """The claim each run froze, one file per run, written before the run moves on."""
 
@@ -165,7 +174,7 @@ class JobReport(StrictModel):
     submission: Submission | None
     decided_by: Actor | None
     """Who made the accepted submission: the fixed policy or the model."""
-    stop: StopReason | None
+    stop: StopReason | LoopStop | None
     verdict: Verdict | None
     steps: tuple[str, ...]
     decisions_paid: int
@@ -397,7 +406,7 @@ class Investigation:
         )
         self.steps: list[Step] = []
         self.references_held = False
-        self.stop: StopReason | None = None
+        self.stop: StopReason | LoopStop | None = None
         self._latest: dict[str, Step] = {}
 
     # Steps --------------------------------------------------------------------
@@ -475,16 +484,17 @@ class Investigation:
         if self.facts.predecessors > MAX_ORDER:
             self.stop = StopReason.UNSUPPORTED
             return False
-        inconsistent = 0
+        inconsistent: list[Step] = []
         references = (
             (ProbeResult.PASS, policy.alone(self.victim)),
             (ProbeResult.TARGET_FAIL, policy.captured(self.facts.predecessors, self.victim)),
         )
         for expected, decision in references:
-            while not holds(self.act(Actor.POLICY, decision, fresh=True), expected):
-                inconsistent += 1
-                if inconsistent >= INCONSISTENT_LIMIT:
-                    self.stop = StopReason.NOT_REPRODUCIBLE
+            while not holds(step := self.act(Actor.POLICY, decision, fresh=True), expected):
+                inconsistent.append(step)
+                if len(inconsistent) >= INCONSISTENT_LIMIT:
+                    late = all(timed_out(step) for step in inconsistent)
+                    self.stop = LoopStop.TIMED_OUT if late else StopReason.NOT_REPRODUCIBLE
                     return False
         return True
 

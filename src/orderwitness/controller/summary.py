@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from orderwitness.controller.job import JobEnd, JobReport
+from orderwitness.controller.job import JobEnd, JobReport, LoopStop
 from orderwitness.controller.steps import Actor
 from orderwitness.tools.actions import ClaimLevel
 
@@ -41,6 +41,8 @@ def _headline(report: JobReport) -> str:
     if report.end is JobEnd.CLOSED or submission is None:
         verdict = "unknown" if report.verdict is None else report.verdict.value
         reason = "" if report.stop is None else f" ({report.stop.value})"
+        if report.stop is LoopStop.TIMED_OUT:
+            reason += ": the replays hit their time limit, so the failure was never checked"
         return f"job closed: {verdict}{reason}"
     claim = _CLAIMS[submission.claim_level]
     who = "" if report.decided_by is None else f", by {_ACTORS[report.decided_by]}"

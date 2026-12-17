@@ -2,7 +2,8 @@
 
 - **References.** The job starts by checking that the victim passes alone and fails after the
   captured order. A reference that disagrees is run once more; two disagreements end the
-  diagnosis as not reproducible.
+  diagnosis as not reproducible. A replay that hit its time limit counts as one of the two,
+  but it showed nothing: when both did, the diagnosis ends as timed out.
 - **No progress.** A step that adds no observation (a refusal, a repeat that was answered
   from an earlier step, a refused submission, an outage) advances a counter; any step that
   adds one resets it. Two in a row end the search with a partial report.
@@ -26,6 +27,11 @@ NO_PROGRESS_LIMIT = 2
 def holds(step: Step, expected: ProbeResult) -> bool:
     """Whether a probe step ran cleanly and showed the expected outcome."""
     return step.result.ok and step.observed is not None and step.observed.outcome is expected
+
+
+def timed_out(step: Step) -> bool:
+    """Whether a probe step hit its time limit, and so showed nothing either way."""
+    return step.result.code == "TIMEOUT"
 
 
 class NoProgress:
