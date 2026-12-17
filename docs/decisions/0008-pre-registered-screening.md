@@ -196,3 +196,13 @@ These are not rule changes. They record how the rules were carried out.
   drawn from; it cannot exclude the recorded pair itself. When a recorded victim or polluter lies outside the
   directory the CI runs, the whole tree is collected, as the dataset's own runs evidently did. Decided before the
   draft at position 98, whose CI runs `tests` while every recorded victim is in `examples`.
+- **A fork is its own repository.** The duplicate amendment covers one repository at one revision. A fork that the
+  dataset lists under its own URL is screened like any other repository, and its record names the parent. If it
+  yields an incident, that incident belongs to the parent's fault family when splits are assigned, so the two never
+  sit in different splits. Decided before the draft at position 105, a fork of position 81's repository at a revision
+  30 commits later.
+- **A package that lives only under `src/`.** The guest does not install the project; it imports the package from the
+  project's root, and `PYTHONPATH` is reserved by the runner, so a project cannot declare it. A package found only
+  under `src/` is therefore not importable, and a collection that fails for that reason is recorded as a runner
+  limit, like position 72's installed-metadata failure. A `src/` directory reached through a symlink at the root
+  imports normally. Decided before the drafts at positions 102 and 103.
