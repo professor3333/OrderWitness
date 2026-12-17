@@ -92,5 +92,19 @@ QWEN_CODER_1_5B = LocalModelPin(
 )
 """The small comparator: the blueprint's low-memory model, run first on an 8 GB machine."""
 
-PINS = {pin.name: pin for pin in (QWEN_CODER_1_5B,)}
+QWEN_CODER_7B = LocalModelPin(
+    name="qwen2.5-coder-7b-instruct",
+    source="huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+    revision="13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+    file="qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+    quantization="Q4_K_M",
+    gguf_sha256="509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    gguf_bytes=4_683_073_536,
+    license="Apache-2.0",
+    runtime_build="b11960-8642541b2",
+    chat_template_sha256="4e9918361c284a93880606d182d64da6a9fe97cdc1f5c5a78c1c8840444246fc",
+)
+"""The blueprint's primary local model, the single-file Q4_K_M; its chat template is the 1.5B's."""
+
+PINS = {pin.name: pin for pin in (QWEN_CODER_1_5B, QWEN_CODER_7B)}
 """Every pinned local model, by name."""

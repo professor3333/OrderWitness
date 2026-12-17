@@ -76,13 +76,18 @@ nothing of it is published but identifiers and digests.
 
 ## Model
 
-The optional local decision model is qwen2.5-coder-1.5b-instruct (Q4_K_M): the file
-`qwen2.5-coder-1.5b-instruct-q4_k_m.gguf` from
-[Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF) at revision
-`f86cb2c1fa58255f8052cc32aeede1b7482d4361`, SHA-256
-`cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046`, licensed Apache-2.0. Users download it
-themselves; it is never redistributed. It runs on [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT),
-installed separately.
+The optional local decision models are two sizes of Qwen2.5-Coder-Instruct at Q4_K_M:
+- qwen2.5-coder-1.5b-instruct: the file `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf` from
+  [Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF) at revision
+  `f86cb2c1fa58255f8052cc32aeede1b7482d4361`, SHA-256
+  `cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046`, licensed Apache-2.0;
+- qwen2.5-coder-7b-instruct: the file `qwen2.5-coder-7b-instruct-q4_k_m.gguf` from
+  [Qwen/Qwen2.5-Coder-7B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF) at revision
+  `13fb94bfda8c8cf22497dc57b78f391a9acb426a`, SHA-256
+  `509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c`, licensed Apache-2.0.
+
+Users download them themselves; they are never redistributed. They run on
+[llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), installed separately.
 
 ## Libraries
 

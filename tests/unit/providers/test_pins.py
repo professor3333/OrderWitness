@@ -6,7 +6,14 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from orderwitness.providers.pins import QWEN_CODER_1_5B, LocalModelPin, WeightsError, verify_weights
+from orderwitness.providers.pins import (
+    PINS,
+    QWEN_CODER_1_5B,
+    QWEN_CODER_7B,
+    LocalModelPin,
+    WeightsError,
+    verify_weights,
+)
 
 
 def pinned(content: bytes, **changes: object) -> LocalModelPin:
@@ -19,6 +26,16 @@ def test_the_model_id_names_the_model_and_digests_the_whole_pin() -> None:
         QWEN_CODER_1_5B.model_id
         == f"qwen2.5-coder-1.5b-instruct-q4_k_m@{QWEN_CODER_1_5B.digest[:12]}"
     )
+    assert QWEN_CODER_7B.model_id == f"qwen2.5-coder-7b-instruct-q4_k_m@{QWEN_CODER_7B.digest[:12]}"
+
+
+def test_both_models_share_the_runtime_template_and_decoding_but_not_the_weights() -> None:
+    assert sorted(PINS) == ["qwen2.5-coder-1.5b-instruct", "qwen2.5-coder-7b-instruct"]
+    shared = ("runtime_build", "chat_template_sha256", "context_tokens", "temperature", "seed")
+    for field in shared:
+        assert getattr(QWEN_CODER_7B, field) == getattr(QWEN_CODER_1_5B, field)
+    assert QWEN_CODER_7B.gguf_sha256 != QWEN_CODER_1_5B.gguf_sha256
+    assert QWEN_CODER_7B.model_id != QWEN_CODER_1_5B.model_id
 
 
 @pytest.mark.parametrize(
