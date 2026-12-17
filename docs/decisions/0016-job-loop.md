@@ -91,3 +91,16 @@ that remain plausible once a pair is witnessed.
   reasons and on observations.
 - Not decided here: the code index behind locate and read, the 7B model, and any tuning of the prompts, which must
   use development cases only.
+
+## Amendments
+
+- **2026-12-17: references that only timed out close the job as `timed_out`.** Until now, two references that did not
+  hold closed the job as `not_reproducible`, whatever had happened to them. In policy 4's held-out run, both of
+  sporco's replays of its captured order hit the 15 s limit. They showed nothing, yet the reason read as "the order
+  does not fail" ([#96](https://github.com/professor3333/OrderWitness/issues/96)).
+  - When every reference that did not hold hit its time limit, the reason is now `timed_out`. If one of them showed
+    the wrong outcome, it stays `not_reproducible`.
+  - The rest is unchanged: the job still closes as `inconclusive`, and a timeout still costs at most one more replay.
+  - The reason belongs to the loop. A model's stop action is not offered it, so the decision schema and the policy
+    version stay as they were.
+  - Published job records keep the reason they were written with.
