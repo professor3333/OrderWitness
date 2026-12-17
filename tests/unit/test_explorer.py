@@ -86,6 +86,9 @@ def test_each_job_carries_the_verdict_signed_for_its_own_claim(site: Path) -> No
         (job["run"], job["incident"]): (job["handle"], job["signed"]) for job in carrying
     } == signed
     assert len(carrying) == len(signed)
+    # A run with a fixed arm had that arm's claims signed; the other run had a new claim signed.
+    arms = {(job["run"], job["arm"]) for job in carrying if job["arm"] != "fixed"}
+    assert arms == {("job-loop-models", "1.5b")}
 
 
 def test_a_signed_verdict_that_no_job_claimed_stops_the_build(tmp_path: Path) -> None:

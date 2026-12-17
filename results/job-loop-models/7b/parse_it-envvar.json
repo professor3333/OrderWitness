@@ -1,0 +1,36 @@
+{
+  "run_id": "rc6a2739823be7607",
+  "resumed": false,
+  "policy_hash": "d17e2ae84dcc3f597d8cdab7ab2f7d27ced4e674bded454a0a936edf63284928",
+  "model_id": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+  "end": "closed",
+  "references_held": false,
+  "submission": null,
+  "decided_by": null,
+  "stop": "not_reproducible",
+  "verdict": "inconclusive",
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> TIMEOUT: the replay hit its time limit (receipt E1)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> TIMEOUT: the replay hit its time limit (receipt E2)"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 2,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 2,
+    "tool_calls": 2,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-17",
+  "code_commit": "404aa73ed6825fee85cf05ac4f14198dc10e697d",
+  "seed_text": "<incident>/301",
+  "models": [
+    {
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "variants": 10,
+      "factor": [
+        0.75,
+        1.25
+      ],
+      "cases": [
+        {
+          "incident": "wcraas_common-env",
+          "in_the_job": "probe restore H3",
+          "same_prompt_again": "probe restore H3",
+          "same_text_again": true,
+          "durations_in_prompt": 4,
+          "changed_durations": {
+            "probe restore H3": 10
+          }
+        },
+        {
+          "incident": "ljson-delete",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 9,
+          "changed_durations": {
+            "probe restore H1": 10
+          }
+        },
+        {
+          "incident": "vcdriver-config",
+          "in_the_job": "probe restore H8",
+          "same_prompt_again": "probe restore H8",
+          "same_text_again": true,
+          "durations_in_prompt": 7,
+          "changed_durations": {
+            "probe restore H8": 10
+          }
+        },
+        {
+          "incident": "config-better-xdg-cache",
+          "in_the_job": "probe restore H3",
+          "same_prompt_again": "probe restore H3",
+          "same_text_again": true,
+          "durations_in_prompt": 10,
+          "changed_durations": {
+            "probe restore H3": 10
+          }
+        },
+        {
+          "incident": "chuda-verbose",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 8,
+          "changed_durations": {
+            "probe restore H1": 10
+          }
+        },
+        {
+          "incident": "epsagon-python-disable",
+          "in_the_job": "submit mechanism H1",
+          "same_prompt_again": "submit mechanism H1",
+          "same_text_again": true,
+          "durations_in_prompt": 9,
+          "changed_durations": {
+            "probe restore H1": 1,
+            "submit mechanism H1": 9
+          }
+        },
+        {
+          "incident": "terrascan-failures",
+          "in_the_job": "submit mechanism H1",
+          "same_prompt_again": "submit mechanism H1",
+          "same_text_again": true,
+          "durations_in_prompt": 5,
+          "changed_durations": {
+            "probe restore H1": 3,
+            "submit mechanism H1": 7
+          }
+        },
+        {
+          "incident": "webssh-maxconn",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 6,
+          "changed_durations": {
+            "probe restore H1": 10
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "variants": 5,
+      "factor": [
+        0.75,
+        1.25
+      ],
+      "cases": [
+        {
+          "incident": "wcraas_common-env",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 4,
+          "changed_durations": {
+            "probe restore H1": 5
+          }
+        },
+        {
+          "incident": "ljson-delete",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 9,
+          "changed_durations": {
+            "probe restore H1": 5
+          }
+        },
+        {
+          "incident": "vcdriver-config",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 7,
+          "changed_durations": {
+            "probe restore H1": 5
+          }
+        },
+        {
+          "incident": "config-better-xdg-cache",
+          "in_the_job": "probe restore H3",
+          "same_prompt_again": "probe restore H3",
+          "same_text_again": true,
+          "durations_in_prompt": 10,
+          "changed_durations": {
+            "probe restore H3": 5
+          }
+        },
+        {
+          "incident": "chuda-verbose",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 8,
+          "changed_durations": {
+            "probe restore H1": 5
+          }
+        },
+        {
+          "incident": "epsagon-python-disable",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 9,
+          "changed_durations": {
+            "probe restore H1": 5
+          }
+        },
+        {
+          "incident": "terrascan-failures",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 5,
+          "changed_durations": {
+            "probe restore H1": 5
+          }
+        },
+        {
+          "incident": "webssh-maxconn",
+          "in_the_job": "probe restore H1",
+          "same_prompt_again": "probe restore H1",
+          "same_text_again": true,
+          "durations_in_prompt": 6,
+          "changed_durations": {
+            "probe restore H1": 5
+          }
+        }
+      ]
+    }
+  ]
+}

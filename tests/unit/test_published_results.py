@@ -1,6 +1,7 @@
 """Published results must stay checkable: verdicts and bundles verify, names never collide."""
 
 import json
+import re
 import shutil
 import subprocess
 from collections import Counter
@@ -284,6 +285,7 @@ JOB_LOOP_POLICY3 = REPO / "results" / "job-loop-policy3"
 JOB_LOOP_HELDOUT = REPO / "results" / "job-loop-heldout"
 JOB_LOOP_POLICY4 = REPO / "results" / "job-loop-policy4"
 JOB_LOOP_POLICY4_HELDOUT = REPO / "results" / "job-loop-policy4-heldout"
+JOB_LOOP_MODELS = REPO / "results" / "job-loop-models"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
@@ -292,10 +294,14 @@ JOB_RESULTS = {
     JOB_LOOP_HELDOUT: ({"fixed": (1, 18, 0)}, {"fixed": 0}),
     JOB_LOOP_POLICY4: ({"fixed": (10, 22, 0)}, {"fixed": 0}),
     JOB_LOOP_POLICY4_HELDOUT: ({"fixed": (2, 2, 1)}, {"fixed": 0}),
+    JOB_LOOP_MODELS: ({"1.5b": (7, 25, 0), "7b": (8, 22, 2)}, {"1.5b": 21, "7b": 52}),
 }
 SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4]
 """The runs whose policy searches for the polluter first."""
-REFUSED = {(JOB_LOOP_POLICY4, "ljson-delete"): Verdict.ORDER_WITNESS_ONLY}
+REFUSED = {
+    (JOB_LOOP_POLICY4, "ljson-delete"): Verdict.ORDER_WITNESS_ONLY,
+    (JOB_LOOP_MODELS, "ljson-delete"): Verdict.ORDER_WITNESS_ONLY,
+}
 """Job mechanism claims the verifier did not support, and the verdict it signed instead."""
 
 
@@ -376,8 +382,9 @@ def test_the_job_loop_mechanism_claims_were_verified_and_signed(candidate_path: 
     )
     statement = check_verdict(verdict_path.read_text(), public, candidate=candidate).statement
     assert statement.verdict is REFUSED.get((results, incident), Verdict.MECHANISM_SUPPORTED)
-    report = _job_report(results, "fixed", incident)
-    job = next(j for j in _jobs(results) if (j["arm"], j["incident"]) == ("fixed", incident))
+    arm = "1.5b" if results == JOB_LOOP_MODELS else "fixed"
+    report = _job_report(results, arm, incident)
+    job = next(j for j in _jobs(results) if (j["arm"], j["incident"]) == (arm, incident))
     assert report.submission is not None
     assert (report.submission.polluter, report.submission.handle) == (
         candidate.polluter,
@@ -577,3 +584,121 @@ def test_the_model_smoke_records_compare_the_two_models_on_the_same_asks() -> No
     assert [[a.reply for a in c.asks] for c in again.cases] == [
         [a.reply for a in c.asks] for c in small.cases
     ]
+
+
+MODEL_STEP = re.compile(r"\d+\. model: (?P<decision>.*)", re.DOTALL)
+
+
+def _model_steps(report: JobReport) -> list[dict[str, Any]]:
+    """What the model asked for at each of its steps, and what came of it."""
+    steps = []
+    for line in report.steps:
+        found = MODEL_STEP.fullmatch(line)
+        if found is None:
+            continue
+        decision, end = json.JSONDecoder().raw_decode(found["decision"])
+        args, rest = decision["args"], found["decision"][end:]
+        step = {"action": decision["action"], "handle": args.get("handle")}
+        if decision["action"] == "probe":
+            outcome = re.search(r'"outcome":"(\w+)"', rest)
+            step |= {"recipe": args["recipe"]}
+        else:
+            outcome = re.search(r"-> (\w+)", rest)
+            step |= {"claim_level": args.get("claim_level")}
+        steps.append(step | {"result": None if outcome is None else outcome[1]})
+    return steps
+
+
+def _claim(report: JobReport) -> tuple[str, str, StateHandle | None] | None:
+    made = report.submission
+    return None if made is None else (made.claim_level.value, made.polluter, made.handle)
+
+
+def test_the_two_models_in_job_policy_4_against_their_declaration() -> None:
+    """DECLARED.md: what the arms share with the fixed policy, and what neither could reach."""
+    declared = (JOB_LOOP_MODELS / "DECLARED.md").read_text(encoding="utf-8")
+    table = declared.split("## Which incidents reach a model", 1)[1].split("## Expected", 1)[0]
+    asked = set(re.findall(r"^\| `([^`]+)` \|", table, re.MULTILINE))
+    assert len(asked) == 8
+    fixed = {
+        job["incident"]: _job_report(JOB_LOOP_POLICY4, "fixed", job["incident"])
+        for job in _jobs(JOB_LOOP_POLICY4)
+    }
+    arms: dict[str, dict[str, JobReport]] = {"1.5b": {}, "7b": {}}
+    for job in _jobs(JOB_LOOP_MODELS):
+        report = _job_report(JOB_LOOP_MODELS, job["arm"], job["incident"])
+        arms[job["arm"]][job["incident"]] = report
+        assert len(job.get("decision_ms", [])) == report.decisions_paid
+    for reports in arms.values():
+        assert set(reports) == set(fixed)
+        assert {name for name, report in reports.items() if report.decisions_paid} == asked
+    # 1. Elsewhere each arm repeats the fixed arm. With the 7B loaded, two jobs timed out instead.
+    timed_out = {"parse_it-envvar", "scikit-hep-numpydataset"}
+    for arm, lost in (("1.5b", set[str]()), ("7b", timed_out)):
+        assert {
+            name for name in set(fixed) - asked if _claim(arms[arm][name]) != _claim(fixed[name])
+        } == lost
+        for name in lost:
+            report = arms[arm][name]
+            assert report.stop is StopReason.NOT_REPRODUCIBLE
+            assert sum("-> TIMEOUT: " in step for step in report.steps) == 2
+        # metcli's fixed job had replayed a reference that timed out when its host woke.
+        assert {
+            name: fixed[name].probes_paid - arms[arm][name].probes_paid
+            for name in set(fixed) - asked - lost
+            if fixed[name].probes_paid != arms[arm][name].probes_paid
+        } == {"metcli-met-request": 1}
+    # 2 and 3. No arm claims a mechanism where no restore of the fixed arm rescued the victim.
+    reachable = {"config-better-xdg-cache", "chuda-verbose", "terrascan-failures"}
+    claimed = {
+        arm: {name for name in asked if (found := _claim(reports[name])) and found[2] is not None}
+        for arm, reports in arms.items()
+    }
+    # 4. The 1.5B claimed none of the three the fixed policy has; the 7B claimed all three.
+    assert claimed == {"1.5b": {"ljson-delete"}, "7b": reachable}
+    for name in reachable:
+        assert _claim(arms["7b"][name]) == _claim(fixed[name])
+    restores = {
+        arm: sum(
+            step["action"] == "probe" for name in asked for step in _model_steps(reports[name])
+        )
+        for arm, reports in arms.items()
+    }
+    assert restores == {"1.5b": 6, "7b": 37}
+
+
+def test_the_rerun_of_the_small_model_repeats_its_lost_first_attempt_but_for_one_job() -> None:
+    first = json.loads((JOB_LOOP_MODELS / "first-attempt.json").read_text())
+    jobs = {job["incident"]: job for job in _jobs(JOB_LOOP_MODELS) if job["arm"] == "1.5b"}
+    assert {job["incident"] for job in first["jobs"]} == set(jobs)
+    changed = set()
+    for before in first["jobs"]:
+        report = _job_report(JOB_LOOP_MODELS, "1.5b", before["incident"])
+        assert report.submission is not None
+        assert report.model_id == first["model"]
+        assert (
+            report.submission.claim_level.value,
+            report.decided_by,
+            None if report.stop is None else report.stop.value,
+        ) == (before["claim"], before["decided_by"], before["stop"])
+        if _model_steps(report) != before.get("model_steps", []):
+            changed.add(before["incident"])
+    assert changed == {"terrascan-failures"}
+
+
+def test_replay_times_alone_changed_first_decisions_of_the_small_model_only() -> None:
+    record = json.loads((JOB_LOOP_MODELS / "replay-times.json").read_text())
+    changed: dict[str, dict[str, int]] = {}
+    for arm, model in zip(("1.5b", "7b"), record["models"], strict=True):
+        assert model["model"] == next(j["model"] for j in _jobs(JOB_LOOP_MODELS) if j["arm"] == arm)
+        changed[arm] = {}
+        for case in model["cases"]:
+            first = _model_steps(_job_report(JOB_LOOP_MODELS, arm, case["incident"]))[0]
+            asked = first.get("recipe") or first["claim_level"]
+            assert case["in_the_job"] == f"{first['action']} {asked} {first['handle']}"
+            assert case["same_text_again"]
+            choices = case["changed_durations"]
+            assert sum(choices.values()) == model["variants"]
+            if other := model["variants"] - choices.get(case["in_the_job"], 0):
+                changed[arm][case["incident"]] = other
+    assert changed == {"1.5b": {"terrascan-failures": 3, "epsagon-python-disable": 1}, "7b": {}}
