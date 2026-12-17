@@ -18,6 +18,13 @@ const RUN_TEXT = {
   "job-loop-heldout": "job loop, policy 3, held-out",
   "job-loop-policy4": "job loop, policy 4",
   "job-loop-policy4-heldout": "job loop, policy 4, held-out",
+  "job-loop-models": "job loop, policy 4, two models",
+};
+const ARM_TEXT = {
+  "fixed": "fixed policy",
+  "model": "with the 1.5B model",
+  "1.5b": "with the 1.5B model",
+  "7b": "with the 7B model",
 };
 const STATUS_TEXT = {
   reproduced: "reproduced",
@@ -193,7 +200,7 @@ function jobsView() {
     body.replaceChildren(...shown.map((j) => el("tr", {},
       el("td", {}, j.incident),
       el("td", {}, RUN_TEXT[j.run] || j.run),
-      el("td", {}, j.arm === "model" ? "1.5B model" : "fixed policy"),
+      el("td", {}, ARM_TEXT[j.arm] || j.arm),
       el("td", {}, j.claim === null ? el("span", { class: "muted" }, `closed: ${j.stop || j.end}`)
         : [j.claim === "mechanism" ? "mechanism" : "order witness", j.handle ? [" on ", el("code", {}, j.handle)] : null]),
       el("td", {}, j.signed ? verdictBadge(j.signed) : el("span", { class: "muted" }, "–")),
@@ -207,14 +214,15 @@ function jobsView() {
   const view = [
     el("h1", {}, "Jobs"),
     el("p", {}, "Each row is one ", el("code", {}, "ow investigate"), " job: one incident, run as one ledger job that pays ",
-      "for every replay and model decision. A mechanism claim counts only once the verifier signs it as supported. The ",
-      "model arms' claims were the fixed arm's own and were not signed a second time."),
+      "for every replay and model decision. A mechanism claim counts only once the verifier signs it as supported. A ",
+      "claim the fixed policy had already had signed, on the same incident and handle, was not signed again when a ",
+      "model arm made it."),
     el("div", { class: "controls" },
       filterBox("Filter by incident or handle", (q) => { query = q; render(); }),
       select("runs", runsOf(rows), (r) => { run = r; render(); })),
     count,
     el("div", { class: "scroll" }, el("table", {},
-      el("thead", {}, el("tr", {}, ["Incident", "Run", "Decided by", "Claim", "Verifier", "Replays", "Decisions", "Time", ""].map((h) => el("th", { scope: "col" }, h)))),
+      el("thead", {}, el("tr", {}, ["Incident", "Run", "Arm", "Claim", "Verifier", "Replays", "Decisions", "Time", ""].map((h) => el("th", { scope: "col" }, h)))),
       body)),
   ];
   render();

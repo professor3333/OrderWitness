@@ -95,12 +95,15 @@ def verdicts(results: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def jobs(results: Path, signed: dict[tuple[str, str], str]) -> list[dict[str, Any]]:
+def jobs(results: Path, signed: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Every job of every job-loop run, with its claim, what it paid, and its verdict if signed.
 
-    ``signed`` maps a run and an incident to the verdict the verifier signed for that job's
-    claim. Only the fixed arm's claims were signed; a model arm's claim was the fixed arm's own.
+    ``signed`` holds the signed verdicts. A run signs each claim once, so the first of its
+    arms to claim that handle carries the verdict.
     """
+    waiting = {
+        (row["run"], row["name"]): row for row in signed if row["run"].startswith("job-loop")
+    }
     rows = []
     for index in sorted(results.glob("job-loop*/jobs.json")):
         run = index.parent.name
@@ -109,22 +112,30 @@ def jobs(results: Path, signed: dict[tuple[str, str], str]) -> list[dict[str, An
             report = json.loads(report_path.read_text())
             submission = report.get("submission")
             handle = (submission or {}).get("handle")
+            named = None if handle is None else f"{handle['kind']}:{handle['name']}"
+            verdict = waiting.get((run, job["incident"]))
+            if verdict is not None and named == verdict["handle"]:
+                del waiting[run, job["incident"]]
+            else:
+                verdict = None
             rows.append(
                 {
                     "run": run,
                     "arm": job["arm"],
                     "incident": job["incident"],
                     "claim": None if submission is None else submission["claim_level"],
-                    "handle": None if handle is None else f"{handle['kind']}:{handle['name']}",
+                    "handle": named,
                     "end": report["end"],
                     "stop": report["stop"],
-                    "signed": signed.get((run, job["incident"])) if job["arm"] == "fixed" else None,
+                    "signed": None if verdict is None else verdict["verdict"],
                     "replays": report["probes_paid"],
                     "decisions": report["spent"]["decisions"],
                     "wall_s": job["wall_s"],
                     "link": _blob(report_path, results),
                 }
             )
+    if waiting:
+        raise SiteError(f"signed verdicts that no job claimed: {sorted(waiting)}")
     return rows
 
 
@@ -169,7 +180,7 @@ def reproductions(results: Path) -> list[dict[str, Any]]:
 def build(results: Path, page: Path, out: Path, *, commit: str | None) -> dict[str, Any]:
     """Write the page and its data to ``out``; return the data's summary."""
     signed = verdicts(results)
-    job_rows = jobs(results, {(row["run"], row["name"]): row["verdict"] for row in signed})
+    job_rows = jobs(results, signed)
     screened = screening(results)
     replays = reproductions(results)
     data = {

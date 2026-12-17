@@ -76,14 +76,28 @@ def test_controls_come_only_from_the_declared_folder_and_none_is_supported(site:
 
 def test_each_job_carries_the_verdict_signed_for_its_own_claim(site: Path) -> None:
     evidence = _evidence(site)
-    signed = {(row["run"], row["name"]): row["verdict"] for row in evidence["verdicts"]}
-    for job in evidence["jobs"]:
-        expected = signed.get((job["run"], job["incident"])) if job["arm"] == "fixed" else None
-        assert job["signed"] == expected, (job["run"], job["incident"], job["arm"])
-        if job["signed"] is not None:
-            assert job["claim"] == "mechanism"
-    job_verdicts = sum(row["run"] != "signed" for row in evidence["verdicts"])
-    assert sum(job["signed"] is not None for job in evidence["jobs"]) == job_verdicts
+    signed = {
+        (row["run"], row["name"]): (row["handle"], row["verdict"])
+        for row in evidence["verdicts"]
+        if row["run"] != "signed"
+    }
+    carrying = [job for job in evidence["jobs"] if job["signed"] is not None]
+    assert {
+        (job["run"], job["incident"]): (job["handle"], job["signed"]) for job in carrying
+    } == signed
+    assert len(carrying) == len(signed)
+
+
+def test_a_signed_verdict_that_no_job_claimed_stops_the_build(tmp_path: Path) -> None:
+    results = tmp_path / "results"
+    shutil.copytree(RESULTS, results)
+    run = results / "job-loop-policy4"
+    for suffix in ("candidate.json", "verdict.json"):
+        (run / "signed" / f"ljson-delete.{suffix}").rename(
+            run / "signed" / f"anonapi-factory-sequence.{suffix}"
+        )
+    with pytest.raises(SiteError, match="no job claimed"):
+        build(results, ROOT / "site", tmp_path / "out", commit=None)
 
 
 def test_every_link_points_at_a_committed_results_file(site: Path) -> None:
