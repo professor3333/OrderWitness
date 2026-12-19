@@ -11,7 +11,8 @@ trial.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Protocol
@@ -74,7 +75,7 @@ def draft_incident(
     if not collection.complete:
         return Draft(
             status=DraftStatus.COLLECTION_FAILED,
-            reason=_collection_failure(collection),
+            reason=collection_failure(collection),
             collected=len(collected),
         )
     missing = [node for node in (polluter, victim) if node not in collected]
@@ -118,25 +119,27 @@ def draft_incident(
             collected=len(collected),
         )
     target = pair.victim_signature
-    dropped: list[str] = []
-    for _ in range(MAX_REDRAWS + 1):
-        pool = [node for node in collected if node not in dropped]
-        others = len(set(pool) - {polluter, victim})
-        order = reconstruct_order(
-            pool, polluter, victim, unrelated=min(unrelated, others), seed=seed
-        )
-        receipt = runner.run(project, order)
-        unclean = [node for node in order[:-1] if node != polluter and not _clean(receipt, node)]
-        if not unclean:
-            break
-        dropped.extend(unclean)
-    else:
+    drawn = draw_clean_order(
+        runner,
+        project,
+        collected,
+        lambda pool: reconstruct_order(
+            pool,
+            polluter,
+            victim,
+            unrelated=min(unrelated, len(set(pool) - {polluter, victim})),
+            seed=seed,
+        ),
+        keep=(polluter,),
+    )
+    if drawn.receipt is None:
         return Draft(
             status=DraftStatus.UNCLEAN_ORDER,
             reason=f"unrelated tests kept failing after {MAX_REDRAWS} redraws",
             collected=len(collected),
-            dropped=tuple(dropped),
+            dropped=drawn.dropped,
         )
+    order, receipt, dropped = drawn.order, drawn.receipt, drawn.dropped
     observed = classify(receipt, victim, target)
     if observed.result is not ProbeResult.TARGET_FAIL:
         detail = observed.reason.value if observed.reason else observed.result.value
@@ -144,7 +147,7 @@ def draft_incident(
             status=DraftStatus.ORDER_DOES_NOT_FAIL,
             reason=f"the reconstructed order gave {detail} for the victim, not the target",
             collected=len(collected),
-            dropped=tuple(dropped),
+            dropped=dropped,
         )
     incident = IncidentManifest(
         schema_version=1,
@@ -164,8 +167,44 @@ def draft_incident(
         ),
         collected=len(collected),
         incident=incident,
-        dropped=tuple(dropped),
+        dropped=dropped,
     )
+
+
+@dataclass(frozen=True)
+class DrawnOrder:
+    """An order whose unrelated tests all passed, and the replay that showed it.
+
+    ``receipt`` is ``None`` when unrelated tests kept failing after every redraw.
+    """
+
+    order: tuple[str, ...]
+    receipt: RunReceipt | None
+    dropped: tuple[str, ...]
+
+
+def draw_clean_order(
+    runner: DraftRunner,
+    project: Path,
+    collected: Sequence[str],
+    draw: Callable[[Sequence[str]], tuple[str, ...]],
+    *,
+    keep: Sequence[str] = (),
+) -> DrawnOrder:
+    """Replay the order ``draw`` gives, dropping unrelated tests that fail and drawing again.
+
+    The last test of the order is its victim. It and the tests in ``keep`` are never dropped.
+    """
+    dropped: list[str] = []
+    order: tuple[str, ...] = ()
+    for _ in range(MAX_REDRAWS + 1):
+        order = draw([node for node in collected if node not in dropped])
+        receipt = runner.run(project, order)
+        unclean = [n for n in order[:-1] if n not in keep and not _clean(receipt, n)]
+        if not unclean:
+            return DrawnOrder(order=order, receipt=receipt, dropped=tuple(dropped))
+        dropped.extend(unclean)
+    return DrawnOrder(order=order, receipt=None, dropped=tuple(dropped))
 
 
 def _clean(receipt: RunReceipt, node: str) -> bool:
@@ -173,7 +212,7 @@ def _clean(receipt: RunReceipt, node: str) -> bool:
     return len(phases) == 3 and all(p.outcome is Outcome.PASSED for p in phases)
 
 
-def _collection_failure(collection: CollectionResult) -> str:
+def collection_failure(collection: CollectionResult) -> str:
     if collection.timed_out:
         return f"collection timed out after {collection.wall_ms / 1000:.0f} s"
     if collection.collect_errors:
