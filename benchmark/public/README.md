@@ -66,6 +66,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `plcx-clientx.json` | `Cognexa/plcx` @ `2756c0b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `HARK-simulated-values.json` | `econ-ark/HARK` @ `c9138af` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `schematics_to_swagger-compound-type.json` | `Alexei-Kornienko/schematics_to_swagger` @ `d9c1c9e` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `wellpathpy-wellhead.json` | `Zabamund/wellpathpy` @ `f29b14a` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means the order was built around a pair known from iPFlakies: other tests sampled
   from the real collection, the polluter at a random position, the victim last

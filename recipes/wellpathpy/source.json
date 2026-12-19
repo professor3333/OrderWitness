@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/Zabamund/wellpathpy",
+  "revision": "f29b14a9a1c46e77ea98b141e3cdc43674654ea2",
+  "license": "LGPL-3.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Zabamund/wellpathpy/tar.gz/f29b14a9a1c46e77ea98b141e3cdc43674654ea2",
+    "sha256": "1e4dd6eaf69e70a409fdc38576105ffd1fdc26c4a45dfe89b53c43e13d44abba"
+  },
+  "tree": {
+    "files": 52,
+    "sha256": "2d0a17c6123a381309ca78894abd35a0a415cf4ad6d4a4af3e82bdd168306644",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/wellpathpy/requirements.txt",
+    "tag": "orderwitness-guest:wellpathpy-f29b14a"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "setuptools-scm",
+    "pytest-runner"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

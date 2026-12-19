@@ -85,6 +85,7 @@ nothing of it is published but identifiers and digests.
 | Verifone | https://github.com/vilkasgroup/Verifone | `5509c08767a9b482cfe5a9572854cf4c73ad6c02` | MIT |
 | wcraas_common | https://github.com/WCraaS/wcraas_common | `af209ab412c18473edfaaf2871eef9c0357b91e9` | MIT |
 | webssh | https://github.com/huashengdun/webssh | `51d527fe75a62aed239126a6697749a30baecb30` | MIT |
+| wellpathpy | https://github.com/Zabamund/wellpathpy | `f29b14a9a1c46e77ea98b141e3cdc43674654ea2` | LGPL-3.0 |
 
 ## Model
 

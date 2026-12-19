@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Zabamund/wellpathpy",
+  "revision": "f29b14a9a1c46e77ea98b141e3cdc43674654ea2",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "wellpathpy/test/test_interpolate.py::test_inter_pos_md_throws",
+    "wellpathpy/test/test_mincurve.py::test_bad_normalising_throws",
+    "wellpathpy/test/test_unit_conversion.py::test_datum_user_unit_registry",
+    "wellpathpy/test/test_location.py::test_zero",
+    "wellpathpy/test/test_interpolate.py::test_equivalent_position_curve_after_interpolation_tvd[9]",
+    "wellpathpy/test/test_location.py::test_tvdss",
+    "wellpathpy/test/test_interpolate.py::test_equivalent_deviation_curve_after_interpolation_md[10]",
+    "wellpathpy/test/test_rad_curve.py::test_md_throws",
+    "wellpathpy/test/test_geometry.py::test_south_east_down",
+    "wellpathpy/test/test_rad_curve.py::test_azi_throws",
+    "wellpathpy/test/test_mincurve.py::test_increasing_md_throws",
+    "wellpathpy/test/test_geometry.py::test_north_west_down",
+    "wellpathpy/test/test_calculations.py::test_min_curve_rf",
+    "wellpathpy/test/test_location.py::test_wellhead"
+  ],
+  "victim": "wellpathpy/test/test_location.py::test_wellhead",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "wellpathpy/test/test_location.py:44",
+    "message_fingerprint": "3232865a5375204c548195abbbbc0cb9cecaa16a648f5ac45b9308a4c860dfc5"
+  },
+  "provenance": "reconstructed"
+}
