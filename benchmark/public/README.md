@@ -64,6 +64,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `QTAF-assert-failure.json` | `Tencent/QTAF` @ `c9141e8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `flask-smorest-max-page-size.json` | `marshmallow-code/flask-smorest` @ `02e9e84` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `plcx-clientx.json` | `Cognexa/plcx` @ `2756c0b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `HARK-simulated-values.json` | `econ-ark/HARK` @ `c9138af` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means the order was built around a pair known from iPFlakies: other tests sampled
   from the real collection, the polluter at a random position, the victim last

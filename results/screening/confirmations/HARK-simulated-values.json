@@ -1,0 +1,174 @@
+{
+  "incident_digest": "9387d1c3d5692fd47c1dadb2fdfa7bded1e7f5099e718c0089980401fb54c4be",
+  "victim": "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values",
+  "order": [
+    "HARK/tests/test_core.py::testdistanceMetric::test_array",
+    "HARK/tests/test_parallel.py::testParallel::test_multiThreadCommands",
+    "HARK/tests/test_distribution.py::DiscreteDistributionTests::test_drawDiscrete",
+    "HARK/tests/test_distribution.py::DistributionClassTests::test_drawMeanOneLognormal",
+    "HARK/tests/test_discrete.py::testsForDiscreteChoice::test_noShock2DBothEqualValue",
+    "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerTypeCyclical::test_cyclical",
+    "HARK/ConsumptionSaving/tests/test_PerfForesightConsumerType.py::testPerfForesightConsumerType::test_another_solution",
+    "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testBufferStock::test_GICFails",
+    "HARK/ConsumptionSaving/tests/test_ConsPortfolioModel.py::testPortfolioConsumerType::test_RiskyShareFunc",
+    "HARK/ConsumptionSaving/tests/test_KinkedRconsumerType.py::testKinkedRConsumerType::test_liquidity_constraint",
+    "HARK/tests/test_distribution.py::DistributionClassTests::test_Normal",
+    "HARK/ConsumptionSaving/tests/test_ConsPrefShockModel.py::testPrefShockConsumerType::test_simulation",
+    "HARK/ConsumptionSaving/tests/test_ConsMarkovModel.py::test_ConsMarkovSolver::test_simulation",
+    "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py:105",
+    "message_fingerprint": "848d5ee49b1f590199e9674ca76d69032a27cf5968c8a540cddf9d07481e7486"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+      ],
+      "wall_ms": 1455,
+      "image": "sha256:65da424661e873670ccee8afff865a9012d9d42cdabdb97967ea412b1d6e80d4",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+      ],
+      "wall_ms": 737,
+      "image": "sha256:65da424661e873670ccee8afff865a9012d9d42cdabdb97967ea412b1d6e80d4",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+      ],
+      "wall_ms": 677,
+      "image": "sha256:65da424661e873670ccee8afff865a9012d9d42cdabdb97967ea412b1d6e80d4",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py:105",
+          "message_fingerprint": "848d5ee49b1f590199e9674ca76d69032a27cf5968c8a540cddf9d07481e7486"
+        }
+      },
+      "actual_order": [
+        "HARK/tests/test_core.py::testdistanceMetric::test_array",
+        "HARK/tests/test_parallel.py::testParallel::test_multiThreadCommands",
+        "HARK/tests/test_distribution.py::DiscreteDistributionTests::test_drawDiscrete",
+        "HARK/tests/test_distribution.py::DistributionClassTests::test_drawMeanOneLognormal",
+        "HARK/tests/test_discrete.py::testsForDiscreteChoice::test_noShock2DBothEqualValue",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerTypeCyclical::test_cyclical",
+        "HARK/ConsumptionSaving/tests/test_PerfForesightConsumerType.py::testPerfForesightConsumerType::test_another_solution",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testBufferStock::test_GICFails",
+        "HARK/ConsumptionSaving/tests/test_ConsPortfolioModel.py::testPortfolioConsumerType::test_RiskyShareFunc",
+        "HARK/ConsumptionSaving/tests/test_KinkedRconsumerType.py::testKinkedRConsumerType::test_liquidity_constraint",
+        "HARK/tests/test_distribution.py::DistributionClassTests::test_Normal",
+        "HARK/ConsumptionSaving/tests/test_ConsPrefShockModel.py::testPrefShockConsumerType::test_simulation",
+        "HARK/ConsumptionSaving/tests/test_ConsMarkovModel.py::test_ConsMarkovSolver::test_simulation",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+      ],
+      "wall_ms": 8084,
+      "image": "sha256:65da424661e873670ccee8afff865a9012d9d42cdabdb97967ea412b1d6e80d4",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py:105",
+          "message_fingerprint": "848d5ee49b1f590199e9674ca76d69032a27cf5968c8a540cddf9d07481e7486"
+        }
+      },
+      "actual_order": [
+        "HARK/tests/test_core.py::testdistanceMetric::test_array",
+        "HARK/tests/test_parallel.py::testParallel::test_multiThreadCommands",
+        "HARK/tests/test_distribution.py::DiscreteDistributionTests::test_drawDiscrete",
+        "HARK/tests/test_distribution.py::DistributionClassTests::test_drawMeanOneLognormal",
+        "HARK/tests/test_discrete.py::testsForDiscreteChoice::test_noShock2DBothEqualValue",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerTypeCyclical::test_cyclical",
+        "HARK/ConsumptionSaving/tests/test_PerfForesightConsumerType.py::testPerfForesightConsumerType::test_another_solution",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testBufferStock::test_GICFails",
+        "HARK/ConsumptionSaving/tests/test_ConsPortfolioModel.py::testPortfolioConsumerType::test_RiskyShareFunc",
+        "HARK/ConsumptionSaving/tests/test_KinkedRconsumerType.py::testKinkedRConsumerType::test_liquidity_constraint",
+        "HARK/tests/test_distribution.py::DistributionClassTests::test_Normal",
+        "HARK/ConsumptionSaving/tests/test_ConsPrefShockModel.py::testPrefShockConsumerType::test_simulation",
+        "HARK/ConsumptionSaving/tests/test_ConsMarkovModel.py::test_ConsMarkovSolver::test_simulation",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+      ],
+      "wall_ms": 8346,
+      "image": "sha256:65da424661e873670ccee8afff865a9012d9d42cdabdb97967ea412b1d6e80d4",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py:105",
+          "message_fingerprint": "848d5ee49b1f590199e9674ca76d69032a27cf5968c8a540cddf9d07481e7486"
+        }
+      },
+      "actual_order": [
+        "HARK/tests/test_core.py::testdistanceMetric::test_array",
+        "HARK/tests/test_parallel.py::testParallel::test_multiThreadCommands",
+        "HARK/tests/test_distribution.py::DiscreteDistributionTests::test_drawDiscrete",
+        "HARK/tests/test_distribution.py::DistributionClassTests::test_drawMeanOneLognormal",
+        "HARK/tests/test_discrete.py::testsForDiscreteChoice::test_noShock2DBothEqualValue",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerTypeCyclical::test_cyclical",
+        "HARK/ConsumptionSaving/tests/test_PerfForesightConsumerType.py::testPerfForesightConsumerType::test_another_solution",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testBufferStock::test_GICFails",
+        "HARK/ConsumptionSaving/tests/test_ConsPortfolioModel.py::testPortfolioConsumerType::test_RiskyShareFunc",
+        "HARK/ConsumptionSaving/tests/test_KinkedRconsumerType.py::testKinkedRConsumerType::test_liquidity_constraint",
+        "HARK/tests/test_distribution.py::DistributionClassTests::test_Normal",
+        "HARK/ConsumptionSaving/tests/test_ConsPrefShockModel.py::testPrefShockConsumerType::test_simulation",
+        "HARK/ConsumptionSaving/tests/test_ConsMarkovModel.py::test_ConsMarkovSolver::test_simulation",
+        "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+      ],
+      "wall_ms": 7737,
+      "image": "sha256:65da424661e873670ccee8afff865a9012d9d42cdabdb97967ea412b1d6e80d4",
+      "intervention_changed": null
+    }
+  ]
+}

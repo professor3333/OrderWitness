@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/econ-ark/HARK",
+  "revision": "c9138af45fd0a0d97c718c8558f3ea8d9f2ae820",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "HARK/tests/test_core.py::testdistanceMetric::test_array",
+    "HARK/tests/test_parallel.py::testParallel::test_multiThreadCommands",
+    "HARK/tests/test_distribution.py::DiscreteDistributionTests::test_drawDiscrete",
+    "HARK/tests/test_distribution.py::DistributionClassTests::test_drawMeanOneLognormal",
+    "HARK/tests/test_discrete.py::testsForDiscreteChoice::test_noShock2DBothEqualValue",
+    "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerTypeCyclical::test_cyclical",
+    "HARK/ConsumptionSaving/tests/test_PerfForesightConsumerType.py::testPerfForesightConsumerType::test_another_solution",
+    "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testBufferStock::test_GICFails",
+    "HARK/ConsumptionSaving/tests/test_ConsPortfolioModel.py::testPortfolioConsumerType::test_RiskyShareFunc",
+    "HARK/ConsumptionSaving/tests/test_KinkedRconsumerType.py::testKinkedRConsumerType::test_liquidity_constraint",
+    "HARK/tests/test_distribution.py::DistributionClassTests::test_Normal",
+    "HARK/ConsumptionSaving/tests/test_ConsPrefShockModel.py::testPrefShockConsumerType::test_simulation",
+    "HARK/ConsumptionSaving/tests/test_ConsMarkovModel.py::test_ConsMarkovSolver::test_simulation",
+    "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values"
+  ],
+  "victim": "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py::testIndShockConsumerType::test_simulated_values",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py:105",
+    "message_fingerprint": "848d5ee49b1f590199e9674ca76d69032a27cf5968c8a540cddf9d07481e7486"
+  },
+  "provenance": "reconstructed"
+}

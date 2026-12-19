@@ -1,0 +1,6 @@
+numpy
+matplotlib
+scipy
+dill
+joblib
+pytest==7.0.1

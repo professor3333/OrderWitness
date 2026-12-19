@@ -46,6 +46,7 @@ nothing of it is published but identifiers and digests.
 | filestack-python | https://github.com/filestack/filestack-python | `1bd6749735e5c78dde767e0685ddfdf0cd7423e2` | Apache-2.0 |
 | fissa | https://github.com/rochefort-lab/fissa | `2077a8c8a029948dcf1d4c352f785700f42aff9f` | GPL-3.0 |
 | flask-smorest | https://github.com/marshmallow-code/flask-smorest | `02e9e84def5ace80522c76b830fbef9930a28771` | MIT |
+| HARK | https://github.com/econ-ark/HARK | `c9138af45fd0a0d97c718c8558f3ea8d9f2ae820` | Apache-2.0 |
 | identixone-python | https://github.com/identixone/identixone-python | `232e5dfcf98ebe91a3ed433a265be161ee965a5e` | MIT |
 | impedance.py | https://github.com/ECSHackWeek/impedance.py | `d1019c161be9e967ae227117b72acae4351e198f` | MIT |
 | jackfruit | https://github.com/zzzzlzzzz/jackfruit | `350a41aa28e2bdc9367f9dd5e686b21125828589` | LGPL-3.0 |

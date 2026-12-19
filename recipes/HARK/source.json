@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/econ-ark/HARK",
+  "revision": "c9138af45fd0a0d97c718c8558f3ea8d9f2ae820",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/econ-ark/HARK/tar.gz/c9138af45fd0a0d97c718c8558f3ea8d9f2ae820",
+    "sha256": "7a77c18d1c8f9e5fc424c1e39358d23839b00ef96ba81dc44bd0c5ed991206f1"
+  },
+  "tree": {
+    "files": 300,
+    "sha256": "dca9d772f4a1c87fc0814be09ed3d388dcea2d60aabbaa4efdf54af9a528e6dc",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 3
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/HARK/requirements.txt",
+    "tag": "orderwitness-guest:HARK-c9138af"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "sphinx",
+    "future",
+    "flake8",
+    "jupyter",
+    "funcsigs",
+    "sphinx-rtd-theme",
+    "nbsphinx",
+    "seaborn",
+    "recommonmark"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
