@@ -62,10 +62,14 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `nodal-noop-name.json` | `thimic/nodal` @ `261eeef` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `Tale-unsubscribe-all.json` | `irmen/Tale` @ `a2a2644` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
-- **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
-  tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
+- **Provenance.** `reconstructed` means the order was built around a pair known from iPFlakies: other tests sampled
+  from the real collection, the polluter at a random position, the victim last
   (`orderwitness.curation.reconstruct_order`, recorded seed). It only qualifies after a clean replay of the
   whole order fails with the target signature (`ow confirm`).
+- **Other recorded victims in an order.** The hand-screened incidents leave them out. The drafter does not: it only
+  drops a sampled test that does not pass in the replayed order. So 8 of the 52 screened incidents hold at least one
+  other recorded victim of the same project, which passes there: base10, config-better, crom, easypy, knack, ljson,
+  logx and metcli.
 - **Screened incidents** come from the pre-registered screening sample
   ([ADR 0008](../../docs/decisions/0008-pre-registered-screening.md), [`results/screening/`](../../results/screening/)).
   Their orders were drafted with `ow-curate draft`, which replays the order and drops unrelated tests that do not pass.

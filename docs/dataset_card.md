@@ -61,9 +61,11 @@ shared state. The dataset's polluters are kept with the screening records and us
    passes alone, and the reconstructed order fails with the target signature, in every trial.
 
 **Making the incident** (`orderwitness.curation`):
-- Every order is **reconstructed**, and none is a recorded CI order. A curator samples unrelated tests from the real
-  collection, leaving out other recorded victims, and puts the polluter at a random position, with a recorded seed.
-  The victim goes last.
+- Every order is **reconstructed**, and none is a recorded CI order. Other tests are sampled from the real collection,
+  and the polluter is put at a random position, with a recorded seed. The victim goes last.
+- A sampled test that does not pass in the replayed order is dropped and the order redrawn. Other recorded victims of
+  the same project are left out by hand only for the hand-screened incidents. The drafter does not exclude them, so 8
+  of the 52 incidents from the screening sample hold at least one, which passes in its place in that order.
 - The order qualifies only after a clean replay of the whole order fails with the target signature (`ow confirm`).
 - Projects whose tests write into their own tree get a writable scratch copy of the source. The original stays
   read-only ([ADR 0009](decisions/0009-scratch-copy-workspace.md)).
