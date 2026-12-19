@@ -73,9 +73,9 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   (`orderwitness.curation.reconstruct_order`, recorded seed). It only qualifies after a clean replay of the
   whole order fails with the target signature (`ow confirm`).
 - **Other recorded victims in an order.** The hand-screened incidents leave them out. The drafter does not: it only
-  drops a sampled test that does not pass in the replayed order. So 8 of the 52 screened incidents hold at least one
+  drops a sampled test that does not pass in the replayed order. So 9 of the 58 screened incidents hold at least one
   other recorded victim of the same project, which passes there: base10, config-better, crom, easypy, knack, ljson,
-  logx and metcli.
+  logx, metcli and plcx.
 - **Screened incidents** come from the pre-registered screening sample
   ([ADR 0008](../../docs/decisions/0008-pre-registered-screening.md), [`results/screening/`](../../results/screening/)).
   Their orders were drafted with `ow-curate draft`, which replays the order and drops unrelated tests that do not pass.
@@ -88,9 +88,10 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   policyuniverse) were then the held-out set for job policy 4
   ([`results/job-loop-policy4-heldout/`](../../results/job-loop-policy4-heldout/README.md)), and are development cases
   now. The eighth batch's six (impedance.py to pythondi), the ninth, tenth and eleventh batches' two each
-  (PySyncDroid, devtracker, colltools, py_ev, py-vkontakte and plai) and the twelfth batch's seven (jackfruit to Tale)
-  have been used for nothing but screening, and are held out for the next policy; Verifone's two tests were read during
-  screening, to judge whether they needed credentials. *Held out* means not used to develop what it is evaluated on.
+  (PySyncDroid, devtracker, colltools, py_ev, py-vkontakte and plai), the twelfth batch's seven (jackfruit to Tale) and
+  the thirteenth batch's six (QTAF to wellpathpy) have been used for nothing but screening, and are held out for the
+  next policy; Verifone's two tests were read during screening, to judge whether they needed credentials. *Held out*
+  means not used to develop what it is evaluated on.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two
