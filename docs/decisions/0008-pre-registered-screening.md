@@ -100,6 +100,15 @@ before an amendment keep their outcome.
   not screened again, and it is left out of the yield, so the denominator counts repositories, not spellings. The
   sample itself is unchanged. This was found while listing positions 80–89, before any of them was screened; no
   earlier record is affected.
+- **2026-12-19, from position 130: a cut-short draft drops only tests that ran.** When a replay of the drawn order hit
+  the time limit or crashed, the drafter dropped every sampled test after that point too, as if each had failed. It now
+  drops the tests that ran and did not pass, and the one that was running. A test that was never reached showed
+  nothing, so it stays in the draw. The flaw was found at position 41, while the negative controls of
+  [ADR 0023](0023-locked-evaluation-set.md) were chosen
+  ([#120](https://github.com/professor3333/OrderWitness/issues/120)). No draft at positions 110 to 129 was affected:
+  their logs show at most two dropped tests each. The logs of earlier drafts were not kept, so it is not known whether
+  others besides position 41 hit the limit. The rule can lower the yield: a slow test that used to be dropped unseen can
+  now stay in the order, and an order of 15 seconds or more cannot confirm (see "Slow suites" below).
 
 ## Resolution notes
 

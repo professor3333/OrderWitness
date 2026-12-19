@@ -20,6 +20,12 @@ projects.
   incident changes, or if published results show a policy run on one ([set](benchmark/locked/README.md)).
 - `ow-curate control` builds a negative control in a container, and keeps it only when every replay agrees with its kind.
 
+### Fixed
+
+- When a replay of a drawn order hit its time limit or crashed, `ow-curate` also dropped the sampled tests it had never
+  reached, as if each had failed. It now drops only tests that ran. This applies from screening position 130, and
+  recorded outcomes do not change ([#120]).
+
 ### Results
 
 - Screening positions 120–129: 6 of 10 reproduced, so 57 of 129. Every image built natively. HARK confirmed only on its
@@ -393,3 +399,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#109]: https://github.com/professor3333/OrderWitness/issues/109
 [#115]: https://github.com/professor3333/OrderWitness/issues/115
 [#119]: https://github.com/professor3333/OrderWitness/issues/119
+[#120]: https://github.com/professor3333/OrderWitness/issues/120
