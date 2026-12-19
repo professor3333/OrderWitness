@@ -11,11 +11,14 @@ projects.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
 ### Added
 
 - A second pinned local model, Qwen2.5-Coder-7B-Instruct Q4_K_M, the blueprint's primary model. `ow model-smoke` and
   `ow investigate --model` accept it like the 1.5B ([ADR 0015](docs/decisions/0015-local-inference.md#amendments),
   [#75]).
+- Recipes and benchmark incidents for 19 more repositories, from screening positions 70 to 119. All 19 are held out.
 
 ### Changed
 
@@ -25,7 +28,6 @@ projects.
   or was seen to change ([#109]). The fixed policy chooses as before.
 - The evidence explorer names the model behind each job, and shows a signed verdict on the job whose claim was signed,
   whichever arm made it. A signed verdict that no job claimed now stops the build.
-
 - The screening ledger records a sample position that repeats an earlier repository and revision as a `duplicate`
   of it, which is not screened again and stays out of the yield. The sample has one: serpextract appears at positions
   52 and 86, spelled once with a trailing slash ([ADR 0008](docs/decisions/0008-pre-registered-screening.md#amendments),
@@ -282,7 +284,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.4.0
 [0.3.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.3.0
 [0.2.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.2.0
 [0.1.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.1.0
