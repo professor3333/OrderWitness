@@ -377,8 +377,8 @@ task registry, a replaced standard-library function, pytest fixtures and a repla
 five were not read for their state before job policy 4's held-out run, which verified the two mechanisms above
 ([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)); sporco, PyJsonFriendly and l293d have not
 been read. The eighth to thirteenth batches have not been read for their state either, with one exception: Verifone's
-two tests were read during screening, to judge whether they needed the service's credentials. They are the held-out
-set for the next policy, and any held-out run will declare Verifone as seen.
+two tests were read during screening, to judge whether they needed the service's credentials. The other 24
+are the positives of the [locked evaluation set](../../benchmark/locked/README.md).
 
 ### Secondary analysis after the scratch copy, 2026-12-06
 
@@ -468,10 +468,9 @@ were then the held-out set for job policy 3 ([`../job-loop-heldout/`](../job-loo
 development cases too. The seventh batch's five were the held-out set for job policy 4
 ([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)) and are development cases now. The eighth
 batch's six, the ninth, tenth and eleventh batches' two each, the twelfth batch's seven and the thirteenth batch's six
-have informed nothing but screening; together, 25 incidents from 25 repositories, they are the next held-out set.
-Verifone's two tests were read during screening (above), so a held-out run will declare it as seen. The other 24 are
-what the blueprint's locked evaluation asks for: at least 24 positives from 8 or more new repositories. The set is not
-locked yet.
+have informed nothing but screening: together, 25 incidents from 25 repositories. Verifone's two tests were read during
+screening (above). The other 24 are the positives of the
+[locked evaluation set](../../benchmark/locked/README.md), so no policy runs on them before a declaration is pushed.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,

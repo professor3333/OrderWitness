@@ -15,6 +15,10 @@ projects.
 
 - Recipes and benchmark incidents for six more repositories: QTAF, flask-smorest, plcx, HARK, schematics_to_swagger and
   wellpathpy. All six are held out.
+- A locked evaluation set ([ADR 0023](docs/decisions/0023-locked-evaluation-set.md), [#119]): the 24 held-out incidents
+  that were never read for their state, and 12 negative controls with recipes of their own. A test fails if a locked
+  incident changes, or if published results show a policy run on one ([set](benchmark/locked/README.md)).
+- `ow-curate control` builds a negative control in a container, and keeps it only when every replay agrees with its kind.
 
 ### Results
 
@@ -22,6 +26,8 @@ projects.
   third victim, because the first two victims' orders run past the 15-second replay limit. 25 incidents are now held
   out, 24 of them never read for their state, the number the blueprint's locked evaluation asks for
   ([results](results/screening/README.md#thirteenth-batch-positions-120129), [#115]).
+- Finding the 12 controls took 22 tries on 19 screened repositories, in an order fixed before the first one ran
+  ([results](results/locked-set/README.md)).
 - A ninth published hosted run reproduced all 16 bundles at the commit tagged `v0.4.0`
   ([record](results/reproduction/2026-12-19-github-hosted.json)). The page now also names an earlier run at `0cfa506`
   that reproduced all four bundles of its time and had not been mentioned.
@@ -386,3 +392,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#108]: https://github.com/professor3333/OrderWitness/issues/108
 [#109]: https://github.com/professor3333/OrderWitness/issues/109
 [#115]: https://github.com/professor3333/OrderWitness/issues/115
+[#119]: https://github.com/professor3333/OrderWitness/issues/119

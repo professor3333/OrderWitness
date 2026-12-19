@@ -337,7 +337,8 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   fixed policy on the incidents it was asked about, and no better
 - [x] Job policy 5: no replay times in a model's prompt, and only the polluter's own handles on offer
   ([results](results/job-loop-policy5/README.md))
-- [ ] The paired comparison against deterministic baselines and flakehound, on a locked set (milestone 5)
+- [x] A [locked evaluation set](benchmark/locked/README.md): 24 incidents no policy has seen, and 12 negative controls
+- [ ] The paired comparison against deterministic baselines and flakehound, on that set (milestone 5)
 - [ ] A code index for `locate` and `read`
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
@@ -360,7 +361,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index planned |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
-| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the paired comparison is not started |
+| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
 | ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
@@ -452,6 +453,7 @@ uv run ow-curate sample --seed 20261206 --out sample.json   # verified CSV, seed
 uv run ow-curate survey workspaces/<project>                 # recipe facts, read as data
 uv run ow-curate draft --project workspaces/<project> --container <image> ... --out incident.json
 uv run ow confirm --project workspaces/<project> --incident incident.json --container <image>
+uv run ow-curate control --kind fails_alone --project workspaces/<project> --container <image> ... --out control.json
 uv run ow-curate record --sample sample.json --ledger records.jsonl --position N --status ...
 uv run ow-curate summary --sample sample.json --ledger records.jsonl
 ```

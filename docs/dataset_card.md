@@ -14,7 +14,13 @@ pinned to exact revisions, each confirmed by replaying it in fresh containers. T
 | Public demo | 4 (parse_it, and three from identixone-python) | screened by hand for milestone 0; case studies |
 | Development | 28 from the screening sample | building ranked search, attribute handles and job policies 1 to 4 |
 | Held out, now seen | 5 (engfmt, sporco, PyJsonFriendly, l293d, policyuniverse) | held out until policy 4's held-out run ([results](../results/job-loop-policy4-heldout/README.md)); development cases for any later policy |
-| Held out | 25 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, Verifone, pythondi, PySyncDroid, devtracker, colltools, py_ev, py-vkontakte, plai, jackfruit, base10, qgrid, docker-pretty-ps, filestack-python, nodal, Tale, QTAF, flask-smorest, plcx, HARK, schematics_to_swagger, wellpathpy) | screening only, and not read for their state, except Verifone's two tests, read during screening; kept for the next policy's held-out run |
+| [Locked evaluation set](../benchmark/locked/README.md) | 24 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, pythondi, PySyncDroid, devtracker, colltools, py_ev, py-vkontakte, plai, jackfruit, base10, qgrid, docker-pretty-ps, filestack-python, nodal, Tale, QTAF, flask-smorest, plcx, HARK, schematics_to_swagger, wellpathpy) | screening only, never read for their state; no policy runs on them before a declaration is pushed |
+| Held out | 1 (Verifone) | screening only, but its two tests were read during it, so it is not in the locked set |
+
+**12 negative controls** complete the locked set, from 12 more repositories: four whose reported order passes, four
+whose victim fails with no test before it, and four whose failure is reported in the wrong phase
+([ADR 0023](decisions/0023-locked-evaluation-set.md), [how they were chosen](../results/locked-set/README.md)). They
+are in [`benchmark/locked/controls/`](../benchmark/locked/controls/), and are not counted above.
 
 Each incident is one JSON manifest, which validates against `orderwitness.models.IncidentManifest`. It records:
 - the repository URL and revision;
@@ -24,7 +30,8 @@ Each incident is one JSON manifest, which validates against `orderwitness.models
 - its provenance and contamination grade.
 
 **There is no project source in a manifest or a recipe, and no label.** A manifest does not name the polluter or the
-shared state. The dataset's polluters are kept with the screening records and used only to grade results.
+shared state. The labels of the locked set are in [`v1.json`](../benchmark/locked/v1.json), which no job is given.
+The dataset's polluters are kept with the screening records and used only to grade results.
 
 ## Sources
 
