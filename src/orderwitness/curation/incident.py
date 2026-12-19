@@ -19,7 +19,7 @@ from typing import Protocol
 
 from orderwitness.curation.reconstruct import reconstruct_order
 from orderwitness.models.base import StrictModel
-from orderwitness.models.enums import Outcome, ProbeResult
+from orderwitness.models.enums import Outcome, Phase, ProbeResult
 from orderwitness.models.incident import IncidentManifest, Provenance, RunnerConfig, Workspace
 from orderwitness.probe.classify import classify, victim_failure
 from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
@@ -191,20 +191,41 @@ def draw_clean_order(
     *,
     keep: Sequence[str] = (),
 ) -> DrawnOrder:
-    """Replay the order ``draw`` gives, dropping unrelated tests that fail and drawing again.
+    """Replay the order ``draw`` gives, dropping unrelated tests that do not pass and drawing again.
 
-    The last test of the order is its victim. It and the tests in ``keep`` are never dropped.
+    The last test of the order is its victim. It and the tests in ``keep`` are never dropped. When
+    one of those is what cut a replay short, no other draw would help, so the replay is returned
+    as it is, and its receipt says that it did not complete.
     """
     dropped: list[str] = []
     order: tuple[str, ...] = ()
     for _ in range(MAX_REDRAWS + 1):
         order = draw([node for node in collected if node not in dropped])
         receipt = runner.run(project, order)
-        unclean = [n for n in order[:-1] if n not in keep and not _clean(receipt, n)]
+        unclean = [node for node in _did_not_pass(receipt, order[:-1]) if node not in keep]
         if not unclean:
             return DrawnOrder(order=order, receipt=receipt, dropped=tuple(dropped))
         dropped.extend(unclean)
     return DrawnOrder(order=order, receipt=None, dropped=tuple(dropped))
+
+
+def _did_not_pass(receipt: RunReceipt, tests: Sequence[str]) -> list[str]:
+    """The tests that ran and did not pass, in order.
+
+    A replay that was cut short, by the time limit or a crash, says nothing about the tests it
+    never reached. It ends with the test that was running: the first one without a teardown.
+    """
+    if receipt.collection is None:
+        return []
+    found = []
+    for node in tests:
+        if _clean(receipt, node):
+            continue
+        found.append(node)
+        finished = any(p.when is Phase.TEARDOWN for p in receipt.phases(node))
+        if not receipt.completed and not finished:
+            break
+    return found
 
 
 def _clean(receipt: RunReceipt, node: str) -> bool:
