@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/politeauthority/docker-pretty-ps",
+  "revision": "2fcc9db4e391df2b96ccc2e967b41b6263fdcc2d",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__get_num_running_containers",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_status",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_filter_containers",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_order_containers",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_ports",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__parse_ps_date",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__clean_status",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_give_json",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_version",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_clean_output",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_state",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_get_color",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__json_container_dates",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+  ],
+  "victim": "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.KeyError",
+    "location": "dockerprettyps/__init__.py:583",
+    "message_fingerprint": "7f5c3493d494b5f927a18974c291a8929def7782158375f87719f47448077b6e"
+  },
+  "provenance": "reconstructed"
+}

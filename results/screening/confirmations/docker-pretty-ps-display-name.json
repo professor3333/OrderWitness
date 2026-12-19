@@ -1,0 +1,174 @@
+{
+  "incident_digest": "b4ea3a1ceeccdf6fd48b8e7e7dad0d701a45075623a97613710ffa09893198fd",
+  "victim": "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name",
+  "order": [
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__get_num_running_containers",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_status",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_filter_containers",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_order_containers",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_ports",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__parse_ps_date",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__clean_status",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_give_json",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_version",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_clean_output",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_state",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_get_color",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__json_container_dates",
+    "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.KeyError",
+    "location": "dockerprettyps/__init__.py:583",
+    "message_fingerprint": "7f5c3493d494b5f927a18974c291a8929def7782158375f87719f47448077b6e"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+      ],
+      "wall_ms": 502,
+      "image": "sha256:c4ba35cb68ea7372770c8d612bbc016838d2fbe602722ae1afdd69e9390dfcb9",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+      ],
+      "wall_ms": 297,
+      "image": "sha256:c4ba35cb68ea7372770c8d612bbc016838d2fbe602722ae1afdd69e9390dfcb9",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+      ],
+      "wall_ms": 362,
+      "image": "sha256:c4ba35cb68ea7372770c8d612bbc016838d2fbe602722ae1afdd69e9390dfcb9",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.KeyError",
+          "location": "dockerprettyps/__init__.py:583",
+          "message_fingerprint": "7f5c3493d494b5f927a18974c291a8929def7782158375f87719f47448077b6e"
+        }
+      },
+      "actual_order": [
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__get_num_running_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_status",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_filter_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_order_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_ports",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__parse_ps_date",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__clean_status",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_give_json",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_version",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_clean_output",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_state",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_get_color",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__json_container_dates",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+      ],
+      "wall_ms": 346,
+      "image": "sha256:c4ba35cb68ea7372770c8d612bbc016838d2fbe602722ae1afdd69e9390dfcb9",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.KeyError",
+          "location": "dockerprettyps/__init__.py:583",
+          "message_fingerprint": "7f5c3493d494b5f927a18974c291a8929def7782158375f87719f47448077b6e"
+        }
+      },
+      "actual_order": [
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__get_num_running_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_status",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_filter_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_order_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_ports",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__parse_ps_date",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__clean_status",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_give_json",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_version",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_clean_output",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_state",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_get_color",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__json_container_dates",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+      ],
+      "wall_ms": 327,
+      "image": "sha256:c4ba35cb68ea7372770c8d612bbc016838d2fbe602722ae1afdd69e9390dfcb9",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.KeyError",
+          "location": "dockerprettyps/__init__.py:583",
+          "message_fingerprint": "7f5c3493d494b5f927a18974c291a8929def7782158375f87719f47448077b6e"
+        }
+      },
+      "actual_order": [
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__get_num_running_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_status",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_filter_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_order_containers",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_ports",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__parse_ps_date",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__clean_status",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_give_json",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_version",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_clean_output",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__handle_column_state",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_get_color",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test__json_container_dates",
+        "tests/test_dockerprettyps.py::TestDockerPrettyPs::test_container_display_name"
+      ],
+      "wall_ms": 336,
+      "image": "sha256:c4ba35cb68ea7372770c8d612bbc016838d2fbe602722ae1afdd69e9390dfcb9",
+      "intervention_changed": null
+    }
+  ]
+}

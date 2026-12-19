@@ -57,6 +57,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `jackfruit-single-view.json` | `zzzzlzzzz/jackfruit` @ `350a41a` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `base10-fields-exception.json` | `mattdavis90/base10` @ `93577e8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `qgrid-multi-index.json` | `quantopian/qgrid` @ `877b420` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `docker-pretty-ps-display-name.json` | `politeauthority/docker-pretty-ps` @ `2fcc9db` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last

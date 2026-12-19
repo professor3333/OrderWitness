@@ -39,6 +39,7 @@ nothing of it is published but identifiers and digests.
 | crom | https://github.com/thegetty/crom | `98bb6be4e32b4c81eb7e0b5e841a915b015abaf0` | Apache-2.0 |
 | devtracker | https://github.com/ConSou/devtracker | `ea892d6d48aa5d4627b429469b59ae3f0ce7f10f` | MIT |
 | django-hug | https://github.com/jounderwood/django-hug | `778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7` | MIT |
+| docker-pretty-ps | https://github.com/politeauthority/docker-pretty-ps | `2fcc9db4e391df2b96ccc2e967b41b6263fdcc2d` | MIT |
 | easypy | https://github.com/weka-io/easypy | `9501c3ee03dcb1630e58cbb73b1647056907bcea` | BSD-3-Clause |
 | engfmt | https://github.com/kenkundert/engfmt | `b908ef69aa7941e561019e24f969703f3234753b` | GPL-3.0-or-later |
 | epsagon-python | https://github.com/epsagon/epsagon-python | `b985d8412848f9a0c98e2f15ae0967a6dba3517f` | MIT |
