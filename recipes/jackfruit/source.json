@@ -1,0 +1,34 @@
+{
+  "repository": "https://github.com/zzzzlzzzz/jackfruit",
+  "revision": "350a41aa28e2bdc9367f9dd5e686b21125828589",
+  "license": "LGPL-3.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/zzzzlzzzz/jackfruit/tar.gz/350a41aa28e2bdc9367f9dd5e686b21125828589",
+    "sha256": "5abd7233c9a9cd4ce84c61c8446387bbc3c47df13e166197fca02f6db24b2ec4"
+  },
+  "tree": {
+    "files": 20,
+    "sha256": "289ca8d8cd60d7adedded633d7896082ddc2448bfba553a4b789faacad703f8b",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "platform": "linux/amd64",
+    "lock": "recipes/jackfruit/requirements.txt",
+    "tag": "orderwitness-guest:jackfruit-350a41a"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

@@ -44,6 +44,7 @@ nothing of it is published but identifiers and digests.
 | fissa | https://github.com/rochefort-lab/fissa | `2077a8c8a029948dcf1d4c352f785700f42aff9f` | GPL-3.0 |
 | identixone-python | https://github.com/identixone/identixone-python | `232e5dfcf98ebe91a3ed433a265be161ee965a5e` | MIT |
 | impedance.py | https://github.com/ECSHackWeek/impedance.py | `d1019c161be9e967ae227117b72acae4351e198f` | MIT |
+| jackfruit | https://github.com/zzzzlzzzz/jackfruit | `350a41aa28e2bdc9367f9dd5e686b21125828589` | LGPL-3.0 |
 | jupyter-sigplot | https://github.com/LGSInnovations/jupyter-sigplot | `498cda8f3648282cba84745d97e8973d2a02ed89` | Apache-2.0 |
 | knack | https://github.com/microsoft/knack | `dc7b7d857ce3c11b2a3155b81f2470b3b579e7c9` | MIT |
 | l293d | https://github.com/jamesevickery/l293d | `c026a9b58769f23d3e999234ba9df30fb021f949` | MIT |

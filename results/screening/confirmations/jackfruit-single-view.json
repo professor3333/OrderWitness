@@ -1,0 +1,174 @@
+{
+  "incident_digest": "d736fdfbc26955d0c3edbca6bdfdde45a5fa537aca65122c35f6fd55bb70518e",
+  "victim": "tests/test_jackfruit.py::test_single_view",
+  "order": [
+    "tests/test_generic_data_input.py::test_data_input_view_without_message[VoiceDataInputView]",
+    "tests/test_generic_menu.py::test_process_with_data",
+    "tests/test_generic_data_input.py::test_data_input_view_without_attr[VideoDataInputView]",
+    "tests/test_generic_menu.py::test_process_data",
+    "tests/test_generic_data_input.py::test_data_input_view_without_attr[StickerDataInputView]",
+    "tests/test_generic_menu.py::test_process_with_custom_data",
+    "tests/test_generic_data_input.py::test_data_input_view[StickerDataInputView-sticker]",
+    "tests/test_generic_text.py::test_get_user_input",
+    "tests/test_jackfruit.py::test_register_view",
+    "tests/test_generic_menu.py::test_process_without_data",
+    "tests/test_generic_data_input.py::test_data_input_view[TextDataInputView-text]",
+    "tests/test_generic_data.py::test_show_with_prev",
+    "tests/test_generic_text.py::test_show",
+    "tests/test_jackfruit.py::test_single_view"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_jackfruit.py:40",
+    "message_fingerprint": "9aa4ef4763eb471589245f0a6bd307bf4e9000c41658bc2e24b5cc79bdfbb515"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_jackfruit.py::test_single_view"
+      ],
+      "wall_ms": 1564,
+      "image": "sha256:0faaec2f675a552e30520edd217a25f82570fecdd76a1415a2e5bae93323b380",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_jackfruit.py::test_single_view"
+      ],
+      "wall_ms": 947,
+      "image": "sha256:0faaec2f675a552e30520edd217a25f82570fecdd76a1415a2e5bae93323b380",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_jackfruit.py::test_single_view"
+      ],
+      "wall_ms": 972,
+      "image": "sha256:0faaec2f675a552e30520edd217a25f82570fecdd76a1415a2e5bae93323b380",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_jackfruit.py:40",
+          "message_fingerprint": "9aa4ef4763eb471589245f0a6bd307bf4e9000c41658bc2e24b5cc79bdfbb515"
+        }
+      },
+      "actual_order": [
+        "tests/test_generic_data_input.py::test_data_input_view_without_message[VoiceDataInputView]",
+        "tests/test_generic_menu.py::test_process_with_data",
+        "tests/test_generic_data_input.py::test_data_input_view_without_attr[VideoDataInputView]",
+        "tests/test_generic_menu.py::test_process_data",
+        "tests/test_generic_data_input.py::test_data_input_view_without_attr[StickerDataInputView]",
+        "tests/test_generic_menu.py::test_process_with_custom_data",
+        "tests/test_generic_data_input.py::test_data_input_view[StickerDataInputView-sticker]",
+        "tests/test_generic_text.py::test_get_user_input",
+        "tests/test_jackfruit.py::test_register_view",
+        "tests/test_generic_menu.py::test_process_without_data",
+        "tests/test_generic_data_input.py::test_data_input_view[TextDataInputView-text]",
+        "tests/test_generic_data.py::test_show_with_prev",
+        "tests/test_generic_text.py::test_show",
+        "tests/test_jackfruit.py::test_single_view"
+      ],
+      "wall_ms": 989,
+      "image": "sha256:0faaec2f675a552e30520edd217a25f82570fecdd76a1415a2e5bae93323b380",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_jackfruit.py:40",
+          "message_fingerprint": "9aa4ef4763eb471589245f0a6bd307bf4e9000c41658bc2e24b5cc79bdfbb515"
+        }
+      },
+      "actual_order": [
+        "tests/test_generic_data_input.py::test_data_input_view_without_message[VoiceDataInputView]",
+        "tests/test_generic_menu.py::test_process_with_data",
+        "tests/test_generic_data_input.py::test_data_input_view_without_attr[VideoDataInputView]",
+        "tests/test_generic_menu.py::test_process_data",
+        "tests/test_generic_data_input.py::test_data_input_view_without_attr[StickerDataInputView]",
+        "tests/test_generic_menu.py::test_process_with_custom_data",
+        "tests/test_generic_data_input.py::test_data_input_view[StickerDataInputView-sticker]",
+        "tests/test_generic_text.py::test_get_user_input",
+        "tests/test_jackfruit.py::test_register_view",
+        "tests/test_generic_menu.py::test_process_without_data",
+        "tests/test_generic_data_input.py::test_data_input_view[TextDataInputView-text]",
+        "tests/test_generic_data.py::test_show_with_prev",
+        "tests/test_generic_text.py::test_show",
+        "tests/test_jackfruit.py::test_single_view"
+      ],
+      "wall_ms": 1053,
+      "image": "sha256:0faaec2f675a552e30520edd217a25f82570fecdd76a1415a2e5bae93323b380",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_jackfruit.py:40",
+          "message_fingerprint": "9aa4ef4763eb471589245f0a6bd307bf4e9000c41658bc2e24b5cc79bdfbb515"
+        }
+      },
+      "actual_order": [
+        "tests/test_generic_data_input.py::test_data_input_view_without_message[VoiceDataInputView]",
+        "tests/test_generic_menu.py::test_process_with_data",
+        "tests/test_generic_data_input.py::test_data_input_view_without_attr[VideoDataInputView]",
+        "tests/test_generic_menu.py::test_process_data",
+        "tests/test_generic_data_input.py::test_data_input_view_without_attr[StickerDataInputView]",
+        "tests/test_generic_menu.py::test_process_with_custom_data",
+        "tests/test_generic_data_input.py::test_data_input_view[StickerDataInputView-sticker]",
+        "tests/test_generic_text.py::test_get_user_input",
+        "tests/test_jackfruit.py::test_register_view",
+        "tests/test_generic_menu.py::test_process_without_data",
+        "tests/test_generic_data_input.py::test_data_input_view[TextDataInputView-text]",
+        "tests/test_generic_data.py::test_show_with_prev",
+        "tests/test_generic_text.py::test_show",
+        "tests/test_jackfruit.py::test_single_view"
+      ],
+      "wall_ms": 1006,
+      "image": "sha256:0faaec2f675a552e30520edd217a25f82570fecdd76a1415a2e5bae93323b380",
+      "intervention_changed": null
+    }
+  ]
+}
