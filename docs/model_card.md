@@ -55,6 +55,8 @@ The pins live in [`src/orderwitness/providers/pins.py`](../src/orderwitness/prov
 
 **Never in a prompt:**
 - a captured state value, or whether one was present (values stay in the guest or the verifier's memory);
+- how long a replay took, since job policy 5: it differs between fresh runs and changed some of the 1.5B's choices
+  ([ADR 0022](decisions/0022-what-a-job-shows-its-model.md));
 - a dataset label;
 - another job's decisions, or another evaluation arm's results.
 
@@ -87,8 +89,10 @@ count the whole arm, including jobs that never reach a model:
 | [Policy 3](../results/job-loop-policy3/README.md) | 13 | 3 | 1.5B | 2 | 6 |
 | [Policy 4](../results/job-loop-models/README.md) | 32 | 9 | 1.5B | 6 | 21 |
 | | | | 7B | 8 | 52 |
+| [Policy 5](../results/job-loop-policy5/README.md), a check of its two changes | 8 | 3 | 1.5B | 0 | 22 |
+| | 2 | 1 | 7B | 1 | 4, all on one incident; the other job timed out first |
 
-- **The 1.5B claims too early.** Under policies 2 to 4 it was asked 12 times in all. Each time it claimed a mechanism
+- **The 1.5B claims too early.** Under policies 2 to 4 it was asked in 12 jobs in all. Each time it claimed a mechanism
   after one restore or none. The submission gate refused 11 of those claims, whose handle no restore had shown to
   rescue the victim. The verifier refused the twelfth.
 - **The 7B tests first.** Asked on 8 incidents under policy 4, it made the fixed policy's three verified mechanism
@@ -106,10 +110,10 @@ Seen in the results above:
 - repeating an action with nothing new to learn from it, which the loop's no-progress rule ends;
 - confusing a value whose restore rescues the victim with one that is sufficient: the 1.5B's claim on ljson, which the
   transfer arm refuted;
-- restoring keys the polluter never writes, when the job offers them
-  ([#109](https://github.com/professor3333/OrderWitness/issues/109), the 7B);
-- choosing differently when only the replay times in its prompt change
-  ([#108](https://github.com/professor3333/OrderWitness/issues/108), the 1.5B).
+- restoring keys the polluter never writes, when the job offers them (the 7B). Since policy 5, a job does not
+  ([#109](https://github.com/professor3333/OrderWitness/issues/109));
+- choosing differently when only the replay times in its prompt change (the 1.5B). Since policy 5, a prompt holds none
+  ([#108](https://github.com/professor3333/OrderWitness/issues/108)).
 
 From the design, and not yet measured:
 - a cleaner test masking a failure;

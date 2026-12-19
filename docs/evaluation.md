@@ -97,12 +97,17 @@ verifier supports it. All times are whole commands.
 | [Policy 4, two models](../results/job-loop-models/README.md) | the same 32 | 1.5B model | 6 | 25 | 0 | 230 | 21 | 410 s (28 s) |
 | | | 7B model | 8 | 22 | 2 | 254 | 52 | 3,445 s (454 s) |
 | [Policy 4, held-out](../results/job-loop-policy4-heldout/README.md) | 5 held-out | fixed | 2 | 2 | 1 | 31 | 0 | 136 s (61 s) |
+| [Policy 5](../results/job-loop-policy5/README.md), a check of what a model is shown and offered | the 8 that reach a model | fixed | 3 | 4 | 0 | 80 | 0 | 94 s (20 s) |
+| | | 1.5B model | 0 | 7 | 0 | 65 | 22 | 213 s (32 s) |
+| | 2 of the 8 | 7B model | 1 | 0 | 1 | 17 | 4 | 446 s (323 s) |
 
-<sub>All but one of the model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed
-a second time. The exception is the 1.5B's claim on ljson in policy 4, which the verifier refused: the transferred value
-gave a different failure. In policy 4's development run, the fixed arm made 10 claims and the verifier refused one, also
-ljson's, whose transfer could not be tested; in its held-out run, it supported both. The 32 incidents of policy 4 are the 13 development incidents
-plus the 19 held-out ones, which were seen by then.</sub>
+<sub>The model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed a second time.
+The exception is the 1.5B's claim on ljson, which the verifier refused under policy 4, because the transferred value
+gave a different failure; the 1.5B made the same claim under policy 5. In policy 4's development run, the fixed arm made
+10 claims and the verifier refused one, also ljson's, whose transfer could not be tested; in its held-out run, it
+supported both. Policy 5's check made no new claim, so nothing was signed, and the table leaves out two repeat runs of
+the 1.5B on two incidents. The 32 incidents of policy 4 are the 13 development incidents plus the 19 held-out ones,
+which were seen by then.</sub>
 
 - **The fixed policy does the work.** Every mechanism above that the verifier supported was found by the fixed policy,
   with no model call. A model has found some of them too, and none of its own.

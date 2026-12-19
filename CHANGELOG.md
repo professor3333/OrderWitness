@@ -19,6 +19,10 @@ projects.
 
 ### Changed
 
+- Job policy 5 ([ADR 0022](docs/decisions/0022-what-a-job-shows-its-model.md)). A model is no longer shown how long a
+  replay took, and the `evidence` action has no `duration` field; a job's report gives the time at the end of each
+  replay's line ([#108]). A model may restore, or claim as the mechanism, only a handle the witnessed polluter writes
+  or was seen to change ([#109]). The fixed policy chooses as before.
 - The evidence explorer names the model behind each job, and shows a signed verdict on the job whose claim was signed,
   whichever arm made it. A signed verdict that no job claimed now stops the build.
 
@@ -38,6 +42,10 @@ projects.
 
 ### Results
 
+- Job policy 5, declared before the run and checked on the 8 development incidents that reach a model. The fixed
+  policy's claims and replay counts did not change, three fresh runs of the 1.5B on two incidents sent identical
+  prompts, and no decision could name another test's handle. One of the 7B's two jobs timed out before the model was
+  asked, so that part stays untested ([results](results/job-loop-policy5/README.md), [#108], [#109]).
 - Both local models in job policy 4, declared before the run: on the 8 of 32 development incidents that reach a model,
   the 7B made the fixed policy's three verified mechanism claims and the 1.5B none of them. Neither found one the policy
   had missed, so the fixed policy stays the default. With the 7B loaded, replays on the 8 GB host slowed, and two jobs
@@ -350,3 +358,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#102]: https://github.com/professor3333/OrderWitness/issues/102
 [#104]: https://github.com/professor3333/OrderWitness/issues/104
 [#108]: https://github.com/professor3333/OrderWitness/issues/108
+[#109]: https://github.com/professor3333/OrderWitness/issues/109

@@ -84,7 +84,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | Container boundaries that hold, probed from inside the guest | **16 of 16**; 13 of them fail without isolation (negative control) |
 | What a pinned local model added over the fixed policy | **nothing yet**: on the 8 incidents that reach a model, the 7B claimed the same **3 of 3** verified mechanisms, and the 1.5B **0 of 3** ([results](results/job-loop-models/README.md)) |
 
-<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-17.] All incidents are public, so contamination is graded HIGH. "Development"
+<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-19.] All incidents are public, so contamination is graded HIGH. "Development"
 incidents were seen while the policy was built. The [evaluation page](docs/evaluation.md) sets every acceptance gate
 from the design against these numbers, with the source of each, and lists what is not measured yet: above all, the
 paired comparison against strong deterministic baselines. Every verdict, job, screened repository and reproduction
@@ -335,10 +335,9 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   ([#71](https://github.com/professor3333/OrderWitness/issues/71)): two mechanisms verified
 - [x] The 7B model in the job loop ([#75](https://github.com/professor3333/OrderWitness/issues/75)): as good as the
   fixed policy on the incidents it was asked about, and no better
+- [x] Job policy 5: no replay times in a model's prompt, and only the polluter's own handles on offer
+  ([results](results/job-loop-policy5/README.md))
 - [ ] The paired comparison against deterministic baselines and flakehound, on a locked set (milestone 5)
-- [ ] Policy 5: no replay times in the prompt, and only the polluter's own handles on offer
-  ([#108](https://github.com/professor3333/OrderWitness/issues/108),
-  [#109](https://github.com/professor3333/OrderWitness/issues/109))
 - [ ] A code index for `locate` and `read`
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
