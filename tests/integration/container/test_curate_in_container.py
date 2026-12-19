@@ -4,6 +4,7 @@ import pytest
 
 from orderwitness.cli import main as ow
 from orderwitness.curation.cli import main as curate
+from orderwitness.curation.controls import ControlReport
 from orderwitness.models.incident import IncidentManifest, Workspace
 from tests.integration.projects import POLLUTER, UNRELATED, VICTIM, VICTIM_LOCATION
 
@@ -103,3 +104,28 @@ def test_a_victim_that_writes_needs_and_records_a_scratch_copy(
     assert ow([*confirm, f"--container={guest_image}"]) == 0
     assert "incident: CONFIRMED" in capsys.readouterr().out
     assert not (project / "victim-output.txt").exists()
+
+
+def test_a_control_is_kept_only_when_its_replays_agree_with_its_kind(
+    guest_image: str, env_polluter: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    replays = tmp_path / "replays.json"
+    args = [
+        "control",
+        f"--project={env_polluter}",
+        f"--container={guest_image}",
+        "--repository=https://example.invalid/fixtures/env_polluter",
+        f"--revision={'0' * 40}",
+        "--python-version=3.12",
+        "--pytest-version=9.2.0",
+        f"--polluter={POLLUTER}",
+        f"--victim={VICTIM}",
+        f"--out={tmp_path / 'control.json'}",
+        f"--json={replays}",
+    ]
+    assert curate([*args, "--kind=other_signature"]) == 0
+    assert "control (other signature): QUALIFIED" in capsys.readouterr().out
+    assert ControlReport.model_validate_json(replays.read_text()).qualified
+    assert curate([*args, "--kind=order_passes"]) == 1
+    assert "control (order passes): NOT QUALIFIED" in capsys.readouterr().out
+    assert not ControlReport.model_validate_json(replays.read_text()).qualified

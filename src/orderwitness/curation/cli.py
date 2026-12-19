@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from orderwitness.console import (
     InputError,
     describe,
 )
+from orderwitness.curation.controls import ControlKind, ControlReport, draft_control
 from orderwitness.curation.incident import DEFAULT_UNRELATED, DraftStatus, draft_incident
 from orderwitness.curation.incident import runner_config as make_runner_config
 from orderwitness.curation.ipflakies import (
@@ -39,8 +41,11 @@ from orderwitness.curation.screening import (
     summary,
 )
 from orderwitness.curation.survey import survey
-from orderwitness.models.incident import Workspace
+from orderwitness.models.incident import RunnerConfig, Workspace
+from orderwitness.probe.confirm import confirm_incident
+from orderwitness.probe.witness import Recipe
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError
+from orderwitness.sandbox.container import DEFAULT_TIMEOUT_S
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -81,38 +86,22 @@ def build_parser() -> argparse.ArgumentParser:
             "Exit status 0 means drafted; confirm it with ow confirm before it counts."
         ),
     )
-    draft.add_argument("--project", type=Path, required=True)
-    draft.add_argument("--container", required=True, metavar="IMAGE")
-    draft.add_argument("--repository", required=True)
-    draft.add_argument("--revision", required=True)
-    draft.add_argument("--python-version", required=True)
-    draft.add_argument("--pytest-version", required=True)
     draft.add_argument("--polluter", required=True)
-    draft.add_argument("--victim", required=True)
-    draft.add_argument("--seed", type=int, default=301)
-    draft.add_argument("--unrelated", type=int, default=DEFAULT_UNRELATED)
-    draft.add_argument("--hash-seed", default="0")
-    draft.add_argument("--disable-plugin", action="append", default=[], metavar="NAME")
-    draft.add_argument(
-        "--env",
-        action="append",
-        default=[],
-        metavar="NAME=VALUE",
-        help="a non-secret variable the project's tests need",
+    _add_drafting_arguments(draft)
+
+    control = commands.add_parser(
+        "control",
+        help="draft a negative control and check it by replay, in a container",
+        description=(
+            "Build an incident that reports a failure its order does not support (ADR 0023), "
+            "then replay the victim alone and the order, three fresh trials each at the "
+            "confirmation limit. Exit status 0 means every replay gave what the kind says."
+        ),
     )
-    draft.add_argument("--path", action="append", default=[], help="limit collection to a path")
-    draft.add_argument(
-        "--scratch-copy",
-        action="store_true",
-        help="run the tests in a writable copy of the source; recorded in the incident",
-    )
-    draft.add_argument(
-        "--timeout",
-        type=float,
-        default=15.0,
-        help="seconds per run; raise it for an emulated image's slow first start (default: 15)",
-    )
-    draft.add_argument("--out", type=Path, required=True)
+    control.add_argument("--kind", choices=[k.value for k in ControlKind], required=True)
+    control.add_argument("--polluter", help="for every kind except fails_alone")
+    _add_drafting_arguments(control)
+    control.add_argument("--json", type=Path, metavar="FILE", help="also write the replays here")
 
     note = commands.add_parser("record", help="append the next repository's screening outcome")
     note.add_argument("--sample", type=Path, required=True)
@@ -144,6 +133,42 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _add_drafting_arguments(parser: argparse.ArgumentParser) -> None:
+    """What drafting an incident and drafting a control both need."""
+    parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--container", required=True, metavar="IMAGE")
+    parser.add_argument("--repository", required=True)
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--python-version", required=True)
+    parser.add_argument("--pytest-version", required=True)
+    parser.add_argument("--victim", required=True)
+    parser.add_argument("--seed", type=int, default=301)
+    parser.add_argument("--unrelated", type=int, default=DEFAULT_UNRELATED)
+    parser.add_argument("--hash-seed", default="0")
+    parser.add_argument("--disable-plugin", action="append", default=[], metavar="NAME")
+    parser.add_argument(
+        "--env",
+        action="append",
+        default=[],
+        metavar="NAME=VALUE",
+        help="a non-secret variable the project's tests need",
+    )
+    parser.add_argument("--path", action="append", default=[], help="limit collection to a path")
+    parser.add_argument(
+        "--scratch-copy",
+        action="store_true",
+        help="run the tests in a writable copy of the source; recorded in the incident",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=DEFAULT_TIMEOUT_S,
+        help="seconds per drafting run; raise it for an emulated image's slow first start "
+        "(default: 15)",
+    )
+    parser.add_argument("--out", type=Path, required=True)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -151,6 +176,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "sample": _run_sample,
         "survey": _run_survey,
         "draft": _run_draft,
+        "control": _run_control,
         "record": _run_record,
         "summary": _run_summary,
     }
@@ -198,7 +224,7 @@ def _run_survey(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
-def _run_draft(args: argparse.Namespace) -> int:
+def _drafting_config(args: argparse.Namespace) -> RunnerConfig:
     if not args.project.is_dir():
         raise InputError(f"project directory not found: {args.project}")
     environment = {}
@@ -207,7 +233,7 @@ def _run_draft(args: argparse.Namespace) -> int:
         if not separator:
             raise InputError(f"--env needs NAME=VALUE, got {item!r}")
         environment[name] = value
-    config = make_runner_config(
+    return make_runner_config(
         args.python_version,
         args.pytest_version,
         hash_seed=args.hash_seed,
@@ -215,14 +241,22 @@ def _run_draft(args: argparse.Namespace) -> int:
         environment=environment,
         workspace=Workspace.SCRATCH_COPY if args.scratch_copy else Workspace.READ_ONLY,
     )
-    runner = ContainerRunner(
-        image=args.container,
-        timeout_s=args.timeout,
+
+
+def _container(image: str, config: RunnerConfig) -> ContainerRunner:
+    """A runner for this environment, at the limit every confirmation uses."""
+    return ContainerRunner(
+        image=image,
         hash_seed=config.hash_seed or "0",
         disabled_plugins=config.disabled_plugins,
         project_environment=config.environment,
         scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
     )
+
+
+def _run_draft(args: argparse.Namespace) -> int:
+    config = _drafting_config(args)
+    runner = replace(_container(args.container, config), timeout_s=args.timeout)
     result = draft_incident(
         runner,
         args.project,
@@ -249,6 +283,50 @@ def _run_draft(args: argparse.Namespace) -> int:
         f"  ow confirm --project {args.project} --incident {args.out} --container {args.container}"
     )
     return EXIT_OK if result.status is DraftStatus.DRAFTED else EXIT_NEGATIVE
+
+
+def _run_control(args: argparse.Namespace) -> int:
+    kind = ControlKind(args.kind)
+    if (args.polluter is None) is not (kind is ControlKind.FAILS_ALONE):
+        raise InputError("--polluter is needed for every kind except fails_alone")
+    config = _drafting_config(args)
+    runner = _container(args.container, config)
+    drafted = draft_control(
+        replace(runner, timeout_s=args.timeout),
+        args.project,
+        kind,
+        repository=args.repository,
+        revision=args.revision,
+        runner_config=config,
+        victim=args.victim,
+        polluter=args.polluter,
+        seed=args.seed,
+        unrelated=args.unrelated,
+        paths=args.path,
+    )
+    label = kind.value.replace("_", " ")
+    print(f"control ({label}): {'DRAFTED' if drafted.incident else 'NOT DRAFTED'}")
+    print(f"  {drafted.reason}")
+    print(f"  collected: {drafted.collected} tests")
+    if drafted.dropped:
+        print(f"  dropped unrelated tests that did not pass: {', '.join(drafted.dropped)}")
+    if drafted.incident is None:
+        return EXIT_NEGATIVE
+    args.out.write_text(drafted.incident.model_dump_json(indent=2) + "\n")
+    print(f"  wrote {args.out} ({len(drafted.incident.order)} tests in the order)")
+    report = ControlReport(
+        schema_version=1,
+        kind=kind,
+        confirmation=confirm_incident(runner, args.project, drafted.incident, seed=args.seed),
+    )
+    if args.json is not None:
+        args.json.write_text(report.model_dump_json(indent=2) + "\n")
+    for recipe in (Recipe.ALONE, Recipe.PREFIX):
+        seen = [t.observation for t in report.confirmation.trials if t.recipe is recipe]
+        shown = ", ".join(o.reason.value if o.reason else o.result.value for o in seen)
+        print(f"  {'victim alone' if recipe is Recipe.ALONE else 'captured order'}: {shown}")
+    print(f"control ({label}): {'QUALIFIED' if report.qualified else 'NOT QUALIFIED'}")
+    return EXIT_OK if report.qualified else EXIT_NEGATIVE
 
 
 def _load_sample(path: Path) -> ScreeningSample:

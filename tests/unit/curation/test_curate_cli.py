@@ -68,3 +68,27 @@ def test_survey_prints_json_and_inputs_are_checked(
     altered.write_text("x\n")
     assert main(["sample", f"--csv={altered}", "--seed=1", f"--out={tmp_path / 's.json'}"]) == 2
     assert "has MD5" in capsys.readouterr().err
+
+
+def test_a_control_names_a_polluter_exactly_when_its_kind_needs_one(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    args = [
+        "control",
+        f"--project={tmp_path}",
+        "--container=never-run",
+        "--repository=https://example.invalid/fixtures/project",
+        f"--revision={'0' * 40}",
+        "--python-version=3.12",
+        "--pytest-version=9.2.0",
+        "--victim=t.py::test_v",
+        f"--out={tmp_path / 'control.json'}",
+    ]
+    for wrong in (
+        ["--kind=order_passes"],
+        ["--kind=other_signature"],
+        ["--kind=fails_alone", "--polluter=t.py::test_p"],
+    ):
+        assert main([*args, *wrong]) == 2
+        assert "--polluter is needed for every kind except" in capsys.readouterr().err
+    assert not (tmp_path / "control.json").exists()
