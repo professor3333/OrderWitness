@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/Windsooon/cherry",
+  "revision": "bc6ae1f0284d837fb95279098538530312313534",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_base.py::BaseTest::test_stop_words_non_exist",
+    "tests/test_trainer.py::TrainerTest::test_mock_init_call",
+    "tests/test_base.py::BaseTest::test_load_data_from_remote_not_build_in",
+    "tests/test_base.py::BaseTest::test_load_data_found",
+    "tests/test_base.py::BaseTest::test_load_data_para",
+    "tests/test_base.py::BaseTest::test_get_clf_failed",
+    "tests/test_base.py::BaseTest::test_load_local_data_from_local_with_cache",
+    "tests/test_base.py::BaseTest::test_load_data_not_found",
+    "tests/test_base.py::BaseTest::test_get_tokenizer_function",
+    "tests/test_api.py::ApiTest::test_display_api",
+    "tests/test_display.py::DisplayTest::test_init",
+    "tests/test_base.py::BaseTest::test_load_data_from_remote_download",
+    "tests/test_classify.py::ClassifyTest::test_load_cache"
+  ],
+  "victim": "tests/test_classify.py::ClassifyTest::test_load_cache",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_classify.py:29",
+    "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+  },
+  "provenance": "reconstructed"
+}

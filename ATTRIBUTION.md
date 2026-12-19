@@ -28,13 +28,16 @@ nothing of it is published but identifiers and digests.
 |:--|:--|:--|:--|
 | anonapi | https://github.com/sjoerdk/anonapi | `5e70dfd9fcb7dcc4e2345a6a153d9530f4886e73` | MIT |
 | authnzerver | https://github.com/waqasbhatti/authnzerver | `bc735a1c9e1c084c40854a539a000d69a50ed486` | MIT |
+| autoclasswrapper | https://github.com/pierrepo/autoclasswrapper | `af43dd833e5586386098d1793a59332e968069da` | BSD-3-Clause |
 | base10 | https://github.com/mattdavis90/base10 | `93577e85215e4cd7f02a504ff6a23501d56a1748` | MIT |
+| cherry | https://github.com/Windsooon/cherry | `bc6ae1f0284d837fb95279098538530312313534` | MIT |
 | chuda | https://github.com/Varkal/chuda | `bd4d30c0f809d5349752ab2f322f30b01ab6b4a4` | MIT |
 | clashogram | https://github.com/mehdisadeghi/clashogram | `5b8cc18adfc92ad381040ee25b750df462122939` | MIT |
 | coinbase-commerce-python | https://github.com/coinbase/coinbase-commerce-python | `d306fc562309edb909c8ace501c63327a7635975` | Apache-2.0 |
 | colltools | https://github.com/JakubTesarek/colltools | `e50f98ccda33ab409fcdba277a39f071824e24c7` | Apache-2.0 |
 | compilertools | https://github.com/JGoutin/compilertools | `7b898cb6970f5f25c5356b15a2efd0cb2e54d566` | BSD-2-Clause |
 | config-better | https://github.com/kade-robertson/config-better | `c14638da3fe95a669a04db2602e1f6ea15591c36` | MIT |
+| coo | https://github.com/wilfredinni/coo | `da9e75d46ed65599cd2223b029ac30c08496a80b` | MIT |
 | cornice.ext.swagger | https://github.com/Cornices/cornice.ext.swagger | `17a63e86751c7d8f1b2b75d49056161c80f4cef2` | Apache-2.0 |
 | crom | https://github.com/thegetty/crom | `98bb6be4e32b4c81eb7e0b5e841a915b015abaf0` | Apache-2.0 |
 | devtracker | https://github.com/ConSou/devtracker | `ea892d6d48aa5d4627b429469b59ae3f0ce7f10f` | MIT |
@@ -61,6 +64,7 @@ nothing of it is published but identifiers and digests.
 | multiindex | https://github.com/sushobhit27/multiindex | `b631e60bd47558eca9067a0dc87f0e713cddc6f2` | MIT |
 | myr-base | https://github.com/Vnet-as/myr-base | `56e347b4f4d70f53a6afe55e96c1f9e35f5454eb` | MIT |
 | nodal | https://github.com/thimic/nodal | `261eeefd50298765c5722c5f7da72e6f2927bd3e` | MIT |
+| odinweb | https://github.com/python-odin/odinweb | `198424133584acc18cb41c8d18d91f803abc810f` | BSD-3-Clause |
 | parse_it | https://github.com/naorlivne/parse_it | `886d7de0e74e67edc136411a5220e35c1149e743` | LGPL-3.0 |
 | plai | https://github.com/matheusbsilva/plai | `1d3bfb0438bb6bd2f8d8e42f17207f9449319763` | NONE |
 | plcx | https://github.com/Cognexa/plcx | `2756c0ba78c4c9e572d95ba002708957bc55d4fa` | MIT |

@@ -1,0 +1,6 @@
+pytest==7.0.1
+numpy
+pandas
+scipy
+matplotlib
+chardet

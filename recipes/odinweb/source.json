@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/python-odin/odinweb",
+  "revision": "198424133584acc18cb41c8d18d91f803abc810f",
+  "license": "BSD-3-Clause",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/python-odin/odinweb/tar.gz/198424133584acc18cb41c8d18d91f803abc810f",
+    "sha256": "d8cd69099488168b48b1585501bdfbbea6e7fdb738f0001a3cf90f17655e1325"
+  },
+  "tree": {
+    "files": 48,
+    "sha256": "dcc9a952803a07aeafe7cb488bc42bafd1a76a9b1113f1f8761d6669be55e9fd",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 12
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/odinweb/requirements.txt",
+    "tag": "orderwitness-guest:odinweb-1984241"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "mock"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

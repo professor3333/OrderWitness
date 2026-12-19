@@ -1,0 +1,9 @@
+# cherry bc6ae1f: the pins in requirements.txt (a full freeze) for what the code and tests use: numpy, scikit-learn with scipy, joblib and threadpoolctl, and matplotlib; pytest 7.0.1 (unpinned; the project runs unittest). importlib-metadata, regex, tqdm, tuna and zipp left out (never imported); nltk and jieba are imported lazily by one tokenizer and are not declared, so they are not installed. Python 3.8 (the newest declared)
+numpy==1.18.4
+scikit-learn==0.23.1
+scipy==1.4.1
+joblib==0.14.1
+threadpoolctl==2.0.0
+matplotlib==3.2.2
+
+pytest==7.0.1

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/wilfredinni/coo",
+  "revision": "da9e75d46ed65599cd2223b029ac30c08496a80b",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "4.6.11",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_utils.py::test_TIME_DICT[two_hours-7200]",
+    "tests/test_utils.py::test_zzz_INT[now-None]",
+    "tests/test_utils.py::test_TIME_DICT[two_days-172800]",
+    "tests/test_utils.py::test_parse_time[2040-10-28 18:46-America/Santiago]",
+    "tests/test_utils.py::test_TIME_DICT[sixteen_hours-57600]",
+    "tests/test_utils.py::test_tweet_template_TemplateError[msg-template1]",
+    "tests/test_coo.py::test_tweet_TweetTypeError[updates4]",
+    "tests/test_utils.py::test_tweet_template_TemplateError[msg-template3]",
+    "tests/test_utils.py::test_zzz_INT[0-None]",
+    "tests/test_coo.py::test_tweet_TweetTypeError[updates6]",
+    "tests/test_coo.py::test_tweet[updates13-None-None-$message-None]",
+    "tests/test_coo.py::test_tweet_TweetTypeError[updates5]",
+    "tests/test_coo.py::test_tweet_none_media_TwitterError"
+  ],
+  "victim": "tests/test_coo.py::test_tweet_none_media_TwitterError",
+  "signature": {
+    "phase": "call",
+    "exception_type": "requests.exceptions.ConnectionError",
+    "location": "coo/coo.py:262",
+    "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+  },
+  "provenance": "reconstructed"
+}

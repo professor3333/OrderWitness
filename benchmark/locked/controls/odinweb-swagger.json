@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/python-odin/odinweb",
+  "revision": "198424133584acc18cb41c8d18d91f803abc810f",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_data_structures.py::TestResponse::test_hash",
+    "tests/test_decorators.py::TestResourceOperation::test_execute__invalid",
+    "tests/test_swagger.py::TestSwaggerSpec::test_get_static[bundle.js-application/javascript]",
+    "tests/test_data_structures.py::TestMultiDict::test_get_list[setlistdefault-args5-expected5]",
+    "tests/test_decorators.py::TestOperation::test_repr",
+    "tests/test_data_structures.py::TestMultiDict::test_get_single[__getitem__-args1-1]",
+    "tests/test_doc.py::test_produces__bad_values[values0]",
+    "tests/test_data_structures.py::TestUrlPath::test_add[a3-c-expected3]",
+    "tests/test_helpers.py::test_resolve_content_type[http_request1-text/html]",
+    "tests/test_decorators.py::TestResourceOperation::test_documentation_applied",
+    "tests/test_data_structures.py::TestUrlPath::test_add__error[1-b4]",
+    "tests/test_cors.py::TestCORS::test_request_headers[cors_config0-expected0]",
+    "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+  ],
+  "victim": "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_swagger.py:225",
+    "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+  },
+  "provenance": "reconstructed"
+}
