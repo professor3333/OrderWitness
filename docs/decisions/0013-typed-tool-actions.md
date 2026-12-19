@@ -85,3 +85,8 @@ The first two handlers are real; locate, read and submit come with the code inde
 - **Evidence** shows the named receipts of this job again, only the fields asked for, after checking each is the
   receipt the ledger committed. Each lookup is one read, reserved as one tool call (ADR 0014's metering, applied to
   reads), so reads count against the job's 48 tool calls.
+
+## Amendment, 2026-12-19: no replay times
+
+A model is no longer shown how long a replay took, and `evidence` has no `duration` field. The time differed between two
+fresh runs of the same job and changed some of the 1.5B's choices ([ADR 0022](0022-what-a-job-shows-its-model.md)).

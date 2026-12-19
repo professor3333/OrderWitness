@@ -485,6 +485,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0019](docs/decisions/0019-restore-order.md) | Job policy 3: restore the keys the victim names or shares words with first; refuse PASS and PWD names |
 | [0020](docs/decisions/0020-observed-attribute-handles.md) | Observe which project attributes the polluter changed, by name only, and issue them to jobs as policy 4 |
 | [0021](docs/decisions/0021-evidence-explorer.md) | A static evidence explorer on GitHub Pages, built from the committed results, with every signature checked |
+| [0022](docs/decisions/0022-what-a-job-shows-its-model.md) | Job policy 5: show a model no replay times, and offer it only the handles its polluter writes |
 </details>
 
 ## Limitations

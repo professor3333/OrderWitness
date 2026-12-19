@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-14
 - **Supersedes:** the fast path and the model's role in [ADR 0016](0016-job-loop.md) (policy version 1)
+- **Amended by:** [ADR 0022](0022-what-a-job-shows-its-model.md): a restore decision offers only the polluter's handles
 
 ## Context
 
