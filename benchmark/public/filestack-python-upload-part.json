@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/filestack/filestack-python",
+  "revision": "1bd6749735e5c78dde767e0685ddfdf0cd7423e2",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "4.6.3",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/transformation_test.py::test_crop",
+    "tests/transformation_test.py::test_redeye",
+    "tests/uploads/test_upload_external_url.py::test_upload_with_security",
+    "tests/intelligent_ingestion_test.py::test_min_chunk_size_exception",
+    "tests/transformation_test.py::test_shadow",
+    "tests/transformation_test.py::test_blackwhite",
+    "tests/transformation_test.py::test_pixelate_faces",
+    "tests/transformation_test.py::test_fallback",
+    "tests/filelink_test.py::test_overwrite_with_url[False]",
+    "tests/transformation_test.py::test_pdf_convert",
+    "tests/transformation_test.py::test_enhance",
+    "tests/filelink_test.py::test_overwrite_with_file_obj",
+    "tests/filelink_test.py::test_get_content",
+    "tests/intelligent_ingestion_test.py::test_upload_part_success"
+  ],
+  "victim": "tests/intelligent_ingestion_test.py::test_upload_part_success",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.Exception",
+    "location": "filestack/uploads/intelligent_ingestion.py:39",
+    "message_fingerprint": "65e7f4f6132af00cca29b89c9c1c9f90ac859ba0e9c195c1e1695f757be37fb4"
+  },
+  "provenance": "reconstructed"
+}

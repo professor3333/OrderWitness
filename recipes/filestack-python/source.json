@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/filestack/filestack-python",
+  "revision": "1bd6749735e5c78dde767e0685ddfdf0cd7423e2",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/filestack/filestack-python/tar.gz/1bd6749735e5c78dde767e0685ddfdf0cd7423e2",
+    "sha256": "1cf754d0a2a544bc378acfbac826a1cfca2582926c971cf64a2497bea23e85cc"
+  },
+  "tree": {
+    "files": 62,
+    "sha256": "eeb06648036fdbd8b17f9d7b2d91b1641cc624777fc08d8937b29965f7747441",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/filestack-python/requirements.txt",
+    "tag": "orderwitness-guest:filestack-python-1bd6749"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "coveralls",
+    "pytest-cov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

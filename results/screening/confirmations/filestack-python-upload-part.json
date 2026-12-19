@@ -1,0 +1,174 @@
+{
+  "incident_digest": "1c50a410c641acb5958eaea886199b6450c5d9da1c7a2764bdf3ea409e88db5e",
+  "victim": "tests/intelligent_ingestion_test.py::test_upload_part_success",
+  "order": [
+    "tests/transformation_test.py::test_crop",
+    "tests/transformation_test.py::test_redeye",
+    "tests/uploads/test_upload_external_url.py::test_upload_with_security",
+    "tests/intelligent_ingestion_test.py::test_min_chunk_size_exception",
+    "tests/transformation_test.py::test_shadow",
+    "tests/transformation_test.py::test_blackwhite",
+    "tests/transformation_test.py::test_pixelate_faces",
+    "tests/transformation_test.py::test_fallback",
+    "tests/filelink_test.py::test_overwrite_with_url[False]",
+    "tests/transformation_test.py::test_pdf_convert",
+    "tests/transformation_test.py::test_enhance",
+    "tests/filelink_test.py::test_overwrite_with_file_obj",
+    "tests/filelink_test.py::test_get_content",
+    "tests/intelligent_ingestion_test.py::test_upload_part_success"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.Exception",
+    "location": "filestack/uploads/intelligent_ingestion.py:39",
+    "message_fingerprint": "65e7f4f6132af00cca29b89c9c1c9f90ac859ba0e9c195c1e1695f757be37fb4"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/intelligent_ingestion_test.py::test_upload_part_success"
+      ],
+      "wall_ms": 735,
+      "image": "sha256:d1585b79548ad66b6db012c9c2efb3b5bdbcaf194aba4b2d96fc0e287b2e962c",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/intelligent_ingestion_test.py::test_upload_part_success"
+      ],
+      "wall_ms": 392,
+      "image": "sha256:d1585b79548ad66b6db012c9c2efb3b5bdbcaf194aba4b2d96fc0e287b2e962c",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/intelligent_ingestion_test.py::test_upload_part_success"
+      ],
+      "wall_ms": 398,
+      "image": "sha256:d1585b79548ad66b6db012c9c2efb3b5bdbcaf194aba4b2d96fc0e287b2e962c",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Exception",
+          "location": "filestack/uploads/intelligent_ingestion.py:39",
+          "message_fingerprint": "65e7f4f6132af00cca29b89c9c1c9f90ac859ba0e9c195c1e1695f757be37fb4"
+        }
+      },
+      "actual_order": [
+        "tests/transformation_test.py::test_crop",
+        "tests/transformation_test.py::test_redeye",
+        "tests/uploads/test_upload_external_url.py::test_upload_with_security",
+        "tests/intelligent_ingestion_test.py::test_min_chunk_size_exception",
+        "tests/transformation_test.py::test_shadow",
+        "tests/transformation_test.py::test_blackwhite",
+        "tests/transformation_test.py::test_pixelate_faces",
+        "tests/transformation_test.py::test_fallback",
+        "tests/filelink_test.py::test_overwrite_with_url[False]",
+        "tests/transformation_test.py::test_pdf_convert",
+        "tests/transformation_test.py::test_enhance",
+        "tests/filelink_test.py::test_overwrite_with_file_obj",
+        "tests/filelink_test.py::test_get_content",
+        "tests/intelligent_ingestion_test.py::test_upload_part_success"
+      ],
+      "wall_ms": 595,
+      "image": "sha256:d1585b79548ad66b6db012c9c2efb3b5bdbcaf194aba4b2d96fc0e287b2e962c",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Exception",
+          "location": "filestack/uploads/intelligent_ingestion.py:39",
+          "message_fingerprint": "65e7f4f6132af00cca29b89c9c1c9f90ac859ba0e9c195c1e1695f757be37fb4"
+        }
+      },
+      "actual_order": [
+        "tests/transformation_test.py::test_crop",
+        "tests/transformation_test.py::test_redeye",
+        "tests/uploads/test_upload_external_url.py::test_upload_with_security",
+        "tests/intelligent_ingestion_test.py::test_min_chunk_size_exception",
+        "tests/transformation_test.py::test_shadow",
+        "tests/transformation_test.py::test_blackwhite",
+        "tests/transformation_test.py::test_pixelate_faces",
+        "tests/transformation_test.py::test_fallback",
+        "tests/filelink_test.py::test_overwrite_with_url[False]",
+        "tests/transformation_test.py::test_pdf_convert",
+        "tests/transformation_test.py::test_enhance",
+        "tests/filelink_test.py::test_overwrite_with_file_obj",
+        "tests/filelink_test.py::test_get_content",
+        "tests/intelligent_ingestion_test.py::test_upload_part_success"
+      ],
+      "wall_ms": 637,
+      "image": "sha256:d1585b79548ad66b6db012c9c2efb3b5bdbcaf194aba4b2d96fc0e287b2e962c",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.Exception",
+          "location": "filestack/uploads/intelligent_ingestion.py:39",
+          "message_fingerprint": "65e7f4f6132af00cca29b89c9c1c9f90ac859ba0e9c195c1e1695f757be37fb4"
+        }
+      },
+      "actual_order": [
+        "tests/transformation_test.py::test_crop",
+        "tests/transformation_test.py::test_redeye",
+        "tests/uploads/test_upload_external_url.py::test_upload_with_security",
+        "tests/intelligent_ingestion_test.py::test_min_chunk_size_exception",
+        "tests/transformation_test.py::test_shadow",
+        "tests/transformation_test.py::test_blackwhite",
+        "tests/transformation_test.py::test_pixelate_faces",
+        "tests/transformation_test.py::test_fallback",
+        "tests/filelink_test.py::test_overwrite_with_url[False]",
+        "tests/transformation_test.py::test_pdf_convert",
+        "tests/transformation_test.py::test_enhance",
+        "tests/filelink_test.py::test_overwrite_with_file_obj",
+        "tests/filelink_test.py::test_get_content",
+        "tests/intelligent_ingestion_test.py::test_upload_part_success"
+      ],
+      "wall_ms": 491,
+      "image": "sha256:d1585b79548ad66b6db012c9c2efb3b5bdbcaf194aba4b2d96fc0e287b2e962c",
+      "intervention_changed": null
+    }
+  ]
+}
