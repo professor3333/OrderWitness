@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/quantopian/qgrid",
+  "revision": "877b420d3bd83297bbcc97202b914001a85afff2",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "qgrid/tests/test_grid.py::test_interval_index",
+    "qgrid/tests/test_grid.py::test_instance_created",
+    "qgrid/tests/test_grid.py::test_index_categorical",
+    "qgrid/tests/test_grid.py::test_change_viewport",
+    "qgrid/tests/test_grid.py::test_object_dtype",
+    "qgrid/tests/test_grid.py::test_get_selected_df",
+    "qgrid/tests/test_grid.py::test_integer_index_filter",
+    "qgrid/tests/test_grid.py::test_set_defaults",
+    "qgrid/tests/test_grid.py::test_remove_row_button",
+    "qgrid/tests/test_grid.py::test_change_filter_viewport",
+    "qgrid/tests/test_grid.py::test_remove_row",
+    "qgrid/tests/test_grid.py::test_add_row_button",
+    "qgrid/tests/test_grid.py::test_edit_number",
+    "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+  ],
+  "victim": "qgrid/tests/test_grid.py::test_edit_multi_index_df",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "qgrid/tests/test_grid.py:105",
+    "message_fingerprint": "407dc18b77634feb7ad528f71116915a7df3d3f8864b828934faaf821193b008"
+  },
+  "provenance": "reconstructed"
+}

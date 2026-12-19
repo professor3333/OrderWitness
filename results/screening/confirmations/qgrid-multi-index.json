@@ -1,0 +1,174 @@
+{
+  "incident_digest": "5a5dd7a026a616a82eadee377a5a19f5f1942424d2db4d0195954b75224b8d7f",
+  "victim": "qgrid/tests/test_grid.py::test_edit_multi_index_df",
+  "order": [
+    "qgrid/tests/test_grid.py::test_interval_index",
+    "qgrid/tests/test_grid.py::test_instance_created",
+    "qgrid/tests/test_grid.py::test_index_categorical",
+    "qgrid/tests/test_grid.py::test_change_viewport",
+    "qgrid/tests/test_grid.py::test_object_dtype",
+    "qgrid/tests/test_grid.py::test_get_selected_df",
+    "qgrid/tests/test_grid.py::test_integer_index_filter",
+    "qgrid/tests/test_grid.py::test_set_defaults",
+    "qgrid/tests/test_grid.py::test_remove_row_button",
+    "qgrid/tests/test_grid.py::test_change_filter_viewport",
+    "qgrid/tests/test_grid.py::test_remove_row",
+    "qgrid/tests/test_grid.py::test_add_row_button",
+    "qgrid/tests/test_grid.py::test_edit_number",
+    "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "qgrid/tests/test_grid.py:105",
+    "message_fingerprint": "407dc18b77634feb7ad528f71116915a7df3d3f8864b828934faaf821193b008"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+      ],
+      "wall_ms": 2934,
+      "image": "sha256:b7e10fe3efde0b523c885b5492652637ebd43a1ed731360631b097f2acdf658a",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+      ],
+      "wall_ms": 2279,
+      "image": "sha256:b7e10fe3efde0b523c885b5492652637ebd43a1ed731360631b097f2acdf658a",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+      ],
+      "wall_ms": 2308,
+      "image": "sha256:b7e10fe3efde0b523c885b5492652637ebd43a1ed731360631b097f2acdf658a",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "qgrid/tests/test_grid.py:105",
+          "message_fingerprint": "3e5ed506d43910810a972cd3a009a58be8479d486bf8258946e0bf1530af2001"
+        }
+      },
+      "actual_order": [
+        "qgrid/tests/test_grid.py::test_interval_index",
+        "qgrid/tests/test_grid.py::test_instance_created",
+        "qgrid/tests/test_grid.py::test_index_categorical",
+        "qgrid/tests/test_grid.py::test_change_viewport",
+        "qgrid/tests/test_grid.py::test_object_dtype",
+        "qgrid/tests/test_grid.py::test_get_selected_df",
+        "qgrid/tests/test_grid.py::test_integer_index_filter",
+        "qgrid/tests/test_grid.py::test_set_defaults",
+        "qgrid/tests/test_grid.py::test_remove_row_button",
+        "qgrid/tests/test_grid.py::test_change_filter_viewport",
+        "qgrid/tests/test_grid.py::test_remove_row",
+        "qgrid/tests/test_grid.py::test_add_row_button",
+        "qgrid/tests/test_grid.py::test_edit_number",
+        "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+      ],
+      "wall_ms": 3032,
+      "image": "sha256:b7e10fe3efde0b523c885b5492652637ebd43a1ed731360631b097f2acdf658a",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "qgrid/tests/test_grid.py:105",
+          "message_fingerprint": "a77de189b01e02125562f471537aa01707e441948578fd40ef7c0be68079ab9b"
+        }
+      },
+      "actual_order": [
+        "qgrid/tests/test_grid.py::test_interval_index",
+        "qgrid/tests/test_grid.py::test_instance_created",
+        "qgrid/tests/test_grid.py::test_index_categorical",
+        "qgrid/tests/test_grid.py::test_change_viewport",
+        "qgrid/tests/test_grid.py::test_object_dtype",
+        "qgrid/tests/test_grid.py::test_get_selected_df",
+        "qgrid/tests/test_grid.py::test_integer_index_filter",
+        "qgrid/tests/test_grid.py::test_set_defaults",
+        "qgrid/tests/test_grid.py::test_remove_row_button",
+        "qgrid/tests/test_grid.py::test_change_filter_viewport",
+        "qgrid/tests/test_grid.py::test_remove_row",
+        "qgrid/tests/test_grid.py::test_add_row_button",
+        "qgrid/tests/test_grid.py::test_edit_number",
+        "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+      ],
+      "wall_ms": 3096,
+      "image": "sha256:b7e10fe3efde0b523c885b5492652637ebd43a1ed731360631b097f2acdf658a",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "qgrid/tests/test_grid.py:105",
+          "message_fingerprint": "ad6f71d878e83ae3982e7058e1022f313b30df33d3982d433b90ea1723bc5993"
+        }
+      },
+      "actual_order": [
+        "qgrid/tests/test_grid.py::test_interval_index",
+        "qgrid/tests/test_grid.py::test_instance_created",
+        "qgrid/tests/test_grid.py::test_index_categorical",
+        "qgrid/tests/test_grid.py::test_change_viewport",
+        "qgrid/tests/test_grid.py::test_object_dtype",
+        "qgrid/tests/test_grid.py::test_get_selected_df",
+        "qgrid/tests/test_grid.py::test_integer_index_filter",
+        "qgrid/tests/test_grid.py::test_set_defaults",
+        "qgrid/tests/test_grid.py::test_remove_row_button",
+        "qgrid/tests/test_grid.py::test_change_filter_viewport",
+        "qgrid/tests/test_grid.py::test_remove_row",
+        "qgrid/tests/test_grid.py::test_add_row_button",
+        "qgrid/tests/test_grid.py::test_edit_number",
+        "qgrid/tests/test_grid.py::test_edit_multi_index_df"
+      ],
+      "wall_ms": 3187,
+      "image": "sha256:b7e10fe3efde0b523c885b5492652637ebd43a1ed731360631b097f2acdf658a",
+      "intervention_changed": null
+    }
+  ]
+}

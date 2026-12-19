@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/quantopian/qgrid",
+  "revision": "877b420d3bd83297bbcc97202b914001a85afff2",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/quantopian/qgrid/tar.gz/877b420d3bd83297bbcc97202b914001a85afff2",
+    "sha256": "86434b4343e40ce39f7d4b987fe4788d6b032b9dc456ba78cf4f5f0c7c115fcd"
+  },
+  "tree": {
+    "files": 45,
+    "sha256": "2fbabd2f7d6e4b738cc6d313320e8c2f55048c59ff89e358c4aa72d2e323c193",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "platform": "linux/amd64",
+    "lock": "recipes/qgrid/requirements.txt",
+    "tag": "orderwitness-guest:qgrid-877b420"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "flake8"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
