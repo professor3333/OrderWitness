@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/Cognexa/plcx",
+  "revision": "2756c0ba78c4c9e572d95ba002708957bc55d4fa",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Cognexa/plcx/tar.gz/2756c0ba78c4c9e572d95ba002708957bc55d4fa",
+    "sha256": "61fb52819bceba26999b1e5328d377ed7a8c727e85d5c2e109949336b5008fd7"
+  },
+  "tree": {
+    "files": 40,
+    "sha256": "9cc054c6ef7e9d9f2283441dfc651de82578000866e3f1879719f266af0a774d",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 7
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/plcx/requirements.txt",
+    "tag": "orderwitness-guest:plcx-2756c0b"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "black",
+    "isort",
+    "pytest-runner"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

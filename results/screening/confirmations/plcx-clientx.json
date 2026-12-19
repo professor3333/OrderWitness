@@ -1,0 +1,174 @@
+{
+  "incident_digest": "5667f1ba4c2e8c61839bb5e202fbad9d8d511153fae8d9a4abdb9f9bb565431e",
+  "victim": "plcx/tests/comm/test_client.py::test_clientx[123]",
+  "order": [
+    "plcx/tests/bag/test_writer.py::test_write_error[kwargs0-tag0-arguments0-@-error]",
+    "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[$-MSB-exp0]",
+    "plcx/tests/utils/test_boolean.py::test_list_to_byte[boolean_list2-MSB-\\x80\\x80]",
+    "plcx/tests/comm/test_server.py::test_serverx_async_handler",
+    "plcx/tests/bag/test_unpack.py::test_bytes_to_list[$$-2#-exp_value8]",
+    "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[a-lbs-error]",
+    "plcx/tests/bag/test_reader.py::test_reader[x\\x05\\x01-tag5-arguments5-=-LSB-exp_value5]",
+    "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[\\xe8\\x03\\x00\\x00-b-error]",
+    "plcx/tests/comm/test_client.py::test_clientx_error",
+    "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[\\x83-LSB-exp3]",
+    "plcx/tests/bag/test_reader.py::test_reader[S-tag6-arguments6-=-LSB-exp_value6]",
+    "plcx/tests/bag/test_reader.py::test_reader[xtt\\x00ab\\x05\\x00\\x00\\x00\\x04\\x00\\x00\\x00-tag2-arguments2-=-MSB-exp_value2]",
+    "plcx/tests/comm/test_server.py::test_serverx",
+    "plcx/tests/comm/test_client.py::test_clientx[123]"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "concurrent.futures._base.TimeoutError",
+    "location": "plcx/comm/client.py:64",
+    "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "plcx/tests/comm/test_client.py::test_clientx[123]"
+      ],
+      "wall_ms": 472,
+      "image": "sha256:f73a22abd530e157af93fa242847459b354ac5f1695d8f53c72ee8c0f2bcca2d",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "plcx/tests/comm/test_client.py::test_clientx[123]"
+      ],
+      "wall_ms": 442,
+      "image": "sha256:f73a22abd530e157af93fa242847459b354ac5f1695d8f53c72ee8c0f2bcca2d",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "plcx/tests/comm/test_client.py::test_clientx[123]"
+      ],
+      "wall_ms": 399,
+      "image": "sha256:f73a22abd530e157af93fa242847459b354ac5f1695d8f53c72ee8c0f2bcca2d",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "concurrent.futures._base.TimeoutError",
+          "location": "plcx/comm/client.py:64",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "plcx/tests/bag/test_writer.py::test_write_error[kwargs0-tag0-arguments0-@-error]",
+        "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[$-MSB-exp0]",
+        "plcx/tests/utils/test_boolean.py::test_list_to_byte[boolean_list2-MSB-\\x80\\x80]",
+        "plcx/tests/comm/test_server.py::test_serverx_async_handler",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list[$$-2#-exp_value8]",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[a-lbs-error]",
+        "plcx/tests/bag/test_reader.py::test_reader[x\\x05\\x01-tag5-arguments5-=-LSB-exp_value5]",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[\\xe8\\x03\\x00\\x00-b-error]",
+        "plcx/tests/comm/test_client.py::test_clientx_error",
+        "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[\\x83-LSB-exp3]",
+        "plcx/tests/bag/test_reader.py::test_reader[S-tag6-arguments6-=-LSB-exp_value6]",
+        "plcx/tests/bag/test_reader.py::test_reader[xtt\\x00ab\\x05\\x00\\x00\\x00\\x04\\x00\\x00\\x00-tag2-arguments2-=-MSB-exp_value2]",
+        "plcx/tests/comm/test_server.py::test_serverx",
+        "plcx/tests/comm/test_client.py::test_clientx[123]"
+      ],
+      "wall_ms": 5639,
+      "image": "sha256:f73a22abd530e157af93fa242847459b354ac5f1695d8f53c72ee8c0f2bcca2d",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "concurrent.futures._base.TimeoutError",
+          "location": "plcx/comm/client.py:64",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "plcx/tests/bag/test_writer.py::test_write_error[kwargs0-tag0-arguments0-@-error]",
+        "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[$-MSB-exp0]",
+        "plcx/tests/utils/test_boolean.py::test_list_to_byte[boolean_list2-MSB-\\x80\\x80]",
+        "plcx/tests/comm/test_server.py::test_serverx_async_handler",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list[$$-2#-exp_value8]",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[a-lbs-error]",
+        "plcx/tests/bag/test_reader.py::test_reader[x\\x05\\x01-tag5-arguments5-=-LSB-exp_value5]",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[\\xe8\\x03\\x00\\x00-b-error]",
+        "plcx/tests/comm/test_client.py::test_clientx_error",
+        "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[\\x83-LSB-exp3]",
+        "plcx/tests/bag/test_reader.py::test_reader[S-tag6-arguments6-=-LSB-exp_value6]",
+        "plcx/tests/bag/test_reader.py::test_reader[xtt\\x00ab\\x05\\x00\\x00\\x00\\x04\\x00\\x00\\x00-tag2-arguments2-=-MSB-exp_value2]",
+        "plcx/tests/comm/test_server.py::test_serverx",
+        "plcx/tests/comm/test_client.py::test_clientx[123]"
+      ],
+      "wall_ms": 5659,
+      "image": "sha256:f73a22abd530e157af93fa242847459b354ac5f1695d8f53c72ee8c0f2bcca2d",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "concurrent.futures._base.TimeoutError",
+          "location": "plcx/comm/client.py:64",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "plcx/tests/bag/test_writer.py::test_write_error[kwargs0-tag0-arguments0-@-error]",
+        "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[$-MSB-exp0]",
+        "plcx/tests/utils/test_boolean.py::test_list_to_byte[boolean_list2-MSB-\\x80\\x80]",
+        "plcx/tests/comm/test_server.py::test_serverx_async_handler",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list[$$-2#-exp_value8]",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[a-lbs-error]",
+        "plcx/tests/bag/test_reader.py::test_reader[x\\x05\\x01-tag5-arguments5-=-LSB-exp_value5]",
+        "plcx/tests/bag/test_unpack.py::test_bytes_to_list_error[\\xe8\\x03\\x00\\x00-b-error]",
+        "plcx/tests/comm/test_client.py::test_clientx_error",
+        "plcx/tests/utils/test_boolean.py::test_byte_to_booleans[\\x83-LSB-exp3]",
+        "plcx/tests/bag/test_reader.py::test_reader[S-tag6-arguments6-=-LSB-exp_value6]",
+        "plcx/tests/bag/test_reader.py::test_reader[xtt\\x00ab\\x05\\x00\\x00\\x00\\x04\\x00\\x00\\x00-tag2-arguments2-=-MSB-exp_value2]",
+        "plcx/tests/comm/test_server.py::test_serverx",
+        "plcx/tests/comm/test_client.py::test_clientx[123]"
+      ],
+      "wall_ms": 5726,
+      "image": "sha256:f73a22abd530e157af93fa242847459b354ac5f1695d8f53c72ee8c0f2bcca2d",
+      "intervention_changed": null
+    }
+  ]
+}

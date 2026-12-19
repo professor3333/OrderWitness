@@ -61,6 +61,7 @@ nothing of it is published but identifiers and digests.
 | nodal | https://github.com/thimic/nodal | `261eeefd50298765c5722c5f7da72e6f2927bd3e` | MIT |
 | parse_it | https://github.com/naorlivne/parse_it | `886d7de0e74e67edc136411a5220e35c1149e743` | LGPL-3.0 |
 | plai | https://github.com/matheusbsilva/plai | `1d3bfb0438bb6bd2f8d8e42f17207f9449319763` | NONE |
+| plcx | https://github.com/Cognexa/plcx | `2756c0ba78c4c9e572d95ba002708957bc55d4fa` | MIT |
 | policyuniverse | https://github.com/Netflix-Skunkworks/policyuniverse | `b633e572ecdba45d70398ac034fb44e0e4e7dbf8` | Apache-2.0 |
 | py-vkontakte | https://github.com/sgaynetdinov/py-vkontakte | `b03246b8d4b6f5ee5ab7e5c67e09e1f14b85fd9c` | MIT |
 | py_ev | https://github.com/JBielan/py_ev | `0a2d48235b8ff2268254c151a179a2ece40cbd37` | MIT |
