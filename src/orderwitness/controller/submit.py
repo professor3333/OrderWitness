@@ -43,6 +43,22 @@ class Submission(StrictModel):
         return hashlib.sha256(canonical_json(self.model_dump(mode="json")).encode()).hexdigest()
 
 
+def rescued_handle(seen: Observed, pair: tuple[TestHandle, TestHandle]) -> str | None:
+    """The state handle a restore probe of exactly ``pair`` put back, if that rescued the victim.
+
+    The handle must have been found changed: a victim that passes after a restore that changed
+    nothing was not rescued by it.
+    """
+    if (
+        seen.outcome is ProbeResult.PASS
+        and seen.actual_order == pair
+        and seen.unexpected_nodes == 0
+        and seen.restore_changed is True
+    ):
+        return seen.restored
+    return None
+
+
 class SubmissionDesk:
     """Checks a job's submit decisions against its probes, and freezes the first it accepts."""
 
@@ -52,6 +68,12 @@ class SubmissionDesk:
         self.observed = observed
         """The broker's observations, by receipt handle."""
         self.accepted: Submission | None = None
+
+    def rescued(self, polluter: TestHandle) -> frozenset[str]:
+        """The handles a mechanism claim about ``polluter`` can be admitted for so far."""
+        pair = (polluter, self.victim)
+        found = (rescued_handle(seen, pair) for seen in self.observed.values())
+        return frozenset(handle for handle in found if handle is not None)
 
     def submit(self, decision: Decision, handles: HandleTable) -> str:
         """The registry's handler for submit: freeze the claim, or say what it lacks."""
@@ -96,11 +118,7 @@ class SubmissionDesk:
                 (
                     event
                     for event, seen in cited.items()
-                    if seen.outcome is ProbeResult.PASS
-                    and seen.actual_order == pair
-                    and seen.unexpected_nodes == 0
-                    and seen.restored == args.handle
-                    and seen.restore_changed is True
+                    if args.handle is not None and rescued_handle(seen, pair) == args.handle
                 ),
                 None,
             )

@@ -74,6 +74,23 @@ def desk() -> SubmissionDesk:
     return SubmissionDesk("run-1", 4, OBSERVED)
 
 
+def test_the_handles_a_mechanism_claim_can_rest_on_are_those_whose_restore_rescued() -> None:
+    assert desk().rescued(2) == {"H1", "H2"}
+    assert desk().rescued(1) == frozenset()
+    unrescued = {event: OBSERVED[event] for event in ("E1", "E3", "E4", "E6", "E7")}
+    assert SubmissionDesk("run-1", 4, unrescued).rescued(2) == frozenset()
+
+
+def test_every_rescued_handle_and_no_other_is_admitted() -> None:
+    cited = list(OBSERVED)
+    for handle in ("H1", "H2"):
+        assert submit(desk(), "mechanism", cited, handle=handle).ok is (handle in desk().rescued(2))
+    without = {event: seen for event, seen in OBSERVED.items() if event != "E5"}
+    accepting = SubmissionDesk("run-1", 4, without)
+    assert accepting.rescued(2) == {"H1"}
+    assert submit(accepting, "mechanism", list(without), handle="H2").code == "MISSING_EVIDENCE"
+
+
 def test_an_order_witness_rests_on_a_cited_failing_pair() -> None:
     accepting = desk()
     result = submit(accepting, "order_witness", ["E6", "E1"])
