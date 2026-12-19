@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/hypoport/python-aws-dataclasses",
+  "revision": "30bfe90457a83957d10ec18fe7d61439b5b74280",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/hypoport/python-aws-dataclasses/tar.gz/30bfe90457a83957d10ec18fe7d61439b5b74280",
+    "sha256": "027d6ed5cdd2094916f9432943e804b73dce646d3992f74aa9e51fd5b61bc1dc"
+  },
+  "tree": {
+    "files": 50,
+    "sha256": "cbd022eeeb900f71635650522a7ad26d7420bb4b3f06033b915bfa9fa2c31e8f",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/python-aws-dataclasses/requirements.txt",
+    "tag": "orderwitness-guest:python-aws-dataclasses-30bfe90"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

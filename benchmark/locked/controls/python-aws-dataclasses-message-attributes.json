@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/hypoport/python-aws-dataclasses",
+  "revision": "30bfe90457a83957d10ec18fe7d61439b5b74280",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_lambda_list_functions.py::test_toplevel_items",
+    "tests/test_sns_event.py::test_sns",
+    "tests/test_s3_event.py::test_s3_event_contains_s3",
+    "tests/test_s3_event.py::test_s3_event_contains_bucket",
+    "tests/test_lambda_list_functions.py::test_vpcconfig",
+    "tests/test_cf_event.py::test_request",
+    "tests/test_cf_event.py::test_response",
+    "tests/test_sns_event.py::test_can_handle_missing_fields",
+    "tests/test_alexaskill_event.py::test_skill_session",
+    "tests/test_apigw_proxy_event.py::test_apigw_proxy_event",
+    "tests/test_sns_event.py::test_sns_record",
+    "tests/test_alexaskill_event.py::test_skill_request",
+    "tests/test_s3_event.py::test_s3_event_contains_record",
+    "tests/test_sns_event.py::test_message_attributes"
+  ],
+  "victim": "tests/test_sns_event.py::test_message_attributes",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "tests/test_sns_event.py:40",
+    "message_fingerprint": "6230aee33fd77468f7183ac766f44d143e3d206ef4c10e1ad0e271eca012fc35"
+  },
+  "provenance": "reconstructed"
+}

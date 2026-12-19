@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/aitgon/wopmars",
+  "revision": "33680f94163d82ce43557cf7f87a5f9ead496fdc",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_drun_skipping_all_but_one",
+    "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_commit_query_add",
+    "wopmars/tests/test_wopmars.py::TestWopmars::test_run_packaged_wrappers",
+    "wopmars/tests/test_wopmars.py::TestWopmars::test_run_sourcerule_fail",
+    "wopmars/tests/test_wopmars.py::TestWopmars::test_run_input_file_not_ready",
+    "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete",
+    "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_are_inputs_ready",
+    "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete_content",
+    "wopmars/tests/test_tool_wrapper_thread.py::TestToolWrapperThread::test_run",
+    "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_add_all",
+    "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_eq",
+    "wopmars/tests/test_option.py::TestOption::test_eq",
+    "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_rollback",
+    "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+  ],
+  "victim": "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "wopmars/tests/test_wopmars.py:207",
+    "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+  },
+  "provenance": "reconstructed"
+}

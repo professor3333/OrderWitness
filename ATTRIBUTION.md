@@ -14,8 +14,8 @@ The order-dependent pairs that seeded the benchmark come from iPFlakies by Wang,
 > Derived from ipflakies_dataset by Wang, Chen and Lam (doi:10.5281/zenodo.6176417), licensed CC BY 4.0. Modified:
 > filtered to detected victims with a recorded polluter, grouped by repository and reordered by a seeded shuffle.
 
-The benchmark manifests in `benchmark/public/` and the screening records in `results/screening/` derive from it
-under the same notice.
+The benchmark manifests in `benchmark/public/` and `benchmark/locked/`, and the records in `results/screening/` and
+`results/locked-set/`, derive from it under the same notice.
 
 ## Upstream projects
 
@@ -49,6 +49,7 @@ nothing of it is published but identifiers and digests.
 | HARK | https://github.com/econ-ark/HARK | `c9138af45fd0a0d97c718c8558f3ea8d9f2ae820` | Apache-2.0 |
 | identixone-python | https://github.com/identixone/identixone-python | `232e5dfcf98ebe91a3ed433a265be161ee965a5e` | MIT |
 | impedance.py | https://github.com/ECSHackWeek/impedance.py | `d1019c161be9e967ae227117b72acae4351e198f` | MIT |
+| IOCynergy | https://github.com/omersaraf/IOCynergy | `1821423680f741d8ca06bcc6a02c8b21156f9ba0` | MIT |
 | jackfruit | https://github.com/zzzzlzzzz/jackfruit | `350a41aa28e2bdc9367f9dd5e686b21125828589` | LGPL-3.0 |
 | jupyter-sigplot | https://github.com/LGSInnovations/jupyter-sigplot | `498cda8f3648282cba84745d97e8973d2a02ed89` | Apache-2.0 |
 | knack | https://github.com/microsoft/knack | `dc7b7d857ce3c11b2a3155b81f2470b3b579e7c9` | MIT |
@@ -70,8 +71,10 @@ nothing of it is published but identifiers and digests.
 | PyJsonFriendly | https://github.com/maboualidev/PyJsonFriendly | `8b1ee498bc7a27024851b5101bf09913031e2477` | Apache-2.0 |
 | pyMeterBus | https://github.com/ganehag/pyMeterBus | `bc853aa38ac6b10301bdf97f13ac25b36985316f` | BSD-3-Clause |
 | PySyncDroid | https://github.com/DusanMadar/PySyncDroid | `9a217a54f4286af8e7505c184eb2a6775f52d815` | MIT |
+| python-aws-dataclasses | https://github.com/hypoport/python-aws-dataclasses | `30bfe90457a83957d10ec18fe7d61439b5b74280` | Apache-2.0 |
 | python-httpproblem | https://github.com/cbornet/python-httpproblem | `0b08139277e9cba02339eeb0996c0910d047274a` | MIT |
 | pythondi | https://github.com/teamhide/pythondi | `913e6a60fc5d02c3db385ad322f970ecec36969b` | Apache-2.0 |
+| pyTrnsysType | https://github.com/samuelduchesne/pyTrnsysType | `6cf552e4ccd66f7b728e84654e580befe2061114` | MIT |
 | qgrid | https://github.com/quantopian/qgrid | `877b420d3bd83297bbcc97202b914001a85afff2` | Apache-2.0 |
 | QTAF | https://github.com/Tencent/QTAF | `c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8` | BSD-3-Clause |
 | schematics_to_swagger | https://github.com/Alexei-Kornienko/schematics_to_swagger | `d9c1c9e43a25c5a4ff60701b3bf22fc039c815c2` | MIT |
@@ -86,6 +89,7 @@ nothing of it is published but identifiers and digests.
 | wcraas_common | https://github.com/WCraaS/wcraas_common | `af209ab412c18473edfaaf2871eef9c0357b91e9` | MIT |
 | webssh | https://github.com/huashengdun/webssh | `51d527fe75a62aed239126a6697749a30baecb30` | MIT |
 | wellpathpy | https://github.com/Zabamund/wellpathpy | `f29b14a9a1c46e77ea98b141e3cdc43674654ea2` | LGPL-3.0 |
+| wopmars | https://github.com/aitgon/wopmars | `33680f94163d82ce43557cf7f87a5f9ead496fdc` | MIT |
 
 ## Model
 

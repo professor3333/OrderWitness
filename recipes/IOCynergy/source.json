@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/omersaraf/IOCynergy",
+  "revision": "1821423680f741d8ca06bcc6a02c8b21156f9ba0",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/omersaraf/IOCynergy/tar.gz/1821423680f741d8ca06bcc6a02c8b21156f9ba0",
+    "sha256": "6eb005f63fe8b7db64fd200815b35627b8f0ddb5cae2914e64f974fd29442c76"
+  },
+  "tree": {
+    "files": 17,
+    "sha256": "57fccd63028db32322ea6f8a5adaa6174dc392ebc60d3a6e97df566b0c541629",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/IOCynergy/requirements.txt",
+    "tag": "orderwitness-guest:IOCynergy-1821423"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
