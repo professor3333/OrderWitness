@@ -27,6 +27,7 @@ nothing of it is published but identifiers and digests.
 | Recipe | Repository | Revision | License |
 |:--|:--|:--|:--|
 | anonapi | https://github.com/sjoerdk/anonapi | `5e70dfd9fcb7dcc4e2345a6a153d9530f4886e73` | MIT |
+| atlasclient | https://github.com/jpoullet2000/atlasclient | `02b3e7d9a6596d1123fc22b6bfed08d60105d19e` | Apache-2.0 |
 | authnzerver | https://github.com/waqasbhatti/authnzerver | `bc735a1c9e1c084c40854a539a000d69a50ed486` | MIT |
 | autoclasswrapper | https://github.com/pierrepo/autoclasswrapper | `af43dd833e5586386098d1793a59332e968069da` | BSD-3-Clause |
 | base10 | https://github.com/mattdavis90/base10 | `93577e85215e4cd7f02a504ff6a23501d56a1748` | MIT |
@@ -46,6 +47,7 @@ nothing of it is published but identifiers and digests.
 | easypy | https://github.com/weka-io/easypy | `9501c3ee03dcb1630e58cbb73b1647056907bcea` | BSD-3-Clause |
 | engfmt | https://github.com/kenkundert/engfmt | `b908ef69aa7941e561019e24f969703f3234753b` | GPL-3.0-or-later |
 | epsagon-python | https://github.com/epsagon/epsagon-python | `b985d8412848f9a0c98e2f15ae0967a6dba3517f` | MIT |
+| fastapi-sqlalchemy | https://github.com/mfreeborn/fastapi-sqlalchemy | `8ddf0edab22873365441757107ce21234bc09f8f` | MIT |
 | filestack-python | https://github.com/filestack/filestack-python | `1bd6749735e5c78dde767e0685ddfdf0cd7423e2` | Apache-2.0 |
 | fissa | https://github.com/rochefort-lab/fissa | `2077a8c8a029948dcf1d4c352f785700f42aff9f` | GPL-3.0 |
 | flask-smorest | https://github.com/marshmallow-code/flask-smorest | `02e9e84def5ace80522c76b830fbef9930a28771` | MIT |
@@ -81,8 +83,10 @@ nothing of it is published but identifiers and digests.
 | pyTrnsysType | https://github.com/samuelduchesne/pyTrnsysType | `6cf552e4ccd66f7b728e84654e580befe2061114` | MIT |
 | qgrid | https://github.com/quantopian/qgrid | `877b420d3bd83297bbcc97202b914001a85afff2` | Apache-2.0 |
 | QTAF | https://github.com/Tencent/QTAF | `c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8` | BSD-3-Clause |
+| rxpy-backpressure | https://github.com/daliclass/rxpy-backpressure | `b1a7bddfb370884135d6f2e7d9a3dd332a90d7cc` | MIT |
 | schematics_to_swagger | https://github.com/Alexei-Kornienko/schematics_to_swagger | `d9c1c9e43a25c5a4ff60701b3bf22fc039c815c2` | MIT |
 | scikit-hep | https://github.com/scikit-hep/scikit-hep | `e78234da9e754e380a7d871afb56b20baa73b99b` | BSD-3-Clause |
+| SCout | https://github.com/holzkohlengrill/SCout | `8fd1eca0607b27d6e0c537b2ea1211d23356edff` | MIT |
 | sporco | https://github.com/bwohlberg/sporco | `efd9237ec0d254e2ff630ad0ac17eb8dc566c586` | BSD-3-Clause |
 | sqs-polling | https://github.com/ohke/sqs-polling | `34d1375cf73e05211c73cd43bdd120ce076181c8` | MIT |
 | Tale | https://github.com/irmen/Tale | `a2a26443465ab6978b32d9253e833471500e7b68` | LGPL-3.0 |

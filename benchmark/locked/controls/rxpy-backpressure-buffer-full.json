@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/daliclass/rxpy-backpressure",
+  "revision": "b1a7bddfb370884135d6f2e7d9a3dd332a90d7cc",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+    "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+    "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+  ],
+  "victim": "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full",
+  "signature": {
+    "phase": "setup",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+    "message_fingerprint": "c01e26f2e384d47cfbb41e2b07e1c2beff5810a689316ead4063ec1363751260"
+  },
+  "provenance": "reconstructed"
+}

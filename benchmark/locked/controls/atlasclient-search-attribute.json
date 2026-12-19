@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/jpoullet2000/atlasclient",
+  "revision": "02b3e7d9a6596d1123fc22b6bfed08d60105d19e",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "4.6.3",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_models.py::TestTypeDefs::test_enumdef_guid_get",
+    "tests/test_models.py::TestDiscoveryREST::test_search_basic_post",
+    "tests/test_utils.py::TestUtils::test_parse_table_qn_without_cluster",
+    "tests/test_models.py::TestDiscoveryREST::test_search_basic_get",
+    "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+  ],
+  "victim": "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get",
+  "signature": {
+    "phase": "setup",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_models.py:460",
+    "message_fingerprint": "1e421c78201a55c75e7d04e09854c4a128ced032a739029df965a393123d8158"
+  },
+  "provenance": "reconstructed"
+}

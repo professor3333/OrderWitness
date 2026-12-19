@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/jpoullet2000/atlasclient",
+  "revision": "02b3e7d9a6596d1123fc22b6bfed08d60105d19e",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/jpoullet2000/atlasclient/tar.gz/02b3e7d9a6596d1123fc22b6bfed08d60105d19e",
+    "sha256": "62a89246efffc4204f01f797727ea5be0af82f5fcc0ae34fb35a7605874124a6"
+  },
+  "tree": {
+    "files": 66,
+    "sha256": "c18be1866bc89f43dca8d3e98e91d4bc21e61c779a40dcd168fcc2826bd27848",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/atlasclient/requirements.txt",
+    "tag": "orderwitness-guest:atlasclient-02b3e7d"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest_cov",
+    "tox",
+    "tox-travis",
+    "coveralls",
+    "pytest-runner"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

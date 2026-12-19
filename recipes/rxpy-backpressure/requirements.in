@@ -1,0 +1,2 @@
+# rxpy-backpressure b1a7bdd: no install requirements; the tests import only the standard library and the package. Python 3.8 (nothing declared in classifiers, tox, CI or python_requires; the README says 3.6+), pytest 7.0.1 (unpinned)
+pytest==7.0.1
