@@ -81,10 +81,10 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   Having been seen, they are development cases for any later policy. The seventh batch's five (engfmt to
   policyuniverse) were then the held-out set for job policy 4
   ([`results/job-loop-policy4-heldout/`](../../results/job-loop-policy4-heldout/README.md)), and are development cases
-  now. The eighth batch's six (impedance.py to pythondi) and the ninth, tenth and eleventh batches' two each
-  (PySyncDroid, devtracker, colltools, py_ev, py-vkontakte and plai) have been used for nothing but screening, and are
-  held out for the next policy;
-  Verifone's two tests were read during screening, to judge whether they needed credentials. *Held out* means not used to develop what it is evaluated on.
+  now. The eighth batch's six (impedance.py to pythondi), the ninth, tenth and eleventh batches' two each
+  (PySyncDroid, devtracker, colltools, py_ev, py-vkontakte and plai) and the twelfth batch's seven (jackfruit to Tale)
+  have been used for nothing but screening, and are held out for the next policy; Verifone's two tests were read during
+  screening, to judge whether they needed credentials. *Held out* means not used to develop what it is evaluated on.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.
 - **One incident per fault family.** identixone-python has four recorded pairs in three families; the two
