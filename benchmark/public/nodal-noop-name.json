@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/thimic/nodal",
+  "revision": "261eeefd50298765c5722c5f7da72e6f2927bd3e",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/nodal/nodes/test_nodes.py::TestNodes::test_nodes_getattr",
+    "tests/nodal/nodes/test_noop.py::TestNoOp::test_output_type",
+    "tests/nodal/nodes/test_plus.py::TestPlus::test_dirty",
+    "tests/nodal/nodes/test_noop.py::TestNoOp::test__execute",
+    "tests/nodal/core/test_callbacks.py::TestCallbacks::test__get_callback_dict",
+    "tests/nodal/core/test_callbacks.py::TestCallbacks::test__remove_callback",
+    "tests/nodal/test_graph.py::TestGraph::test_nodes",
+    "tests/nodal/core/test_callbacks.py::TestCallbacks::test__trigger",
+    "tests/nodal/nodes/test_plus.py::TestPlus::test_multi_input",
+    "tests/nodal/nodes/test_plus.py::TestPlus::test___init__",
+    "tests/nodal/test_graph.py::TestGraph::test_create_node",
+    "tests/nodal/test_graph.py::TestGraph::test_clear",
+    "tests/nodal/nodes/test_nodes.py::TestNodes::test_register_node",
+    "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+  ],
+  "victim": "tests/nodal/nodes/test_noop.py::TestNoOp::test_name",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/nodal/nodes/test_noop.py:33",
+    "message_fingerprint": "1b9cfebe42c728fffcdb6ba61edc6c290713e0db401cc72a1f31d3054a7a1ac6"
+  },
+  "provenance": "reconstructed"
+}

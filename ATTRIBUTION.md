@@ -57,6 +57,7 @@ nothing of it is published but identifiers and digests.
 | metcli | https://github.com/ozzywalsh/metcli | `4658176034cea68955849bf488494c8ce3ffcbcd` | MIT |
 | multiindex | https://github.com/sushobhit27/multiindex | `b631e60bd47558eca9067a0dc87f0e713cddc6f2` | MIT |
 | myr-base | https://github.com/Vnet-as/myr-base | `56e347b4f4d70f53a6afe55e96c1f9e35f5454eb` | MIT |
+| nodal | https://github.com/thimic/nodal | `261eeefd50298765c5722c5f7da72e6f2927bd3e` | MIT |
 | parse_it | https://github.com/naorlivne/parse_it | `886d7de0e74e67edc136411a5220e35c1149e743` | LGPL-3.0 |
 | plai | https://github.com/matheusbsilva/plai | `1d3bfb0438bb6bd2f8d8e42f17207f9449319763` | NONE |
 | policyuniverse | https://github.com/Netflix-Skunkworks/policyuniverse | `b633e572ecdba45d70398ac034fb44e0e4e7dbf8` | Apache-2.0 |

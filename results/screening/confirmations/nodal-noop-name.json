@@ -1,0 +1,174 @@
+{
+  "incident_digest": "e6213630521ce4f3eb61002384f486d4aa45e1484eba589f6cc266eb0e47e140",
+  "victim": "tests/nodal/nodes/test_noop.py::TestNoOp::test_name",
+  "order": [
+    "tests/nodal/nodes/test_nodes.py::TestNodes::test_nodes_getattr",
+    "tests/nodal/nodes/test_noop.py::TestNoOp::test_output_type",
+    "tests/nodal/nodes/test_plus.py::TestPlus::test_dirty",
+    "tests/nodal/nodes/test_noop.py::TestNoOp::test__execute",
+    "tests/nodal/core/test_callbacks.py::TestCallbacks::test__get_callback_dict",
+    "tests/nodal/core/test_callbacks.py::TestCallbacks::test__remove_callback",
+    "tests/nodal/test_graph.py::TestGraph::test_nodes",
+    "tests/nodal/core/test_callbacks.py::TestCallbacks::test__trigger",
+    "tests/nodal/nodes/test_plus.py::TestPlus::test_multi_input",
+    "tests/nodal/nodes/test_plus.py::TestPlus::test___init__",
+    "tests/nodal/test_graph.py::TestGraph::test_create_node",
+    "tests/nodal/test_graph.py::TestGraph::test_clear",
+    "tests/nodal/nodes/test_nodes.py::TestNodes::test_register_node",
+    "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/nodal/nodes/test_noop.py:33",
+    "message_fingerprint": "1b9cfebe42c728fffcdb6ba61edc6c290713e0db401cc72a1f31d3054a7a1ac6"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+      ],
+      "wall_ms": 513,
+      "image": "sha256:a694f4aa8fa104d26f2fa8847fa26ee7869d3ce19c8c39050c062dfef6a2080f",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+      ],
+      "wall_ms": 328,
+      "image": "sha256:a694f4aa8fa104d26f2fa8847fa26ee7869d3ce19c8c39050c062dfef6a2080f",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+      ],
+      "wall_ms": 459,
+      "image": "sha256:a694f4aa8fa104d26f2fa8847fa26ee7869d3ce19c8c39050c062dfef6a2080f",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/nodal/nodes/test_noop.py:33",
+          "message_fingerprint": "1b9cfebe42c728fffcdb6ba61edc6c290713e0db401cc72a1f31d3054a7a1ac6"
+        }
+      },
+      "actual_order": [
+        "tests/nodal/nodes/test_nodes.py::TestNodes::test_nodes_getattr",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_output_type",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test_dirty",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test__execute",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__get_callback_dict",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__remove_callback",
+        "tests/nodal/test_graph.py::TestGraph::test_nodes",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__trigger",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test_multi_input",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test___init__",
+        "tests/nodal/test_graph.py::TestGraph::test_create_node",
+        "tests/nodal/test_graph.py::TestGraph::test_clear",
+        "tests/nodal/nodes/test_nodes.py::TestNodes::test_register_node",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+      ],
+      "wall_ms": 382,
+      "image": "sha256:a694f4aa8fa104d26f2fa8847fa26ee7869d3ce19c8c39050c062dfef6a2080f",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/nodal/nodes/test_noop.py:33",
+          "message_fingerprint": "1b9cfebe42c728fffcdb6ba61edc6c290713e0db401cc72a1f31d3054a7a1ac6"
+        }
+      },
+      "actual_order": [
+        "tests/nodal/nodes/test_nodes.py::TestNodes::test_nodes_getattr",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_output_type",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test_dirty",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test__execute",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__get_callback_dict",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__remove_callback",
+        "tests/nodal/test_graph.py::TestGraph::test_nodes",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__trigger",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test_multi_input",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test___init__",
+        "tests/nodal/test_graph.py::TestGraph::test_create_node",
+        "tests/nodal/test_graph.py::TestGraph::test_clear",
+        "tests/nodal/nodes/test_nodes.py::TestNodes::test_register_node",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+      ],
+      "wall_ms": 334,
+      "image": "sha256:a694f4aa8fa104d26f2fa8847fa26ee7869d3ce19c8c39050c062dfef6a2080f",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/nodal/nodes/test_noop.py:33",
+          "message_fingerprint": "1b9cfebe42c728fffcdb6ba61edc6c290713e0db401cc72a1f31d3054a7a1ac6"
+        }
+      },
+      "actual_order": [
+        "tests/nodal/nodes/test_nodes.py::TestNodes::test_nodes_getattr",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_output_type",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test_dirty",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test__execute",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__get_callback_dict",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__remove_callback",
+        "tests/nodal/test_graph.py::TestGraph::test_nodes",
+        "tests/nodal/core/test_callbacks.py::TestCallbacks::test__trigger",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test_multi_input",
+        "tests/nodal/nodes/test_plus.py::TestPlus::test___init__",
+        "tests/nodal/test_graph.py::TestGraph::test_create_node",
+        "tests/nodal/test_graph.py::TestGraph::test_clear",
+        "tests/nodal/nodes/test_nodes.py::TestNodes::test_register_node",
+        "tests/nodal/nodes/test_noop.py::TestNoOp::test_name"
+      ],
+      "wall_ms": 350,
+      "image": "sha256:a694f4aa8fa104d26f2fa8847fa26ee7869d3ce19c8c39050c062dfef6a2080f",
+      "intervention_changed": null
+    }
+  ]
+}
