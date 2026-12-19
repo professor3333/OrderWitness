@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/Tencent/QTAF",
+  "revision": "c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8",
+  "license": "BSD-3-Clause",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Tencent/QTAF/tar.gz/c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8",
+    "sha256": "a77a1ae8af93340ed7e8a42b18febdb290be1074e912a699acb23590334700e9"
+  },
+  "tree": {
+    "files": 138,
+    "sha256": "428f490774740144a230bd045c95bf10e0bebce080370355248edf244dd3e3af",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/QTAF/requirements.txt",
+    "tag": "orderwitness-guest:QTAF-c9141e8"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

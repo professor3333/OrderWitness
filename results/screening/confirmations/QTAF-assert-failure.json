@@ -1,0 +1,174 @@
+{
+  "incident_digest": "d0cd14a30df84c214942f8f303681331c480db7f1b1849d70f53a0f2461d66c5",
+  "victim": "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure",
+  "order": [
+    "tests/test_testbase/test_runner.py::RunnerTest::test_run_multiprocessing",
+    "tests/test_tuia/test_qpath.py::QPathTest::test_maxdepth_smaller_than_zero",
+    "tests/test_testbase/test_testcase.py::TestCaseTest::test_property",
+    "tests/test_testbase/test_testcase.py::TestCaseTest::test_tags_inhert",
+    "tests/test_testbase/test_serialization.py::SerializationTest::test_serialize_testsuite",
+    "tests/test_testbase/test_management.py::DiscoverTest::test_discover",
+    "tests/test_testbase/test_management.py::RunScriptTest::test_invalid_script",
+    "tests/test_testbase/test_assert.py::AssertionTest::test_disable_assert_failed_continue",
+    "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_set_attrs_tags",
+    "tests/test_testbase/test_management.py::DiscoverTest::test_discover_show",
+    "tests/test_testbase/test_testcase.py::TestCaseTest::test_run_style_priority",
+    "tests/test_testbase/test_datadrive.py::GlobalDataDriveTest::test_global_overwrite_attrs",
+    "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_load_list_data",
+    "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_testbase/test_assert.py:76",
+    "message_fingerprint": "f9d35da8bb8c3117ed63212baad925fa7359e1434ce7eab2a5f0ad1a8d9cc518"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure"
+      ],
+      "wall_ms": 846,
+      "image": "sha256:3c70f4aeb40ba094aa02d4db18982ea89bd8ba6cc9c3bda5ee4168c3eda72e9f",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure"
+      ],
+      "wall_ms": 605,
+      "image": "sha256:3c70f4aeb40ba094aa02d4db18982ea89bd8ba6cc9c3bda5ee4168c3eda72e9f",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure"
+      ],
+      "wall_ms": 608,
+      "image": "sha256:3c70f4aeb40ba094aa02d4db18982ea89bd8ba6cc9c3bda5ee4168c3eda72e9f",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_testbase/test_assert.py:76",
+          "message_fingerprint": "f9d35da8bb8c3117ed63212baad925fa7359e1434ce7eab2a5f0ad1a8d9cc518"
+        }
+      },
+      "actual_order": [
+        "tests/test_testbase/test_runner.py::RunnerTest::test_run_multiprocessing",
+        "tests/test_tuia/test_qpath.py::QPathTest::test_maxdepth_smaller_than_zero",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_property",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_tags_inhert",
+        "tests/test_testbase/test_serialization.py::SerializationTest::test_serialize_testsuite",
+        "tests/test_testbase/test_management.py::DiscoverTest::test_discover",
+        "tests/test_testbase/test_management.py::RunScriptTest::test_invalid_script",
+        "tests/test_testbase/test_assert.py::AssertionTest::test_disable_assert_failed_continue",
+        "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_set_attrs_tags",
+        "tests/test_testbase/test_management.py::DiscoverTest::test_discover_show",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_run_style_priority",
+        "tests/test_testbase/test_datadrive.py::GlobalDataDriveTest::test_global_overwrite_attrs",
+        "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_load_list_data",
+        "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure"
+      ],
+      "wall_ms": 630,
+      "image": "sha256:3c70f4aeb40ba094aa02d4db18982ea89bd8ba6cc9c3bda5ee4168c3eda72e9f",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_testbase/test_assert.py:76",
+          "message_fingerprint": "f9d35da8bb8c3117ed63212baad925fa7359e1434ce7eab2a5f0ad1a8d9cc518"
+        }
+      },
+      "actual_order": [
+        "tests/test_testbase/test_runner.py::RunnerTest::test_run_multiprocessing",
+        "tests/test_tuia/test_qpath.py::QPathTest::test_maxdepth_smaller_than_zero",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_property",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_tags_inhert",
+        "tests/test_testbase/test_serialization.py::SerializationTest::test_serialize_testsuite",
+        "tests/test_testbase/test_management.py::DiscoverTest::test_discover",
+        "tests/test_testbase/test_management.py::RunScriptTest::test_invalid_script",
+        "tests/test_testbase/test_assert.py::AssertionTest::test_disable_assert_failed_continue",
+        "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_set_attrs_tags",
+        "tests/test_testbase/test_management.py::DiscoverTest::test_discover_show",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_run_style_priority",
+        "tests/test_testbase/test_datadrive.py::GlobalDataDriveTest::test_global_overwrite_attrs",
+        "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_load_list_data",
+        "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure"
+      ],
+      "wall_ms": 677,
+      "image": "sha256:3c70f4aeb40ba094aa02d4db18982ea89bd8ba6cc9c3bda5ee4168c3eda72e9f",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_testbase/test_assert.py:76",
+          "message_fingerprint": "f9d35da8bb8c3117ed63212baad925fa7359e1434ce7eab2a5f0ad1a8d9cc518"
+        }
+      },
+      "actual_order": [
+        "tests/test_testbase/test_runner.py::RunnerTest::test_run_multiprocessing",
+        "tests/test_tuia/test_qpath.py::QPathTest::test_maxdepth_smaller_than_zero",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_property",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_tags_inhert",
+        "tests/test_testbase/test_serialization.py::SerializationTest::test_serialize_testsuite",
+        "tests/test_testbase/test_management.py::DiscoverTest::test_discover",
+        "tests/test_testbase/test_management.py::RunScriptTest::test_invalid_script",
+        "tests/test_testbase/test_assert.py::AssertionTest::test_disable_assert_failed_continue",
+        "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_set_attrs_tags",
+        "tests/test_testbase/test_management.py::DiscoverTest::test_discover_show",
+        "tests/test_testbase/test_testcase.py::TestCaseTest::test_run_style_priority",
+        "tests/test_testbase/test_datadrive.py::GlobalDataDriveTest::test_global_overwrite_attrs",
+        "tests/test_testbase/test_datadrive.py::ClassDataDriveTest::test_load_list_data",
+        "tests/test_testbase/test_assert.py::AssertionTest::test_assert_failure"
+      ],
+      "wall_ms": 475,
+      "image": "sha256:3c70f4aeb40ba094aa02d4db18982ea89bd8ba6cc9c3bda5ee4168c3eda72e9f",
+      "intervention_changed": null
+    }
+  ]
+}

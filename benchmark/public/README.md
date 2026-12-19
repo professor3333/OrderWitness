@@ -61,6 +61,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `filestack-python-upload-part.json` | `filestack/filestack-python` @ `1bd6749` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `nodal-noop-name.json` | `thimic/nodal` @ `261eeef` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `Tale-unsubscribe-all.json` | `irmen/Tale` @ `a2a2644` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `QTAF-assert-failure.json` | `Tencent/QTAF` @ `c9141e8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means the order was built around a pair known from iPFlakies: other tests sampled
   from the real collection, the polluter at a random position, the victim last
