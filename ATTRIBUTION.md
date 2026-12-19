@@ -28,6 +28,7 @@ nothing of it is published but identifiers and digests.
 |:--|:--|:--|:--|
 | anonapi | https://github.com/sjoerdk/anonapi | `5e70dfd9fcb7dcc4e2345a6a153d9530f4886e73` | MIT |
 | authnzerver | https://github.com/waqasbhatti/authnzerver | `bc735a1c9e1c084c40854a539a000d69a50ed486` | MIT |
+| base10 | https://github.com/mattdavis90/base10 | `93577e85215e4cd7f02a504ff6a23501d56a1748` | MIT |
 | chuda | https://github.com/Varkal/chuda | `bd4d30c0f809d5349752ab2f322f30b01ab6b4a4` | MIT |
 | clashogram | https://github.com/mehdisadeghi/clashogram | `5b8cc18adfc92ad381040ee25b750df462122939` | MIT |
 | coinbase-commerce-python | https://github.com/coinbase/coinbase-commerce-python | `d306fc562309edb909c8ace501c63327a7635975` | Apache-2.0 |

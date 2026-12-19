@@ -1,0 +1,174 @@
+{
+  "incident_digest": "3fdc7265c3aa62b3cd833913b0a91427cf71952319413e642c074a3686d6bf20",
+  "victim": "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception",
+  "order": [
+    "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_name_exception",
+    "base10/test/dialects/test_influxdb.py::TestInfluxDB::test_construction",
+    "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_reader_writer",
+    "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_dialect_with_writer",
+    "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_handles_time_field",
+    "base10/test/test_base.py::TestMetrics::test_metric_name_exception",
+    "base10/test/test_base.py::TestTransports::test_reader_construction",
+    "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_kwargs",
+    "base10/test/test_base.py::TestDialects::test_dialect_from_string_exception",
+    "base10/test/test_base.py::TestMetrics::test_metric_properties",
+    "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_read_from_write_only",
+    "base10/test/test_base.py::TestDialects::test_dialect_to_string_exception",
+    "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_write_to_read_only",
+    "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.NameError",
+    "location": "base10/base.py:36",
+    "message_fingerprint": "b75d6fa4861d7b19410480a6109d54bdb382bc88177de45647eb9f37812b37e9"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception"
+      ],
+      "wall_ms": 657,
+      "image": "sha256:75e0d04afd52912aa62978cf1e3027ce7ef34b6cf43b43fc79721cbd9570a4a5",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception"
+      ],
+      "wall_ms": 403,
+      "image": "sha256:75e0d04afd52912aa62978cf1e3027ce7ef34b6cf43b43fc79721cbd9570a4a5",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception"
+      ],
+      "wall_ms": 319,
+      "image": "sha256:75e0d04afd52912aa62978cf1e3027ce7ef34b6cf43b43fc79721cbd9570a4a5",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.NameError",
+          "location": "base10/base.py:36",
+          "message_fingerprint": "b75d6fa4861d7b19410480a6109d54bdb382bc88177de45647eb9f37812b37e9"
+        }
+      },
+      "actual_order": [
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_name_exception",
+        "base10/test/dialects/test_influxdb.py::TestInfluxDB::test_construction",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_reader_writer",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_dialect_with_writer",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_handles_time_field",
+        "base10/test/test_base.py::TestMetrics::test_metric_name_exception",
+        "base10/test/test_base.py::TestTransports::test_reader_construction",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_kwargs",
+        "base10/test/test_base.py::TestDialects::test_dialect_from_string_exception",
+        "base10/test/test_base.py::TestMetrics::test_metric_properties",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_read_from_write_only",
+        "base10/test/test_base.py::TestDialects::test_dialect_to_string_exception",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_write_to_read_only",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception"
+      ],
+      "wall_ms": 368,
+      "image": "sha256:75e0d04afd52912aa62978cf1e3027ce7ef34b6cf43b43fc79721cbd9570a4a5",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.NameError",
+          "location": "base10/base.py:36",
+          "message_fingerprint": "b75d6fa4861d7b19410480a6109d54bdb382bc88177de45647eb9f37812b37e9"
+        }
+      },
+      "actual_order": [
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_name_exception",
+        "base10/test/dialects/test_influxdb.py::TestInfluxDB::test_construction",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_reader_writer",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_dialect_with_writer",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_handles_time_field",
+        "base10/test/test_base.py::TestMetrics::test_metric_name_exception",
+        "base10/test/test_base.py::TestTransports::test_reader_construction",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_kwargs",
+        "base10/test/test_base.py::TestDialects::test_dialect_from_string_exception",
+        "base10/test/test_base.py::TestMetrics::test_metric_properties",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_read_from_write_only",
+        "base10/test/test_base.py::TestDialects::test_dialect_to_string_exception",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_write_to_read_only",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception"
+      ],
+      "wall_ms": 400,
+      "image": "sha256:75e0d04afd52912aa62978cf1e3027ce7ef34b6cf43b43fc79721cbd9570a4a5",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.NameError",
+          "location": "base10/base.py:36",
+          "message_fingerprint": "b75d6fa4861d7b19410480a6109d54bdb382bc88177de45647eb9f37812b37e9"
+        }
+      },
+      "actual_order": [
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_name_exception",
+        "base10/test/dialects/test_influxdb.py::TestInfluxDB::test_construction",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_reader_writer",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_no_dialect_with_writer",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_handles_time_field",
+        "base10/test/test_base.py::TestMetrics::test_metric_name_exception",
+        "base10/test/test_base.py::TestTransports::test_reader_construction",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_kwargs",
+        "base10/test/test_base.py::TestDialects::test_dialect_from_string_exception",
+        "base10/test/test_base.py::TestMetrics::test_metric_properties",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_read_from_write_only",
+        "base10/test/test_base.py::TestDialects::test_dialect_to_string_exception",
+        "base10/test/test_helpers.py::TestMetricHandler::test_metric_handler_write_to_read_only",
+        "base10/test/test_helpers.py::TestMetricHelper::test_metric_helper_fields_exception"
+      ],
+      "wall_ms": 351,
+      "image": "sha256:75e0d04afd52912aa62978cf1e3027ce7ef34b6cf43b43fc79721cbd9570a4a5",
+      "intervention_changed": null
+    }
+  ]
+}

@@ -55,6 +55,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `py-vkontakte-message.json` | `sgaynetdinov/py-vkontakte` @ `b03246b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `plai-undeclared.json` | `matheusbsilva/plai` @ `1d3bfb0` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `jackfruit-single-view.json` | `zzzzlzzzz/jackfruit` @ `350a41a` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `base10-fields-exception.json` | `mattdavis90/base10` @ `93577e8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last

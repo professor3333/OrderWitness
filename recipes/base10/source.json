@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/mattdavis90/base10",
+  "revision": "93577e85215e4cd7f02a504ff6a23501d56a1748",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/mattdavis90/base10/tar.gz/93577e85215e4cd7f02a504ff6a23501d56a1748",
+    "sha256": "b497500c4688a5989db91b41943793b2e1283afd3d577545fdf764b3cfcb4279"
+  },
+  "tree": {
+    "files": 46,
+    "sha256": "5fd4a89d69b3cc5d6744db84bb024c7ef65f47909493513d55ff045e4718b02b",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 4
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/base10/requirements.txt",
+    "tag": "orderwitness-guest:base10-93577e8"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "coverage",
+    "docutils",
+    "pygments",
+    "yapf"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
