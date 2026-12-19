@@ -109,12 +109,14 @@ OUTPUT_TOKENS = 512
 TOOLS = frozenset({Tool.PROBE, Tool.EVIDENCE, Tool.SUBMIT})
 """The actions a job offers. Locate and read wait for a code index."""
 MAX_STATES = 8
-POLICY_VERSION = 5
+POLICY_VERSION = 6
 """1: one clear suspect, then the model. 2: ranked narrowing, then restores on the pair.
 3: as 2, with names spelled PASS or PWD refused and the polluter's keys restored in
 :func:`policy.restore_order`. 4: as 3, with the attributes an observing replay of the pair
 saw change issued as handles too (ADR 0020). 5: as 4, with replay times left out of what a
-model is shown, and only the handles the witnessed polluter writes offered to it (ADR 0022)."""
+model is shown, and only the handles the witnessed polluter writes offered to it (ADR 0022).
+6: as 5, with a mechanism claim offered only for a handle whose restore rescued the victim
+(ADR 0024)."""
 OBSERVING_REPLAYS = 1
 """Kept in reserve during the search for the observing replay of the witnessed pair."""
 LIVE = frozenset({RunPhase.QUEUED, RunPhase.PREPARING, RunPhase.EXPLORING, RunPhase.INCONCLUSIVE})
@@ -583,7 +585,7 @@ class Investigation:
                 recipes={ProbeRecipe.RESTORE},
                 polluter=polluter,
                 restorable=[handle for handle in written if handle not in tried],
-                claimable=written,
+                claimable=self.desk.rescued(polluter),
                 explained=True,
             )
             messages = pack(self.facts, self.steps, system=self.system, task=self.task)

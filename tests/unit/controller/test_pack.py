@@ -71,8 +71,9 @@ def by_characters(messages: list[Message]) -> int:
 
 def test_the_prompts_are_versioned_files_with_stable_digests() -> None:
     system, task = load(SYSTEM), load(TASK)
-    assert (system.name, task.name) == ("system/v2", "task/v2")
+    assert (system.name, task.name) == ("system/v3", "task/v2")
     assert (V1_SYSTEM.sha256[:12], V1_TASK.sha256[:12]) == ("220d411a5465", "43f0144fc1a3")
+    assert (load("system/v2").sha256[:12], task.sha256[:12]) == ("c8cc38b10cf7", "02d703f1df15")
     assert system.sha256 == load(SYSTEM).sha256
     assert "$victim" in task.text
     with pytest.raises(ValueError, match="kind/version"):

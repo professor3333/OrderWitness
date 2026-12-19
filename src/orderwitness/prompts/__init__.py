@@ -10,7 +10,7 @@ import hashlib
 from dataclasses import dataclass
 from importlib import resources
 
-SYSTEM = "system/v2"
+SYSTEM = "system/v3"
 TASK = "task/v2"
 
 

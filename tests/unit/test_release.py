@@ -124,7 +124,7 @@ def test_the_manifest_names_the_commit_the_prompts_and_the_verifier_key() -> Non
     record = manifest("0.1.0", "v0.1.0", COMMIT, PUBLIC_KEY)
     assert record["commit"] == COMMIT
     assert record["verifier_key_id"].startswith("4f921ebf")
-    assert {"system/v1", "system/v2", "task/v1", "task/v2"} <= set(record["prompts"])
+    assert {"system/v1", "system/v2", "system/v3", "task/v1", "task/v2"} <= set(record["prompts"])
     for name in record["default_prompts"]:
         assert record["prompts"][name] == load(name).sha256
     assert prompt_digests() == record["prompts"]

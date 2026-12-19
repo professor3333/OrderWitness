@@ -17,6 +17,7 @@ from orderwitness.ledger.errors import LedgerError, UnknownRunError
 from orderwitness.ledger.records import AttemptKind, AttemptState, RunPhase
 from orderwitness.ledger.store import Ledger
 from orderwitness.models.enums import Verdict
+from orderwitness.prompts import SYSTEM, load
 from orderwitness.providers.recorded import RecordedOnly
 from orderwitness.providers.scripted import ScriptedProvider
 from orderwitness.tools.actions import ClaimLevel, EvidenceField, StopReason
@@ -177,7 +178,7 @@ def test_the_model_is_held_to_restores_of_the_witnessed_pair_on_handles_not_yet_
     assert first["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1", "H2"]
     assert second["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1"]
     assert "prediction" in first["ProbeDecision"]["required"]
-    assert first["MechanismClaim"]["properties"]["polluter"]["enum"] == [2]
+    assert first["WitnessClaim"]["properties"]["polluter"]["enum"] == [2]
 
 
 def test_a_model_is_offered_only_the_handles_the_witnessed_polluter_writes(
@@ -198,9 +199,34 @@ def test_a_model_is_offered_only_the_handles_the_witnessed_polluter_writes(
         for defs in offered
     ]
     assert restorable == [["H1", "H2"], ["H2"], []]
-    for defs in offered:
-        assert defs["MechanismClaim"]["properties"]["handle"]["enum"] == ["H1", "H2"]
     assert all("OW_FOREIGN" not in request.messages[1].content for request in model.requests)
+
+
+def test_a_mechanism_claim_is_offered_only_for_a_handle_whose_restore_rescued(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    model = ScriptedProvider(
+        [
+            probe("restore", [2], "H2", prediction="H2 rescues"),
+            probe("restore", [2], "H1", prediction="H1 rescues"),
+            submit("mechanism", ["E3", "E6"], "H1"),
+        ]
+    )
+    world = World(writes=(STATE, DECOY))
+    report = run(ledger, tmp_path, world, provider=model, reading=ranking((STATE, DECOY)))
+    offered = [request.schema["$defs"] for request in model.requests]
+    claims = [
+        set(defs["SubmitDecision"]["properties"]["args"]["discriminator"]["mapping"])
+        for defs in offered
+    ]
+    assert claims == [{"order_witness"}, {"order_witness"}, {"mechanism", "order_witness"}]
+    assert offered[2]["MechanismClaim"]["properties"]["handle"]["enum"] == ["H1"]
+    assert report.submission is not None
+    assert report.submission.handle == STATE
+
+
+def test_the_prompt_says_when_a_mechanism_claim_is_possible() -> None:
+    assert "whose restore has already let the victim pass" in " ".join(load(SYSTEM).text.split())
 
 
 def test_a_fresh_run_with_other_replay_times_asks_the_model_the_same_things(tmp_path: Path) -> None:
