@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/marshmallow-code/flask-smorest",
+  "revision": "02e9e84def5ace80522c76b830fbef9930a28771",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/marshmallow-code/flask-smorest/tar.gz/02e9e84def5ace80522c76b830fbef9930a28771",
+    "sha256": "ca38bdee16fc8e0abc3f679bb07c911af398063aa64b8e270f98babff107856f"
+  },
+  "tree": {
+    "files": 54,
+    "sha256": "662f286d2aa82a9cb2783705cd47b12776721fa454f8d3ef67cad02a98c68b6c",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 16
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/flask-smorest/requirements.txt",
+    "tag": "orderwitness-guest:flask-smorest-02e9e84"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "flake8",
+    "tox",
+    "bumpversion"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
