@@ -1,6 +1,7 @@
 import pytest
 
 from orderwitness.curation import reconstruct_order
+from orderwitness.curation.reconstruct import sampled_order
 
 COLLECTED = [f"t.py::test_{i}" for i in range(20)]
 P, V = "t.py::test_3", "t.py::test_17"
@@ -48,3 +49,22 @@ def test_rejects_impossible_requests(
 ) -> None:
     with pytest.raises(ValueError, match=message):
         reconstruct_order(COLLECTED, polluter, victim, unrelated=unrelated, seed=0)
+
+
+def test_a_sampled_order_ends_with_the_victim_and_is_reproducible_by_seed() -> None:
+    order = sampled_order(COLLECTED, V, unrelated=12, seed=301)
+    assert order == sampled_order(COLLECTED, V, unrelated=12, seed=301)
+    assert len(order) == len(set(order)) == 13
+    assert order[-1] == V
+    assert set(order) <= set(COLLECTED)
+
+
+@pytest.mark.parametrize(
+    ("victim", "unrelated", "message"),
+    [("t.py::gone", 3, "not in the collection"), (V, 20, "between 0 and 19"), (V, -1, "between")],
+)
+def test_a_sampled_order_rejects_impossible_requests(
+    victim: str, unrelated: int, message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        sampled_order(COLLECTED, victim, unrelated=unrelated, seed=0)

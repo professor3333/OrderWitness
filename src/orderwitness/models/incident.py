@@ -114,7 +114,7 @@ class Provenance(StrEnum):
     CAPTURED = "captured"
     """Recorded from a real failing run."""
     RECONSTRUCTED = "reconstructed"
-    """Built by a curator around a known pair; it still has to fail in a clean replay."""
+    """Built by a curator, not recorded from a run. Only clean replays say whether it holds."""
 
 
 class Workspace(StrEnum):
