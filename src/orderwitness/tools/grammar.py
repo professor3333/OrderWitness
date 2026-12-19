@@ -8,8 +8,9 @@ spans and receipts are the ones issued so far. A variant that needs a handle the
 not have is left out, and so is an action left with no variant, or one the job cannot run.
 
 A job may narrow further for one stage of its work: offer only some probe recipes, hold
-every order and claim to one witnessed polluter, let a restore name only the handles not yet
-tried, and require each probe to state its prediction and each submission or stop its reason.
+every order and claim to one witnessed polluter, let a restore or a mechanism claim name only
+some of the issued state handles, and require each probe to state its prediction and each
+submission or stop its reason.
 
 Narrowing only removes choices: whatever a job's schema admits, the general schema admits.
 The registry still checks every reply against the handle table, and the rules no schema can
@@ -84,6 +85,7 @@ def job_schema(
     recipes: Collection[ProbeRecipe] | None = None,
     polluter: int | None = None,
     restorable: Collection[str] | None = None,
+    claimable: Collection[str] | None = None,
     explained: bool = False,
 ) -> dict[str, Any]:
     """The decision schema for one job, admitting only the handles issued to it.
@@ -92,9 +94,9 @@ def job_schema(
     always offered, and by default every action and recipe is, except the observing replay,
     which only the fixed policy runs. With ``polluter``, every
     order is exactly that test and every claim names it. ``restorable`` are the issued state
-    handles a restore may still name; by default, all of them. ``explained`` makes a probe's
-    prediction and a submission's or stop's reason required and non-empty, written after the
-    action it explains.
+    handles a restore may still name, and ``claimable`` those a mechanism claim may name; by
+    default, all of them. ``explained`` makes a probe's prediction and a submission's or
+    stop's reason required and non-empty, written after the action it explains.
     """
     tests = handles.issued_tests()
     if victim not in tests:
@@ -105,11 +107,12 @@ def job_schema(
             raise ValueError(f"test {polluter} was not issued as an earlier test for this job")
         predecessors = [polluter]
     states = list(handles.issued_states())
-    if restorable is not None and not set(restorable) <= set(states):
-        raise ValueError("a restorable handle was not issued for this job")
+    for named, kind in ((restorable, "restorable"), (claimable, "claimable")):
+        if named is not None and not set(named) <= set(states):
+            raise ValueError(f"a {kind} handle was not issued for this job")
     choices: dict[Ref, list[Any]] = {
         Ref.PREDECESSOR: predecessors,
-        Ref.STATE: states,
+        Ref.STATE: states if claimable is None else [s for s in states if s in claimable],
         Ref.RESTORABLE: states if restorable is None else [s for s in states if s in restorable],
         Ref.SPAN: list(handles.issued_spans()),
         Ref.EVENTS: list(handles.issued_events()),

@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 
 from orderwitness.context.rank import RankedTest
+from orderwitness.context.writes import StateWrite, WriteKind
 from orderwitness.controller.job import JobEnd, JobReport, JobStores, LoopStop, investigate
 from orderwitness.controller.steps import Actor
 from orderwitness.controller.summary import summarize
@@ -177,6 +178,29 @@ def test_the_model_is_held_to_restores_of_the_witnessed_pair_on_handles_not_yet_
     assert second["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1"]
     assert "prediction" in first["ProbeDecision"]["required"]
     assert first["MechanismClaim"]["properties"]["polluter"]["enum"] == [2]
+
+
+def test_a_model_is_offered_only_the_handles_the_witnessed_polluter_writes(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    reading = ranking((STATE, DECOY))
+    foreign = StateWrite(kind=WriteKind.ENV_KEY, target="OW_FOREIGN", line=3)
+    reading[1] = RankedTest(
+        nodeid=ORDER[1], score=2, reasons=("writes OW_FOREIGN (line 3)",), writes=(foreign,)
+    )
+    replies = [probe("restore", [2], handle) for handle in ("H1", "H2")]
+    model = ScriptedProvider([*replies, stop("inseparable")])
+    world = World(writes=(STATE, DECOY), rescuers=())
+    run(ledger, tmp_path, world, provider=model, reading=reading)
+    offered = [request.schema["$defs"] for request in model.requests]
+    restorable = [
+        defs["RestoreArgs"]["properties"]["handle"]["enum"] if "RestoreArgs" in defs else []
+        for defs in offered
+    ]
+    assert restorable == [["H1", "H2"], ["H2"], []]
+    for defs in offered:
+        assert defs["MechanismClaim"]["properties"]["handle"]["enum"] == ["H1", "H2"]
+    assert all("OW_FOREIGN" not in request.messages[1].content for request in model.requests)
 
 
 def test_a_fresh_run_with_other_replay_times_asks_the_model_the_same_things(tmp_path: Path) -> None:

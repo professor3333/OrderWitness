@@ -214,6 +214,15 @@ def test_a_stage_holds_probes_to_restores_of_the_witnessed_pair_on_untried_handl
         assert defs[claim]["properties"]["polluter"]["enum"] == [2]
 
 
+def test_a_stage_lets_a_mechanism_claim_name_only_its_claimable_handles() -> None:
+    defs = stage(restorable={"H2"}, claimable={"H1", "H2"})["$defs"]
+    assert defs["MechanismClaim"]["properties"]["handle"]["enum"] == ["H1", "H2"]
+    assert defs["RestoreArgs"]["properties"]["handle"]["enum"] == ["H2"]
+    none = stage(claimable=set())
+    claims = none["$defs"]["SubmitDecision"]["properties"]["args"]["discriminator"]["mapping"]
+    assert set(claims) == {"order_witness"}
+
+
 def test_with_every_handle_tried_a_stage_can_only_claim_read_or_stop() -> None:
     schema = stage(restorable=set())
     assert actions(schema) == {"evidence", "submit", "stop"}
@@ -238,6 +247,8 @@ def test_a_stage_refuses_a_polluter_or_handle_the_job_never_issued() -> None:
         job_schema(job(), VICTIM, polluter=VICTIM)
     with pytest.raises(ValueError, match="restorable"):
         stage(restorable={"H9"})
+    with pytest.raises(ValueError, match="claimable"):
+        stage(claimable={"H9"})
 
 
 def test_no_job_schema_offers_a_model_the_observing_replay() -> None:

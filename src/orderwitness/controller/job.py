@@ -17,9 +17,10 @@ A job is admitted (or found again) in the ledger, then:
    victim, and submits that mechanism. A key the victim names comes first, then the keys that
    share most words with the victim's node ID, then issue order. When it writes several and
    the job has a model, each decision is asked of the model instead, with the context pack
-   and a schema holding it to restores of that pair on handles not yet tried; it is paid for
-   in the ledger, checked by the registry and dispatched. Two decisions in a row with no new
-   observation end it.
+   and a schema holding it to restores of that pair on handles the polluter writes and no
+   restore has tried, and to claims on handles it writes; it is paid for in the ledger,
+   checked by the registry and dispatched. Two decisions in a row with no new observation
+   end it.
 4. **End.** An accepted submission is frozen and the run waits for the independent
    verifier. Without one, the witnessed pair is frozen as an order witness; without a pair,
    the run closes as inconclusive, or unsupported.
@@ -113,7 +114,7 @@ POLICY_VERSION = 5
 3: as 2, with names spelled PASS or PWD refused and the polluter's keys restored in
 :func:`policy.restore_order`. 4: as 3, with the attributes an observing replay of the pair
 saw change issued as handles too (ADR 0020). 5: as 4, with replay times left out of what a
-model is shown (ADR 0022)."""
+model is shown, and only the handles the witnessed polluter writes offered to it (ADR 0022)."""
 OBSERVING_REPLAYS = 1
 """Kept in reserve during the search for the observing replay of the witnessed pair."""
 LIVE = frozenset({RunPhase.QUEUED, RunPhase.PREPARING, RunPhase.EXPLORING, RunPhase.INCONCLUSIVE})
@@ -572,6 +573,7 @@ class Investigation:
     def _ask_the_model(self, polluter: int) -> None:
         assert self.decisions is not None  # noqa: S101 - only a job with a model asks one
         stalled = NoProgress()
+        written = [option.id for option in self.facts.states if polluter in option.writers]
         while self.desk.accepted is None:
             tried = restored(self.steps, polluter)
             schema = job_schema(
@@ -580,7 +582,8 @@ class Investigation:
                 TOOLS,
                 recipes={ProbeRecipe.RESTORE},
                 polluter=polluter,
-                restorable=[s.id for s in self.facts.states if s.id not in tried],
+                restorable=[handle for handle in written if handle not in tried],
+                claimable=written,
                 explained=True,
             )
             messages = pack(self.facts, self.steps, system=self.system, task=self.task)
