@@ -7,7 +7,9 @@ tail, assertion messages, source locations and captured values never do.
 
 Whether a probe was paid for or answered from a receipt committed earlier is the ledger's
 record, not the model's: a replayed job must show the model exactly what it saw the first
-time, or it would ask something new, and pay for it.
+time, or it would ask something new, and pay for it. How long a replay took stays out for
+the same reason: it is the one part of an observation that differs between two fresh runs of
+the same job, and it changed what a model chose (ADR 0022).
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ from orderwitness.tools.handles import HandleTable
 
 
 class Observed(StrictModel):
-    """One replay, as the model may see it."""
+    """One replay: what the model may see of it, and the time it took, which only reports show."""
 
     event: EventId
     """The receipt's handle, which a later decision may cite as evidence."""
@@ -43,6 +45,7 @@ class Observed(StrictModel):
     exception_type: ExceptionType | None = None
     """The victim's normalized exception type, a dotted Python name; never its message."""
     duration_ms: int = Field(ge=0)
+    """For the job's report alone; :func:`render` leaves it out."""
     restored: StateId | None = None
     restore_changed: bool | None = None
     """Whether the restore found the handle changed when it reached the victim."""
@@ -55,10 +58,11 @@ FIELDS: dict[EvidenceField, tuple[str, ...]] = {
     EvidenceField.PHASE: ("failure_phase",),
     EvidenceField.SIGNATURE: ("failure_phase", "exception_type"),
     EvidenceField.ACTUAL_ORDER: ("actual_order", "unexpected_nodes"),
-    EvidenceField.DURATION: ("duration_ms",),
     EvidenceField.CHANGED_HANDLES: ("restored", "restore_changed", "changed"),
 }
 """The parts of an observation each evidence field names."""
+UNSHOWN = frozenset({"duration_ms"})
+"""The parts of an observation no model is shown."""
 
 
 def observe(
@@ -120,8 +124,8 @@ def issue_observed(receipt: RunReceipt, *, target: FailureSignature, handles: Ha
 
 
 def render(observed: Observed, fields: Iterable[EvidenceField] | None = None) -> dict[str, Any]:
-    """The observation as JSON data, or only its event and the parts ``fields`` name."""
-    data = observed.model_dump(mode="json")
+    """What a model is shown, as JSON data, or only the event and the parts ``fields`` name."""
+    data = observed.model_dump(mode="json", exclude=set(UNSHOWN))
     if fields is not None:
         keep = {"event"}.union(*(FIELDS[field] for field in fields))
         data = {key: value for key, value in data.items() if key in keep}

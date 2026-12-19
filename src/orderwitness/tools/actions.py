@@ -59,13 +59,12 @@ class ProbeRecipe(StrEnum):
 
 
 class EvidenceField(StrEnum):
-    """The parts of a stored receipt a decision may look at again. Never raw values."""
+    """The parts of a stored receipt a decision may look at again. Never raw values or times."""
 
     OUTCOME = "outcome"
     PHASE = "phase"
     SIGNATURE = "signature"
     ACTUAL_ORDER = "actual_order"
-    DURATION = "duration"
     CHANGED_HANDLES = "changed_handles"
 
 

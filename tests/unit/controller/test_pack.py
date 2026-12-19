@@ -1,6 +1,7 @@
 """The context pack renders the same facts the same way, and fits a measured budget."""
 
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -12,6 +13,7 @@ from orderwitness.controller.pack import (
     describe,
     estimate_tokens,
     pack,
+    report,
 )
 from orderwitness.controller.steps import Actor, Step
 from orderwitness.models.enums import Phase, ProbeResult
@@ -38,7 +40,7 @@ FACTS = JobFacts(
     decisions=12,
     executions=24,
 )
-OBSERVED = '{"actual_order":[2,4],"duration_ms":40,"event":"E1","outcome":"target_fail"}'
+OBSERVED = '{"actual_order":[2,4],"event":"E1","outcome":"target_fail"}'
 
 
 def probe_step(number: int, actor: Actor = Actor.MODEL, **args: object) -> Step:
@@ -110,6 +112,17 @@ def test_a_step_line_shows_the_decision_its_prediction_and_the_observation() -> 
         f"3. model: {json.dumps(asked, sort_keys=True, separators=(',', ':'))}"
         f' predicting "the victim fails after test 2" -> {OBSERVED}'
     )
+
+
+def test_only_the_report_says_how_long_a_replay_took() -> None:
+    seen = Observed(
+        event="E1", outcome=ProbeResult.TARGET_FAIL, actual_order=(2, 4), duration_ms=40
+    )
+    ran = replace(probe_step(3), observed=seen)
+    assert report(ran) == f"{describe(ran)} (40 ms)"
+    assert "40" not in describe(ran)
+    repeat = replace(ran, repeat_of=1)
+    assert report(repeat) == describe(repeat)
 
 
 def test_refusals_repeats_and_failures_say_what_happened() -> None:

@@ -276,7 +276,7 @@ def test_evidence_never_shows_a_receipt_changed_on_disk(
     path = job.runner.receipts.path(job.handles.event_of("E1"))
     path.write_text(path.read_text().replace('"wall_ms":10', '"wall_ms":11'))
     with pytest.raises(ReceiptStoreError, match="not the one committed"):
-        job.evidence(["E1"], ["duration"])
+        job.evidence(["E1"], ["outcome"])
     read = ledger.attempts(lease.run_id)[-1]
     assert (read.kind, read.state) == (AttemptKind.READ, AttemptState.LOST)
 

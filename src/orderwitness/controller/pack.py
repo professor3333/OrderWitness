@@ -162,6 +162,13 @@ def describe(step: Step) -> str:
     return f"{step.number}. {step.actor.value}: {asked} -> {seen}"
 
 
+def report(step: Step) -> str:
+    """The step's line in the job's report: what the model is shown, and how long a replay took."""
+    if not step.replayed or step.observed is None:
+        return describe(step)
+    return f"{describe(step)} ({step.observed.duration_ms} ms)"
+
+
 def _outcome(step: Step) -> str:
     result = step.result
     if not result.ok:

@@ -81,6 +81,7 @@ class World:
         observes: Sequence[StateHandle] = (),
         observing_fails: bool = True,
         times_out: Sequence[int] = (),
+        wall_ms: int = 100,
     ) -> None:
         self.together = frozenset(together)
         self.writes = frozenset(writes)
@@ -93,6 +94,8 @@ class World:
         """Whether the target failure survives being observed."""
         self.times_out = frozenset(times_out)
         """The indices of the calls that hit their time limit before the victim ran."""
+        self.wall_ms = wall_ms
+        """Each replay takes this long, and a millisecond more for every replay so far."""
         self.calls: list[tuple[tuple[str, ...], Intervention | None]] = []
         self.observed: list[int] = []
         """The indices of the calls that observed."""
@@ -115,7 +118,7 @@ class World:
         victim = requested[-1]
         if late:
             cut = receipt(requested, [], timed_out=True, finished=False)
-            return cut.model_copy(update={"wall_ms": 100 + len(self.calls)})
+            return cut.model_copy(update={"wall_ms": self.wall_ms + len(self.calls)})
         phases: list[dict[str, Any]] = []
         for nodeid in requested[:-1]:
             phases += clean(nodeid)
@@ -152,4 +155,4 @@ class World:
         else:
             phases += clean(victim)
         made = receipt(requested, phases)
-        return made.model_copy(update={"wall_ms": 100 + len(self.calls)})
+        return made.model_copy(update={"wall_ms": self.wall_ms + len(self.calls)})

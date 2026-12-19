@@ -18,7 +18,7 @@ from orderwitness.ledger.store import Ledger
 from orderwitness.models.enums import Verdict
 from orderwitness.providers.recorded import RecordedOnly
 from orderwitness.providers.scripted import ScriptedProvider
-from orderwitness.tools.actions import ClaimLevel, StopReason
+from orderwitness.tools.actions import ClaimLevel, EvidenceField, StopReason
 from tests.unit.controller.world import (
     DECOY,
     IMAGE,
@@ -34,6 +34,8 @@ from tests.unit.controller.world import (
 )
 from tests.unit.ledger.helpers import FakeClock
 from tests.unit.ledger.test_metered import ORDER, WorkerStoppedError
+
+FIELDS = [field.value for field in EvidenceField]
 
 
 def probe(recipe: str, ordered: Sequence[int] = (), handle: str | None = None, **say: str) -> str:
@@ -175,6 +177,30 @@ def test_the_model_is_held_to_restores_of_the_witnessed_pair_on_handles_not_yet_
     assert second["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1"]
     assert "prediction" in first["ProbeDecision"]["required"]
     assert first["MechanismClaim"]["properties"]["polluter"]["enum"] == [2]
+
+
+def test_a_fresh_run_with_other_replay_times_asks_the_model_the_same_things(tmp_path: Path) -> None:
+    asked, reports = [], []
+    for wall_ms in (100, 4_000):
+        place = tmp_path / str(wall_ms)
+        place.mkdir()
+        model = ScriptedProvider(
+            [
+                probe("restore", [2], "H2", prediction="H2 rescues"),
+                json.dumps({"action": "evidence", "args": {"event_ids": ["E5"], "fields": FIELDS}}),
+                probe("restore", [2], "H1", prediction="H1 rescues"),
+                submit("mechanism", ["E3", "E6"], "H1"),
+            ]
+        )
+        world = World(writes=(STATE, DECOY), wall_ms=wall_ms)
+        reading = ranking((STATE, DECOY))
+        with Ledger.open(place / "ledger.db", clock=FakeClock()) as ledger:
+            reports.append(run(ledger, place, world, provider=model, reading=reading))
+        asked.append([(r.messages, r.schema) for r in model.requests])
+    assert len(asked[0]) == 4
+    assert asked[0] == asked[1]
+    assert reports[0].steps[4].endswith("(105 ms)")
+    assert reports[1].steps[4].endswith("(4005 ms)")
 
 
 def test_repeats_are_answered_unpaid_and_two_in_a_row_end_with_the_witnessed_pair(

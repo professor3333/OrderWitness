@@ -9,7 +9,7 @@ from orderwitness.probe.classify import InvalidReason
 from orderwitness.sandbox import RunReceipt
 from orderwitness.tools.actions import EvidenceField
 from orderwitness.tools.handles import HandleTable
-from orderwitness.tools.observe import observe, render, to_text
+from orderwitness.tools.observe import FIELDS, UNSHOWN, Observed, observe, render, to_text
 from tests.unit.probe.test_classify import TARGET, P, V, clean, phase, receipt, victim_fails
 
 STATE = StateHandle(kind="env", name="OW_STATE")
@@ -101,13 +101,29 @@ def test_evidence_renders_only_the_fields_asked_for() -> None:
     observed = observe(
         receipt((P, V), clean(P) + victim_fails()), event="E6", target=TARGET, handles=table()
     )
-    assert render(observed, [EvidenceField.DURATION]) == {"event": "E6", "duration_ms": 10}
+    assert render(observed, [EvidenceField.OUTCOME]) == {"event": "E6", "outcome": "target_fail"}
     assert set(render(observed, [EvidenceField.SIGNATURE])) == {
         "event",
         "failure_phase",
         "exception_type",
     }
-    assert set(render(observed)) >= {"event", "outcome", "actual_order", "duration_ms"}
+    assert set(render(observed)) >= {"event", "outcome", "actual_order"}
+
+
+def test_every_part_of_an_observation_is_evidence_a_model_can_ask_for_or_is_never_shown() -> None:
+    named = {part for parts in FIELDS.values() for part in parts}
+    assert set(Observed.model_fields) == {"event"} | named | UNSHOWN
+    assert not named & UNSHOWN
+
+
+def test_two_receipts_that_differ_only_in_time_render_the_same_text() -> None:
+    quick: RunReceipt = receipt((P, V), clean(P) + victim_fails())
+    slow = quick.model_copy(update={"wall_ms": quick.wall_ms + 9_000})
+    seen = [observe(r, event="E8", target=TARGET, handles=table()) for r in (quick, slow)]
+    assert [s.duration_ms for s in seen] == [quick.wall_ms, slow.wall_ms]
+    assert to_text(render(seen[0])) == to_text(render(seen[1]))
+    every = [to_text(render(s, list(EvidenceField))) for s in seen]
+    assert every[0] == every[1]
 
 
 def test_the_same_receipt_always_renders_the_same_text() -> None:
