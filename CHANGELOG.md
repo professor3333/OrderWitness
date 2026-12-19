@@ -20,6 +20,12 @@ projects.
   incident changes, or if published results show a policy run on one ([set](benchmark/locked/README.md)).
 - `ow-curate control` builds a negative control in a container, and keeps it only when every replay agrees with its kind.
 
+### Changed
+
+- Job policy 6 ([ADR 0024](docs/decisions/0024-claim-only-what-was-rescued.md)). A model is offered a mechanism claim
+  only for a handle whose restore has rescued the victim in the same job, and the system prompt (now v3) says so. The
+  submission gate keeps its check, and the fixed policy chooses as before ([#114]).
+
 ### Fixed
 
 - When a replay of a drawn order hit its time limit or crashed, `ow-curate` also dropped the sampled tests it had never
@@ -397,6 +403,7 @@ The first release: everything from the first commit to the searching job loop (p
 [#106]: https://github.com/professor3333/OrderWitness/issues/106
 [#108]: https://github.com/professor3333/OrderWitness/issues/108
 [#109]: https://github.com/professor3333/OrderWitness/issues/109
+[#114]: https://github.com/professor3333/OrderWitness/issues/114
 [#115]: https://github.com/professor3333/OrderWitness/issues/115
 [#119]: https://github.com/professor3333/OrderWitness/issues/119
 [#120]: https://github.com/professor3333/OrderWitness/issues/120

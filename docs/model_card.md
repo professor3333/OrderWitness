@@ -105,7 +105,9 @@ count the whole arm, including jobs that never reach a model:
 
 Seen in the results above:
 - breaking a rule that lived in a validator and not in the schema, until the grammar said it;
-- claiming a mechanism its own restore had refuted;
+- claiming a mechanism its own restore had refuted, or that no restore had tried. Since policy 6, a job offers a claim
+  only after a rescue ([#114](https://github.com/professor3333/OrderWitness/issues/114)), so its reports no longer show
+  how often a model would do this;
 - the same action whatever the case, including where stopping was right;
 - repeating an action with nothing new to learn from it, which the loop's no-progress rule ends;
 - confusing a value whose restore rescues the victim with one that is sufficient: the 1.5B's claim on ljson, which the
