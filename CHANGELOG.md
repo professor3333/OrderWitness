@@ -11,8 +11,17 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- Recipes and benchmark incidents for six more repositories: QTAF, flask-smorest, plcx, HARK, schematics_to_swagger and
+  wellpathpy. All six are held out.
+
 ### Results
 
+- Screening positions 120–129: 6 of 10 reproduced, so 57 of 129. Every image built natively. HARK confirmed only on its
+  third victim, because the first two victims' orders run past the 15-second replay limit. 25 incidents are now held
+  out, 24 of them never read for their state, the number the blueprint's locked evaluation asks for
+  ([results](results/screening/README.md#thirteenth-batch-positions-120129), [#115]).
 - A ninth published hosted run reproduced all 16 bundles at the commit tagged `v0.4.0`
   ([record](results/reproduction/2026-12-19-github-hosted.json)). The page now also names an earlier run at `0cfa506`
   that reproduced all four bundles of its time and had not been mentioned.
@@ -376,3 +385,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#106]: https://github.com/professor3333/OrderWitness/issues/106
 [#108]: https://github.com/professor3333/OrderWitness/issues/108
 [#109]: https://github.com/professor3333/OrderWitness/issues/109
+[#115]: https://github.com/professor3333/OrderWitness/issues/115

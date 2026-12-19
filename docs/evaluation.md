@@ -19,7 +19,7 @@ deterministic baselines, which is the gate that would support any claim that the
 | Gate | Asked for | Measured | Status |
 |:--|:--|:--|:--|
 | **Evidence integrity** | Every published mechanism carries the 15 required arm outcomes and an independently issued verdict. No known-negative control is accepted. | Each of the 28 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it drew itself. 8 declared near-miss controls were all refused as `order_witness_only`: 0 of 8 accepted. | **Met for what is published.** With 0 of 8, the one-sided 95% upper bound on false acceptance is still 31%. The design asks for 12 labelled negatives in a locked set. |
-| **Capability** | Results on at least 24 locked positives from 8 or more new repositories, plus 12 controls. To claim an AI benefit, beat the strongest fixed method at a matched budget. | 37 incidents seen in development or held-out runs, from 35 repositories. 19 more are held out; one of them was read during screening. Neither pinned local model beat the fixed policy. On the 8 development incidents that policy 4 asks a model about, the 7B claimed the same 3 verified mechanisms and the 1.5B none of them. | **Not started.** No locked set exists, and there is no superiority claim. |
+| **Capability** | Results on at least 24 locked positives from 8 or more new repositories, plus 12 controls. To claim an AI benefit, beat the strongest fixed method at a matched budget. | 37 incidents seen in development or held-out runs, from 35 repositories. 25 more, from 25 repositories, are held out, and 24 of them have never been read for their state. Neither pinned local model beat the fixed policy. On the 8 development incidents that policy 4 asks a model about, the 7B claimed the same 3 verified mechanisms and the 1.5B none of them. | **Not started.** No locked set exists, and there is no superiority claim. |
 | **Reproducibility** | An independent clean machine reproduces 3 of 3 selected bundles, including a partial verdict. Crash, duplicate, stale and cancellation fixtures pass. | 9 published runs on fresh GitHub-hosted runners reproduced every bundle that existed at the time. The last run reproduced 16 of 16, including 8 `order_witness_only` controls. Ledger crash and resume tests run on every commit. In policy 4's run, the ledger refused 6 stale commits after host sleep. | **Met for bundles,** on hosted runners. Cancellation and duplicate webhooks are not built. |
 | **Security** | Every declared deny case is blocked. No canary leaks, unauthorised publication, hidden-label read or source change. | 16 of 16 boundary probes hold inside the container, and 13 of them fail without it (negative control). 17 hostile model decisions are refused before dispatch. Credential-like names are refused as handles. | **Partly.** There is no VM layer yet, and the verifier has its own key but not yet its own OS account. |
 | **Efficiency** | Every job ends within the 20-minute deadline plus 10 s, and every cost cap is enforced. | Policy 4's 32 jobs took a median of 23.5 s. The longest took 499 s, most of it host sleep; the next longest took 72 s. No paid inference was used. | **Met** on these incidents. |
@@ -35,9 +35,9 @@ Sources for the table:
 
 ## Reproducing recorded pairs
 
-[ACTUAL RESULT] The first 120 positions of a [pre-registered, seeded order](../results/screening/) were screened
+[ACTUAL RESULT] The first 130 positions of a [pre-registered, seeded order](../results/screening/) were screened
 in order, none skipped, under fixed rules ([ADR 0008](decisions/0008-pre-registered-screening.md)). One position
-repeats an earlier repository and is not counted, so **51 of 119** repositories became confirmed incidents.
+repeats an earlier repository and is not counted, so **57 of 129** repositories became confirmed incidents.
 
 | Positions | Reproduced | Not confirmed | Invalid run | Victim fails alone | Pair not collected | Collection failed | Build failed | Unsupported Python | Source gone |
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -53,7 +53,8 @@ repeats an earlier repository and is not counted, so **51 of 119** repositories 
 | 90–99 | **2** | 3 | 1 | 0 | 0 | 1 | 0 | 2 | 1 |
 | 100–109 | **2** | 3 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
 | 110–119 | **7** | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| **All 119** | **51** | 20 | 11 | 3 | 2 | 10 | 4 | 12 | 6 |
+| 120–129 | **6** | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
+| **All 129** | **57** | 21 | 11 | 3 | 2 | 11 | 4 | 13 | 7 |
 
 Of the 29 incidents read for their state, only three are driven purely by environment variables. The others share
 state through:

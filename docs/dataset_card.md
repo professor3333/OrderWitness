@@ -7,14 +7,14 @@ pinned to exact revisions, each confirmed by replaying it in fresh containers. T
 
 ## Contents
 
-[ACTUAL RESULT, 2026-12-19] **56 incidents from 54 repositories.**
+[ACTUAL RESULT, 2026-12-19] **62 incidents from 60 repositories.**
 
 | Split | Incidents | What they have been used for |
 |:--|:--:|:--|
 | Public demo | 4 (parse_it, and three from identixone-python) | screened by hand for milestone 0; case studies |
 | Development | 28 from the screening sample | building ranked search, attribute handles and job policies 1 to 4 |
 | Held out, now seen | 5 (engfmt, sporco, PyJsonFriendly, l293d, policyuniverse) | held out until policy 4's held-out run ([results](../results/job-loop-policy4-heldout/README.md)); development cases for any later policy |
-| Held out | 19 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, Verifone, pythondi, PySyncDroid, devtracker, colltools, py_ev, py-vkontakte, plai, jackfruit, base10, qgrid, docker-pretty-ps, filestack-python, nodal, Tale) | screening only, and not read for their state, except Verifone's two tests, read during screening; kept for the next policy's held-out run |
+| Held out | 25 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, Verifone, pythondi, PySyncDroid, devtracker, colltools, py_ev, py-vkontakte, plai, jackfruit, base10, qgrid, docker-pretty-ps, filestack-python, nodal, Tale, QTAF, flask-smorest, plcx, HARK, schematics_to_swagger, wellpathpy) | screening only, and not read for their state, except Verifone's two tests, read during screening; kept for the next policy's held-out run |
 
 Each incident is one JSON manifest, which validates against `orderwitness.models.IncidentManifest`. It records:
 - the repository URL and revision;
@@ -48,7 +48,7 @@ shared state. The dataset's polluters are kept with the screening records and us
 3. Group the rest by repository, and shuffle the groups with seed `20261206`. The result is an order of 155
    repositories.
 4. Screen them in that order, none skipped, under the rules fixed before the first screening. Each outcome is
-   recorded with a reason. Positions 0 to 119 are done; position 86 repeats position 52's repository and revision, so
+   recorded with a reason. Positions 0 to 129 are done; position 86 repeats position 52's repository and revision, so
    it is recorded as a duplicate and not counted.
 
 **Screening one repository:**
@@ -64,20 +64,20 @@ shared state. The dataset's polluters are kept with the screening records and us
 - Every order is **reconstructed**, and none is a recorded CI order. Other tests are sampled from the real collection,
   and the polluter is put at a random position, with a recorded seed. The victim goes last.
 - A sampled test that does not pass in the replayed order is dropped and the order redrawn. Other recorded victims of
-  the same project are left out by hand only for the hand-screened incidents. The drafter does not exclude them, so 8
-  of the 52 incidents from the screening sample hold at least one, which passes in its place in that order.
+  the same project are left out by hand only for the hand-screened incidents. The drafter does not exclude them, so 9
+  of the 58 incidents from the screening sample hold at least one, which passes in its place in that order.
 - The order qualifies only after a clean replay of the whole order fails with the target signature (`ow confirm`).
 - Projects whose tests write into their own tree get a writable scratch copy of the source. The original stays
   read-only ([ADR 0009](decisions/0009-scratch-copy-workspace.md)).
 
-**Yield:** 51 of the 119 screened repositories reproduced. One more incident comes from a secondary pair: in
-scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 68 that did not reproduce are
+**Yield:** 57 of the 129 screened repositories reproduced. One more incident comes from a secondary pair: in
+scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 72 that did not reproduce are
 recorded with their reasons:
-- 20 did not confirm;
-- 12 declare only an unsupported Python;
+- 21 did not confirm;
+- 13 declare only an unsupported Python;
 - 11 gave only invalid runs, in 10 of them because the recorded polluter fails even alone;
-- 10 had a collection failure, and 4 a build failure;
-- 6 had source that is no longer available;
+- 11 had a collection failure, and 4 a build failure;
+- 7 had source that is no longer available;
 - 3 had a victim that fails alone;
 - 2 had a pair that was not collected.
 
@@ -101,7 +101,7 @@ the repository. None exist yet.
   variables and attributes holding plain data can be tested as mechanisms.
 - **Several polluters.** A victim can have several recorded polluters. Search results are compared against the whole
   set.
-- **Small numbers.** 56 incidents from 54 repositories cannot support precise rates. Every page that reports a rate
+- **Small numbers.** 62 incidents from 60 repositories cannot support precise rates. Every page that reports a rate
   gives its denominator.
 
 ## License
