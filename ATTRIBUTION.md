@@ -73,6 +73,7 @@ nothing of it is published but identifiers and digests.
 | scikit-hep | https://github.com/scikit-hep/scikit-hep | `e78234da9e754e380a7d871afb56b20baa73b99b` | BSD-3-Clause |
 | sporco | https://github.com/bwohlberg/sporco | `efd9237ec0d254e2ff630ad0ac17eb8dc566c586` | BSD-3-Clause |
 | sqs-polling | https://github.com/ohke/sqs-polling | `34d1375cf73e05211c73cd43bdd120ce076181c8` | MIT |
+| Tale | https://github.com/irmen/Tale | `a2a26443465ab6978b32d9253e833471500e7b68` | LGPL-3.0 |
 | terrascan | https://github.com/cesar-rodriguez/terrascan | `fd4ca9d23e694185fd5cb9ddf357b52b15adc6ca` | Apache-2.0 |
 | tokendito | https://github.com/dowjones/tokendito | `f5d8e5171ddcca0c62925263ddb80535f51aded3` | Apache-2.0 |
 | vcdriver | https://github.com/Osirium/vcdriver | `2f311df9a73c82b5837d01bac16a10eb4db955eb` | MIT |

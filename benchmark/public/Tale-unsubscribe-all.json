@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/irmen/Tale",
+  "revision": "a2a26443465ab6978b32d9253e833471500e7b68",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_soul.py::TestSoul::testParse",
+    "tests/test_util.py::TestVfs::test_is_text",
+    "tests/test_util.py::TestUtil::test_context",
+    "tests/test_player.py::TestPlayer::test_init_names",
+    "tests/test_player.py::TestPlayer::test_tell_formatted",
+    "tests/test_mudobjects.py::TestLocations::test_nearby",
+    "tests/test_player.py::TestPlayer::test_others",
+    "tests/test_mudobjects.py::TestDoorsExits::test_aliases",
+    "tests/test_languagetools.py::TestLanguagetools::test_ordinal",
+    "tests/test_stories.py::TestCircleStory::test_story",
+    "tests/test_pubsub.py::TestPubsub::test_idletime",
+    "tests/test_pubsub.py::TestPubsub::test_global_namespace",
+    "tests/test_console_io.py::TestConsoleIo::test_text",
+    "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+  ],
+  "victim": "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_pubsub.py:152",
+    "message_fingerprint": "1b78a7bebba41c61fb9743b269f3d56785f3e6fa0f368ddbf594f63139782b02"
+  },
+  "provenance": "reconstructed"
+}

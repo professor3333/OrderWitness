@@ -1,0 +1,174 @@
+{
+  "incident_digest": "0f5d6ad1ceaa85e9e6e1f3f73245656fc6229f7a812eab220fdb8e5b77c05043",
+  "victim": "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all",
+  "order": [
+    "tests/test_soul.py::TestSoul::testParse",
+    "tests/test_util.py::TestVfs::test_is_text",
+    "tests/test_util.py::TestUtil::test_context",
+    "tests/test_player.py::TestPlayer::test_init_names",
+    "tests/test_player.py::TestPlayer::test_tell_formatted",
+    "tests/test_mudobjects.py::TestLocations::test_nearby",
+    "tests/test_player.py::TestPlayer::test_others",
+    "tests/test_mudobjects.py::TestDoorsExits::test_aliases",
+    "tests/test_languagetools.py::TestLanguagetools::test_ordinal",
+    "tests/test_stories.py::TestCircleStory::test_story",
+    "tests/test_pubsub.py::TestPubsub::test_idletime",
+    "tests/test_pubsub.py::TestPubsub::test_global_namespace",
+    "tests/test_console_io.py::TestConsoleIo::test_text",
+    "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_pubsub.py:152",
+    "message_fingerprint": "1b78a7bebba41c61fb9743b269f3d56785f3e6fa0f368ddbf594f63139782b02"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+      ],
+      "wall_ms": 508,
+      "image": "sha256:b728634bd46b479d10d8f139e327d107f09f76cf28ff1e6a345d93ca7dfd630b",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+      ],
+      "wall_ms": 300,
+      "image": "sha256:b728634bd46b479d10d8f139e327d107f09f76cf28ff1e6a345d93ca7dfd630b",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+      ],
+      "wall_ms": 318,
+      "image": "sha256:b728634bd46b479d10d8f139e327d107f09f76cf28ff1e6a345d93ca7dfd630b",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_pubsub.py:152",
+          "message_fingerprint": "1b78a7bebba41c61fb9743b269f3d56785f3e6fa0f368ddbf594f63139782b02"
+        }
+      },
+      "actual_order": [
+        "tests/test_soul.py::TestSoul::testParse",
+        "tests/test_util.py::TestVfs::test_is_text",
+        "tests/test_util.py::TestUtil::test_context",
+        "tests/test_player.py::TestPlayer::test_init_names",
+        "tests/test_player.py::TestPlayer::test_tell_formatted",
+        "tests/test_mudobjects.py::TestLocations::test_nearby",
+        "tests/test_player.py::TestPlayer::test_others",
+        "tests/test_mudobjects.py::TestDoorsExits::test_aliases",
+        "tests/test_languagetools.py::TestLanguagetools::test_ordinal",
+        "tests/test_stories.py::TestCircleStory::test_story",
+        "tests/test_pubsub.py::TestPubsub::test_idletime",
+        "tests/test_pubsub.py::TestPubsub::test_global_namespace",
+        "tests/test_console_io.py::TestConsoleIo::test_text",
+        "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+      ],
+      "wall_ms": 724,
+      "image": "sha256:b728634bd46b479d10d8f139e327d107f09f76cf28ff1e6a345d93ca7dfd630b",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_pubsub.py:152",
+          "message_fingerprint": "1b78a7bebba41c61fb9743b269f3d56785f3e6fa0f368ddbf594f63139782b02"
+        }
+      },
+      "actual_order": [
+        "tests/test_soul.py::TestSoul::testParse",
+        "tests/test_util.py::TestVfs::test_is_text",
+        "tests/test_util.py::TestUtil::test_context",
+        "tests/test_player.py::TestPlayer::test_init_names",
+        "tests/test_player.py::TestPlayer::test_tell_formatted",
+        "tests/test_mudobjects.py::TestLocations::test_nearby",
+        "tests/test_player.py::TestPlayer::test_others",
+        "tests/test_mudobjects.py::TestDoorsExits::test_aliases",
+        "tests/test_languagetools.py::TestLanguagetools::test_ordinal",
+        "tests/test_stories.py::TestCircleStory::test_story",
+        "tests/test_pubsub.py::TestPubsub::test_idletime",
+        "tests/test_pubsub.py::TestPubsub::test_global_namespace",
+        "tests/test_console_io.py::TestConsoleIo::test_text",
+        "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+      ],
+      "wall_ms": 685,
+      "image": "sha256:b728634bd46b479d10d8f139e327d107f09f76cf28ff1e6a345d93ca7dfd630b",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_pubsub.py:152",
+          "message_fingerprint": "1b78a7bebba41c61fb9743b269f3d56785f3e6fa0f368ddbf594f63139782b02"
+        }
+      },
+      "actual_order": [
+        "tests/test_soul.py::TestSoul::testParse",
+        "tests/test_util.py::TestVfs::test_is_text",
+        "tests/test_util.py::TestUtil::test_context",
+        "tests/test_player.py::TestPlayer::test_init_names",
+        "tests/test_player.py::TestPlayer::test_tell_formatted",
+        "tests/test_mudobjects.py::TestLocations::test_nearby",
+        "tests/test_player.py::TestPlayer::test_others",
+        "tests/test_mudobjects.py::TestDoorsExits::test_aliases",
+        "tests/test_languagetools.py::TestLanguagetools::test_ordinal",
+        "tests/test_stories.py::TestCircleStory::test_story",
+        "tests/test_pubsub.py::TestPubsub::test_idletime",
+        "tests/test_pubsub.py::TestPubsub::test_global_namespace",
+        "tests/test_console_io.py::TestConsoleIo::test_text",
+        "tests/test_pubsub.py::TestPubsub::test_unsubscribe_all"
+      ],
+      "wall_ms": 694,
+      "image": "sha256:b728634bd46b479d10d8f139e327d107f09f76cf28ff1e6a345d93ca7dfd630b",
+      "intervention_changed": null
+    }
+  ]
+}

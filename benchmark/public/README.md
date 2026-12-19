@@ -60,6 +60,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `docker-pretty-ps-display-name.json` | `politeauthority/docker-pretty-ps` @ `2fcc9db` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `filestack-python-upload-part.json` | `filestack/filestack-python` @ `1bd6749` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `nodal-noop-name.json` | `thimic/nodal` @ `261eeef` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `Tale-unsubscribe-all.json` | `irmen/Tale` @ `a2a2644` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means a curator built the order around a pair known from iPFlakies: unrelated
   tests sampled from the real collection (excluding other recorded victims at the same revision), the polluter at a random position, the victim last
