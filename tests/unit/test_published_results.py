@@ -12,7 +12,7 @@ import pytest
 
 from orderwitness.bundle.manifest import load_bundle
 from orderwitness.bundle.replay import ReplayReport, ReplayStatus
-from orderwitness.controller.job import JobReport
+from orderwitness.controller.job import JobReport, LoopStop
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
 from orderwitness.model_smoke import SmokeRecord
@@ -286,6 +286,7 @@ JOB_LOOP_HELDOUT = REPO / "results" / "job-loop-heldout"
 JOB_LOOP_POLICY4 = REPO / "results" / "job-loop-policy4"
 JOB_LOOP_POLICY4_HELDOUT = REPO / "results" / "job-loop-policy4-heldout"
 JOB_LOOP_MODELS = REPO / "results" / "job-loop-models"
+JOB_LOOP_POLICY5 = REPO / "results" / "job-loop-policy5"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
@@ -295,6 +296,16 @@ JOB_RESULTS = {
     JOB_LOOP_POLICY4: ({"fixed": (10, 22, 0)}, {"fixed": 0}),
     JOB_LOOP_POLICY4_HELDOUT: ({"fixed": (2, 2, 1)}, {"fixed": 0}),
     JOB_LOOP_MODELS: ({"1.5b": (7, 25, 0), "7b": (8, 22, 2)}, {"1.5b": 21, "7b": 52}),
+    JOB_LOOP_POLICY5: (
+        {
+            "fixed": (4, 4, 0),
+            "1.5b": (1, 7, 0),
+            "1.5b-2": (0, 2, 0),
+            "1.5b-3": (0, 2, 0),
+            "7b": (1, 0, 1),
+        },
+        {"fixed": 0, "1.5b": 22, "1.5b-2": 5, "1.5b-3": 5, "7b": 4},
+    ),
 }
 SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4]
 """The runs whose policy searches for the polluter first."""
@@ -702,3 +713,97 @@ def test_replay_times_alone_changed_first_decisions_of_the_small_model_only() ->
             if other := model["variants"] - choices.get(case["in_the_job"], 0):
                 changed[arm][case["incident"]] = other
     assert changed == {"1.5b": {"terrascan-failures": 3, "epsagon-python-disable": 1}, "7b": {}}
+
+
+def _untimed(step: str) -> str:
+    """A report line without its replay time, which policy 5 moved out of the observation."""
+    return re.sub(r" \(\d+ ms\)$", "", re.sub(r'"duration_ms":\d+,', "", step))
+
+
+def test_policy_5_against_its_declaration() -> None:
+    """DECLARED.md: an unchanged fixed policy, repeatable prompts, only the polluter's handles."""
+    declared = (JOB_LOOP_POLICY5 / "DECLARED.md").read_text(encoding="utf-8")
+    jobs = {(job["arm"], job["incident"]): job for job in _jobs(JOB_LOOP_POLICY5)}
+    reports = {key: _job_report(JOB_LOOP_POLICY5, *key) for key in jobs}
+    eight = {incident for arm, incident in jobs if arm == "fixed"}
+    assert len(eight) == 8
+    assert all(f"`{incident}`" in declared for incident in eight)
+    assert {incident for arm, incident in jobs if arm == "1.5b"} == eight
+    # 1. The fixed policy's choices are policy 4's. One replay that had timed out now finished.
+    moved = []
+    for incident in eight:
+        now = reports["fixed", incident]
+        before = _job_report(JOB_LOOP_POLICY4, "fixed", incident)
+        assert _claim(now) == _claim(before)
+        assert now.probes_paid == before.probes_paid
+        for old, new in zip(before.steps, now.steps, strict=True):
+            if _untimed(old) != _untimed(new):
+                assert old.split(" -> ")[0] == new.split(" -> ")[0]
+                moved.append((incident, "TIMEOUT" in old, '"outcome":"pass"' in new))
+    assert moved == [("webssh-maxconn", True, True)]
+    # 2. Three fresh runs send the same requests, get the same replies, and had no timeout.
+    for incident in ("terrascan-failures", "epsagon-python-disable"):
+        runs = [jobs[arm, incident] for arm in ("1.5b", "1.5b-2", "1.5b-3")]
+        for key in ("requests", "replies"):
+            assert runs[0][key] == runs[1][key] == runs[2][key]
+        assert not any(
+            "TIMEOUT" in step
+            for arm in ("1.5b", "1.5b-2", "1.5b-3")
+            for step in reports[arm, incident].steps
+        )
+    # 4. The 7B restored only the polluter's three keys on config-better; vcdriver never asked it.
+    assert [step["handle"] for step in _model_steps(reports["7b", "config-better-xdg-cache"])] == [
+        "H3",
+        "H4",
+        "H5",
+        "H5",
+    ]
+    closed = reports["7b", "vcdriver-config"]
+    assert (closed.stop, closed.decisions_paid) == (LoopStop.TIMED_OUT, 0)
+    assert sum("-> TIMEOUT: " in step for step in closed.steps) == 2
+
+
+def test_policy_5_offered_only_handles_of_the_polluter() -> None:
+    jobs = {(job["arm"], job["incident"]): job for job in _jobs(JOB_LOOP_POLICY5)}
+    offers = json.loads((JOB_LOOP_POLICY5 / "offers.json").read_text())["decisions"]
+    asked: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for offer in offers:
+        asked.setdefault((offer["arm"], offer["incident"]), []).append(offer)
+    assert set(asked) == {key for key, job in jobs.items() if job.get("requests")}
+    for key, decisions in asked.items():
+        assert [offer["request"] for offer in decisions] == jobs[key]["requests"]
+        steps = _model_steps(_job_report(JOB_LOOP_POLICY5, *key))
+        tried: set[str] = set()
+        for offer, step in zip(decisions, steps, strict=True):
+            own = set(offer["polluter_handles"])
+            assert set(offer["claim"]) == own
+            assert set(offer["restore"]) == own - tried
+            if step["action"] == "probe":
+                assert step["handle"] in offer["restore"]
+                tried.add(step["handle"])
+            elif step["handle"] is not None:
+                assert step["handle"] in offer["claim"]
+
+
+def test_policy_5_claimed_only_mechanisms_the_verifier_had_already_judged() -> None:
+    judged = {}
+    for results in (JOB_LOOP_POLICY4, JOB_LOOP_MODELS):
+        for path in (results / "signed").glob("*.candidate.json"):
+            candidate = Candidate.model_validate_json(path.read_bytes())
+            verdict = json.loads(
+                path.with_name(path.name.replace(".candidate.", ".verdict.")).read_text()
+            )["statement"]["verdict"]
+            judged[
+                candidate.incident.victim,
+                candidate.polluter,
+                candidate.handle,
+                candidate.image,
+                candidate.project_tree,
+            ] = Verdict(verdict)
+    found: Counter[Verdict] = Counter()
+    for job in _jobs(JOB_LOOP_POLICY5):
+        made = _job_report(JOB_LOOP_POLICY5, job["arm"], job["incident"]).submission
+        if made is not None and made.handle is not None:
+            key = (made.victim, made.polluter, made.handle, job["image"], job["source_tree"])
+            found[judged[key]] += 1
+    assert found == {Verdict.MECHANISM_SUPPORTED: 4, Verdict.ORDER_WITNESS_ONLY: 2}

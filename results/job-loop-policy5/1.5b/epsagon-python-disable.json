@@ -1,0 +1,54 @@
+{
+  "run_id": "r9f6dbc86fc002504",
+  "resumed": false,
+  "policy_hash": "7dd5b27f6d96971bd1ccd859900cf4bffd097d62153e798f5cb5cfea218b00c4",
+  "model_id": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "r9f6dbc86fc002504",
+    "claim_level": "order_witness",
+    "polluter": "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+    "victim": "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+    "handle": null,
+    "witness": "r9f6dbc86fc002504/probe/7/f3ac1c93f6e0ba75",
+    "rescue": null
+  },
+  "decided_by": "model",
+  "stop": null,
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (1077 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"builtins.TypeError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1242 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[2],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 2 alone\" -> {\"actual_order\":[2,13],\"event\":\"E3\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (969 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 7 earlier tests\" -> {\"actual_order\":[0,1,2,3,4,5,6,13],\"event\":\"E4\",\"exception_type\":\"builtins.TypeError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1176 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 4 earlier tests\" -> {\"actual_order\":[0,1,2,3,13],\"event\":\"E5\",\"exception_type\":\"builtins.TypeError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1091 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[0,1,13],\"event\":\"E6\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (1115 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[2,3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[2,3,13],\"event\":\"E7\",\"exception_type\":\"builtins.TypeError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (963 ms)",
+    "8. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 3 alone\" -> {\"actual_order\":[3,13],\"event\":\"E8\",\"exception_type\":\"builtins.TypeError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (955 ms)",
+    "9. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[3],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 3 again, while it is observed\" -> {\"actual_order\":[3,13],\"changed\":[\"H1\",\"H2\",\"H3\",\"H4\",\"H5\"],\"event\":\"E9\",\"exception_type\":\"builtins.TypeError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1013 ms)",
+    "10. model: {\"action\":\"submit\",\"args\":{\"claim_level\":\"mechanism\",\"evidence_ids\":[\"E8\",\"E9\"],\"handle\":\"H1\",\"polluter\":3,\"span_ids\":[],\"victim\":13}} -> MISSING_EVIDENCE: no cited receipt shows a restore of H1 on that pair rescuing the victim",
+    "11. model: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E8\",\"E9\"],\"polluter\":3,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 2,
+  "decisions_reused": 0,
+  "probes_paid": 9,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 2,
+    "executions": 9,
+    "tool_calls": 9,
+    "input_tokens": 2879,
+    "output_tokens": 207,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}
