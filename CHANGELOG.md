@@ -33,6 +33,8 @@ projects.
 
 ### Fixed
 
+- The dataset card and the benchmark index said that drafted orders leave out other recorded victims. Only the
+  hand-screened ones do: 8 of the 52 incidents from the sample hold at least one, which passes in its place.
 - A job whose references only hit the replay time limit now closes as `timed_out`. It used to close as
   `not_reproducible`, which says the failure was checked when it was not. It is still inconclusive, and published
   records keep their reason (ADR 0016, amended, [#96]).
@@ -84,6 +86,11 @@ projects.
   argument parser, and pytest 3.7's `::()::` node IDs. ADR 0008 notes that a fork is screened as its own repository
   and that a package only under `src/` cannot be imported in the guest. The two new incidents join the held-out set
   ([results](results/screening/README.md#eleventh-batch-positions-100109), [#104]).
+- Screening positions 110–119: 7 of 10 reproduced (jackfruit, base10, qgrid, docker-pretty-ps, filestack-python, nodal
+  and Tale), so 51 of 119. torchpwl reproduced its pair, but its tests share one random stream, so any reconstructed
+  order shifts the victim's draws. domain2idna's polluters fail alone, and PyRedisEasyIO's source is gone. ADR 0008
+  notes three dependency cases. The seven new incidents join the held-out set
+  ([results](results/screening/README.md#twelfth-batch-positions-110119), [#106]).
 
 ## [0.3.0] - 2026-12-15
 
@@ -357,5 +364,6 @@ The first release: everything from the first commit to the searching job loop (p
 [#99]: https://github.com/professor3333/OrderWitness/issues/99
 [#102]: https://github.com/professor3333/OrderWitness/issues/102
 [#104]: https://github.com/professor3333/OrderWitness/issues/104
+[#106]: https://github.com/professor3333/OrderWitness/issues/106
 [#108]: https://github.com/professor3333/OrderWitness/issues/108
 [#109]: https://github.com/professor3333/OrderWitness/issues/109
