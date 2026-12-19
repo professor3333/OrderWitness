@@ -19,11 +19,14 @@ const RUN_TEXT = {
   "job-loop-policy4": "job loop, policy 4",
   "job-loop-policy4-heldout": "job loop, policy 4, held-out",
   "job-loop-models": "job loop, policy 4, two models",
+  "job-loop-policy5": "job loop, policy 5",
 };
 const ARM_TEXT = {
   "fixed": "fixed policy",
   "model": "with the 1.5B model",
   "1.5b": "with the 1.5B model",
+  "1.5b-2": "with the 1.5B model, second run",
+  "1.5b-3": "with the 1.5B model, third run",
   "7b": "with the 7B model",
 };
 const STATUS_TEXT = {
@@ -215,8 +218,8 @@ function jobsView() {
     el("h1", {}, "Jobs"),
     el("p", {}, "Each row is one ", el("code", {}, "ow investigate"), " job: one incident, run as one ledger job that pays ",
       "for every replay and model decision. A mechanism claim counts only once the verifier signs it as supported. A ",
-      "claim the fixed policy had already had signed, on the same incident and handle, was not signed again when a ",
-      "model arm made it."),
+      "claim the verifier had already judged, on the same incident and handle, was not signed again when another arm ",
+      "or run made it."),
     el("div", { class: "controls" },
       filterBox("Filter by incident or handle", (q) => { query = q; render(); }),
       select("runs", runsOf(rows), (r) => { run = r; render(); })),
