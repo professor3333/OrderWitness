@@ -206,3 +206,14 @@ These are not rule changes. They record how the rules were carried out.
   under `src/` is therefore not importable, and a collection that fails for that reason is recorded as a runner
   limit, like position 72's installed-metadata failure. A `src/` directory reached through a symlink at the root
   imports normally. Decided before the drafts at positions 102 and 103.
+- **The guest's own patch release.** A lock is resolved for the patch release of the guest image, such as 3.6.15. Given
+  `3.6`, uv resolves for 3.6.0, and a package that needs `>=3.6.2` falls back to a much older release that the guest
+  would not have installed. Only position 119 is affected in the batch that begins at 110 (torch 1.5.1 or 1.10.2);
+  the other eight locks are the same either way. Decided before the drafts at positions 110 to 119.
+- **An import that came with a dependency.** When the tests import a package that no requirement names, because a
+  declared dependency used to bring it, the package is resolved at the cutoff, like one that a freeze leaves out
+  (position 106). At position 119, the tests import `numpy`, which torch stopped requiring before the cutoff. Decided
+  before that position was drafted.
+- **Versions a CI job installs.** When the CI installs exact versions for the Python version the rules choose, they are
+  the project's pins for it. At position 113, the workflow installs pandas 1.0.1 and numpy 1.18.1 on Python 3.8.
+  Decided before that position was drafted.
