@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "fails_alone",
+  "confirmation": {
+    "incident_digest": "248df8ca0e433bba4d6772b20da3f182a1da405abc54d2ea6e0d4598c7262afa",
+    "victim": "tests/test_coo.py::test_tweet_none_media_TwitterError",
+    "order": [
+      "tests/test_utils.py::test_TIME_DICT[two_hours-7200]",
+      "tests/test_utils.py::test_zzz_INT[now-None]",
+      "tests/test_utils.py::test_TIME_DICT[two_days-172800]",
+      "tests/test_utils.py::test_parse_time[2040-10-28 18:46-America/Santiago]",
+      "tests/test_utils.py::test_TIME_DICT[sixteen_hours-57600]",
+      "tests/test_utils.py::test_tweet_template_TemplateError[msg-template1]",
+      "tests/test_coo.py::test_tweet_TweetTypeError[updates4]",
+      "tests/test_utils.py::test_tweet_template_TemplateError[msg-template3]",
+      "tests/test_utils.py::test_zzz_INT[0-None]",
+      "tests/test_coo.py::test_tweet_TweetTypeError[updates6]",
+      "tests/test_coo.py::test_tweet[updates13-None-None-$message-None]",
+      "tests/test_coo.py::test_tweet_TweetTypeError[updates5]",
+      "tests/test_coo.py::test_tweet_none_media_TwitterError"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "requests.exceptions.ConnectionError",
+      "location": "coo/coo.py:262",
+      "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "requests.exceptions.ConnectionError",
+            "location": "coo/coo.py:262",
+            "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+          }
+        },
+        "actual_order": [
+          "tests/test_coo.py::test_tweet_none_media_TwitterError"
+        ],
+        "wall_ms": 460,
+        "image": "sha256:a8eba9238034b8304b0d1b4415d784e81e52fda7706f81f4279519557c5aab53",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "requests.exceptions.ConnectionError",
+            "location": "coo/coo.py:262",
+            "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+          }
+        },
+        "actual_order": [
+          "tests/test_coo.py::test_tweet_none_media_TwitterError"
+        ],
+        "wall_ms": 473,
+        "image": "sha256:a8eba9238034b8304b0d1b4415d784e81e52fda7706f81f4279519557c5aab53",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "requests.exceptions.ConnectionError",
+            "location": "coo/coo.py:262",
+            "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+          }
+        },
+        "actual_order": [
+          "tests/test_coo.py::test_tweet_none_media_TwitterError"
+        ],
+        "wall_ms": 1069,
+        "image": "sha256:a8eba9238034b8304b0d1b4415d784e81e52fda7706f81f4279519557c5aab53",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "requests.exceptions.ConnectionError",
+            "location": "coo/coo.py:262",
+            "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+          }
+        },
+        "actual_order": [
+          "tests/test_utils.py::test_TIME_DICT[two_hours-7200]",
+          "tests/test_utils.py::test_zzz_INT[now-None]",
+          "tests/test_utils.py::test_TIME_DICT[two_days-172800]",
+          "tests/test_utils.py::test_parse_time[2040-10-28 18:46-America/Santiago]",
+          "tests/test_utils.py::test_TIME_DICT[sixteen_hours-57600]",
+          "tests/test_utils.py::test_tweet_template_TemplateError[msg-template1]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates4]",
+          "tests/test_utils.py::test_tweet_template_TemplateError[msg-template3]",
+          "tests/test_utils.py::test_zzz_INT[0-None]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates6]",
+          "tests/test_coo.py::test_tweet[updates13-None-None-$message-None]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates5]",
+          "tests/test_coo.py::test_tweet_none_media_TwitterError"
+        ],
+        "wall_ms": 763,
+        "image": "sha256:a8eba9238034b8304b0d1b4415d784e81e52fda7706f81f4279519557c5aab53",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "requests.exceptions.ConnectionError",
+            "location": "coo/coo.py:262",
+            "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+          }
+        },
+        "actual_order": [
+          "tests/test_utils.py::test_TIME_DICT[two_hours-7200]",
+          "tests/test_utils.py::test_zzz_INT[now-None]",
+          "tests/test_utils.py::test_TIME_DICT[two_days-172800]",
+          "tests/test_utils.py::test_parse_time[2040-10-28 18:46-America/Santiago]",
+          "tests/test_utils.py::test_TIME_DICT[sixteen_hours-57600]",
+          "tests/test_utils.py::test_tweet_template_TemplateError[msg-template1]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates4]",
+          "tests/test_utils.py::test_tweet_template_TemplateError[msg-template3]",
+          "tests/test_utils.py::test_zzz_INT[0-None]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates6]",
+          "tests/test_coo.py::test_tweet[updates13-None-None-$message-None]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates5]",
+          "tests/test_coo.py::test_tweet_none_media_TwitterError"
+        ],
+        "wall_ms": 692,
+        "image": "sha256:a8eba9238034b8304b0d1b4415d784e81e52fda7706f81f4279519557c5aab53",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "requests.exceptions.ConnectionError",
+            "location": "coo/coo.py:262",
+            "message_fingerprint": "5a807485c8a8dcac6adc383c2b43055591d035b4b572f2de7323a392d4ea1b0b"
+          }
+        },
+        "actual_order": [
+          "tests/test_utils.py::test_TIME_DICT[two_hours-7200]",
+          "tests/test_utils.py::test_zzz_INT[now-None]",
+          "tests/test_utils.py::test_TIME_DICT[two_days-172800]",
+          "tests/test_utils.py::test_parse_time[2040-10-28 18:46-America/Santiago]",
+          "tests/test_utils.py::test_TIME_DICT[sixteen_hours-57600]",
+          "tests/test_utils.py::test_tweet_template_TemplateError[msg-template1]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates4]",
+          "tests/test_utils.py::test_tweet_template_TemplateError[msg-template3]",
+          "tests/test_utils.py::test_zzz_INT[0-None]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates6]",
+          "tests/test_coo.py::test_tweet[updates13-None-None-$message-None]",
+          "tests/test_coo.py::test_tweet_TweetTypeError[updates5]",
+          "tests/test_coo.py::test_tweet_none_media_TwitterError"
+        ],
+        "wall_ms": 676,
+        "image": "sha256:a8eba9238034b8304b0d1b4415d784e81e52fda7706f81f4279519557c5aab53",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

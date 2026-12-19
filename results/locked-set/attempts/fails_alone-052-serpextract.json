@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "kind": "fails_alone",
+  "confirmation": {
+    "incident_digest": "bf6cffffd922a39499e9889f77b51a650ed72df72861e0422a9c8fe7b365e8f1",
+    "victim": "tests/test_serps.py::TestSERPs::test_custom_parser_implicit",
+    "order": [
+      "tests/test_serps.py::TestSERPs::test_get_query_params_by_domain",
+      "tests/test_serps.py::TestSERPs::test_path_engines",
+      "tests/test_serps.py::TestSERPs::test_google",
+      "tests/test_serps.py::TestSERPs::test_invalid_serps",
+      "tests/test_serps.py::TestSERPs::test_yahoo",
+      "tests/test_serps.py::TestSERPs::test_bing",
+      "tests/test_serps.py::TestSERPs::test_get_all_query_params",
+      "tests/test_serps.py::TestSERPs::test_custom_parser_explicit",
+      "tests/test_serps.py::TestSERPs::test_baidu",
+      "tests/test_helpers.py::TestSERPExtractUtilityFunctions::test_is_url_without_path_query_or_fragment",
+      "tests/test_serps.py::TestSERPs::test_naive_detection",
+      "tests/test_serps.py::TestSERPs::test_yandex",
+      "tests/test_serps.py::TestSERPs::test_custom_parser_implicit"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.TypeError",
+      "location": "tests/test_serps.py:112",
+      "message_fingerprint": "2622380b5168b517ac0d77be50adc68215a588c60e4ad1ce529db46583c234d7"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.TypeError",
+            "location": "tests/test_serps.py:112",
+            "message_fingerprint": "2622380b5168b517ac0d77be50adc68215a588c60e4ad1ce529db46583c234d7"
+          }
+        },
+        "actual_order": [
+          "tests/test_serps.py::TestSERPs::test_custom_parser_implicit"
+        ],
+        "wall_ms": 827,
+        "image": "sha256:8682b48950fa482387223aeabdaa30d8b9c25a199985e768616b8c9e7f27aaa5",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.TypeError",
+            "location": "tests/test_serps.py:112",
+            "message_fingerprint": "2622380b5168b517ac0d77be50adc68215a588c60e4ad1ce529db46583c234d7"
+          }
+        },
+        "actual_order": [
+          "tests/test_serps.py::TestSERPs::test_custom_parser_implicit"
+        ],
+        "wall_ms": 801,
+        "image": "sha256:8682b48950fa482387223aeabdaa30d8b9c25a199985e768616b8c9e7f27aaa5",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.TypeError",
+            "location": "tests/test_serps.py:112",
+            "message_fingerprint": "2622380b5168b517ac0d77be50adc68215a588c60e4ad1ce529db46583c234d7"
+          }
+        },
+        "actual_order": [
+          "tests/test_serps.py::TestSERPs::test_custom_parser_implicit"
+        ],
+        "wall_ms": 800,
+        "image": "sha256:8682b48950fa482387223aeabdaa30d8b9c25a199985e768616b8c9e7f27aaa5",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_serps.py::TestSERPs::test_get_query_params_by_domain",
+          "tests/test_serps.py::TestSERPs::test_path_engines",
+          "tests/test_serps.py::TestSERPs::test_google",
+          "tests/test_serps.py::TestSERPs::test_invalid_serps",
+          "tests/test_serps.py::TestSERPs::test_yahoo",
+          "tests/test_serps.py::TestSERPs::test_bing",
+          "tests/test_serps.py::TestSERPs::test_get_all_query_params",
+          "tests/test_serps.py::TestSERPs::test_custom_parser_explicit",
+          "tests/test_serps.py::TestSERPs::test_baidu",
+          "tests/test_helpers.py::TestSERPExtractUtilityFunctions::test_is_url_without_path_query_or_fragment",
+          "tests/test_serps.py::TestSERPs::test_naive_detection",
+          "tests/test_serps.py::TestSERPs::test_yandex",
+          "tests/test_serps.py::TestSERPs::test_custom_parser_implicit"
+        ],
+        "wall_ms": 1019,
+        "image": "sha256:8682b48950fa482387223aeabdaa30d8b9c25a199985e768616b8c9e7f27aaa5",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_serps.py::TestSERPs::test_get_query_params_by_domain",
+          "tests/test_serps.py::TestSERPs::test_path_engines",
+          "tests/test_serps.py::TestSERPs::test_google",
+          "tests/test_serps.py::TestSERPs::test_invalid_serps",
+          "tests/test_serps.py::TestSERPs::test_yahoo",
+          "tests/test_serps.py::TestSERPs::test_bing",
+          "tests/test_serps.py::TestSERPs::test_get_all_query_params",
+          "tests/test_serps.py::TestSERPs::test_custom_parser_explicit",
+          "tests/test_serps.py::TestSERPs::test_baidu",
+          "tests/test_helpers.py::TestSERPExtractUtilityFunctions::test_is_url_without_path_query_or_fragment",
+          "tests/test_serps.py::TestSERPs::test_naive_detection",
+          "tests/test_serps.py::TestSERPs::test_yandex",
+          "tests/test_serps.py::TestSERPs::test_custom_parser_implicit"
+        ],
+        "wall_ms": 1018,
+        "image": "sha256:8682b48950fa482387223aeabdaa30d8b9c25a199985e768616b8c9e7f27aaa5",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_serps.py::TestSERPs::test_get_query_params_by_domain",
+          "tests/test_serps.py::TestSERPs::test_path_engines",
+          "tests/test_serps.py::TestSERPs::test_google",
+          "tests/test_serps.py::TestSERPs::test_invalid_serps",
+          "tests/test_serps.py::TestSERPs::test_yahoo",
+          "tests/test_serps.py::TestSERPs::test_bing",
+          "tests/test_serps.py::TestSERPs::test_get_all_query_params",
+          "tests/test_serps.py::TestSERPs::test_custom_parser_explicit",
+          "tests/test_serps.py::TestSERPs::test_baidu",
+          "tests/test_helpers.py::TestSERPExtractUtilityFunctions::test_is_url_without_path_query_or_fragment",
+          "tests/test_serps.py::TestSERPs::test_naive_detection",
+          "tests/test_serps.py::TestSERPs::test_yandex",
+          "tests/test_serps.py::TestSERPs::test_custom_parser_implicit"
+        ],
+        "wall_ms": 986,
+        "image": "sha256:8682b48950fa482387223aeabdaa30d8b9c25a199985e768616b8c9e7f27aaa5",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

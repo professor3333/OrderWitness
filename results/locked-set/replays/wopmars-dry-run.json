@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "kind": "order_passes",
+  "confirmation": {
+    "incident_digest": "9ecf1631de4cfab2ebd44058f82bdeacb4d0abc945b0f0c6a2e9b90f8477502a",
+    "victim": "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run",
+    "order": [
+      "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_drun_skipping_all_but_one",
+      "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_commit_query_add",
+      "wopmars/tests/test_wopmars.py::TestWopmars::test_run_packaged_wrappers",
+      "wopmars/tests/test_wopmars.py::TestWopmars::test_run_sourcerule_fail",
+      "wopmars/tests/test_wopmars.py::TestWopmars::test_run_input_file_not_ready",
+      "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete",
+      "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_are_inputs_ready",
+      "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete_content",
+      "wopmars/tests/test_tool_wrapper_thread.py::TestToolWrapperThread::test_run",
+      "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_add_all",
+      "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_eq",
+      "wopmars/tests/test_option.py::TestOption::test_eq",
+      "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_rollback",
+      "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "wopmars/tests/test_wopmars.py:207",
+      "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+        ],
+        "wall_ms": 840,
+        "image": "sha256:fad81f637b36f6043fe9e9e05d5b1e514a2665e38f667f3ecc6c86be26372bd3",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+        ],
+        "wall_ms": 597,
+        "image": "sha256:fad81f637b36f6043fe9e9e05d5b1e514a2665e38f667f3ecc6c86be26372bd3",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+        ],
+        "wall_ms": 555,
+        "image": "sha256:fad81f637b36f6043fe9e9e05d5b1e514a2665e38f667f3ecc6c86be26372bd3",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_drun_skipping_all_but_one",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_commit_query_add",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_packaged_wrappers",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_sourcerule_fail",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_input_file_not_ready",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete",
+          "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_are_inputs_ready",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete_content",
+          "wopmars/tests/test_tool_wrapper_thread.py::TestToolWrapperThread::test_run",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_add_all",
+          "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_eq",
+          "wopmars/tests/test_option.py::TestOption::test_eq",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_rollback",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+        ],
+        "wall_ms": 8773,
+        "image": "sha256:fad81f637b36f6043fe9e9e05d5b1e514a2665e38f667f3ecc6c86be26372bd3",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_drun_skipping_all_but_one",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_commit_query_add",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_packaged_wrappers",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_sourcerule_fail",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_input_file_not_ready",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete",
+          "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_are_inputs_ready",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete_content",
+          "wopmars/tests/test_tool_wrapper_thread.py::TestToolWrapperThread::test_run",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_add_all",
+          "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_eq",
+          "wopmars/tests/test_option.py::TestOption::test_eq",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_rollback",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+        ],
+        "wall_ms": 8813,
+        "image": "sha256:fad81f637b36f6043fe9e9e05d5b1e514a2665e38f667f3ecc6c86be26372bd3",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_drun_skipping_all_but_one",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_commit_query_add",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_packaged_wrappers",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_sourcerule_fail",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_run_input_file_not_ready",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete",
+          "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_are_inputs_ready",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_delete_content",
+          "wopmars/tests/test_tool_wrapper_thread.py::TestToolWrapperThread::test_run",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_add_all",
+          "wopmars/tests/test_tool_wrapper.py::TestToolWrapper::test_eq",
+          "wopmars/tests/test_option.py::TestOption::test_eq",
+          "wopmars/tests/test_wopmars_session.py::TestWopmarsSession::test_rollback",
+          "wopmars/tests/test_wopmars.py::TestWopmars::test_dry_run"
+        ],
+        "wall_ms": 8918,
+        "image": "sha256:fad81f637b36f6043fe9e9e05d5b1e514a2665e38f667f3ecc6c86be26372bd3",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

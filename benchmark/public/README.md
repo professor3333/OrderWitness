@@ -18,55 +18,55 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `config-better-xdg-cache.json` | `kade-robertson/config-better` @ `c14638d` | reconstructed, scratch-copy workspace | screened; development case for ranked search | HIGH |
 | `chuda-verbose.json` | `Varkal/chuda` @ `bd4d30c` | reconstructed, scratch-copy workspace | screened; development case for ranked search | HIGH |
 | `django-hug-camelcase.json` | `jounderwood/django-hug` @ `778b16f` | reconstructed, scratch-copy workspace | screened; development case for ranked search and attribute handles | HIGH |
-| `authnzerver-create-user.json` | `waqasbhatti/authnzerver` @ `bc735a1` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `pydbvolve-load-config.json` | `Teamworksapp/pydbvolve` @ `e18bb8c` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `epsagon-python-disable.json` | `epsagon/epsagon-python` @ `b985d84` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `terrascan-failures.json` | `cesar-rodriguez/terrascan` @ `fd4ca9d` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `coinbase-commerce-python-resource-map.json` | `coinbase/coinbase-commerce-python` @ `d306fc5` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `pyMeterBus-debug.json` | `ganehag/pyMeterBus` @ `bc853aa` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `metcli-met-request.json` | `ozzywalsh/metcli` @ `4658176` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `logx-plain-output.json` | `djrobstep/logx` @ `c53fabb` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `crom-auto-id.json` | `thegetty/crom` @ `98bb6be` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `sqs-polling-session.json` | `ohke/sqs-polling` @ `34d1375` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `anonapi-factory-sequence.json` | `sjoerdk/anonapi` @ `5e70dfd` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `webssh-maxconn.json` | `huashengdun/webssh` @ `51d527f` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `fissa-lowmemory.json` | `rochefort-lab/fissa` @ `2077a8c` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `tokendito-settings.json` | `dowjones/tokendito` @ `f5d8e51` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `clashogram-lang.json` | `mehdisadeghi/clashogram` @ `5b8cc18` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `myr-base-shared-task.json` | `Vnet-as/myr-base` @ `56e347b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `limitediterables-sleep.json` | `Poogles/limitediterables` @ `3ce3bc2` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `multiindex-session-fixture.json` | `sushobhit27/multiindex` @ `b631e60` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `knack-parser-error.json` | `microsoft/knack` @ `dc7b7d8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `engfmt-constants.json` | `kenkundert/engfmt` @ `b908ef6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `sporco-plot.json` | `bwohlberg/sporco` @ `efd9237` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `PyJsonFriendly-test-01.json` | `maboualidev/PyJsonFriendly` @ `8b1ee49` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `l293d-force-selection.json` | `jamesevickery/l293d` @ `c026a9b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `policyuniverse-expand.json` | `Netflix-Skunkworks/policyuniverse` @ `b633e57` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `impedance.py-each-element.json` | `ECSHackWeek/impedance.py` @ `d1019c1` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `jupyter-sigplot-empty-object.json` | `LGSInnovations/jupyter-sigplot` @ `498cda8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `compilertools-init.json` | `JGoutin/compilertools` @ `7b898cb` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `python-httpproblem-response.json` | `cbornet/python-httpproblem` @ `0b08139` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `Verifone-defaults.json` | `vilkasgroup/Verifone` @ `5509c08` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `pythondi-configure.json` | `teamhide/pythondi` @ `913e6a6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `PySyncDroid-do-sync.json` | `DusanMadar/PySyncDroid` @ `9a217a5` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `devtracker-add-start.json` | `ConSou/devtracker` @ `ea892d6` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `colltools-no-instances.json` | `JakubTesarek/colltools` @ `e50f98c` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `py_ev-reset.json` | `JBielan/py_ev` @ `0a2d482` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `py-vkontakte-message.json` | `sgaynetdinov/py-vkontakte` @ `b03246b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `plai-undeclared.json` | `matheusbsilva/plai` @ `1d3bfb0` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `jackfruit-single-view.json` | `zzzzlzzzz/jackfruit` @ `350a41a` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `base10-fields-exception.json` | `mattdavis90/base10` @ `93577e8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `qgrid-multi-index.json` | `quantopian/qgrid` @ `877b420` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `docker-pretty-ps-display-name.json` | `politeauthority/docker-pretty-ps` @ `2fcc9db` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `filestack-python-upload-part.json` | `filestack/filestack-python` @ `1bd6749` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `nodal-noop-name.json` | `thimic/nodal` @ `261eeef` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `Tale-unsubscribe-all.json` | `irmen/Tale` @ `a2a2644` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `QTAF-assert-failure.json` | `Tencent/QTAF` @ `c9141e8` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `flask-smorest-max-page-size.json` | `marshmallow-code/flask-smorest` @ `02e9e84` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `plcx-clientx.json` | `Cognexa/plcx` @ `2756c0b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `HARK-simulated-values.json` | `econ-ark/HARK` @ `c9138af` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `schematics_to_swagger-compound-type.json` | `Alexei-Kornienko/schematics_to_swagger` @ `d9c1c9e` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
-| `wellpathpy-wellhead.json` | `Zabamund/wellpathpy` @ `f29b14a` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `authnzerver-create-user.json` | `waqasbhatti/authnzerver` @ `bc735a1` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `pydbvolve-load-config.json` | `Teamworksapp/pydbvolve` @ `e18bb8c` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `epsagon-python-disable.json` | `epsagon/epsagon-python` @ `b985d84` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `terrascan-failures.json` | `cesar-rodriguez/terrascan` @ `fd4ca9d` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `coinbase-commerce-python-resource-map.json` | `coinbase/coinbase-commerce-python` @ `d306fc5` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `pyMeterBus-debug.json` | `ganehag/pyMeterBus` @ `bc853aa` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `metcli-met-request.json` | `ozzywalsh/metcli` @ `4658176` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `logx-plain-output.json` | `djrobstep/logx` @ `c53fabb` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `crom-auto-id.json` | `thegetty/crom` @ `98bb6be` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `sqs-polling-session.json` | `ohke/sqs-polling` @ `34d1375` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `anonapi-factory-sequence.json` | `sjoerdk/anonapi` @ `5e70dfd` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `webssh-maxconn.json` | `huashengdun/webssh` @ `51d527f` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `fissa-lowmemory.json` | `rochefort-lab/fissa` @ `2077a8c` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `tokendito-settings.json` | `dowjones/tokendito` @ `f5d8e51` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `clashogram-lang.json` | `mehdisadeghi/clashogram` @ `5b8cc18` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `myr-base-shared-task.json` | `Vnet-as/myr-base` @ `56e347b` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `limitediterables-sleep.json` | `Poogles/limitediterables` @ `3ce3bc2` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `multiindex-session-fixture.json` | `sushobhit27/multiindex` @ `b631e60` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `knack-parser-error.json` | `microsoft/knack` @ `dc7b7d8` | reconstructed, scratch-copy workspace | development case; held out until job policy 3 | HIGH |
+| `engfmt-constants.json` | `kenkundert/engfmt` @ `b908ef6` | reconstructed, scratch-copy workspace | development case; held out until job policy 4 | HIGH |
+| `sporco-plot.json` | `bwohlberg/sporco` @ `efd9237` | reconstructed, scratch-copy workspace | development case; held out until job policy 4 | HIGH |
+| `PyJsonFriendly-test-01.json` | `maboualidev/PyJsonFriendly` @ `8b1ee49` | reconstructed, scratch-copy workspace | development case; held out until job policy 4 | HIGH |
+| `l293d-force-selection.json` | `jamesevickery/l293d` @ `c026a9b` | reconstructed, scratch-copy workspace | development case; held out until job policy 4 | HIGH |
+| `policyuniverse-expand.json` | `Netflix-Skunkworks/policyuniverse` @ `b633e57` | reconstructed, scratch-copy workspace | development case; held out until job policy 4 | HIGH |
+| `impedance.py-each-element.json` | `ECSHackWeek/impedance.py` @ `d1019c1` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `jupyter-sigplot-empty-object.json` | `LGSInnovations/jupyter-sigplot` @ `498cda8` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `compilertools-init.json` | `JGoutin/compilertools` @ `7b898cb` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `python-httpproblem-response.json` | `cbornet/python-httpproblem` @ `0b08139` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `Verifone-defaults.json` | `vilkasgroup/Verifone` @ `5509c08` | reconstructed, scratch-copy workspace | held out; its tests were read during screening | HIGH |
+| `pythondi-configure.json` | `teamhide/pythondi` @ `913e6a6` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `PySyncDroid-do-sync.json` | `DusanMadar/PySyncDroid` @ `9a217a5` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `devtracker-add-start.json` | `ConSou/devtracker` @ `ea892d6` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `colltools-no-instances.json` | `JakubTesarek/colltools` @ `e50f98c` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `py_ev-reset.json` | `JBielan/py_ev` @ `0a2d482` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `py-vkontakte-message.json` | `sgaynetdinov/py-vkontakte` @ `b03246b` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `plai-undeclared.json` | `matheusbsilva/plai` @ `1d3bfb0` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `jackfruit-single-view.json` | `zzzzlzzzz/jackfruit` @ `350a41a` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `base10-fields-exception.json` | `mattdavis90/base10` @ `93577e8` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `qgrid-multi-index.json` | `quantopian/qgrid` @ `877b420` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `docker-pretty-ps-display-name.json` | `politeauthority/docker-pretty-ps` @ `2fcc9db` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `filestack-python-upload-part.json` | `filestack/filestack-python` @ `1bd6749` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `nodal-noop-name.json` | `thimic/nodal` @ `261eeef` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `Tale-unsubscribe-all.json` | `irmen/Tale` @ `a2a2644` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `QTAF-assert-failure.json` | `Tencent/QTAF` @ `c9141e8` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `flask-smorest-max-page-size.json` | `marshmallow-code/flask-smorest` @ `02e9e84` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `plcx-clientx.json` | `Cognexa/plcx` @ `2756c0b` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `HARK-simulated-values.json` | `econ-ark/HARK` @ `c9138af` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `schematics_to_swagger-compound-type.json` | `Alexei-Kornienko/schematics_to_swagger` @ `d9c1c9e` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
+| `wellpathpy-wellhead.json` | `Zabamund/wellpathpy` @ `f29b14a` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
 
 - **Provenance.** `reconstructed` means the order was built around a pair known from iPFlakies: other tests sampled
   from the real collection, the polluter at a random position, the victim last

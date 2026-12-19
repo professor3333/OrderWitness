@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "fails_alone",
+  "confirmation": {
+    "incident_digest": "888ceff939582cc3ac195a041895eabdfa09f0ca37b084c3b63b3f76c4bbc2f0",
+    "victim": "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger",
+    "order": [
+      "tests/test_data_structures.py::TestResponse::test_hash",
+      "tests/test_decorators.py::TestResourceOperation::test_execute__invalid",
+      "tests/test_swagger.py::TestSwaggerSpec::test_get_static[bundle.js-application/javascript]",
+      "tests/test_data_structures.py::TestMultiDict::test_get_list[setlistdefault-args5-expected5]",
+      "tests/test_decorators.py::TestOperation::test_repr",
+      "tests/test_data_structures.py::TestMultiDict::test_get_single[__getitem__-args1-1]",
+      "tests/test_doc.py::test_produces__bad_values[values0]",
+      "tests/test_data_structures.py::TestUrlPath::test_add[a3-c-expected3]",
+      "tests/test_helpers.py::test_resolve_content_type[http_request1-text/html]",
+      "tests/test_decorators.py::TestResourceOperation::test_documentation_applied",
+      "tests/test_data_structures.py::TestUrlPath::test_add__error[1-b4]",
+      "tests/test_cors.py::TestCORS::test_request_headers[cors_config0-expected0]",
+      "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_swagger.py:225",
+      "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_swagger.py:225",
+            "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+          }
+        },
+        "actual_order": [
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+        ],
+        "wall_ms": 940,
+        "image": "sha256:d85bca206e2ca34f7086753e611fc45121a9e9d04017d9dcd865694f9dcce447",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_swagger.py:225",
+            "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+          }
+        },
+        "actual_order": [
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+        ],
+        "wall_ms": 1021,
+        "image": "sha256:d85bca206e2ca34f7086753e611fc45121a9e9d04017d9dcd865694f9dcce447",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_swagger.py:225",
+            "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+          }
+        },
+        "actual_order": [
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+        ],
+        "wall_ms": 873,
+        "image": "sha256:d85bca206e2ca34f7086753e611fc45121a9e9d04017d9dcd865694f9dcce447",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_swagger.py:225",
+            "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+          }
+        },
+        "actual_order": [
+          "tests/test_data_structures.py::TestResponse::test_hash",
+          "tests/test_decorators.py::TestResourceOperation::test_execute__invalid",
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_static[bundle.js-application/javascript]",
+          "tests/test_data_structures.py::TestMultiDict::test_get_list[setlistdefault-args5-expected5]",
+          "tests/test_decorators.py::TestOperation::test_repr",
+          "tests/test_data_structures.py::TestMultiDict::test_get_single[__getitem__-args1-1]",
+          "tests/test_doc.py::test_produces__bad_values[values0]",
+          "tests/test_data_structures.py::TestUrlPath::test_add[a3-c-expected3]",
+          "tests/test_helpers.py::test_resolve_content_type[http_request1-text/html]",
+          "tests/test_decorators.py::TestResourceOperation::test_documentation_applied",
+          "tests/test_data_structures.py::TestUrlPath::test_add__error[1-b4]",
+          "tests/test_cors.py::TestCORS::test_request_headers[cors_config0-expected0]",
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+        ],
+        "wall_ms": 1576,
+        "image": "sha256:d85bca206e2ca34f7086753e611fc45121a9e9d04017d9dcd865694f9dcce447",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_swagger.py:225",
+            "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+          }
+        },
+        "actual_order": [
+          "tests/test_data_structures.py::TestResponse::test_hash",
+          "tests/test_decorators.py::TestResourceOperation::test_execute__invalid",
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_static[bundle.js-application/javascript]",
+          "tests/test_data_structures.py::TestMultiDict::test_get_list[setlistdefault-args5-expected5]",
+          "tests/test_decorators.py::TestOperation::test_repr",
+          "tests/test_data_structures.py::TestMultiDict::test_get_single[__getitem__-args1-1]",
+          "tests/test_doc.py::test_produces__bad_values[values0]",
+          "tests/test_data_structures.py::TestUrlPath::test_add[a3-c-expected3]",
+          "tests/test_helpers.py::test_resolve_content_type[http_request1-text/html]",
+          "tests/test_decorators.py::TestResourceOperation::test_documentation_applied",
+          "tests/test_data_structures.py::TestUrlPath::test_add__error[1-b4]",
+          "tests/test_cors.py::TestCORS::test_request_headers[cors_config0-expected0]",
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+        ],
+        "wall_ms": 9949,
+        "image": "sha256:d85bca206e2ca34f7086753e611fc45121a9e9d04017d9dcd865694f9dcce447",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_swagger.py:225",
+            "message_fingerprint": "f0703d22f3983691032984db6d033cb5161eea4df65786abc31354b93cd80035"
+          }
+        },
+        "actual_order": [
+          "tests/test_data_structures.py::TestResponse::test_hash",
+          "tests/test_decorators.py::TestResourceOperation::test_execute__invalid",
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_static[bundle.js-application/javascript]",
+          "tests/test_data_structures.py::TestMultiDict::test_get_list[setlistdefault-args5-expected5]",
+          "tests/test_decorators.py::TestOperation::test_repr",
+          "tests/test_data_structures.py::TestMultiDict::test_get_single[__getitem__-args1-1]",
+          "tests/test_doc.py::test_produces__bad_values[values0]",
+          "tests/test_data_structures.py::TestUrlPath::test_add[a3-c-expected3]",
+          "tests/test_helpers.py::test_resolve_content_type[http_request1-text/html]",
+          "tests/test_decorators.py::TestResourceOperation::test_documentation_applied",
+          "tests/test_data_structures.py::TestUrlPath::test_add__error[1-b4]",
+          "tests/test_cors.py::TestCORS::test_request_headers[cors_config0-expected0]",
+          "tests/test_swagger.py::TestSwaggerSpec::test_get_swagger"
+        ],
+        "wall_ms": 5200,
+        "image": "sha256:d85bca206e2ca34f7086753e611fc45121a9e9d04017d9dcd865694f9dcce447",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

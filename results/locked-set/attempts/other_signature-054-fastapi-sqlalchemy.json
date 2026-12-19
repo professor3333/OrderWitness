@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "kind": "other_signature",
+  "confirmation": {
+    "incident_digest": "266887becb85eed5fbee9737a0d30f8f4c9ef045877c17e6b7db88f5c733d41a",
+    "victim": "tests/test_session.py::test_inside_route_without_middleware_fails",
+    "order": [
+      "tests/test_session.py::test_outside_of_route_without_middleware_fails",
+      "tests/test_session.py::test_init",
+      "tests/test_session.py::test_inside_route_without_middleware_fails"
+    ],
+    "target": {
+      "phase": "setup",
+      "exception_type": "fastapi_sqlalchemy.exceptions.MissingSessionError",
+      "location": "fastapi_sqlalchemy/middleware.py:57",
+      "message_fingerprint": "99c9863372931b068a9730784605540bccc91b173e665d8e3651b7a77e682fe4"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_session.py::test_inside_route_without_middleware_fails"
+        ],
+        "wall_ms": 390,
+        "image": "sha256:c1b04e90618c43859618346d953d366fac43a5697c578b77dcd98da5f09d91ae",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_session.py::test_inside_route_without_middleware_fails"
+        ],
+        "wall_ms": 443,
+        "image": "sha256:c1b04e90618c43859618346d953d366fac43a5697c578b77dcd98da5f09d91ae",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_session.py::test_inside_route_without_middleware_fails"
+        ],
+        "wall_ms": 404,
+        "image": "sha256:c1b04e90618c43859618346d953d366fac43a5697c578b77dcd98da5f09d91ae",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "fastapi_sqlalchemy.exceptions.MissingSessionError",
+            "location": "fastapi_sqlalchemy/middleware.py:57",
+            "message_fingerprint": "99c9863372931b068a9730784605540bccc91b173e665d8e3651b7a77e682fe4"
+          }
+        },
+        "actual_order": [
+          "tests/test_session.py::test_outside_of_route_without_middleware_fails",
+          "tests/test_session.py::test_init",
+          "tests/test_session.py::test_inside_route_without_middleware_fails"
+        ],
+        "wall_ms": 509,
+        "image": "sha256:c1b04e90618c43859618346d953d366fac43a5697c578b77dcd98da5f09d91ae",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "fastapi_sqlalchemy.exceptions.MissingSessionError",
+            "location": "fastapi_sqlalchemy/middleware.py:57",
+            "message_fingerprint": "99c9863372931b068a9730784605540bccc91b173e665d8e3651b7a77e682fe4"
+          }
+        },
+        "actual_order": [
+          "tests/test_session.py::test_outside_of_route_without_middleware_fails",
+          "tests/test_session.py::test_init",
+          "tests/test_session.py::test_inside_route_without_middleware_fails"
+        ],
+        "wall_ms": 494,
+        "image": "sha256:c1b04e90618c43859618346d953d366fac43a5697c578b77dcd98da5f09d91ae",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "fastapi_sqlalchemy.exceptions.MissingSessionError",
+            "location": "fastapi_sqlalchemy/middleware.py:57",
+            "message_fingerprint": "99c9863372931b068a9730784605540bccc91b173e665d8e3651b7a77e682fe4"
+          }
+        },
+        "actual_order": [
+          "tests/test_session.py::test_outside_of_route_without_middleware_fails",
+          "tests/test_session.py::test_init",
+          "tests/test_session.py::test_inside_route_without_middleware_fails"
+        ],
+        "wall_ms": 472,
+        "image": "sha256:c1b04e90618c43859618346d953d366fac43a5697c578b77dcd98da5f09d91ae",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

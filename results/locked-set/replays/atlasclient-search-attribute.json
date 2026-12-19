@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "kind": "other_signature",
+  "confirmation": {
+    "incident_digest": "80a12e23a2057132f43bb35cae91d1ea679441724c64b72f59d0635a0f800493",
+    "victim": "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get",
+    "order": [
+      "tests/test_models.py::TestTypeDefs::test_enumdef_guid_get",
+      "tests/test_models.py::TestDiscoveryREST::test_search_basic_post",
+      "tests/test_utils.py::TestUtils::test_parse_table_qn_without_cluster",
+      "tests/test_models.py::TestDiscoveryREST::test_search_basic_get",
+      "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+    ],
+    "target": {
+      "phase": "setup",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_models.py:460",
+      "message_fingerprint": "1e421c78201a55c75e7d04e09854c4a128ced032a739029df965a393123d8158"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+        ],
+        "wall_ms": 424,
+        "image": "sha256:21cd3510df801730432abffc6d69bd131b28edd2ca253ce974425e24c071909f",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+        ],
+        "wall_ms": 464,
+        "image": "sha256:21cd3510df801730432abffc6d69bd131b28edd2ca253ce974425e24c071909f",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+        ],
+        "wall_ms": 396,
+        "image": "sha256:21cd3510df801730432abffc6d69bd131b28edd2ca253ce974425e24c071909f",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_models.py:460",
+            "message_fingerprint": "1e421c78201a55c75e7d04e09854c4a128ced032a739029df965a393123d8158"
+          }
+        },
+        "actual_order": [
+          "tests/test_models.py::TestTypeDefs::test_enumdef_guid_get",
+          "tests/test_models.py::TestDiscoveryREST::test_search_basic_post",
+          "tests/test_utils.py::TestUtils::test_parse_table_qn_without_cluster",
+          "tests/test_models.py::TestDiscoveryREST::test_search_basic_get",
+          "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+        ],
+        "wall_ms": 436,
+        "image": "sha256:21cd3510df801730432abffc6d69bd131b28edd2ca253ce974425e24c071909f",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_models.py:460",
+            "message_fingerprint": "1e421c78201a55c75e7d04e09854c4a128ced032a739029df965a393123d8158"
+          }
+        },
+        "actual_order": [
+          "tests/test_models.py::TestTypeDefs::test_enumdef_guid_get",
+          "tests/test_models.py::TestDiscoveryREST::test_search_basic_post",
+          "tests/test_utils.py::TestUtils::test_parse_table_qn_without_cluster",
+          "tests/test_models.py::TestDiscoveryREST::test_search_basic_get",
+          "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+        ],
+        "wall_ms": 427,
+        "image": "sha256:21cd3510df801730432abffc6d69bd131b28edd2ca253ce974425e24c071909f",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_models.py:460",
+            "message_fingerprint": "1e421c78201a55c75e7d04e09854c4a128ced032a739029df965a393123d8158"
+          }
+        },
+        "actual_order": [
+          "tests/test_models.py::TestTypeDefs::test_enumdef_guid_get",
+          "tests/test_models.py::TestDiscoveryREST::test_search_basic_post",
+          "tests/test_utils.py::TestUtils::test_parse_table_qn_without_cluster",
+          "tests/test_models.py::TestDiscoveryREST::test_search_basic_get",
+          "tests/test_models.py::TestDiscoveryREST::test_search_attribute_get"
+        ],
+        "wall_ms": 485,
+        "image": "sha256:21cd3510df801730432abffc6d69bd131b28edd2ca253ce974425e24c071909f",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

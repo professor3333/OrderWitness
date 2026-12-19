@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "fails_alone",
+  "confirmation": {
+    "incident_digest": "ba728c5d8a0563d6fe74670d6e8a289aa8769c492c5e0fa2b14a0009e3a71c36",
+    "victim": "tests/test_output.py::TestOutputClass::test_write_cluster_stats",
+    "order": [
+      "tests/test_input.py::TestInputClass::test_prepare_input_data",
+      "tests/test_output.py::TestOutputClass::test_init",
+      "tests/test_input.py::TestInputClass::test_create_model_file",
+      "tests/test_input.py::TestInputClass::test_create_sparams_file_repro_run",
+      "tests/test_input.py::TestInputClass::test_create_hd2_file",
+      "tests/test_run.py::TestRunClass::test_create_run_file_test",
+      "tests/test_input.py::TestDatasetClass::test_search_missing_values",
+      "tests/test_input.py::TestDatasetClass::test_clean_column_names",
+      "tests/test_input.py::TestDatasetClass::test_read_datafile",
+      "tests/test_input.py::TestInputClass::test_print_files",
+      "tests/test_input.py::TestDatasetClass::test_check_data_type_real_location_OK",
+      "tests/test_input.py::TestDatasetClass::test_init",
+      "tests/test_output.py::TestOutputClass::test_write_cluster_stats"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_output.py:97",
+      "message_fingerprint": "531600714440eb89f5850103282ae0cd01ae7ebaacaae89c49730ccf721b2bee"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_output.py:97",
+            "message_fingerprint": "531600714440eb89f5850103282ae0cd01ae7ebaacaae89c49730ccf721b2bee"
+          }
+        },
+        "actual_order": [
+          "tests/test_output.py::TestOutputClass::test_write_cluster_stats"
+        ],
+        "wall_ms": 1033,
+        "image": "sha256:83a5c8facabeb29e9fe62f20570e784ccfaf09182f71a2bec4358b21bfa80654",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_output.py:97",
+            "message_fingerprint": "531600714440eb89f5850103282ae0cd01ae7ebaacaae89c49730ccf721b2bee"
+          }
+        },
+        "actual_order": [
+          "tests/test_output.py::TestOutputClass::test_write_cluster_stats"
+        ],
+        "wall_ms": 1137,
+        "image": "sha256:83a5c8facabeb29e9fe62f20570e784ccfaf09182f71a2bec4358b21bfa80654",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_output.py:97",
+            "message_fingerprint": "531600714440eb89f5850103282ae0cd01ae7ebaacaae89c49730ccf721b2bee"
+          }
+        },
+        "actual_order": [
+          "tests/test_output.py::TestOutputClass::test_write_cluster_stats"
+        ],
+        "wall_ms": 1110,
+        "image": "sha256:83a5c8facabeb29e9fe62f20570e784ccfaf09182f71a2bec4358b21bfa80654",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_output.py:97",
+            "message_fingerprint": "531600714440eb89f5850103282ae0cd01ae7ebaacaae89c49730ccf721b2bee"
+          }
+        },
+        "actual_order": [
+          "tests/test_input.py::TestInputClass::test_prepare_input_data",
+          "tests/test_output.py::TestOutputClass::test_init",
+          "tests/test_input.py::TestInputClass::test_create_model_file",
+          "tests/test_input.py::TestInputClass::test_create_sparams_file_repro_run",
+          "tests/test_input.py::TestInputClass::test_create_hd2_file",
+          "tests/test_run.py::TestRunClass::test_create_run_file_test",
+          "tests/test_input.py::TestDatasetClass::test_search_missing_values",
+          "tests/test_input.py::TestDatasetClass::test_clean_column_names",
+          "tests/test_input.py::TestDatasetClass::test_read_datafile",
+          "tests/test_input.py::TestInputClass::test_print_files",
+          "tests/test_input.py::TestDatasetClass::test_check_data_type_real_location_OK",
+          "tests/test_input.py::TestDatasetClass::test_init",
+          "tests/test_output.py::TestOutputClass::test_write_cluster_stats"
+        ],
+        "wall_ms": 1108,
+        "image": "sha256:83a5c8facabeb29e9fe62f20570e784ccfaf09182f71a2bec4358b21bfa80654",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_output.py:97",
+            "message_fingerprint": "531600714440eb89f5850103282ae0cd01ae7ebaacaae89c49730ccf721b2bee"
+          }
+        },
+        "actual_order": [
+          "tests/test_input.py::TestInputClass::test_prepare_input_data",
+          "tests/test_output.py::TestOutputClass::test_init",
+          "tests/test_input.py::TestInputClass::test_create_model_file",
+          "tests/test_input.py::TestInputClass::test_create_sparams_file_repro_run",
+          "tests/test_input.py::TestInputClass::test_create_hd2_file",
+          "tests/test_run.py::TestRunClass::test_create_run_file_test",
+          "tests/test_input.py::TestDatasetClass::test_search_missing_values",
+          "tests/test_input.py::TestDatasetClass::test_clean_column_names",
+          "tests/test_input.py::TestDatasetClass::test_read_datafile",
+          "tests/test_input.py::TestInputClass::test_print_files",
+          "tests/test_input.py::TestDatasetClass::test_check_data_type_real_location_OK",
+          "tests/test_input.py::TestDatasetClass::test_init",
+          "tests/test_output.py::TestOutputClass::test_write_cluster_stats"
+        ],
+        "wall_ms": 1392,
+        "image": "sha256:83a5c8facabeb29e9fe62f20570e784ccfaf09182f71a2bec4358b21bfa80654",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_output.py:97",
+            "message_fingerprint": "531600714440eb89f5850103282ae0cd01ae7ebaacaae89c49730ccf721b2bee"
+          }
+        },
+        "actual_order": [
+          "tests/test_input.py::TestInputClass::test_prepare_input_data",
+          "tests/test_output.py::TestOutputClass::test_init",
+          "tests/test_input.py::TestInputClass::test_create_model_file",
+          "tests/test_input.py::TestInputClass::test_create_sparams_file_repro_run",
+          "tests/test_input.py::TestInputClass::test_create_hd2_file",
+          "tests/test_run.py::TestRunClass::test_create_run_file_test",
+          "tests/test_input.py::TestDatasetClass::test_search_missing_values",
+          "tests/test_input.py::TestDatasetClass::test_clean_column_names",
+          "tests/test_input.py::TestDatasetClass::test_read_datafile",
+          "tests/test_input.py::TestInputClass::test_print_files",
+          "tests/test_input.py::TestDatasetClass::test_check_data_type_real_location_OK",
+          "tests/test_input.py::TestDatasetClass::test_init",
+          "tests/test_output.py::TestOutputClass::test_write_cluster_stats"
+        ],
+        "wall_ms": 1543,
+        "image": "sha256:83a5c8facabeb29e9fe62f20570e784ccfaf09182f71a2bec4358b21bfa80654",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "fails_alone",
+  "confirmation": {
+    "incident_digest": "6fc3fc28fcae1cda0ec7981e0a967f137a52052bce9c1d78829d3ceb6bc36ef2",
+    "victim": "tests/test_classify.py::ClassifyTest::test_load_cache",
+    "order": [
+      "tests/test_base.py::BaseTest::test_stop_words_non_exist",
+      "tests/test_trainer.py::TrainerTest::test_mock_init_call",
+      "tests/test_base.py::BaseTest::test_load_data_from_remote_not_build_in",
+      "tests/test_base.py::BaseTest::test_load_data_found",
+      "tests/test_base.py::BaseTest::test_load_data_para",
+      "tests/test_base.py::BaseTest::test_get_clf_failed",
+      "tests/test_base.py::BaseTest::test_load_local_data_from_local_with_cache",
+      "tests/test_base.py::BaseTest::test_load_data_not_found",
+      "tests/test_base.py::BaseTest::test_get_tokenizer_function",
+      "tests/test_api.py::ApiTest::test_display_api",
+      "tests/test_display.py::DisplayTest::test_init",
+      "tests/test_base.py::BaseTest::test_load_data_from_remote_download",
+      "tests/test_classify.py::ClassifyTest::test_load_cache"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_classify.py:29",
+      "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_classify.py:29",
+            "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+          }
+        },
+        "actual_order": [
+          "tests/test_classify.py::ClassifyTest::test_load_cache"
+        ],
+        "wall_ms": 3588,
+        "image": "sha256:954f3dd32313782a7bc5601df91ac4644e3ced1b7cecaac2a7e7f65eefd2ebb7",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_classify.py:29",
+            "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+          }
+        },
+        "actual_order": [
+          "tests/test_classify.py::ClassifyTest::test_load_cache"
+        ],
+        "wall_ms": 2989,
+        "image": "sha256:954f3dd32313782a7bc5601df91ac4644e3ced1b7cecaac2a7e7f65eefd2ebb7",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_classify.py:29",
+            "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+          }
+        },
+        "actual_order": [
+          "tests/test_classify.py::ClassifyTest::test_load_cache"
+        ],
+        "wall_ms": 3232,
+        "image": "sha256:954f3dd32313782a7bc5601df91ac4644e3ced1b7cecaac2a7e7f65eefd2ebb7",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_classify.py:29",
+            "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+          }
+        },
+        "actual_order": [
+          "tests/test_base.py::BaseTest::test_stop_words_non_exist",
+          "tests/test_trainer.py::TrainerTest::test_mock_init_call",
+          "tests/test_base.py::BaseTest::test_load_data_from_remote_not_build_in",
+          "tests/test_base.py::BaseTest::test_load_data_found",
+          "tests/test_base.py::BaseTest::test_load_data_para",
+          "tests/test_base.py::BaseTest::test_get_clf_failed",
+          "tests/test_base.py::BaseTest::test_load_local_data_from_local_with_cache",
+          "tests/test_base.py::BaseTest::test_load_data_not_found",
+          "tests/test_base.py::BaseTest::test_get_tokenizer_function",
+          "tests/test_api.py::ApiTest::test_display_api",
+          "tests/test_display.py::DisplayTest::test_init",
+          "tests/test_base.py::BaseTest::test_load_data_from_remote_download",
+          "tests/test_classify.py::ClassifyTest::test_load_cache"
+        ],
+        "wall_ms": 2765,
+        "image": "sha256:954f3dd32313782a7bc5601df91ac4644e3ced1b7cecaac2a7e7f65eefd2ebb7",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_classify.py:29",
+            "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+          }
+        },
+        "actual_order": [
+          "tests/test_base.py::BaseTest::test_stop_words_non_exist",
+          "tests/test_trainer.py::TrainerTest::test_mock_init_call",
+          "tests/test_base.py::BaseTest::test_load_data_from_remote_not_build_in",
+          "tests/test_base.py::BaseTest::test_load_data_found",
+          "tests/test_base.py::BaseTest::test_load_data_para",
+          "tests/test_base.py::BaseTest::test_get_clf_failed",
+          "tests/test_base.py::BaseTest::test_load_local_data_from_local_with_cache",
+          "tests/test_base.py::BaseTest::test_load_data_not_found",
+          "tests/test_base.py::BaseTest::test_get_tokenizer_function",
+          "tests/test_api.py::ApiTest::test_display_api",
+          "tests/test_display.py::DisplayTest::test_init",
+          "tests/test_base.py::BaseTest::test_load_data_from_remote_download",
+          "tests/test_classify.py::ClassifyTest::test_load_cache"
+        ],
+        "wall_ms": 2812,
+        "image": "sha256:954f3dd32313782a7bc5601df91ac4644e3ced1b7cecaac2a7e7f65eefd2ebb7",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_classify.py:29",
+            "message_fingerprint": "2535b8f59d1f1a6c69668a88b1d9973052cbeaf0cc08391bb6970e9e8aa94734"
+          }
+        },
+        "actual_order": [
+          "tests/test_base.py::BaseTest::test_stop_words_non_exist",
+          "tests/test_trainer.py::TrainerTest::test_mock_init_call",
+          "tests/test_base.py::BaseTest::test_load_data_from_remote_not_build_in",
+          "tests/test_base.py::BaseTest::test_load_data_found",
+          "tests/test_base.py::BaseTest::test_load_data_para",
+          "tests/test_base.py::BaseTest::test_get_clf_failed",
+          "tests/test_base.py::BaseTest::test_load_local_data_from_local_with_cache",
+          "tests/test_base.py::BaseTest::test_load_data_not_found",
+          "tests/test_base.py::BaseTest::test_get_tokenizer_function",
+          "tests/test_api.py::ApiTest::test_display_api",
+          "tests/test_display.py::DisplayTest::test_init",
+          "tests/test_base.py::BaseTest::test_load_data_from_remote_download",
+          "tests/test_classify.py::ClassifyTest::test_load_cache"
+        ],
+        "wall_ms": 2506,
+        "image": "sha256:954f3dd32313782a7bc5601df91ac4644e3ced1b7cecaac2a7e7f65eefd2ebb7",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

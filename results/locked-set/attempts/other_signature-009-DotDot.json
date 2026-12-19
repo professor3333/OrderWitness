@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "other_signature",
+  "confirmation": {
+    "incident_digest": "38ae472094974b2e4cb74cd298d4f465aba5bd040666c1cf66eef5d08b81b798",
+    "victim": "tests/test_dot.py::test_dot",
+    "order": [
+      "tests/test_dotdotdotdot.py::test_dotdotdotdot",
+      "tests/test_dotdot.py::test_dotdot",
+      "tests/test_dot.py::test_dot"
+    ],
+    "target": {
+      "phase": "setup",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_dot.py:18",
+      "message_fingerprint": "03f60a843472e377840b9fae6de5c7f2924f0d3eb05654143bb83d1e33f1a537"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_dot.py::test_dot"
+        ],
+        "wall_ms": 250,
+        "image": "sha256:a62fdd53e6ce940206003b9617745513005dc65dd778138bf82e4450c08966ec",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_dot.py::test_dot"
+        ],
+        "wall_ms": 269,
+        "image": "sha256:a62fdd53e6ce940206003b9617745513005dc65dd778138bf82e4450c08966ec",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_dot.py::test_dot"
+        ],
+        "wall_ms": 252,
+        "image": "sha256:a62fdd53e6ce940206003b9617745513005dc65dd778138bf82e4450c08966ec",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "invalid",
+          "reason": "predecessor_not_clean",
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_dotdotdotdot.py::test_dotdotdotdot",
+          "tests/test_dotdot.py::test_dotdot",
+          "tests/test_dot.py::test_dot"
+        ],
+        "wall_ms": 279,
+        "image": "sha256:a62fdd53e6ce940206003b9617745513005dc65dd778138bf82e4450c08966ec",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "invalid",
+          "reason": "predecessor_not_clean",
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_dotdotdotdot.py::test_dotdotdotdot",
+          "tests/test_dotdot.py::test_dotdot",
+          "tests/test_dot.py::test_dot"
+        ],
+        "wall_ms": 262,
+        "image": "sha256:a62fdd53e6ce940206003b9617745513005dc65dd778138bf82e4450c08966ec",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "invalid",
+          "reason": "predecessor_not_clean",
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_dotdotdotdot.py::test_dotdotdotdot",
+          "tests/test_dotdot.py::test_dotdot",
+          "tests/test_dot.py::test_dot"
+        ],
+        "wall_ms": 260,
+        "image": "sha256:a62fdd53e6ce940206003b9617745513005dc65dd778138bf82e4450c08966ec",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

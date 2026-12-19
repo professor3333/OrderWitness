@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "kind": "order_passes",
+  "confirmation": {
+    "incident_digest": "7f86d82a0e68ee8035a0875efe00230d1d3143b1202d2cf89e391eb0435cd547",
+    "victim": "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative",
+    "order": [
+      "tests/test_xml.py::TestStatements::test_dfq_statement",
+      "tests/test_xml.py::TestConstantsAndEquations::test_malformed_symbolic_expression",
+      "tests/test_xml.py::TestConstantsAndEquations::test_constant_collection",
+      "tests/test_xml.py::TestStatements::test_nancheck_statement",
+      "tests/test_xml.py::TestTrnsysModel::test_connect_eqcollection_to_type",
+      "tests/test_xml.py::TestTrnsysModel::test_magic_type_variables",
+      "tests/test_xml.py::TestTrnsysModel::test_set_attr_cycle_parameters",
+      "tests/test_xml.py::TestTrnsysModel::test_to_deck_with_connected",
+      "tests/test_xml.py::TestTrnsysModel::test_set_attr_derivative",
+      "tests/test_xml.py::TestConstantsAndEquations::test_update_equation_collection",
+      "tests/test_xml.py::TestTrnsysModel::test_to_deck",
+      "tests/test_xml.py::TestTrnsysModel::test_set_attr",
+      "tests/test_xml.py::TestStatements::test_control_cards[basic_template]",
+      "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_xml.py:178",
+      "message_fingerprint": "d9677b903ff10c386e240966de3c852691cd4140f839509809aec17df148e3d6"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 6510,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3752,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3995,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestStatements::test_dfq_statement",
+          "tests/test_xml.py::TestConstantsAndEquations::test_malformed_symbolic_expression",
+          "tests/test_xml.py::TestConstantsAndEquations::test_constant_collection",
+          "tests/test_xml.py::TestStatements::test_nancheck_statement",
+          "tests/test_xml.py::TestTrnsysModel::test_connect_eqcollection_to_type",
+          "tests/test_xml.py::TestTrnsysModel::test_magic_type_variables",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr_cycle_parameters",
+          "tests/test_xml.py::TestTrnsysModel::test_to_deck_with_connected",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr_derivative",
+          "tests/test_xml.py::TestConstantsAndEquations::test_update_equation_collection",
+          "tests/test_xml.py::TestTrnsysModel::test_to_deck",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr",
+          "tests/test_xml.py::TestStatements::test_control_cards[basic_template]",
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3612,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestStatements::test_dfq_statement",
+          "tests/test_xml.py::TestConstantsAndEquations::test_malformed_symbolic_expression",
+          "tests/test_xml.py::TestConstantsAndEquations::test_constant_collection",
+          "tests/test_xml.py::TestStatements::test_nancheck_statement",
+          "tests/test_xml.py::TestTrnsysModel::test_connect_eqcollection_to_type",
+          "tests/test_xml.py::TestTrnsysModel::test_magic_type_variables",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr_cycle_parameters",
+          "tests/test_xml.py::TestTrnsysModel::test_to_deck_with_connected",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr_derivative",
+          "tests/test_xml.py::TestConstantsAndEquations::test_update_equation_collection",
+          "tests/test_xml.py::TestTrnsysModel::test_to_deck",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr",
+          "tests/test_xml.py::TestStatements::test_control_cards[basic_template]",
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3491,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestStatements::test_dfq_statement",
+          "tests/test_xml.py::TestConstantsAndEquations::test_malformed_symbolic_expression",
+          "tests/test_xml.py::TestConstantsAndEquations::test_constant_collection",
+          "tests/test_xml.py::TestStatements::test_nancheck_statement",
+          "tests/test_xml.py::TestTrnsysModel::test_connect_eqcollection_to_type",
+          "tests/test_xml.py::TestTrnsysModel::test_magic_type_variables",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr_cycle_parameters",
+          "tests/test_xml.py::TestTrnsysModel::test_to_deck_with_connected",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr_derivative",
+          "tests/test_xml.py::TestConstantsAndEquations::test_update_equation_collection",
+          "tests/test_xml.py::TestTrnsysModel::test_to_deck",
+          "tests/test_xml.py::TestTrnsysModel::test_set_attr",
+          "tests/test_xml.py::TestStatements::test_control_cards[basic_template]",
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3482,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

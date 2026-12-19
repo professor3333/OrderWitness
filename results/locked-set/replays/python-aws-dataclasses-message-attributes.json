@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "kind": "order_passes",
+  "confirmation": {
+    "incident_digest": "5d5fdee798dedf09da84f77d2745c29d9bb233c866d5f452f870b3e46a05e860",
+    "victim": "tests/test_sns_event.py::test_message_attributes",
+    "order": [
+      "tests/test_lambda_list_functions.py::test_toplevel_items",
+      "tests/test_sns_event.py::test_sns",
+      "tests/test_s3_event.py::test_s3_event_contains_s3",
+      "tests/test_s3_event.py::test_s3_event_contains_bucket",
+      "tests/test_lambda_list_functions.py::test_vpcconfig",
+      "tests/test_cf_event.py::test_request",
+      "tests/test_cf_event.py::test_response",
+      "tests/test_sns_event.py::test_can_handle_missing_fields",
+      "tests/test_alexaskill_event.py::test_skill_session",
+      "tests/test_apigw_proxy_event.py::test_apigw_proxy_event",
+      "tests/test_sns_event.py::test_sns_record",
+      "tests/test_alexaskill_event.py::test_skill_request",
+      "tests/test_s3_event.py::test_s3_event_contains_record",
+      "tests/test_sns_event.py::test_message_attributes"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AttributeError",
+      "location": "tests/test_sns_event.py:40",
+      "message_fingerprint": "6230aee33fd77468f7183ac766f44d143e3d206ef4c10e1ad0e271eca012fc35"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sns_event.py::test_message_attributes"
+        ],
+        "wall_ms": 315,
+        "image": "sha256:85c3d9e01630b88f99afa40720853089099e2bde5ba759dc69cafb5fc25892b5",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sns_event.py::test_message_attributes"
+        ],
+        "wall_ms": 329,
+        "image": "sha256:85c3d9e01630b88f99afa40720853089099e2bde5ba759dc69cafb5fc25892b5",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sns_event.py::test_message_attributes"
+        ],
+        "wall_ms": 313,
+        "image": "sha256:85c3d9e01630b88f99afa40720853089099e2bde5ba759dc69cafb5fc25892b5",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_lambda_list_functions.py::test_toplevel_items",
+          "tests/test_sns_event.py::test_sns",
+          "tests/test_s3_event.py::test_s3_event_contains_s3",
+          "tests/test_s3_event.py::test_s3_event_contains_bucket",
+          "tests/test_lambda_list_functions.py::test_vpcconfig",
+          "tests/test_cf_event.py::test_request",
+          "tests/test_cf_event.py::test_response",
+          "tests/test_sns_event.py::test_can_handle_missing_fields",
+          "tests/test_alexaskill_event.py::test_skill_session",
+          "tests/test_apigw_proxy_event.py::test_apigw_proxy_event",
+          "tests/test_sns_event.py::test_sns_record",
+          "tests/test_alexaskill_event.py::test_skill_request",
+          "tests/test_s3_event.py::test_s3_event_contains_record",
+          "tests/test_sns_event.py::test_message_attributes"
+        ],
+        "wall_ms": 376,
+        "image": "sha256:85c3d9e01630b88f99afa40720853089099e2bde5ba759dc69cafb5fc25892b5",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_lambda_list_functions.py::test_toplevel_items",
+          "tests/test_sns_event.py::test_sns",
+          "tests/test_s3_event.py::test_s3_event_contains_s3",
+          "tests/test_s3_event.py::test_s3_event_contains_bucket",
+          "tests/test_lambda_list_functions.py::test_vpcconfig",
+          "tests/test_cf_event.py::test_request",
+          "tests/test_cf_event.py::test_response",
+          "tests/test_sns_event.py::test_can_handle_missing_fields",
+          "tests/test_alexaskill_event.py::test_skill_session",
+          "tests/test_apigw_proxy_event.py::test_apigw_proxy_event",
+          "tests/test_sns_event.py::test_sns_record",
+          "tests/test_alexaskill_event.py::test_skill_request",
+          "tests/test_s3_event.py::test_s3_event_contains_record",
+          "tests/test_sns_event.py::test_message_attributes"
+        ],
+        "wall_ms": 362,
+        "image": "sha256:85c3d9e01630b88f99afa40720853089099e2bde5ba759dc69cafb5fc25892b5",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_lambda_list_functions.py::test_toplevel_items",
+          "tests/test_sns_event.py::test_sns",
+          "tests/test_s3_event.py::test_s3_event_contains_s3",
+          "tests/test_s3_event.py::test_s3_event_contains_bucket",
+          "tests/test_lambda_list_functions.py::test_vpcconfig",
+          "tests/test_cf_event.py::test_request",
+          "tests/test_cf_event.py::test_response",
+          "tests/test_sns_event.py::test_can_handle_missing_fields",
+          "tests/test_alexaskill_event.py::test_skill_session",
+          "tests/test_apigw_proxy_event.py::test_apigw_proxy_event",
+          "tests/test_sns_event.py::test_sns_record",
+          "tests/test_alexaskill_event.py::test_skill_request",
+          "tests/test_s3_event.py::test_s3_event_contains_record",
+          "tests/test_sns_event.py::test_message_attributes"
+        ],
+        "wall_ms": 358,
+        "image": "sha256:85c3d9e01630b88f99afa40720853089099e2bde5ba759dc69cafb5fc25892b5",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

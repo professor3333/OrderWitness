@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "kind": "order_passes",
+  "confirmation": {
+    "incident_digest": "8cfd8f78f65d77dc43da155295b9ecc7100bcb00d12df7e29d620fa0234559fd",
+    "victim": "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full",
+    "order": [
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+      "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_cache_subsequent_messages_and_call_afterwards",
+      "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+      "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_cache_latest_message_only",
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_cache_subsequent_messages_and_call_afterwards",
+      "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+      "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+      "tests/test_buffer_backpressure_strategy.py::TestBufferBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_buffer_messages_when_cache_is_full",
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+      "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_cache_latest_message_only",
+      "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+      "message_fingerprint": "c01e26f2e384d47cfbb41e2b07e1c2beff5810a689316ead4063ec1363751260"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2388,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2198,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2245,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+            "message_fingerprint": "f4294945ed7c56ced67ce38838c2873a79767006d584f9359884498ab677c196"
+          }
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_cache_subsequent_messages_and_call_afterwards",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_cache_latest_message_only",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_cache_subsequent_messages_and_call_afterwards",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+          "tests/test_buffer_backpressure_strategy.py::TestBufferBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_buffer_messages_when_cache_is_full",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_cache_latest_message_only",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 14896,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+            "message_fingerprint": "f4294945ed7c56ced67ce38838c2873a79767006d584f9359884498ab677c196"
+          }
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_cache_subsequent_messages_and_call_afterwards",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_cache_latest_message_only",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_cache_subsequent_messages_and_call_afterwards",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+          "tests/test_buffer_backpressure_strategy.py::TestBufferBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_buffer_messages_when_cache_is_full",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_cache_latest_message_only",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 14844,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+            "message_fingerprint": "f4294945ed7c56ced67ce38838c2873a79767006d584f9359884498ab677c196"
+          }
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_cache_subsequent_messages_and_call_afterwards",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_cache_latest_message_only",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_cache_subsequent_messages_and_call_afterwards",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+          "tests/test_buffer_backpressure_strategy.py::TestBufferBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_buffer_messages_when_cache_is_full",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_error_called_then_defer_to_wrapped_observer",
+          "tests/test_latest_backpressure_strategy.py::TestLatestBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_cache_latest_message_only",
+          "tests/test_drop_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_processing_then_drop_messages_when_cache_is_full",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 14865,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

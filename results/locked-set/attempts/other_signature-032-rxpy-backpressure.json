@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "kind": "other_signature",
+  "confirmation": {
+    "incident_digest": "d994242cff4786025836a44227f563bb4abb23402e12791374232c607b8cd4c1",
+    "victim": "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full",
+    "order": [
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+      "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+    ],
+    "target": {
+      "phase": "setup",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+      "message_fingerprint": "c01e26f2e384d47cfbb41e2b07e1c2beff5810a689316ead4063ec1363751260"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2423,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2295,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2256,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+            "message_fingerprint": "c01e26f2e384d47cfbb41e2b07e1c2beff5810a689316ead4063ec1363751260"
+          }
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2569,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+            "message_fingerprint": "c01e26f2e384d47cfbb41e2b07e1c2beff5810a689316ead4063ec1363751260"
+          }
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2209,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "other_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/test_sized_buffer_backpressure_strategy.py:186",
+            "message_fingerprint": "c01e26f2e384d47cfbb41e2b07e1c2beff5810a689316ead4063ec1363751260"
+          }
+        },
+        "actual_order": [
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_complete_called_then_defer_to_wrapped_observer",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_when_on_next_called_and_wrapped_is_not_processing_then_call_wrapped",
+          "tests/test_sized_buffer_backpressure_strategy.py::TestDropBackPressureStrategy::test_on_next_drop_new_message_when_buffer_full"
+        ],
+        "wall_ms": 2448,
+        "image": "sha256:9267a6386ab4b4d36e66d79006ae00e5c789a60f0fdc2c7146a405d37f243768",
+        "intervention_changed": null
+      }
+    ]
+  }
+}
