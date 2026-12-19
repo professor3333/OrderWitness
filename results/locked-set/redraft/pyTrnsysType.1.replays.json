@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "order_passes",
+  "confirmation": {
+    "incident_digest": "086200328d82ebc697b01f6af4f2c5edc69c7b0007f0900848ff1edd1a28c773",
+    "victim": "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative",
+    "order": [
+      "tests/test_xml.py::TestStatements::test_statement_class",
+      "tests/test_xml.py::TestDeck::test_cycles",
+      "tests/test_xml.py::TestStatements::test_nancheck_statement",
+      "tests/test_xml.py::TestConstantsAndEquations::test_malformed_symbolic_expression",
+      "tests/test_xml.py::TestStatements::test_nocheck_statement",
+      "tests/test_xml.py::TestTrnsysModel::test_int_indexing",
+      "tests/test_xml.py::TestTrnsysModel::test_connect_to[int_mapping]",
+      "tests/test_xml.py::TestTrnsysModel::test_set_attr_derivative",
+      "tests/test_xml.py::TestTrnsysModel::test_set_initial_input_values",
+      "tests/test_xml.py::TestTrnsysModel::test_copy_trnsys_model",
+      "tests/test_xml.py::TestConstantsAndEquations::test_unit_number",
+      "tests/test_xml.py::TestTrnsysModel::test_set_attr_cycle_parameters",
+      "tests/test_xml.py::TestTrnsysModel::test_set_attr",
+      "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+    ],
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_xml.py:178",
+      "message_fingerprint": "d9677b903ff10c386e240966de3c852691cd4140f839509809aec17df148e3d6"
+    },
+    "seed": 301,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3933,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3586,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 2,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+        ],
+        "wall_ms": 3563,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "prefix",
+        "observation": {
+          "result": "invalid",
+          "reason": "timed_out",
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestStatements::test_statement_class"
+        ],
+        "wall_ms": 15445,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "prefix",
+        "observation": {
+          "result": "invalid",
+          "reason": "timed_out",
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestStatements::test_statement_class"
+        ],
+        "wall_ms": 15233,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "prefix",
+        "observation": {
+          "result": "invalid",
+          "reason": "timed_out",
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/test_xml.py::TestStatements::test_statement_class"
+        ],
+        "wall_ms": 15162,
+        "image": "sha256:e3ff4991111a929c5f8134d40d027b89a9d6703bf8925136410b4f2ed92432f0",
+        "intervention_changed": null
+      }
+    ]
+  }
+}

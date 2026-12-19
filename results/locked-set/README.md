@@ -56,6 +56,17 @@ The control stands, because the rule counts the first run, and the incident it b
 same incident, unchanged, was replayed on the rebuilt image: the victim passed alone and at the end of the order, 3 of 3
 each. No other candidate's draft ran long enough to reach the limit.
 
+**With the drafter fixed, pyTrnsysType would not have been chosen.** The fix was made after the set was locked. Two new
+drafts then gave the same incident as each other, with a different order from the locked one, and it did not qualify:
+all six replays of its order hit the 15-second trial limit. That order keeps `TestDeck::test_cycles`, which took 52 of
+the 56 seconds in a replay with the drafting limit. The first draft had dropped it without running it, and the locked
+order takes about 4 seconds.
+
+The set does not change. The flaw affected which tests surround the pair, not what the control shows, and replacing a
+control once its result is known would be a choice the rule does not allow. The new drafts are in
+[`redraft/`](redraft/). Two drafts before them do not count, because other work was overloading the machine: one gave
+up, and the other gave this same incident.
+
 ## Files
 
 - [`candidates.jsonl`](candidates.jsonl): every candidate in the order it was tried, with its outcome and reason.
