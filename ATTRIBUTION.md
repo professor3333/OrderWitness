@@ -74,6 +74,7 @@ nothing of it is published but identifiers and digests.
 | pythondi | https://github.com/teamhide/pythondi | `913e6a60fc5d02c3db385ad322f970ecec36969b` | Apache-2.0 |
 | qgrid | https://github.com/quantopian/qgrid | `877b420d3bd83297bbcc97202b914001a85afff2` | Apache-2.0 |
 | QTAF | https://github.com/Tencent/QTAF | `c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8` | BSD-3-Clause |
+| schematics_to_swagger | https://github.com/Alexei-Kornienko/schematics_to_swagger | `d9c1c9e43a25c5a4ff60701b3bf22fc039c815c2` | MIT |
 | scikit-hep | https://github.com/scikit-hep/scikit-hep | `e78234da9e754e380a7d871afb56b20baa73b99b` | BSD-3-Clause |
 | sporco | https://github.com/bwohlberg/sporco | `efd9237ec0d254e2ff630ad0ac17eb8dc566c586` | BSD-3-Clause |
 | sqs-polling | https://github.com/ohke/sqs-polling | `34d1375cf73e05211c73cd43bdd120ce076181c8` | MIT |

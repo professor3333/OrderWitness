@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/Alexei-Kornienko/schematics_to_swagger",
+  "revision": "d9c1c9e43a25c5a4ff60701b3bf22fc039c815c2",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Alexei-Kornienko/schematics_to_swagger/tar.gz/d9c1c9e43a25c5a4ff60701b3bf22fc039c815c2",
+    "sha256": "e76f3525d1c479bcdb1407d338ed70de635e70a2f03cf0cb7a9dffbfd00e970a"
+  },
+  "tree": {
+    "files": 12,
+    "sha256": "19b521d699ccb17063f670c5f45a9812ff2a03efd102b199c1c41ac8d9bda3cd",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/schematics_to_swagger/requirements.txt",
+    "tag": "orderwitness-guest:schematics_to_swagger-d9c1c9e"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "codecov",
+    "flake8",
+    "pytest-runner"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
