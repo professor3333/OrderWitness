@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/samuelduchesne/pyTrnsysType",
+  "revision": "6cf552e4ccd66f7b728e84654e580befe2061114",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_xml.py::TestStatements::test_statement_class",
+    "tests/test_xml.py::TestDeck::test_cycles",
+    "tests/test_xml.py::TestStatements::test_nancheck_statement",
+    "tests/test_xml.py::TestConstantsAndEquations::test_malformed_symbolic_expression",
+    "tests/test_xml.py::TestStatements::test_nocheck_statement",
+    "tests/test_xml.py::TestTrnsysModel::test_int_indexing",
+    "tests/test_xml.py::TestTrnsysModel::test_connect_to[int_mapping]",
+    "tests/test_xml.py::TestTrnsysModel::test_set_attr_derivative",
+    "tests/test_xml.py::TestTrnsysModel::test_set_initial_input_values",
+    "tests/test_xml.py::TestTrnsysModel::test_copy_trnsys_model",
+    "tests/test_xml.py::TestConstantsAndEquations::test_unit_number",
+    "tests/test_xml.py::TestTrnsysModel::test_set_attr_cycle_parameters",
+    "tests/test_xml.py::TestTrnsysModel::test_set_attr",
+    "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative"
+  ],
+  "victim": "tests/test_xml.py::TestTrnsysModel::test_get_attr_derivative",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_xml.py:178",
+    "message_fingerprint": "d9677b903ff10c386e240966de3c852691cd4140f839509809aec17df148e3d6"
+  },
+  "provenance": "reconstructed"
+}

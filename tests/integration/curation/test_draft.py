@@ -1,4 +1,7 @@
+from dataclasses import replace
 from pathlib import Path
+
+import pytest
 
 from orderwitness.curation import reconstruct_order
 from orderwitness.curation.incident import Draft, DraftStatus, draft_incident, runner_config
@@ -138,3 +141,81 @@ def test_a_sampled_cleaner_that_masks_the_failure_is_reported(
     assert result.status is DraftStatus.ORDER_DOES_NOT_FAIL
     assert "pass" in result.reason
     assert result.incident is None
+
+
+SHORT_S = 8.0
+"""Long enough for a fixture project on a busy machine; a test that hangs costs this once."""
+
+CUT_SHORT = """
+        import os
+        import time
+
+        def test_sets_mode():
+            os.environ["OW_DRAFT_MODE"] = "on"
+
+        def test_always_fails():
+            assert False
+
+        def test_never_returns():
+            {ending}
+
+        def test_fine():
+            pass
+
+        def test_also_fine():
+            pass
+
+        def test_victim():
+            assert "OW_DRAFT_MODE" not in os.environ
+    """
+
+
+@pytest.mark.parametrize("ending", ["time.sleep(600)", "os._exit(3)"], ids=["hangs", "crashes"])
+def test_a_replay_that_is_cut_short_drops_only_tests_that_ran(
+    runner: LocalRunner, tmp_path: Path, ending: str
+) -> None:
+    project = make_project(tmp_path, {"test_h.py": CUT_SHORT.replace("{ending}", ending)})
+    names = ["sets_mode", "always_fails", "never_returns", "fine", "also_fine", "victim"]
+    nodes = [f"test_h.py::test_{name}" for name in names]
+    polluter, failing, endless, victim = nodes[0], nodes[1], nodes[2], nodes[-1]
+
+    def unreached(seed: int) -> int:
+        """Tests between the one that never returns and the victim, if a failing one runs first."""
+        order = reconstruct_order(nodes, polluter, victim, unrelated=4, seed=seed)
+        before = order.index(failing) < order.index(endless)
+        return len(order) - order.index(endless) - 2 if before else 0
+
+    seed = next(s for s in range(200) if unreached(s) >= 2)
+    result = draft(replace(runner, timeout_s=SHORT_S), project, polluter, victim, seed=seed)
+    assert result.status is DraftStatus.DRAFTED, result.reason
+    assert result.dropped == (failing, endless)
+    assert result.incident is not None
+    assert set(result.incident.order) == set(nodes) - {failing, endless}
+
+
+def test_a_victim_that_never_returns_drops_nothing(runner: LocalRunner, tmp_path: Path) -> None:
+    project = make_project(
+        tmp_path,
+        {
+            "test_w.py": """
+                import os
+                import time
+
+                def test_sets_mode():
+                    os.environ["OW_DRAFT_MODE"] = "on"
+
+                def test_fine():
+                    os.environ["OW_DRAFT_WAIT"] = "on"
+
+                def test_victim():
+                    if "OW_DRAFT_WAIT" in os.environ:
+                        time.sleep(600)
+                    assert "OW_DRAFT_MODE" not in os.environ
+            """
+        },
+    )
+    impatient = replace(runner, timeout_s=SHORT_S)
+    result = draft(impatient, project, "test_w.py::test_sets_mode", "test_w.py::test_victim")
+    assert result.status is DraftStatus.ORDER_DOES_NOT_FAIL
+    assert result.dropped == ()
+    assert "timed_out" in result.reason
