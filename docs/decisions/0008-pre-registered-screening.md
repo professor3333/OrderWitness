@@ -217,3 +217,14 @@ These are not rule changes. They record how the rules were carried out.
 - **Versions a CI job installs.** When the CI installs exact versions for the Python version the rules choose, they are
   the project's pins for it. At position 113, the workflow installs pandas 1.0.1 and numpy 1.18.1 on Python 3.8.
   Decided before that position was drafted.
+- **A revision that its repository no longer holds.** When the repository still exists but its history was rewritten,
+  and the recorded revision can be fetched neither by its SHA nor from any branch or tag, the source is unavailable,
+  like a deleted repository. No nearby revision stands in for it. At position 126, the history is one commit from
+  December 2023.
+- **Two locks that disagree.** When a project commits both a `Pipfile.lock` and a frozen `requirements.txt`, and they
+  pin different versions, the `Pipfile.lock` is used: it is the environment the project's own tool installs for
+  development, and it separates the packages the tests need from formatting tools. At position 123 they differ on
+  pytest (5.3.2 or 5.2.2). Decided before that position was drafted.
+- **A tox matrix over a dependency's versions.** When tox runs the chosen Python against several major versions of a
+  dependency, the newest one it names is used, as for the Python version itself. At position 122, that is marshmallow
+  3, not 2. Decided before that position was drafted.
