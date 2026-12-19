@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- A ninth published hosted run reproduced all 16 bundles at the commit tagged `v0.4.0`
+  ([record](results/reproduction/2026-12-19-github-hosted.json)). The page now also names an earlier run at `0cfa506`
+  that reproduced all four bundles of its time and had not been mentioned.
+
 ## [0.4.0] - 2026-12-19
 
 ### Added

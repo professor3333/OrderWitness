@@ -20,7 +20,7 @@ deterministic baselines, which is the gate that would support any claim that the
 |:--|:--|:--|:--|
 | **Evidence integrity** | Every published mechanism carries the 15 required arm outcomes and an independently issued verdict. No known-negative control is accepted. | Each of the 28 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it drew itself. 8 declared near-miss controls were all refused as `order_witness_only`: 0 of 8 accepted. | **Met for what is published.** With 0 of 8, the one-sided 95% upper bound on false acceptance is still 31%. The design asks for 12 labelled negatives in a locked set. |
 | **Capability** | Results on at least 24 locked positives from 8 or more new repositories, plus 12 controls. To claim an AI benefit, beat the strongest fixed method at a matched budget. | 37 incidents seen in development or held-out runs, from 35 repositories. 19 more are held out; one of them was read during screening. Neither pinned local model beat the fixed policy. On the 8 development incidents that policy 4 asks a model about, the 7B claimed the same 3 verified mechanisms and the 1.5B none of them. | **Not started.** No locked set exists, and there is no superiority claim. |
-| **Reproducibility** | An independent clean machine reproduces 3 of 3 selected bundles, including a partial verdict. Crash, duplicate, stale and cancellation fixtures pass. | 8 runs on fresh GitHub-hosted runners reproduced every bundle published at the time. The last run reproduced 16 of 16, including 8 `order_witness_only` controls. Ledger crash and resume tests run on every commit. In policy 4's run, the ledger refused 6 stale commits after host sleep. | **Met for bundles,** on hosted runners. Cancellation and duplicate webhooks are not built. |
+| **Reproducibility** | An independent clean machine reproduces 3 of 3 selected bundles, including a partial verdict. Crash, duplicate, stale and cancellation fixtures pass. | 9 published runs on fresh GitHub-hosted runners reproduced every bundle that existed at the time. The last run reproduced 16 of 16, including 8 `order_witness_only` controls. Ledger crash and resume tests run on every commit. In policy 4's run, the ledger refused 6 stale commits after host sleep. | **Met for bundles,** on hosted runners. Cancellation and duplicate webhooks are not built. |
 | **Security** | Every declared deny case is blocked. No canary leaks, unauthorised publication, hidden-label read or source change. | 16 of 16 boundary probes hold inside the container, and 13 of them fail without it (negative control). 17 hostile model decisions are refused before dispatch. Credential-like names are refused as handles. | **Partly.** There is no VM layer yet, and the verifier has its own key but not yet its own OS account. |
 | **Efficiency** | Every job ends within the 20-minute deadline plus 10 s, and every cost cap is enforced. | Policy 4's 32 jobs took a median of 23.5 s. The longest took 499 s, most of it host sleep; the next longest took 72 s. No paid inference was used. | **Met** on these incidents. |
 | **Practical usefulness** | A maintainer replays from the report without manual reconstruction. Pilot net value is above zero. Median review takes 5 minutes or less. | Bundles replay offline from their manifests (`ow replay`, `make reproduce`). No maintainer review has been recorded. | **Not measured.** |
@@ -138,9 +138,9 @@ seed it draws, and signs the verdict.
 | Job-loop claims (7 runs) | 20 | 2 |
 
 The 16 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
-replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.3.0`
-([run 49575059954](https://github.com/professor3333/OrderWitness/actions/runs/49575059954),
-[record](../results/reproduction/2026-12-15-github-hosted.json)).
+replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.4.0`
+([run 50438314191](https://github.com/professor3333/OrderWitness/actions/runs/50438314191),
+[record](../results/reproduction/2026-12-19-github-hosted.json)).
 
 ## Not measured yet
 

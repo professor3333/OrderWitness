@@ -15,6 +15,7 @@ outcome.
 | [`2026-12-08-github-hosted-2.json`](2026-12-08-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **14 of 14** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-12-github-hosted.json`](2026-12-12-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-15-github-hosted.json`](2026-12-15-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-19-github-hosted.json`](2026-12-19-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -62,6 +63,15 @@ mechanism that is an environment variable.
 sixteen signed verdicts again, eight mechanisms and eight partial verdicts
 ([run](https://github.com/professor3333/OrderWitness/actions/runs/49575059954)). It was started by hand before the
 tag was pushed, so the release carries evidence that reproduced on a clean machine at its exact commit.
+
+[ACTUAL RESULT, 2026-12-19] A ninth published hosted run, at commit `95903a5`, the commit tagged `v0.4.0`, reproduced the same
+sixteen signed verdicts ([run](https://github.com/professor3333/OrderWitness/actions/runs/50438314191)). It was started
+by hand after the release was published. No bundle was added in 0.4.0, so this run checks that the released code still
+reproduces the published ones.
+
+One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
+reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
+versions of this page did not mention it.
 
 The workflow also runs every Monday. A scheduled run's summary stays a workflow artifact for 90 days; a record is
 published here when new bundles are published or a version is released.
