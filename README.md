@@ -493,6 +493,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0022](docs/decisions/0022-what-a-job-shows-its-model.md) | Job policy 5: show a model no replay times, and offer it only the handles its polluter writes |
 | [0023](docs/decisions/0023-locked-evaluation-set.md) | The locked evaluation set: 24 unread incidents and 12 negative controls, chosen by a rule written before any control is run |
 | [0024](docs/decisions/0024-claim-only-what-was-rescued.md) | Job policy 6: offer a model a mechanism claim only for a handle whose restore rescued the victim |
+| [0025](docs/decisions/0025-comparison-arms.md) | The arms of the paired comparison: what each one gets, and what it may use |
 </details>
 
 ## Limitations

@@ -1,0 +1,78 @@
+# ADR 0025: The arms of the paired comparison
+
+- **Status:** Accepted
+- **Date:** 2026-12-20
+
+## Context
+
+The [locked set](0023-locked-evaluation-set.md) exists, and [job policy 6](0024-claim-only-what-was-rescued.md) is
+frozen. The blueprint asks one question of them: does a model that chooses its next experiment find more verified causes
+than the strongest method without one, at the same budget? That needs other methods to compare with, and a comparison is
+only as fair as what each of them is given. So this record fixes what every arm gets before the missing arms are built
+([#122](https://github.com/professor3333/OrderWitness/issues/122)).
+
+## Decision
+
+### What every arm shares
+
+- The incident, guest image, source tree, 15-second replay limit and container limits.
+- The job budget: 24 replays, 12 model decisions, 32,000 input tokens, 3,000 output tokens and 20 minutes. A replay that
+  is lost or times out is charged.
+- The same first step: the victim alone and the captured order, each tried again once if it disagrees. An arm that skipped
+  this would look better on the positives and worse on the controls for a reason that has nothing to do with its search.
+- The independent verifier, on every mechanism claim and with the same five arms. An arm's own verdict never counts.
+
+### The arms
+
+| Arm | Finds the polluter | Finds the state | Model |
+|:--|:--|:--|:--|
+| **Fixed** | job policy 6: the static reading's suspects first, then narrowing | restores the polluter's own handles, the likeliest first | none |
+| **Plain** | narrowing alone | restores every handle of the job: the keys in order of name, then the attributes | none |
+| **Adaptive** | as fixed | the model chooses which of the polluter's handles to restore, and when to stop | 7B |
+| **General** | the model chooses every replay after the shared first step, from the same tools | the same model, in the same loop | 7B |
+| **One-shot** | the model names it from the first context, with no further replay | in the same answer | 7B |
+| **Existing tool** | detect-test-pollution, as its documentation says to run it | it does not look for state | none |
+
+- **Plain is the blueprint's D0, and fixed is its D1.** Both may use the same handles: the environment keys that the
+  tests in the order write literally, and the project attributes that an observing replay of the witnessed pair saw
+  change. Plain is not told which test writes which key, or which names the victim uses. Those two facts are what the
+  static reading adds, so the difference between the arms measures them.
+- **One-shot goes to the verifier without a rescue of its own,** because it runs no experiment. It can name only
+  environment keys: attributes are known only after an observing replay.
+- **The general arm is a minimal loop of our own, not mini-SWE-agent.** That agent works through a shell. Giving it one
+  would break the rule that a model's text never reaches execution, and taking it away would leave only its prompt.
+- **The 1.5B is not an arm.** It has had no supported mechanism on the incidents it was asked about under policies 2 to
+  6, so it would add hours and no information about the question.
+
+### What the existing tool can be compared on
+
+detect-test-pollution names a polluter and no state, so it cannot score on the primary endpoint, and it is not listed
+there. It is compared on the polluter alone: the tool's answer becomes a pair, and the pair is checked like any other
+order witness. Version 1.2.0 needs Python 3.8 and 1.1.1 needs 3.7, so it can run on at most 19 of the 24 positives. The
+5 on Python 3.6 are reported as not compatible, and its rate is given both over all 24 and over those it can run on.
+flakehound and flake-doctor need newer versions than any incident in the set has.
+
+### What must be true before the run is declared
+
+Each arm is built and checked on development incidents only. The frozen version of an arm is the digest of its policy,
+which a job already records: the version, the search, the model, the prompts and the budget. The declaration then names
+those digests, the order of arms for each incident, the seeds, the margin and the analysis.
+
+## Consequences
+
+- **The main comparison is adaptive against the better of fixed and plain.** Which of those two is better is decided on
+  development incidents, before the declaration.
+- If fixed and plain verify the same causes, the static reading buys replays and not answers, and the report must say
+  so.
+- The adaptive arm can differ from the fixed one only where a polluter leaves more than one handle. On the 32 incidents
+  of policy 4's development run that was 8, so a small set can easily show no difference at all.
+- Three arms load the 7B, which slows the replays on this machine. The order of arms is therefore shuffled for each
+  incident, and timeouts are reported per arm.
+
+## Alternatives considered
+
+- **Leave plain without any handles,** since a purely mechanical search knows none. Then it could never claim a
+  mechanism, and beating it would show nothing.
+- **Give plain the fixed policy's attribution.** Then both arms would restore nearly the same handles, and the static
+  reading's value would be hidden.
+- **Use flakehound's results from newer projects instead.** The incidents would differ, so the arms would not be paired.
