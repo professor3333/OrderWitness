@@ -86,6 +86,7 @@ def job_schema(
     polluter: int | None = None,
     restorable: Collection[str] | None = None,
     claimable: Collection[str] | None = None,
+    part_only: bool = False,
     explained: bool = False,
 ) -> dict[str, Any]:
     """The decision schema for one job, admitting only the handles issued to it.
@@ -95,8 +96,10 @@ def job_schema(
     which only the fixed policy runs. With ``polluter``, every
     order is exactly that test and every claim names it. ``restorable`` are the issued state
     handles a restore may still name, and ``claimable`` those a mechanism claim may name; by
-    default, all of them. ``explained`` makes a probe's prediction and a submission's or
-    stop's reason required and non-empty, written after the action it explains.
+    default, all of them. With ``part_only``, a pair probe must leave out at least one earlier
+    test, for a job that has already run them all. ``explained`` makes a probe's prediction and
+    a submission's or stop's reason required and non-empty, written after the action it
+    explains.
     """
     tests = handles.issued_tests()
     if victim not in tests:
@@ -125,6 +128,8 @@ def job_schema(
     impossible = {_decision(tool) for tool in Tool if tool not in offered} | POLICY_ONLY
     if recipes is not None:
         impossible |= {name for recipe, name in RECIPE_ARGS.items() if recipe not in recipes}
+    if part_only and len(predecessors) == 1:
+        impossible.add("PairArgs")
     for name, fields in NARROWED.items():
         if name in impossible:
             continue
@@ -139,6 +144,9 @@ def job_schema(
                 del properties[field]
             else:
                 properties[field] = narrowed
+    if part_only and "PairArgs" not in impossible:
+        order = definitions["PairArgs"]["properties"]["ordered_ids"]
+        order["maxItems"] = min(order["maxItems"], len(predecessors) - 1)
     _drop(schema, impossible)
     if explained:
         _explain(definitions)

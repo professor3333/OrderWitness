@@ -45,7 +45,9 @@ only as fair as what each of them is given. So this record fixes what every arm 
   ([ADR 0020](0020-observed-attribute-handles.md)), so the controller makes it once, on the first pair the model
   witnesses, and charges the job for it. Without it, the arm could never claim an attribute, for a reason that has nothing
   to do with its choices. It also has the guards of the adaptive arm: a claim is offered only after a rescue, a repeated
-  probe is answered from its receipt, and two decisions in a row that teach nothing end the job.
+  probe is answered from its receipt, and two decisions in a row that teach nothing end the job. And it is offered only
+  steps that can lead to a claim: no second run of the whole order, and no restore or claim before a pair is witnessed.
+  Every claim needs that pair, so this takes no correct answer away.
 - **A one-shot answer is a nomination, not a submission.** A submission rests on the job's own receipts, and that rule
   does not change. A nomination rests on none, and the report says so.
 - **The commands** are `ow investigate` with `--strategy ddmin` for plain, and with `--model-decides answer` or

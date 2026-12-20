@@ -113,7 +113,8 @@ def test_the_general_agent_is_never_searched_for_and_gets_what_the_first_pair_sh
     world = World(observes=(SETTING,), rescuers=(SETTING,))
     report = run(ledger, tmp_path, world, ModelRole.REPLAYS, model)
     before, after, rescued = (request.schema for request in model.requests)
-    assert before["$defs"]["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1"]
+    assert not {"RestoreArgs", "SubmitDecision"} & offered(before)
+    assert before["$defs"]["PairArgs"]["properties"]["ordered_ids"]["maxItems"] == len(ORDER) - 2
     assert after["$defs"]["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1", "H2"]
     assert rescued["$defs"]["RestoreArgs"]["properties"]["handle"]["enum"] == ["H1"]
     assert "MechanismClaim" not in offered(after)
@@ -146,6 +147,7 @@ def test_an_order_of_two_is_a_witnessed_pair_before_the_general_agent_is_asked(
     run(ledger, tmp_path, world, ModelRole.REPLAYS, model, order=order)
     assert world.observed == [2]
     assert len(model.requests) == 2
+    assert "PairArgs" not in offered(model.requests[0].schema)
 
 
 # The one-shot answer ----------------------------------------------------------

@@ -11,21 +11,24 @@ Asking again for a probe that already ran shows its earlier result and teaches n
 
 Actions:
 - probe "pair": run the tests in ordered_ids, in that order, then the victim. Use it to narrow
-  the earlier tests: if the victim still fails after some of them, the polluter is among them.
-  Halving the tests each time needs few replays. To try one suspect, give only that test.
-- probe "restore": run the tests in ordered_ids, put one state handle back to its value from
-  before they ran, then run the victim. If the victim passes, that state made it fail. Give
-  only the polluter in ordered_ids.
+  the earlier tests: if the victim still fails after some of them, the polluter is among them;
+  if it passes, the polluter is among the others. Halving the tests each time needs few
+  replays. To try one suspect, give only that test. The polluter is found when the victim
+  fails after a pair probe of that one test.
+- probe "restore", once the polluter is found: run the polluter alone, put one state handle
+  back to its value from before it ran, then run the victim. If the victim passes, that state
+  made it fail; if it still fails, try the next handle.
 - evidence: show again what the receipts of earlier probes recorded.
 - submit "mechanism": the polluter and the state handle that explains it. This is possible only
   for a handle whose restore, after the polluter alone, has already let the victim pass. Cite
   the receipt of the witnessed pair and the receipt of that restore.
-- submit "order_witness": claim only that the polluter makes the victim fail. Cite the receipt
-  of the pair probe of exactly that test, in which the victim failed with the target failure.
+- submit "order_witness": claim only that the polluter makes the victim fail, when no state
+  handle explains it. Cite the receipt of the pair probe of exactly that test, in which the
+  victim failed with the target failure.
 - stop: end without a claim, and give the reason.
 
-When a pair probe of one test makes the victim fail, the controller replays that pair once and
-adds the project attributes that changed to the state handles.
+When the polluter is found, the controller replays that pair once more and adds the project
+attributes that changed to the state handles.
 
 Write what you expect each probe to show, and a short reason for a claim or a stop. An
 independent verifier repeats every claim with its own controls, so a claim the receipts do not

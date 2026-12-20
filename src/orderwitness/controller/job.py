@@ -675,10 +675,13 @@ class Investigation:
                 return
 
     def _let_the_model_loop(self) -> None:
-        """The general agent: the model chooses every replay, with the fixed policy's guards.
+        """The general agent: the model chooses every replay, and how to narrow the order.
 
         The first pair it witnesses is replayed once more to see which attributes changed, as
-        the fixed policy does, because no model may ask for that (ADR 0020).
+        the fixed policy does, because no model may ask for that (ADR 0020). It is offered only
+        what can lead to a claim the desk accepts: no pair probe of the whole order, which the
+        references ran, and no restore or claim before a pair is witnessed, since every claim
+        rests on one.
         """
         stalled = NoProgress()
         polluter: int | None = None
@@ -691,10 +694,11 @@ class Investigation:
             schema = job_schema(
                 self.handles,
                 self.victim,
-                TOOLS,
-                recipes={ProbeRecipe.PAIR, ProbeRecipe.RESTORE},
+                TOOLS if polluter is not None else TOOLS - {Tool.SUBMIT},
+                recipes={ProbeRecipe.PAIR, *([] if polluter is None else [ProbeRecipe.RESTORE])},
                 restorable=[option.id for option in self.facts.states if option.id not in tried],
                 claimable=set() if polluter is None else self.desk.rescued(polluter),
+                part_only=True,
                 explained=True,
             )
             if not self._model_goes_on(schema, stalled):

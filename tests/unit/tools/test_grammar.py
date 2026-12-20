@@ -251,6 +251,17 @@ def test_a_stage_refuses_a_polluter_or_handle_the_job_never_issued() -> None:
         stage(claimable={"H9"})
 
 
+def test_a_job_that_ran_the_whole_order_is_offered_only_shorter_pairs() -> None:
+    whole, part = job_schema(job(), 4), job_schema(job(), 4, part_only=True)
+    longest = [
+        s["$defs"]["PairArgs"]["properties"]["ordered_ids"]["maxItems"] for s in (whole, part)
+    ]
+    assert longest == [4, 3]
+    restore = part["$defs"]["RestoreArgs"]["properties"]["ordered_ids"]
+    assert restore["maxItems"] == 4
+    assert "PairArgs" not in job_schema(job(tests=2), 1, part_only=True)["$defs"]
+
+
 def test_no_job_schema_offers_a_model_the_observing_replay() -> None:
     handles = job()
     for recipes in (None, set(ProbeRecipe)):
