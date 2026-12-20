@@ -12,9 +12,10 @@ import pytest
 
 from orderwitness.bundle.manifest import load_bundle
 from orderwitness.bundle.replay import ReplayReport, ReplayStatus
-from orderwitness.controller.job import JobReport, LoopStop
+from orderwitness.controller.job import JobReport, LoopStop, job_policy
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
+from orderwitness.ledger.budget import DEFAULT_BUDGET
 from orderwitness.model_smoke import SmokeRecord
 from orderwitness.models import Verdict
 from orderwitness.models.candidate import Candidate
@@ -25,6 +26,7 @@ from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.mechanism import MechanismReport
 from orderwitness.probe.search import SearchReport, Strategy
 from orderwitness.probe.witness import Recipe, WitnessReport
+from orderwitness.prompts import SYSTEM, TASK, load
 from orderwitness.providers.pins import PINS
 from orderwitness.tools.actions import StopReason
 from orderwitness.verifier.manifest import check_verdict
@@ -853,6 +855,15 @@ def test_policy_6_against_its_declaration() -> None:
     }
     closed = reports["7b", "vcdriver-config"]
     assert (closed.stop, closed.decisions_paid) == (LoopStop.TIMED_OUT, 0)
+
+
+def test_the_frozen_policy_is_the_one_this_code_still_runs() -> None:
+    """Policy 6 is frozen for the paired comparison: its digests must not move before it."""
+    prompts = load(SYSTEM), load(TASK)
+    recorded = {job["arm"]: job for job in _jobs(JOB_LOOP_POLICY6)}
+    for job in recorded.values():
+        assert job["policy_hash"] == job_policy(job["model"], DEFAULT_BUDGET, *prompts)
+    assert set(recorded) == {"fixed", "1.5b", "7b"}
 
 
 def test_policy_6_offered_a_claim_only_for_a_handle_already_rescued() -> None:

@@ -213,8 +213,9 @@ def _add_investigate_parser(
             "that pair, the environment keys the polluter writes are restored one at a time: a "
             "key the victim names first, then those sharing most words with the victim's name. "
             "When it writes several, a pinned local model, if given, chooses which to restore "
-            "instead. Every replay and model call is reserved in the ledger before it starts, so "
-            "the same job run again resumes. "
+            "instead. With --strategy ddmin nothing is ranked: the order is narrowed blindly and "
+            "every handle is restored in order of name. Every replay and model call is reserved "
+            "in the ledger before it starts, so the same job run again resumes. "
             "Exit status 0 means a claim was frozen for the independent verifier and 1 means "
             "the job closed without one. " + _EXIT_HELP
         ),
@@ -233,6 +234,12 @@ def _add_investigate_parser(
         "--model",
         choices=sorted(PINS),
         help="ask this pinned local model which of several handles to restore (default: none)",
+    )
+    investigate.add_argument(
+        "--strategy",
+        choices=[s.value for s in Strategy],
+        default=Strategy.RANKED.value,
+        help="ranked (default), or ddmin, the plain search it is compared with",
     )
     investigate.add_argument(
         "--weights", type=Path, help="the model's GGUF file, downloaded by you"
@@ -566,6 +573,9 @@ def _run_investigate(args: argparse.Namespace) -> int:
         raise InputError("--weights needs --model")
     if args.model is not None and args.weights is None and not args.replay:
         raise InputError("--model needs --weights, unless the job is only replayed")
+    strategy = Strategy(args.strategy)
+    if args.model is not None and strategy is not Strategy.RANKED:
+        raise InputError("--model needs --strategy ranked: a plain search asks no model")
     if args.candidate is not None and args.container is None:
         raise InputError("--candidate needs --container: the verifier replays in containers")
     runner = _runner(
@@ -593,6 +603,7 @@ def _run_investigate(args: argparse.Namespace) -> int:
                 ranking=ranking,
                 named=named,
                 provider=provider,
+                strategy=strategy,
                 replay=args.replay,
             )
 

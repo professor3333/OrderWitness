@@ -34,6 +34,7 @@ works nor a model, and it stops where the record ends.
 
 from __future__ import annotations
 
+import itertools
 from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
@@ -83,7 +84,7 @@ from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle, is_placebo
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.probe.narrow import narrow
-from orderwitness.probe.search import suspect_sets
+from orderwitness.probe.search import Strategy, suspect_sets
 from orderwitness.prompts import SYSTEM, TASK, Prompt, load
 from orderwitness.providers.base import Provider
 from orderwitness.tools.actions import (
@@ -189,31 +190,47 @@ class JobReport(StrictModel):
     limits: Charge
 
 
-def job_policy(model_id: str | None, budget: Budget, system: Prompt, task: Prompt) -> str:
-    """Everything that decides a job's choices; changing any part makes a new job."""
-    return digest(
-        canonical_json(
-            {
-                "tool": "investigate",
-                "version": POLICY_VERSION,
-                "model": model_id,
-                "prompts": {system.name: system.sha256, task.name: task.sha256},
-                "tools": sorted(TOOLS),
-                "output_tokens": OUTPUT_TOKENS,
-                "budget": budget.model_dump(mode="json"),
-            }
-        )
-    )
+def job_policy(
+    model_id: str | None,
+    budget: Budget,
+    system: Prompt,
+    task: Prompt,
+    strategy: Strategy = Strategy.RANKED,
+) -> str:
+    """Everything that decides a job's choices; changing any part makes a new job.
+
+    The strategy is written only when it is not the default, so the digest of every policy
+    recorded before there was a choice still names the same policy.
+    """
+    described: dict[str, object] = {
+        "tool": "investigate",
+        "version": POLICY_VERSION,
+        "model": model_id,
+        "prompts": {system.name: system.sha256, task.name: task.sha256},
+        "tools": sorted(TOOLS),
+        "output_tokens": OUTPUT_TOKENS,
+        "budget": budget.model_dump(mode="json"),
+    }
+    if strategy is not Strategy.RANKED:
+        described["strategy"] = strategy.value
+    return digest(canonical_json(described))
 
 
 def issue(
-    job: str, manifest: IncidentManifest, ranking: Sequence[RankedTest], budget: Budget
+    job: str,
+    manifest: IncidentManifest,
+    ranking: Sequence[RankedTest],
+    budget: Budget,
+    strategy: Strategy = Strategy.RANKED,
 ) -> tuple[HandleTable, JobFacts]:
     """The job's handles and facts, issued in a fixed order from the incident and the reading.
 
     Tests get their captured positions, the victim last. State handles are the literal
     environment keys the suspects write, the strongest suspect's first; names that look
     like credentials and the sham's placebo are never issued.
+
+    For a plain search, the same keys are issued in order of name, and nothing says which
+    test writes which: that is what the static reading would have told it (ADR 0025).
     """
     predecessors = list(manifest.predecessors)
     if [test.nodeid for test in ranking] != predecessors:
@@ -238,14 +255,17 @@ def issue(
                 handle = StateHandle(kind="env", name=write.target)
             except ValidationError:
                 continue
-            if is_placebo(handle) or (handle not in writers and len(writers) == MAX_STATES):
+            if is_placebo(handle):
                 continue
             tests = writers.setdefault(handle, [])
             if suspect.test not in tests:
                 tests.append(suspect.test)
+    if strategy is Strategy.DDMIN:
+        suspects = []
+        writers = {handle: [] for handle in sorted(writers, key=lambda handle: handle.name)}
     states = tuple(
         StateOption(id=handles.state(handle), handle=handle, writers=tuple(tests))
-        for handle, tests in writers.items()
+        for handle, tests in itertools.islice(writers.items(), MAX_STATES)
     )
     facts = JobFacts(
         victim=handles.test(manifest.victim),
@@ -273,20 +293,25 @@ def investigate(
     named: frozenset[str] = frozenset(),
     provider: Provider | None = None,
     budget: Budget = DEFAULT_BUDGET,
+    strategy: Strategy = Strategy.RANKED,
     replay: bool = False,
 ) -> JobReport:
     """Run the job for this incident, tree, image and policy, or resume or replay it.
 
     ``ranking`` and ``named`` are the static reading of this tree: the predecessors scored,
     and the string literals the victim's code names. Without a provider, only the fixed
-    policy decides. A job is the incident on this source
+    policy decides. The ``ddmin`` strategy is the comparison's plain arm (ADR 0025): it
+    narrows without suspects, then restores every handle of the job in order of name, and
+    it takes no model. A job is the incident on this source
     tree and image under this policy, which names the model: a different model is a
     different job, as the blueprint requires. With ``replay``, the job must already be in
     the ledger, and is shown from its record without spending anything.
     """
+    if provider is not None and strategy is not Strategy.RANKED:
+        raise ValueError("a model chooses only among the handles a ranked search attributes")
     system, task = load(SYSTEM), load(TASK)
     model_id = None if provider is None else provider.model_id
-    policy_hash = job_policy(model_id, budget, system, task)
+    policy_hash = job_policy(model_id, budget, system, task, strategy)
     task_hash = digest(
         canonical_json(
             {"incident": manifest.model_dump(mode="json"), "tree": source_tree, "image": image}
@@ -329,6 +354,7 @@ def investigate(
         run_id=run.run_id,
         lease=lease,
         budget=budget,
+        strategy=strategy,
         prompts=(system, task),
     )
     job.explore()
@@ -373,18 +399,20 @@ class Investigation:
         run_id: str,
         lease: Lease | None,
         budget: Budget,
+        strategy: Strategy,
         prompts: tuple[Prompt, Prompt],
     ) -> None:
         self.ledger = ledger
         self.stores = stores
         self.ranking = tuple(ranking)
         self.named = named
+        self.strategy = strategy
         self.victim_node = manifest.victim
         self.provider = provider
         self.run_id = run_id
         self.lease = lease
         self.system, self.task = prompts
-        self.handles, self.facts = issue(run_id, manifest, ranking, budget)
+        self.handles, self.facts = issue(run_id, manifest, ranking, budget, strategy)
         self.victim = self.facts.victim
         self.runner = MeteredRunner(
             runner, ledger, stores.receipts, run_id=run_id, lease=lease, ttl_ms=LEASE_TTL_MS
@@ -509,12 +537,13 @@ class Investigation:
         )
 
     def _search(self) -> int | None:
-        """The polluter, narrowed from the captured order as ranked search narrows it."""
+        """The polluter, narrowed from the captured order as ``ow search`` narrows it."""
         nodeids = tuple(test.nodeid for test in self.ranking)
         position = {nodeid: index for index, nodeid in enumerate(nodeids)}
         space = tuple(range(self.facts.predecessors))
         known: dict[tuple[int, ...], bool] = {}
-        for _, suspects in suspect_sets(nodeids, self.ranking):
+        tiers = suspect_sets(nodeids, self.ranking) if self.strategy is Strategy.RANKED else []
+        for _, suspects in tiers:
             tests = tuple(position[nodeid] for nodeid in suspects)
             known[tests] = self._fails_after(tests)
             if known[tests]:
@@ -557,7 +586,11 @@ class Investigation:
         if len(written) > 1 and self.decisions is not None:
             self._ask_the_model(polluter)
             return
-        ordered = policy.restore_order(written, self.victim_node, self.named)
+        ordered = (
+            policy.restore_order(written, self.victim_node, self.named)
+            if self.strategy is Strategy.RANKED
+            else self.facts.states
+        )
         for handle in (option.id for option in ordered):
             rescued = self.act(Actor.POLICY, policy.restore(polluter, self.victim, handle))
             if (

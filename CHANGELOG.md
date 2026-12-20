@@ -19,6 +19,9 @@ projects.
   that were never read for their state, and 12 negative controls with recipes of their own. A test fails if a locked
   incident changes, or if published results show a policy run on one ([set](benchmark/locked/README.md)).
 - `ow-curate control` builds a negative control in a container, and keeps it only when every replay agrees with its kind.
+- `ow investigate --strategy ddmin`, the plain search of the paired comparison
+  ([ADR 0025](docs/decisions/0025-comparison-arms.md), [#122]). It narrows the order without ranking any test, then
+  restores every handle of the job. The default search and the digests of earlier policies do not change.
 
 ### Changed
 
@@ -414,4 +417,5 @@ The first release: everything from the first commit to the searching job loop (p
 [#115]: https://github.com/professor3333/OrderWitness/issues/115
 [#119]: https://github.com/professor3333/OrderWitness/issues/119
 [#120]: https://github.com/professor3333/OrderWitness/issues/120
+[#122]: https://github.com/professor3333/OrderWitness/issues/122
 [#124]: https://github.com/professor3333/OrderWitness/issues/124

@@ -49,7 +49,8 @@ class StateOption(StrictModel):
 
     id: StateId
     handle: StateHandle
-    writers: tuple[TestHandle, ...] = Field(min_length=1)
+    writers: tuple[TestHandle, ...]
+    """Empty for a plain search, which is not told."""
 
 
 class JobFacts(StrictModel):

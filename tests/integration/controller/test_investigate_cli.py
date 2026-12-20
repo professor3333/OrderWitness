@@ -58,6 +58,29 @@ def test_a_clear_env_key_polluter_is_claimed_by_the_fixed_policy_with_no_model(
     assert "probes: 0 paid, 5 from the record" in replayed
 
 
+def test_the_plain_search_reaches_the_same_claim_as_a_job_of_its_own(
+    env_polluter: Path, guest: GuestInterpreter, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    incident = write_incident(tmp_path / "incident.json", [UNRELATED, POLLUTER, VICTIM])
+    reports = []
+    for strategy in ("ranked", "ddmin"):
+        path = tmp_path / f"{strategy}.json"
+        args = investigate_args(env_polluter, incident, tmp_path / "ledger.db", guest)
+        assert main([*args, f"--strategy={strategy}", f"--json={path}"]) == 0
+        reports.append(JobReport.model_validate_json(path.read_text()))
+    capsys.readouterr()
+    ranked, plain = reports
+    assert ranked.run_id != plain.run_id
+    assert ranked.policy_hash != plain.policy_hash
+    assert ranked.submission is not None
+    assert plain.submission is not None
+    assert plain.submission.claim_level is ClaimLevel.MECHANISM
+    assert (plain.submission.polluter, plain.submission.handle) == (
+        ranked.submission.polluter,
+        ranked.submission.handle,
+    )
+
+
 def test_an_order_that_does_not_reproduce_closes_the_job(
     env_polluter: Path, guest: GuestInterpreter, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -77,6 +100,10 @@ def test_an_order_that_does_not_reproduce_closes_the_job(
         (["--model=qwen2.5-coder-1.5b-instruct"], "--model needs --weights"),
         (["--weights=model.gguf"], "--weights needs --model"),
         (["--candidate=candidate.json"], "--candidate needs --container"),
+        (
+            ["--strategy=ddmin", "--model=qwen2.5-coder-1.5b-instruct", "--weights=model.gguf"],
+            "--model needs --strategy ranked",
+        ),
     ],
 )
 def test_contradictory_options_are_refused_before_anything_runs(
