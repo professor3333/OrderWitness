@@ -1,0 +1,54 @@
+{
+  "run_id": "re3f04030174301a9",
+  "resumed": false,
+  "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+  "model_id": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "re3f04030174301a9",
+    "claim_level": "mechanism",
+    "polluter": "tests/test_terrascan.py::test_fail",
+    "victim": "tests/test_terrascan.py::test_success",
+    "handle": {
+      "kind": "attr",
+      "name": "terrascan.terrascan:jsonOutput"
+    },
+    "witness": "re3f04030174301a9/probe/3/ea67438e12beebaf",
+    "rescue": "re3f04030174301a9/probe/6/370b44fba61d94f4"
+  },
+  "decided_by": "model",
+  "stop": null,
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":2}} predicting \"the victim passes alone\" -> {\"actual_order\":[2],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (2876 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1],\"recipe\":\"pair\",\"victim_id\":2}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (2426 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0],\"recipe\":\"pair\",\"victim_id\":2}} predicting \"the victim fails after test 0 alone\" -> {\"actual_order\":[0,2],\"event\":\"E3\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (3150 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"pair\",\"victim_id\":2}} predicting \"the victim fails after test 1 alone\" -> {\"actual_order\":[1,2],\"event\":\"E4\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3873 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"observe\",\"victim_id\":2}} predicting \"the victim fails after test 1 again, while it is observed\" -> {\"actual_order\":[1,2],\"changed\":[\"H1\",\"H2\"],\"event\":\"E5\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3368 ms)",
+    "6. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":2}} predicting \"The victim should pass if the state handle H1 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[1,2],\"event\":\"E6\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H1\",\"unexpected_nodes\":0} (4946 ms)",
+    "7. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H2\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":2}} predicting \"The victim should pass if the state handle H2 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[1,2],\"event\":\"E7\",\"outcome\":\"pass\",\"restore_changed\":true,\"restored\":\"H2\",\"unexpected_nodes\":0} (2730 ms)",
+    "8. model: {\"action\":\"submit\",\"args\":{\"claim_level\":\"mechanism\",\"evidence_ids\":[\"E4\",\"E7\"],\"handle\":\"H2\",\"polluter\":1,\"span_ids\":[],\"victim\":2}} -> accepted"
+  ],
+  "decisions_paid": 3,
+  "decisions_reused": 0,
+  "probes_paid": 7,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 3,
+    "executions": 7,
+    "tool_calls": 7,
+    "input_tokens": 3180,
+    "output_tokens": 267,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

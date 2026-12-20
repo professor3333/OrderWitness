@@ -287,6 +287,7 @@ JOB_LOOP_POLICY4 = REPO / "results" / "job-loop-policy4"
 JOB_LOOP_POLICY4_HELDOUT = REPO / "results" / "job-loop-policy4-heldout"
 JOB_LOOP_MODELS = REPO / "results" / "job-loop-models"
 JOB_LOOP_POLICY5 = REPO / "results" / "job-loop-policy5"
+JOB_LOOP_POLICY6 = REPO / "results" / "job-loop-policy6"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
@@ -305,6 +306,10 @@ JOB_RESULTS = {
             "7b": (1, 0, 1),
         },
         {"fixed": 0, "1.5b": 22, "1.5b-2": 5, "1.5b-3": 5, "7b": 4},
+    ),
+    JOB_LOOP_POLICY6: (
+        {"fixed": (4, 4, 0), "1.5b": (1, 7, 0), "7b": (4, 3, 1)},
+        {"fixed": 0, "1.5b": 15, "7b": 35},
     ),
 }
 SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4]
@@ -785,10 +790,11 @@ def test_policy_5_offered_only_handles_of_the_polluter() -> None:
                 assert step["handle"] in offer["claim"]
 
 
-def test_policy_5_claimed_only_mechanisms_the_verifier_had_already_judged() -> None:
+def _already_judged(results: Path) -> Counter[Verdict]:
+    """The verdicts signed in policy 4's runs on the mechanisms ``results`` claims again."""
     judged = {}
-    for results in (JOB_LOOP_POLICY4, JOB_LOOP_MODELS):
-        for path in (results / "signed").glob("*.candidate.json"):
+    for earlier in (JOB_LOOP_POLICY4, JOB_LOOP_MODELS):
+        for path in (earlier / "signed").glob("*.candidate.json"):
             candidate = Candidate.model_validate_json(path.read_bytes())
             verdict = json.loads(
                 path.with_name(path.name.replace(".candidate.", ".verdict.")).read_text()
@@ -801,9 +807,74 @@ def test_policy_5_claimed_only_mechanisms_the_verifier_had_already_judged() -> N
                 candidate.project_tree,
             ] = Verdict(verdict)
     found: Counter[Verdict] = Counter()
-    for job in _jobs(JOB_LOOP_POLICY5):
-        made = _job_report(JOB_LOOP_POLICY5, job["arm"], job["incident"]).submission
+    for job in _jobs(results):
+        made = _job_report(results, job["arm"], job["incident"]).submission
         if made is not None and made.handle is not None:
             key = (made.victim, made.polluter, made.handle, job["image"], job["source_tree"])
             found[judged[key]] += 1
-    assert found == {Verdict.MECHANISM_SUPPORTED: 4, Verdict.ORDER_WITNESS_ONLY: 2}
+    return found
+
+
+def test_policies_5_and_6_claimed_only_mechanisms_the_verifier_had_already_judged() -> None:
+    supported, refused = Verdict.MECHANISM_SUPPORTED, Verdict.ORDER_WITNESS_ONLY
+    assert _already_judged(JOB_LOOP_POLICY5) == {supported: 4, refused: 2}
+    assert _already_judged(JOB_LOOP_POLICY6) == {supported: 6, refused: 3}
+
+
+def test_policy_6_against_its_declaration() -> None:
+    """DECLARED.md: an unchanged fixed policy, no early claims, and the 7B's three mechanisms."""
+    declared = (JOB_LOOP_POLICY6 / "DECLARED.md").read_text(encoding="utf-8")
+    jobs = {(job["arm"], job["incident"]): job for job in _jobs(JOB_LOOP_POLICY6)}
+    reports = {key: _job_report(JOB_LOOP_POLICY6, *key) for key in jobs}
+    eight = {incident for arm, incident in jobs if arm == "fixed"}
+    assert len(eight) == 8
+    assert all(f"`{incident}`" in declared for incident in eight)
+    assert set(jobs) == {(arm, incident) for arm in ("fixed", "1.5b", "7b") for incident in eight}
+    # 1. The fixed policy's steps and claims are policy 5's, with nothing timed out.
+    for incident in eight:
+        now = reports["fixed", incident]
+        before = _job_report(JOB_LOOP_POLICY5, "fixed", incident)
+        assert (_claim(now), now.probes_paid) == (_claim(before), before.probes_paid)
+        assert [_untimed(s) for s in now.steps] == [_untimed(s) for s in before.steps]
+    # 3. The 1.5B spends fewer decisions than under policy 5.
+    spent = sum(reports["1.5b", incident].decisions_paid for incident in eight)
+    assert (spent, spent < 22) == (15, True)
+    # 4. The 7B claims the three mechanisms it claimed under policy 4, and one more on ljson.
+    claims = {
+        incident: made.handle.name
+        for incident in eight
+        if (made := reports["7b", incident].submission) is not None and made.handle is not None
+    }
+    assert claims.pop("ljson-delete") == "test.data:data"
+    assert claims == {
+        "config-better-xdg-cache": "XDG_CACHE_HOME",
+        "chuda-verbose": "chuda.utils:DEFAULT_LOGGER_CONFIG",
+        "terrascan-failures": "terrascan.terrascan:jsonOutput",
+    }
+    closed = reports["7b", "vcdriver-config"]
+    assert (closed.stop, closed.decisions_paid) == (LoopStop.TIMED_OUT, 0)
+
+
+def test_policy_6_offered_a_claim_only_for_a_handle_already_rescued() -> None:
+    """Expectation 2, from the rebuilt offers and from what each step before them showed."""
+    jobs = {(job["arm"], job["incident"]): job for job in _jobs(JOB_LOOP_POLICY6)}
+    offers = json.loads((JOB_LOOP_POLICY6 / "offers.json").read_text())["decisions"]
+    asked: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for offer in offers:
+        asked.setdefault((offer["arm"], offer["incident"]), []).append(offer)
+    assert set(asked) == {key for key, job in jobs.items() if job.get("requests")}
+    assert len(offers) == 50
+    for key, decisions in asked.items():
+        report = _job_report(JOB_LOOP_POLICY6, *key)
+        assert [offer["request"] for offer in decisions] == jobs[key]["requests"]
+        assert not any("MISSING_EVIDENCE" in step for step in report.steps)
+        tried: set[str] = set()
+        rescued: set[str] = set()
+        for offer, step in zip(decisions, _model_steps(report), strict=True):
+            assert set(offer["restore"]) == set(offer["polluter_handles"]) - tried
+            assert set(offer["claim"]) == rescued
+            if step["action"] == "probe":
+                tried.add(step["handle"])
+                rescued |= {step["handle"]} if step["result"] == "pass" else set()
+            elif step["handle"] is not None:
+                assert step["handle"] in rescued

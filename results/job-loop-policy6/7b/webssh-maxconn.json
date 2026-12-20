@@ -1,0 +1,56 @@
+{
+  "run_id": "rd0ae3626fe039065",
+  "resumed": false,
+  "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+  "model_id": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "rd0ae3626fe039065",
+    "claim_level": "order_witness",
+    "polluter": "tests/test_app.py::TestAppWithTooManyConnections::test_app_with_too_many_connections",
+    "victim": "tests/test_app.py::TestAppBasic::test_app_with_correct_credentials_but_with_no_port",
+    "handle": null,
+    "witness": "rd0ae3626fe039065/probe/4/879c08cb25b7e41f",
+    "rescue": null
+  },
+  "decided_by": "model",
+  "stop": null,
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (1922 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3362 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[2,8],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[2,8,13],\"event\":\"E3\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3173 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[2],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 2 alone\" -> {\"actual_order\":[2,13],\"event\":\"E4\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (3646 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[8],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 8 alone\" -> {\"actual_order\":[8,13],\"event\":\"E5\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (2348 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[8],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 8 again, while it is observed\" -> {\"actual_order\":[8,13],\"changed\":[\"H1\",\"H2\",\"H3\",\"H4\",\"H5\",\"H6\"],\"event\":\"E6\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1907 ms)",
+    "7. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H4\",\"ordered_ids\":[8],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"The victim passes when the state handle H4 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[8,13],\"event\":\"E7\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H4\",\"unexpected_nodes\":0} (5047 ms)",
+    "8. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[8],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"The victim passes when the state handle H1 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[8,13],\"event\":\"E8\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H1\",\"unexpected_nodes\":0} (4604 ms)",
+    "9. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H2\",\"ordered_ids\":[8],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"The victim passes when the state handle H2 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[8,13],\"event\":\"E9\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H2\",\"unexpected_nodes\":0} (3687 ms)",
+    "10. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H3\",\"ordered_ids\":[8],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"The victim passes when the state handle H3 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[8,13],\"event\":\"E10\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H3\",\"unexpected_nodes\":0} (3442 ms)",
+    "11. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H5\",\"ordered_ids\":[8],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"The victim passes when the state handle H5 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[8,13],\"event\":\"E11\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H5\",\"unexpected_nodes\":0} (3662 ms)",
+    "12. model: {\"action\":\"probe\",\"args\":{\"handle\":\"H6\",\"ordered_ids\":[8],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"The victim passes when the state handle H6 is restored to its value from before the polluter ran.\" -> {\"actual_order\":[8,13],\"event\":\"E12\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H6\",\"unexpected_nodes\":0} (3254 ms)",
+    "13. model: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E5\"],\"polluter\":8,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 7,
+  "decisions_reused": 0,
+  "probes_paid": 12,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 7,
+    "executions": 12,
+    "tool_calls": 12,
+    "input_tokens": 10773,
+    "output_tokens": 582,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

@@ -20,6 +20,7 @@ const RUN_TEXT = {
   "job-loop-policy4-heldout": "job loop, policy 4, held-out",
   "job-loop-models": "job loop, policy 4, two models",
   "job-loop-policy5": "job loop, policy 5",
+  "job-loop-policy6": "job loop, policy 6",
 };
 const ARM_TEXT = {
   "fixed": "fixed policy",

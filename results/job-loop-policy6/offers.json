@@ -1,0 +1,912 @@
+{
+  "decisions": [
+    {
+      "arm": "1.5b",
+      "incident": "wcraas_common-env",
+      "decision": 1,
+      "request": "38ec4a7d8f14088babeae9f9c21d2d241d46a817fef5390198b9c8069dc7c70a",
+      "polluter_handles": {
+        "H1": "env:COTTONTAIL_HOST",
+        "H2": "env:COTTONTAIL_PORT",
+        "H3": "env:COTTONTAIL_USER"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "wcraas_common-env",
+      "decision": 2,
+      "request": "a70f07bbf1e3dacdfdacc3454ced5320ca000ac4331c1e2e86757fc3f4c12c87",
+      "polluter_handles": {
+        "H1": "env:COTTONTAIL_HOST",
+        "H2": "env:COTTONTAIL_PORT",
+        "H3": "env:COTTONTAIL_USER"
+      },
+      "restore": [
+        "H1",
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "ljson-delete",
+      "decision": 1,
+      "request": "aec03f82d69351296e97f3e1427bdb0d0eb4a09637415c32733bc277cbf281dd",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "ljson-delete",
+      "decision": 2,
+      "request": "a14e807bab5bd4eabe9c97a456e7d70b031ee1c77fb32896afae031bfc2cb0b0",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": [
+        "H1"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "vcdriver-config",
+      "decision": 1,
+      "request": "89e73483d168b015a9955f9956861f93f5f4a05cf8a225d998b52b2fa7bedda7",
+      "polluter_handles": {
+        "H1": "env:vcdriver_vm_winrm_username",
+        "H8": "attr:vcdriver.config:_config"
+      },
+      "restore": [
+        "H1",
+        "H8"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "vcdriver-config",
+      "decision": 2,
+      "request": "777680845247464aec7069c9f1263db0320449611b9f4e8fb4e685452dc016e3",
+      "polluter_handles": {
+        "H1": "env:vcdriver_vm_winrm_username",
+        "H8": "attr:vcdriver.config:_config"
+      },
+      "restore": [
+        "H1"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "config-better-xdg-cache",
+      "decision": 1,
+      "request": "cff54ce206d0e5eaa7ccdf8f1424372b2740a49f2c9bdfdfe202d8b505581dfd",
+      "polluter_handles": {
+        "H3": "env:XDG_DATA_HOME",
+        "H4": "env:XDG_CONFIG_HOME",
+        "H5": "env:XDG_CACHE_HOME"
+      },
+      "restore": [
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "config-better-xdg-cache",
+      "decision": 2,
+      "request": "eb00b1561c2bb15b7bbbce145e4cb1260d1e25f34b7388fa85e9087b959a6dae",
+      "polluter_handles": {
+        "H3": "env:XDG_DATA_HOME",
+        "H4": "env:XDG_CONFIG_HOME",
+        "H5": "env:XDG_CACHE_HOME"
+      },
+      "restore": [
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "chuda-verbose",
+      "decision": 1,
+      "request": "ef90bdd49b924784ffd4249859cf40075dc30026ae50a5fa49bf0adc033c8251",
+      "polluter_handles": {
+        "H1": "attr:chuda.app:App.config",
+        "H2": "attr:chuda.utils:DEFAULT_LOGGER_CONFIG"
+      },
+      "restore": [
+        "H1",
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "chuda-verbose",
+      "decision": 2,
+      "request": "e450220f3c0e597b1cb48cfebf2f5970894325a0b9789ee7821d65a7e7338827",
+      "polluter_handles": {
+        "H1": "attr:chuda.app:App.config",
+        "H2": "attr:chuda.utils:DEFAULT_LOGGER_CONFIG"
+      },
+      "restore": [
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "epsagon-python-disable",
+      "decision": 1,
+      "request": "a864ae1f1d9ba8ddef52cda231449977a76f189c4c3d6f9664db0fb8dd25b334",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "epsagon-python-disable",
+      "decision": 2,
+      "request": "d168f6557025ebc1e347da456821bf7953fc15b1c67fb329f5fe46c950e147f0",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "terrascan-failures",
+      "decision": 1,
+      "request": "ab6fe389ccc3f928212803bdd5226048a1be5d198ef163861a9289ffda2c796b",
+      "polluter_handles": {
+        "H1": "attr:terrascan.terrascan:Rules.rules",
+        "H2": "attr:terrascan.terrascan:jsonOutput"
+      },
+      "restore": [
+        "H1",
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "webssh-maxconn",
+      "decision": 1,
+      "request": "7278213cbb64571737b30ebc5162cd9bde43660feccc3d618aa7b414c205f780",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "1.5b",
+      "incident": "webssh-maxconn",
+      "decision": 2,
+      "request": "5239fbaca053a21b2f89c48ae8d0ad8e8a00f23551310b5bc2ae70e6dabc4a56",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "wcraas_common-env",
+      "decision": 1,
+      "request": "9b006f89967de828b6f79f75ca5aa9a0c3a502ce626257b4655354dc17e5d07d",
+      "polluter_handles": {
+        "H1": "env:COTTONTAIL_HOST",
+        "H2": "env:COTTONTAIL_PORT",
+        "H3": "env:COTTONTAIL_USER"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "wcraas_common-env",
+      "decision": 2,
+      "request": "6f404e05861b5d4e718518dd8781c4276951ec479fd77252438d377ec381c0c4",
+      "polluter_handles": {
+        "H1": "env:COTTONTAIL_HOST",
+        "H2": "env:COTTONTAIL_PORT",
+        "H3": "env:COTTONTAIL_USER"
+      },
+      "restore": [
+        "H2",
+        "H3"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "wcraas_common-env",
+      "decision": 3,
+      "request": "72d0f0e1dfff97ffb08dacc86b18afac7dc3915c6fe9716e2c2d00e102c4aba6",
+      "polluter_handles": {
+        "H1": "env:COTTONTAIL_HOST",
+        "H2": "env:COTTONTAIL_PORT",
+        "H3": "env:COTTONTAIL_USER"
+      },
+      "restore": [
+        "H3"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "wcraas_common-env",
+      "decision": 4,
+      "request": "a62e1eccc31976dae01289a5ee448628f66d1a04ff3bac8d777967f78294efef",
+      "polluter_handles": {
+        "H1": "env:COTTONTAIL_HOST",
+        "H2": "env:COTTONTAIL_PORT",
+        "H3": "env:COTTONTAIL_USER"
+      },
+      "restore": [],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 1,
+      "request": "da28b63b17a9f49484e1478e01ce4afbf8cc8b26614a06a359591595f26c23da",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 2,
+      "request": "8b44b75e6d71a8d382f6ab8318e1db0e52078f677a02a445369b904ea8b5341e",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": [
+        "H1"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 3,
+      "request": "f90b93b23e6d93f44d1e3568cbe38547d38e1cbee25a5f7ec98d687decf0e737",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": [
+        "H1"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 4,
+      "request": "3dbc4d56f6c8a2cc344977ad2906e1d3722a91d29b5f1083859383a29bed2ec3",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": [
+        "H1",
+        "H3"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 5,
+      "request": "c56ef250ffc820519d5a592acf3ae8ae13c5815ae6dc08d01f081e1a273862b2",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H5",
+        "H6"
+      ],
+      "claim": [
+        "H1",
+        "H3"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 6,
+      "request": "6fa48860fa4fee2b02aa3d2f948e71aee5f934854050f1568d5c5668caa43fc8",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [
+        "H6"
+      ],
+      "claim": [
+        "H1",
+        "H3",
+        "H5"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 7,
+      "request": "8c0025b082e533295410dd8f17430902a9cc3169e0eb0cf2d0b3258e7ef6f75d",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [],
+      "claim": [
+        "H1",
+        "H3",
+        "H5"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "decision": 8,
+      "request": "0b9a3af1ff43c5ef409b3b2a6cd7d803c4369c1ca9770898ab01ba47f8464900",
+      "polluter_handles": {
+        "H1": "attr:test.data:data",
+        "H2": "attr:test.data:header_descriptor",
+        "H3": "attr:test.test_ljson_disk:data",
+        "H4": "attr:test.test_ljson_disk:header_descriptor",
+        "H5": "attr:test.test_ljson_mem:data",
+        "H6": "attr:test.test_ljson_mem:header_descriptor"
+      },
+      "restore": [],
+      "claim": [
+        "H1",
+        "H3",
+        "H5"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "config-better-xdg-cache",
+      "decision": 1,
+      "request": "1e85d551f955e4ed8ff2184075a1d0eee6815fd3f8a9c4bb53a3c23ebbecc92e",
+      "polluter_handles": {
+        "H3": "env:XDG_DATA_HOME",
+        "H4": "env:XDG_CONFIG_HOME",
+        "H5": "env:XDG_CACHE_HOME"
+      },
+      "restore": [
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "config-better-xdg-cache",
+      "decision": 2,
+      "request": "528406e4c544e608686f6df8708469316df3c2632096e4cdd8ccd90cfea4a5ed",
+      "polluter_handles": {
+        "H3": "env:XDG_DATA_HOME",
+        "H4": "env:XDG_CONFIG_HOME",
+        "H5": "env:XDG_CACHE_HOME"
+      },
+      "restore": [
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "config-better-xdg-cache",
+      "decision": 3,
+      "request": "99ea0037d6c40de4ed3f2c3cb97fafa4f46cc2055da2836209fd7f08481f3dc5",
+      "polluter_handles": {
+        "H3": "env:XDG_DATA_HOME",
+        "H4": "env:XDG_CONFIG_HOME",
+        "H5": "env:XDG_CACHE_HOME"
+      },
+      "restore": [
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "config-better-xdg-cache",
+      "decision": 4,
+      "request": "b18e08d5c28dd1687bc999c881eed3c5e9d03beefdc0353436bc4b7d6a7aaf8b",
+      "polluter_handles": {
+        "H3": "env:XDG_DATA_HOME",
+        "H4": "env:XDG_CONFIG_HOME",
+        "H5": "env:XDG_CACHE_HOME"
+      },
+      "restore": [],
+      "claim": [
+        "H5"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "chuda-verbose",
+      "decision": 1,
+      "request": "7e4a6e735370a8365b032b16642ec134eaaa8d5aa3747d9849d637a0f3f7ef78",
+      "polluter_handles": {
+        "H1": "attr:chuda.app:App.config",
+        "H2": "attr:chuda.utils:DEFAULT_LOGGER_CONFIG"
+      },
+      "restore": [
+        "H1",
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "chuda-verbose",
+      "decision": 2,
+      "request": "2cea80bdc1bbd96fa98f5da80cca9b2983c842018f45dab2c67880626ad4789e",
+      "polluter_handles": {
+        "H1": "attr:chuda.app:App.config",
+        "H2": "attr:chuda.utils:DEFAULT_LOGGER_CONFIG"
+      },
+      "restore": [
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "chuda-verbose",
+      "decision": 3,
+      "request": "e4cd2b8559cc91437173ad2f6e2595da73e5e0f877838a6f01545df08646aabc",
+      "polluter_handles": {
+        "H1": "attr:chuda.app:App.config",
+        "H2": "attr:chuda.utils:DEFAULT_LOGGER_CONFIG"
+      },
+      "restore": [],
+      "claim": [
+        "H2"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "epsagon-python-disable",
+      "decision": 1,
+      "request": "10796d03eed8e477862950af21c790c006a232a919113440207f62b41b0c7b84",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "epsagon-python-disable",
+      "decision": 2,
+      "request": "4a6ac57838b83a79ef07c3b3156993f1cff78db88625cc93984bb8d0a9043efe",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "epsagon-python-disable",
+      "decision": 3,
+      "request": "1f5ea79492d82d9603f59d29876eead5a49bacc2bd2a1d66aea9168c7066fffa",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "epsagon-python-disable",
+      "decision": 4,
+      "request": "00918ef296184f2a6ca225a3795ecf28493b73c614f887fc15002f598c6e1561",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [
+        "H4",
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "epsagon-python-disable",
+      "decision": 5,
+      "request": "c5a3076e668df292d3ac374d9adee39e568b94ba8347602d32bcc951dc519596",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [
+        "H5"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "epsagon-python-disable",
+      "decision": 6,
+      "request": "a7746584d40377b3b666f79903b90d32e14ee446d98c2ae13a9c2f2033ee0610",
+      "polluter_handles": {
+        "H1": "attr:epsagon.trace:trace_factory.app_name",
+        "H2": "attr:epsagon.trace:trace_factory.collector_url",
+        "H3": "attr:epsagon.trace:trace_factory.logging_tracing_enabled",
+        "H4": "attr:epsagon.trace:trace_factory.metadata_only",
+        "H5": "attr:epsagon.trace:trace_factory.url_patterns_to_ignore"
+      },
+      "restore": [],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "terrascan-failures",
+      "decision": 1,
+      "request": "f97de212a01726e3217c43d10e346d418e4bbf78d32222178a7011c58bd10f07",
+      "polluter_handles": {
+        "H1": "attr:terrascan.terrascan:Rules.rules",
+        "H2": "attr:terrascan.terrascan:jsonOutput"
+      },
+      "restore": [
+        "H1",
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "terrascan-failures",
+      "decision": 2,
+      "request": "d1f297f75b7a32485669047ea66f6d696d4ecaf0d5aa97d5c024989718d967b9",
+      "polluter_handles": {
+        "H1": "attr:terrascan.terrascan:Rules.rules",
+        "H2": "attr:terrascan.terrascan:jsonOutput"
+      },
+      "restore": [
+        "H2"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "terrascan-failures",
+      "decision": 3,
+      "request": "ac80ae2af1845614d610adf8b056c6c03c40152c0f1bf6ca9aad4491ce4fc2d4",
+      "polluter_handles": {
+        "H1": "attr:terrascan.terrascan:Rules.rules",
+        "H2": "attr:terrascan.terrascan:jsonOutput"
+      },
+      "restore": [],
+      "claim": [
+        "H2"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "decision": 1,
+      "request": "85cd2a7078df156e32efabb89fb22db52b55bc010212141dee437552eb923374",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "decision": 2,
+      "request": "77721fe7a0be70c19970baaca835c181ee0aad116c5b12320016771fea26ac21",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H1",
+        "H2",
+        "H3",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "decision": 3,
+      "request": "5e80934d8a07082f882d21ecfd964f60b0fa84831327ee5b019b15f2ad08d2db",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H2",
+        "H3",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "decision": 4,
+      "request": "1371dc1bfeae1eabc03592726a60192f0234e793ad218f4321d231f0595a31c3",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H3",
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "decision": 5,
+      "request": "ce5ee63b3379e99de2fd59d3172bfe35a7b1450b4bcdd6e7c05259766005a503",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H5",
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "decision": 6,
+      "request": "59584d84b4b952dc7d620a9dfeb35e289866c1b7524e7e1fb7812cc44f9925e7",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [
+        "H6"
+      ],
+      "claim": []
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "decision": 7,
+      "request": "663e5b1d31378c199b3ef787b0a66d75c9645215aeaca4a692aaf573c8c01430",
+      "polluter_handles": {
+        "H1": "attr:tests.test_app:OtherTestBase.body",
+        "H2": "attr:tests.test_app:OtherTestBase.encodings",
+        "H3": "attr:tests.test_app:OtherTestBase.sshserver_port",
+        "H4": "attr:tests.test_app:clients",
+        "H5": "attr:webssh.handler:clients",
+        "H6": "attr:webssh.worker:clients"
+      },
+      "restore": [],
+      "claim": []
+    }
+  ]
+}

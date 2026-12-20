@@ -1,0 +1,636 @@
+{
+  "date": "2026-12-20",
+  "code_commit": "69c1555dc728338d91586a0fd971e0aa91f940e5",
+  "prompts": {
+    "system/v3": "54afdda19bdd21d5c0cde6a5a582b76a930fc2c4862a3f1bcc148dd6a3e7fc2b",
+    "task/v2": "02d703f1df15a4e9f04184be4d3bb6739691c7322f55d4743808c7fced93dcbc"
+  },
+  "host": [
+    {
+      "arm": "fixed",
+      "when": "start",
+      "at": "2026-12-20T03:00:45Z",
+      "swap_used_mib": 6594.75,
+      "power": "AC",
+      "battery_percent": 3
+    },
+    {
+      "arm": "fixed",
+      "when": "end",
+      "at": "2026-12-20T03:02:56Z",
+      "swap_used_mib": 7069.5,
+      "power": "AC",
+      "battery_percent": 4
+    },
+    {
+      "arm": "1.5b",
+      "when": "start",
+      "at": "2026-12-20T03:02:56Z",
+      "swap_used_mib": 7069.5,
+      "power": "AC",
+      "battery_percent": 4
+    },
+    {
+      "arm": "1.5b",
+      "when": "end",
+      "at": "2026-12-20T03:06:48Z",
+      "swap_used_mib": 7749.81,
+      "power": "AC",
+      "battery_percent": 5
+    },
+    {
+      "arm": "7b",
+      "when": "start",
+      "at": "2026-12-20T03:06:48Z",
+      "swap_used_mib": 7749.81,
+      "power": "AC",
+      "battery_percent": 5
+    },
+    {
+      "arm": "7b",
+      "when": "end",
+      "at": "2026-12-20T03:43:03Z",
+      "swap_used_mib": 7493.38,
+      "power": "Battery",
+      "battery_percent": 2
+    }
+  ],
+  "jobs": [
+    {
+      "arm": "fixed",
+      "incident": "wcraas_common-env",
+      "exit": 0,
+      "wall_s": 5,
+      "started": "2026-12-20T03:00:49Z",
+      "load_before": 3.74,
+      "load_after": 4.16,
+      "run_id": "rbfb609a71e3b6585",
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "source_tree": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "ljson-delete",
+      "exit": 0,
+      "wall_s": 16,
+      "started": "2026-12-20T03:00:55Z",
+      "load_before": 4.23,
+      "load_after": 3.97,
+      "run_id": "r1fe7a4dd0c3a3311",
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "source_tree": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "vcdriver-config",
+      "exit": 0,
+      "wall_s": 17,
+      "started": "2026-12-20T03:01:14Z",
+      "load_before": 3.97,
+      "load_after": 4.52,
+      "run_id": "r4dfc9866fd1c388b",
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0",
+      "source_tree": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "config-better-xdg-cache",
+      "exit": 0,
+      "wall_s": 9,
+      "started": "2026-12-20T03:01:32Z",
+      "load_before": 4.52,
+      "load_after": 4.75,
+      "run_id": "r0936ccb5766a9064",
+      "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+      "source_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "chuda-verbose",
+      "exit": 0,
+      "wall_s": 8,
+      "started": "2026-12-20T03:01:43Z",
+      "load_before": 4.75,
+      "load_after": 5.07,
+      "run_id": "r34825002c7e48efe",
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "source_tree": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "epsagon-python-disable",
+      "exit": 0,
+      "wall_s": 31,
+      "started": "2026-12-20T03:01:53Z",
+      "load_before": 5.07,
+      "load_after": 5.67,
+      "run_id": "r10196ba9d2f9f568",
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "source_tree": "2f7612da537e4c1c3186c25e2b2ea5573f86548d599d4b05e6ce86af75d788b3",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "terrascan-failures",
+      "exit": 0,
+      "wall_s": 10,
+      "started": "2026-12-20T03:02:26Z",
+      "load_before": 5.69,
+      "load_after": 5.51,
+      "run_id": "rff53a4ee6899d99a",
+      "image": "sha256:b3d81bfa3449c3179bd9ecd7639f0673412ed205c8cfe24beb619e08698564bd",
+      "source_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "fixed",
+      "incident": "webssh-maxconn",
+      "exit": 0,
+      "wall_s": 16,
+      "started": "2026-12-20T03:02:40Z",
+      "load_before": 5.07,
+      "load_after": 5.67,
+      "run_id": "r743946b4939bbe95",
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "source_tree": "446a9ac0af26bb267a5d9111f67c2a300e21170707c4b8647a3a9625b9fd10f6",
+      "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+      "model": null
+    },
+    {
+      "arm": "1.5b",
+      "incident": "wcraas_common-env",
+      "exit": 0,
+      "wall_s": 24,
+      "started": "2026-12-20T03:02:58Z",
+      "load_before": 5.67,
+      "load_after": 4.93,
+      "run_id": "r3eaa62e048adfef4",
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "source_tree": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        5484,
+        8008
+      ],
+      "requests": [
+        "38ec4a7d8f14088babeae9f9c21d2d241d46a817fef5390198b9c8069dc7c70a",
+        "a70f07bbf1e3dacdfdacc3454ced5320ca000ac4331c1e2e86757fc3f4c12c87"
+      ],
+      "replies": [
+        "19844aa81ed9abf064f677d8013296d77ac449999ae24a49dac6b5f6721495dd",
+        "6c656c4065af74e1429ea9a9997b24a1d220dee4b743eab8dc81ff2e39254b3b"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "ljson-delete",
+      "exit": 0,
+      "wall_s": 51,
+      "started": "2026-12-20T03:03:26Z",
+      "load_before": 4.85,
+      "load_after": 5.91,
+      "run_id": "r1859a665fcdc6d1c",
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "source_tree": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        8648,
+        11190
+      ],
+      "requests": [
+        "aec03f82d69351296e97f3e1427bdb0d0eb4a09637415c32733bc277cbf281dd",
+        "a14e807bab5bd4eabe9c97a456e7d70b031ee1c77fb32896afae031bfc2cb0b0"
+      ],
+      "replies": [
+        "8d74e004d03287b59bcb9151712169cddf34acb1ba3fbd4e1a117e42c4418cd5",
+        "8296422cae5e477cac9ab55ecac54d501699de939f3d5a5f9a91f722913e76f1"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "vcdriver-config",
+      "exit": 0,
+      "wall_s": 33,
+      "started": "2026-12-20T03:04:21Z",
+      "load_before": 5.84,
+      "load_after": 5.01,
+      "run_id": "r2bde1334d8f16a3c",
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0",
+      "source_tree": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        5850,
+        8118
+      ],
+      "requests": [
+        "89e73483d168b015a9955f9956861f93f5f4a05cf8a225d998b52b2fa7bedda7",
+        "777680845247464aec7069c9f1263db0320449611b9f4e8fb4e685452dc016e3"
+      ],
+      "replies": [
+        "302e25fd80a5a65aa6c9163398b4c0965f70d0af8ef977ae3da71af05314e409",
+        "3ce2ea71608d75e767713504ade69242eaf42ca3a3f6ebd7daf4a4be11307f33"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "config-better-xdg-cache",
+      "exit": 0,
+      "wall_s": 22,
+      "started": "2026-12-20T03:04:57Z",
+      "load_before": 4.85,
+      "load_after": 4.98,
+      "run_id": "rd584758bd6ccfa85",
+      "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+      "source_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        4663,
+        6734
+      ],
+      "requests": [
+        "cff54ce206d0e5eaa7ccdf8f1424372b2740a49f2c9bdfdfe202d8b505581dfd",
+        "eb00b1561c2bb15b7bbbce145e4cb1260d1e25f34b7388fa85e9087b959a6dae"
+      ],
+      "replies": [
+        "9570ea088cd87118a57a7f1c9c6edc54bb162995037aad66bc196dd9f2118a2c",
+        "15aefe4f3ad90287ae35a359e61431b61b19e5f010a3107b84fbc7913b33b51c"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "chuda-verbose",
+      "exit": 0,
+      "wall_s": 20,
+      "started": "2026-12-20T03:05:21Z",
+      "load_before": 4.82,
+      "load_after": 4.72,
+      "run_id": "rf77bfba3c913c629",
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "source_tree": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        4030,
+        5454
+      ],
+      "requests": [
+        "ef90bdd49b924784ffd4249859cf40075dc30026ae50a5fa49bf0adc033c8251",
+        "e450220f3c0e597b1cb48cfebf2f5970894325a0b9789ee7821d65a7e7338827"
+      ],
+      "replies": [
+        "64bacb9b9fc7b70b30047d9273d1d5593caf1ec51b45c460873b7e9f095da056",
+        "5e5c856ade631ba98e7e7d5bd4dc639c68f2911c0405a4cb64c97b298c582d0f"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "epsagon-python-disable",
+      "exit": 0,
+      "wall_s": 27,
+      "started": "2026-12-20T03:05:44Z",
+      "load_before": 4.72,
+      "load_after": 4.36,
+      "run_id": "rd8cf02078137a7f8",
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "source_tree": "2f7612da537e4c1c3186c25e2b2ea5573f86548d599d4b05e6ce86af75d788b3",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        4300,
+        5694
+      ],
+      "requests": [
+        "a864ae1f1d9ba8ddef52cda231449977a76f189c4c3d6f9664db0fb8dd25b334",
+        "d168f6557025ebc1e347da456821bf7953fc15b1c67fb329f5fe46c950e147f0"
+      ],
+      "replies": [
+        "8d74e004d03287b59bcb9151712169cddf34acb1ba3fbd4e1a117e42c4418cd5",
+        "492f223f92c7f1f2f1c6b096229a5b8a8f5eb6469bd1d9b6fbbfb9912833ce6e"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "terrascan-failures",
+      "exit": 0,
+      "wall_s": 12,
+      "started": "2026-12-20T03:06:12Z",
+      "load_before": 4.36,
+      "load_after": 4.07,
+      "run_id": "r3c9d459eea240225",
+      "image": "sha256:b3d81bfa3449c3179bd9ecd7639f0673412ed205c8cfe24beb619e08698564bd",
+      "source_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        4577
+      ],
+      "requests": [
+        "ab6fe389ccc3f928212803bdd5226048a1be5d198ef163861a9289ffda2c796b"
+      ],
+      "replies": [
+        "1c831ff6ca9092085827fd0045ed8f25bf7723c37e4bc50b3e293cd785d193ac"
+      ]
+    },
+    {
+      "arm": "1.5b",
+      "incident": "webssh-maxconn",
+      "exit": 0,
+      "wall_s": 22,
+      "started": "2026-12-20T03:06:26Z",
+      "load_before": 3.98,
+      "load_after": 5.41,
+      "run_id": "r9253cda690aaeb4d",
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "source_tree": "446a9ac0af26bb267a5d9111f67c2a300e21170707c4b8647a3a9625b9fd10f6",
+      "policy_hash": "4bc9ed53149b84360ff88ec5a6db8c431c77ee59dd88efb82b6c65340ef0182f",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "decision_ms": [
+        4064,
+        5489
+      ],
+      "requests": [
+        "7278213cbb64571737b30ebc5162cd9bde43660feccc3d618aa7b414c205f780",
+        "5239fbaca053a21b2f89c48ae8d0ad8e8a00f23551310b5bc2ae70e6dabc4a56"
+      ],
+      "replies": [
+        "28461306210596942eb19dd2c5924c05ae452adc7299d6284686ef81075f7494",
+        "3ba495aaac6802d1cee818c6e6589b4cba186c8f3ae8fcff2238fe5d55c12de7"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "wcraas_common-env",
+      "exit": 0,
+      "wall_s": 387,
+      "started": "2026-12-20T03:06:49Z",
+      "load_before": 5.41,
+      "load_after": 12.39,
+      "run_id": "rce946f5db763ce13",
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "source_tree": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "decision_ms": [
+        24185,
+        19565,
+        20836,
+        24460
+      ],
+      "requests": [
+        "9b006f89967de828b6f79f75ca5aa9a0c3a502ce626257b4655354dc17e5d07d",
+        "6f404e05861b5d4e718518dd8781c4276951ec479fd77252438d377ec381c0c4",
+        "72d0f0e1dfff97ffb08dacc86b18afac7dc3915c6fe9716e2c2d00e102c4aba6",
+        "a62e1eccc31976dae01289a5ee448628f66d1a04ff3bac8d777967f78294efef"
+      ],
+      "replies": [
+        "720f5536efb608556c31c040be40b9a46add1f5bfce45e19709753f0c5d407b7",
+        "3a83c0daec9314d026849713bf32c42393f98c3a8dbdf961b88f68f0ab056b8b",
+        "d2ed5e73fdbe74878d2aa764e8ff15148942aafe3eda34b122ac2154ada68c0d",
+        "2067285d2ec8a410c0caa8da0cca10a0e9835c5ae3863e3f2853cfb9df022998"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "ljson-delete",
+      "exit": 0,
+      "wall_s": 395,
+      "started": "2026-12-20T03:13:18Z",
+      "load_before": 12.39,
+      "load_after": 20.31,
+      "run_id": "rf6a06c56a4098c1d",
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "source_tree": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "decision_ms": [
+        21467,
+        21352,
+        23749,
+        25274,
+        26101,
+        30294,
+        30875,
+        41490
+      ],
+      "requests": [
+        "da28b63b17a9f49484e1478e01ce4afbf8cc8b26614a06a359591595f26c23da",
+        "8b44b75e6d71a8d382f6ab8318e1db0e52078f677a02a445369b904ea8b5341e",
+        "f90b93b23e6d93f44d1e3568cbe38547d38e1cbee25a5f7ec98d687decf0e737",
+        "3dbc4d56f6c8a2cc344977ad2906e1d3722a91d29b5f1083859383a29bed2ec3",
+        "c56ef250ffc820519d5a592acf3ae8ae13c5815ae6dc08d01f081e1a273862b2",
+        "6fa48860fa4fee2b02aa3d2f948e71aee5f934854050f1568d5c5668caa43fc8",
+        "8c0025b082e533295410dd8f17430902a9cc3169e0eb0cf2d0b3258e7ef6f75d",
+        "0b9a3af1ff43c5ef409b3b2a6cd7d803c4369c1ca9770898ab01ba47f8464900"
+      ],
+      "replies": [
+        "4101230fcaa69cdb4183f6fa1f6700de32a89b6a8f9246ec0e9211c9c324e95d",
+        "377dd284110693049bdc0450e2fe4c916df28e879aeab9694987f12382bd701b",
+        "853e980b0c9db3a15c93d62cc2762576fcab23c11fd28c47fe56a9d6b0df6f4d",
+        "30d2be1469e16edefba2eb6122a172cec950912f6874f81e28a47aa1fae78daf",
+        "45733ea3048957702a11a64c60e8f86cad75cf62346c4556c3256b81fb2f92a4",
+        "42c6ad99acefc5fcdb191dd5b22849cba5c9467c693e5f373c36b1aa381c7b13",
+        "807fec150e2bc41f3105f1f4a44009928b7332dbbbbee7b5352f314edf47d952",
+        "b3329440bcb39832714bb2ecb68312af8a13ce3607af47c58cb9027d508e7d86"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "vcdriver-config",
+      "exit": 1,
+      "wall_s": 224,
+      "started": "2026-12-20T03:19:58Z",
+      "load_before": 28.85,
+      "load_after": 21.39,
+      "run_id": "r044bdacaaa8abbae",
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0",
+      "source_tree": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b"
+    },
+    {
+      "arm": "7b",
+      "incident": "config-better-xdg-cache",
+      "exit": 0,
+      "wall_s": 244,
+      "started": "2026-12-20T03:23:48Z",
+      "load_before": 26.17,
+      "load_after": 4.53,
+      "run_id": "r252727c2b21acb41",
+      "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+      "source_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "decision_ms": [
+        22003,
+        23336,
+        24786,
+        29324
+      ],
+      "requests": [
+        "1e85d551f955e4ed8ff2184075a1d0eee6815fd3f8a9c4bb53a3c23ebbecc92e",
+        "528406e4c544e608686f6df8708469316df3c2632096e4cdd8ccd90cfea4a5ed",
+        "99ea0037d6c40de4ed3f2c3cb97fafa4f46cc2055da2836209fd7f08481f3dc5",
+        "b18e08d5c28dd1687bc999c881eed3c5e9d03beefdc0353436bc4b7d6a7aaf8b"
+      ],
+      "replies": [
+        "84baa430f684eadc7393d573bb6a7f7fc5ea1e3f91b31c42f7391fc01beec218",
+        "b8ec47adf6aad45465c71e1a33e69421669821b6d7d8786bf0b1703d8fc17ba6",
+        "5b9092fc690e8cbfe58ceb9674c7447ae4bd0d286a062fb35e685ccad3687ec4",
+        "4157afdf6eaf37e69e33e5ca67b4726f1e169a03b39965687d23820c8666dc22"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "chuda-verbose",
+      "exit": 0,
+      "wall_s": 119,
+      "started": "2026-12-20T03:27:54Z",
+      "load_before": 4.53,
+      "load_after": 5.78,
+      "run_id": "rb2539ae1ea574be1",
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "source_tree": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "decision_ms": [
+        21719,
+        21047,
+        24425
+      ],
+      "requests": [
+        "7e4a6e735370a8365b032b16642ec134eaaa8d5aa3747d9849d637a0f3f7ef78",
+        "2cea80bdc1bbd96fa98f5da80cca9b2983c842018f45dab2c67880626ad4789e",
+        "e4cd2b8559cc91437173ad2f6e2595da73e5e0f877838a6f01545df08646aabc"
+      ],
+      "replies": [
+        "3d60c3be2b11dafb725d890a338fc1a507d316a9cf9a30b6cb8c800bb167a27e",
+        "95e288b18140a7e6dd5fd37780286aec10309fc6614c86503644dec3054fb83f",
+        "dc97efd590f1df4bb4f0061f6656b6e0857042d9511910e99ee3243eca1485e9"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "epsagon-python-disable",
+      "exit": 0,
+      "wall_s": 236,
+      "started": "2026-12-20T03:29:57Z",
+      "load_before": 5.64,
+      "load_after": 5.49,
+      "run_id": "r838d8ee6c7bbdbf3",
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "source_tree": "2f7612da537e4c1c3186c25e2b2ea5573f86548d599d4b05e6ce86af75d788b3",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "decision_ms": [
+        19361,
+        22153,
+        24854,
+        23633,
+        26095,
+        29536
+      ],
+      "requests": [
+        "10796d03eed8e477862950af21c790c006a232a919113440207f62b41b0c7b84",
+        "4a6ac57838b83a79ef07c3b3156993f1cff78db88625cc93984bb8d0a9043efe",
+        "1f5ea79492d82d9603f59d29876eead5a49bacc2bd2a1d66aea9168c7066fffa",
+        "00918ef296184f2a6ca225a3795ecf28493b73c614f887fc15002f598c6e1561",
+        "c5a3076e668df292d3ac374d9adee39e568b94ba8347602d32bcc951dc519596",
+        "a7746584d40377b3b666f79903b90d32e14ee446d98c2ae13a9c2f2033ee0610"
+      ],
+      "replies": [
+        "4101230fcaa69cdb4183f6fa1f6700de32a89b6a8f9246ec0e9211c9c324e95d",
+        "377dd284110693049bdc0450e2fe4c916df28e879aeab9694987f12382bd701b",
+        "853e980b0c9db3a15c93d62cc2762576fcab23c11fd28c47fe56a9d6b0df6f4d",
+        "30d2be1469e16edefba2eb6122a172cec950912f6874f81e28a47aa1fae78daf",
+        "45733ea3048957702a11a64c60e8f86cad75cf62346c4556c3256b81fb2f92a4",
+        "229052336303de806d1cf8d4d16933f4edf70cbb9ae1b779770e8f9ccaeba1a2"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "terrascan-failures",
+      "exit": 0,
+      "wall_s": 128,
+      "started": "2026-12-20T03:33:55Z",
+      "load_before": 5.49,
+      "load_after": 7.55,
+      "run_id": "re3f04030174301a9",
+      "image": "sha256:b3d81bfa3449c3179bd9ecd7639f0673412ed205c8cfe24beb619e08698564bd",
+      "source_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "decision_ms": [
+        17947,
+        18017,
+        22488
+      ],
+      "requests": [
+        "f97de212a01726e3217c43d10e346d418e4bbf78d32222178a7011c58bd10f07",
+        "d1f297f75b7a32485669047ea66f6d696d4ecaf0d5aa97d5c024989718d967b9",
+        "ac80ae2af1845614d610adf8b056c6c03c40152c0f1bf6ca9aad4491ce4fc2d4"
+      ],
+      "replies": [
+        "474b7b496f6e70e29423903b49137167cc90c94f601764f583785dfad5d89152",
+        "505a455423441d2c5c1378adb32cc1540596cfab50b6596e37818f5c1fb57352",
+        "ee40275bb4256ac3ccb6c70cc0544b75c7ccf5c9c23987518cfcdae056062ebd"
+      ]
+    },
+    {
+      "arm": "7b",
+      "incident": "webssh-maxconn",
+      "exit": 0,
+      "wall_s": 417,
+      "started": "2026-12-20T03:36:06Z",
+      "load_before": 7.42,
+      "load_after": 5.71,
+      "run_id": "rd0ae3626fe039065",
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "source_tree": "446a9ac0af26bb267a5d9111f67c2a300e21170707c4b8647a3a9625b9fd10f6",
+      "policy_hash": "9c0f4e4ac49432f8832f1537aa884c24bafcbd163b1085e6e0b8771db186aac0",
+      "model": "qwen2.5-coder-7b-instruct-q4_k_m@6aad284b296b",
+      "decision_ms": [
+        22325,
+        40760,
+        43762,
+        45641,
+        47529,
+        49786,
+        53698
+      ],
+      "requests": [
+        "85cd2a7078df156e32efabb89fb22db52b55bc010212141dee437552eb923374",
+        "77721fe7a0be70c19970baaca835c181ee0aad116c5b12320016771fea26ac21",
+        "5e80934d8a07082f882d21ecfd964f60b0fa84831327ee5b019b15f2ad08d2db",
+        "1371dc1bfeae1eabc03592726a60192f0234e793ad218f4321d231f0595a31c3",
+        "ce5ee63b3379e99de2fd59d3172bfe35a7b1450b4bcdd6e7c05259766005a503",
+        "59584d84b4b952dc7d620a9dfeb35e289866c1b7524e7e1fb7812cc44f9925e7",
+        "663e5b1d31378c199b3ef787b0a66d75c9645215aeaca4a692aaf573c8c01430"
+      ],
+      "replies": [
+        "b1e24a4375f0e3f5e1a071e1d0995008487c0b02015ea9d2201d1267d443017e",
+        "08ecc8eb65b2cfed904f5079ae0cb8a0a5dcdefcd3887c376f5cb6561cd04b01",
+        "d0742145a5032f39f073693cd8a460063de15676e3f6ae70bc58cf825ae52191",
+        "e7ac199114e48b9d0e9d43e98174e033c37bcbdd33997a9b42b4e5682651bc14",
+        "bd483d3d7ba0a637d331a33f40f3697d7d4dd65b5ba086e4f5c6e0bea1efcbc2",
+        "039d0f779765d5b7869eaa9fda25ff69b27c17a5ba90150ce3cdeff31a28857c",
+        "361d6e091c0cd6f67608f54c91697da8a4e8511c1acca252518d219205424357"
+      ]
+    }
+  ]
+}
