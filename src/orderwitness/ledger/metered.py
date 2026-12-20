@@ -122,6 +122,15 @@ def probe_key(
     return base if attempt == 1 else f"{base}#{attempt}"
 
 
+class LostProbeError(LedgerError):
+    """A replay that never returned a receipt, in a job that went on without one.
+
+    The job saw the same failure when it happened, so its record is answered with it again.
+    """
+
+    code = "LOST"
+
+
 class MeteredRunner:
     """A runner whose every replay is reserved, dispatched and committed in the ledger.
 
@@ -186,6 +195,7 @@ class MeteredRunner:
         index = self._index
         self._index += 1
         attempt = 1
+        last: Attempt | None = None
         while True:
             key = probe_key(
                 self.run_id, index, order, attempt, intervention=intervention, observe=observe
@@ -199,13 +209,28 @@ class MeteredRunner:
                 return self._stored(index, key, existing)
             if existing.state in OPEN_ATTEMPT_STATES:
                 raise LedgerError(f"attempt {key} is still {existing.state}; resume the run first")
+            last = existing
             attempt += 1
+        if last is not None and self._went_on_without(last):
+            raise LostProbeError(f"probe {index} was lost, and the job went on without it")
         if self.lease is None:
             raise ReceiptStoreError(f"probe {index} was never committed, and nothing may be spent")
         self.lease = self.ledger.renew(self.lease, ttl_ms=self.ttl_ms)
         receipt = self._paid(self.lease, project, order, intervention, observe, key)
         self.last_key = key
         return receipt
+
+    def _went_on_without(self, last: Attempt) -> bool:
+        """Whether the job carried on after its last try at a probe came back with nothing.
+
+        A worker that died leaves its probe as the run's last attempt, and the next worker's
+        first act is to try it again. Any other attempt after it was made by a loop that had
+        seen the failure. A run nothing may be spent on is over, so its last attempt was seen
+        too, unless a later step finds its record cut short.
+        """
+        if last.state is not AttemptState.LOST:
+            return False
+        return self.lease is None or self.ledger.attempts(self.run_id)[-1].key != last.key
 
     def _stored(self, index: int, key: str, attempt: Attempt) -> RunReceipt:
         stored = self.receipts.get(key)

@@ -12,7 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from orderwitness.ledger.durable import ReceiptStoreError
-from orderwitness.ledger.metered import MeteredRunner
+from orderwitness.ledger.metered import LostProbeError, MeteredRunner
 from orderwitness.ledger.reads import MeteredReads
 from orderwitness.ledger.records import AttemptState, canonical_json, digest
 from orderwitness.models.signature import FailureSignature
@@ -85,7 +85,7 @@ class Broker:
             receipt = self.runner.run(
                 self.project, order, restore, observe=victim if observing else None
             )
-        except (ContainerRunnerError, OSError) as error:
+        except (ContainerRunnerError, LostProbeError, OSError) as error:
             raise ToolFailureError("SETUP", "the guest could not be started") from error
         if self.runner.last_key is None:
             raise RuntimeError("the metered runner answered without a dispatch key")

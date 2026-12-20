@@ -602,6 +602,48 @@ def test_a_finished_model_job_replays_from_its_ledger_with_no_model_and_no_runne
     assert not idle.calls
 
 
+def test_a_finished_job_that_lost_a_replay_is_shown_again_as_it_was(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    first = run(ledger, tmp_path, World(will_not_start=[0, 4]))
+    for lost in (first.steps[0], first.steps[4]):
+        assert lost.endswith("-> SETUP: the guest could not be started")
+    assert first.submission is not None
+    idle = World(stop_at=0)
+    again = run(ledger, tmp_path, idle)
+    assert (again.steps, again.submission, again.spent) == (
+        first.steps,
+        first.submission,
+        first.spent,
+    )
+    assert (again.probes_paid, idle.calls) == (0, [])
+
+
+def test_a_job_that_lost_both_references_is_shown_again_as_it_was(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    first = run(ledger, tmp_path, World(will_not_start=[0, 1]))
+    assert (first.end, first.stop) == (JobEnd.CLOSED, StopReason.NOT_REPRODUCIBLE)
+    again = run(ledger, tmp_path, World(stop_at=0))
+    assert (again.steps, again.stop, again.spent) == (first.steps, first.stop, first.spent)
+
+
+def test_a_resumed_job_does_not_pay_again_for_a_lost_replay_it_went_on_from(
+    ledger: Ledger, tmp_path: Path
+) -> None:
+    with pytest.raises(WorkerStoppedError):
+        run(ledger, tmp_path, World(will_not_start=[0], stop_at=3))
+    report = run(ledger, tmp_path, World())
+    assert report.steps[0].endswith("-> SETUP: the guest could not be started")
+    assert report.submission is not None
+    attempts = ledger.attempts(report.run_id)
+    tries = [attempt.key.split("/probe/")[1].split("/")[0] for attempt in attempts]
+    # The worker died in probe 3, so that one is tried again. Probe 0 failed before its eyes.
+    assert tries == ["0", "1", "2", "3", "3", "4", "5"]
+    lost = [number for number, a in enumerate(attempts) if a.state is AttemptState.LOST]
+    assert lost == [0, 3]
+
+
 def test_a_replay_refuses_a_job_the_ledger_never_ran(ledger: Ledger, tmp_path: Path) -> None:
     with pytest.raises(UnknownRunError):
         investigate(

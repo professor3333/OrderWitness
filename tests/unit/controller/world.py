@@ -17,6 +17,7 @@ from orderwitness.context.writes import StateWrite, WriteKind
 from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.sandbox import Intervention, RunReceipt
+from orderwitness.sandbox.container import ContainerRunnerError
 from tests.unit.ledger.test_metered import ORDER, TARGET, WorkerStoppedError, observation
 from tests.unit.probe.test_classify import clean, phase, receipt, sig
 
@@ -81,6 +82,7 @@ class World:
         observes: Sequence[StateHandle] = (),
         observing_fails: bool = True,
         times_out: Sequence[int] = (),
+        will_not_start: Sequence[int] = (),
         wall_ms: int = 100,
     ) -> None:
         self.together = frozenset(together)
@@ -94,6 +96,8 @@ class World:
         """Whether the target failure survives being observed."""
         self.times_out = frozenset(times_out)
         """The indices of the calls that hit their time limit before the victim ran."""
+        self.will_not_start = frozenset(will_not_start)
+        """The indices of the calls whose guest cannot be started."""
         self.wall_ms = wall_ms
         """Each replay takes this long, and a millisecond more for every replay so far."""
         self.calls: list[tuple[tuple[str, ...], Intervention | None]] = []
@@ -115,6 +119,8 @@ class World:
         if observe is not None:
             self.observed.append(len(self.calls))
         self.calls.append((requested, intervention))
+        if len(self.calls) - 1 in self.will_not_start:
+            raise ContainerRunnerError("the container could not be started")
         victim = requested[-1]
         if late:
             cut = receipt(requested, [], timed_out=True, finished=False)

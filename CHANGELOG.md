@@ -31,6 +31,9 @@ projects.
 - When a replay of a drawn order hit its time limit or crashed, `ow-curate` also dropped the sampled tests it had never
   reached, as if each had failed. It now drops only tests that ran. This applies from screening position 130, and
   recorded outcomes do not change ([#120]).
+- `ow investigate --replay` refused a finished job if one of its replays had been lost, for example because a container
+  could not start. It now shows the failure the job saw. A job resumed after such a loss no longer pays for that replay
+  a second time ([#124]).
 
 ### Results
 
@@ -407,3 +410,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#115]: https://github.com/professor3333/OrderWitness/issues/115
 [#119]: https://github.com/professor3333/OrderWitness/issues/119
 [#120]: https://github.com/professor3333/OrderWitness/issues/120
+[#124]: https://github.com/professor3333/OrderWitness/issues/124
