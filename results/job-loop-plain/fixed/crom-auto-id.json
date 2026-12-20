@@ -1,0 +1,55 @@
+{
+  "run_id": "r4e12e8a7be31f439",
+  "resumed": false,
+  "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "r4e12e8a7be31f439",
+    "claim_level": "mechanism",
+    "polluter": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+    "victim": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+    "handle": {
+      "kind": "attr",
+      "name": "cromulent.model:factory.auto_id_type"
+    },
+    "witness": "r4e12e8a7be31f439/probe/5/2fa0685f252f6f56",
+    "rescue": "r4e12e8a7be31f439/probe/7/5d91c8bb8cdce1b3"
+  },
+  "decided_by": "policy",
+  "stop": null,
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (361 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (436 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,6,7,8,9,11],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 6 earlier tests\" -> {\"actual_order\":[4,6,7,8,9,11,13],\"event\":\"E3\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (374 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,6,7],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[4,6,7,13],\"event\":\"E4\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (434 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[4,6,13],\"event\":\"E5\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (379 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 7 alone\" -> {\"actual_order\":[7,13],\"event\":\"E6\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (387 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 7 again, while it is observed\" -> {\"actual_order\":[7,13],\"changed\":[\"H1\"],\"event\":\"E7\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (393 ms)",
+    "8. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[7],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H1 after test 7 rescues the victim\" -> {\"actual_order\":[7,13],\"event\":\"E8\",\"outcome\":\"pass\",\"restore_changed\":true,\"restored\":\"H1\",\"unexpected_nodes\":0} (314 ms)",
+    "9. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"mechanism\",\"evidence_ids\":[\"E6\",\"E8\"],\"handle\":\"H1\",\"polluter\":7,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 8,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 8,
+    "tool_calls": 8,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

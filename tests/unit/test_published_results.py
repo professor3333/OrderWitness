@@ -290,6 +290,7 @@ JOB_LOOP_POLICY4_HELDOUT = REPO / "results" / "job-loop-policy4-heldout"
 JOB_LOOP_MODELS = REPO / "results" / "job-loop-models"
 JOB_LOOP_POLICY5 = REPO / "results" / "job-loop-policy5"
 JOB_LOOP_POLICY6 = REPO / "results" / "job-loop-policy6"
+JOB_LOOP_PLAIN = REPO / "results" / "job-loop-plain"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
@@ -313,6 +314,7 @@ JOB_RESULTS = {
         {"fixed": (4, 4, 0), "1.5b": (1, 7, 0), "7b": (4, 3, 1)},
         {"fixed": 0, "1.5b": 15, "7b": 35},
     ),
+    JOB_LOOP_PLAIN: ({"fixed": (12, 25, 0), "plain": (12, 25, 0)}, {"fixed": 0, "plain": 0}),
 }
 SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4]
 """The runs whose policy searches for the polluter first."""
@@ -793,9 +795,9 @@ def test_policy_5_offered_only_handles_of_the_polluter() -> None:
 
 
 def _already_judged(results: Path) -> Counter[Verdict]:
-    """The verdicts signed in policy 4's runs on the mechanisms ``results`` claims again."""
+    """The verdicts signed in earlier runs on the mechanisms ``results`` claims again."""
     judged = {}
-    for earlier in (JOB_LOOP_POLICY4, JOB_LOOP_MODELS):
+    for earlier in JOB_RESULTS:
         for path in (earlier / "signed").glob("*.candidate.json"):
             candidate = Candidate.model_validate_json(path.read_bytes())
             verdict = json.loads(
@@ -864,6 +866,58 @@ def test_the_frozen_policy_is_the_one_this_code_still_runs() -> None:
     for job in recorded.values():
         assert job["policy_hash"] == job_policy(job["model"], DEFAULT_BUDGET, *prompts)
     assert set(recorded) == {"fixed", "1.5b", "7b"}
+
+
+def test_the_plain_search_against_its_declaration() -> None:
+    """DECLARED.md: the same 11 mechanisms, 283 replays against 326, and so the fixed policy."""
+    jobs = _jobs(JOB_LOOP_PLAIN)
+    reports = {
+        (job["arm"], job["incident"]): _job_report(JOB_LOOP_PLAIN, job["arm"], job["incident"])
+        for job in jobs
+    }
+    incidents = {job["incident"] for job in _jobs(JOB_LOOP_POLICY4)}
+    incidents |= {job["incident"] for job in _jobs(JOB_LOOP_POLICY4_HELDOUT)}
+    assert set(reports) == {(arm, name) for arm in ("fixed", "plain") for name in incidents}
+    assert len(jobs) == 74
+    differ = set()
+    for name in incidents:
+        fixed, plain = reports["fixed", name].submission, reports["plain", name].submission
+        assert fixed is not None
+        assert plain is not None
+        assert plain.polluter == _plain_polluter(name)
+        if (fixed.polluter, fixed.handle) != (plain.polluter, plain.handle):
+            differ.add(name)
+    assert differ == {"ljson-delete", "pydbvolve-load-config"}
+    assert _already_judged(JOB_LOOP_PLAIN) == {
+        Verdict.MECHANISM_SUPPORTED: 22,
+        Verdict.ORDER_WITNESS_ONLY: 2,
+    }
+    paid = Counter({"fixed": 0, "plain": 0})
+    for (arm, _), report in reports.items():
+        paid[arm] += report.probes_paid
+        assert not any("TIMEOUT" in step for step in report.steps)
+    assert paid == {"fixed": 283, "plain": 326}
+
+
+def _plain_polluter(incident: str) -> str:
+    """The polluter the published plain search narrowed this incident to."""
+    path = HELDOUT / f"{incident}.ddmin.json"
+    if not path.is_file():
+        path = REPO / "results" / "search" / f"{incident}.json"
+    polluter = SearchReport.model_validate_json(path.read_text()).polluter
+    assert polluter is not None
+    return polluter
+
+
+def test_the_plain_search_jobs_lost_to_sleep_are_reported_with_their_rerun() -> None:
+    lost = json.loads((JOB_LOOP_PLAIN / "lost.json").read_text())["lost"]
+    rerun = {(job["arm"], job["incident"]) for job in _jobs(JOB_LOOP_PLAIN) if job["rerun"]}
+    assert len(lost) == 5
+    assert {(entry["arm"], entry["incident"]) for entry in lost} == rerun
+    for entry in lost:
+        assert entry["exit"] == 2
+        assert entry["message"].endswith("[STALE]")
+        assert entry["stale_attempt"].startswith(f"{entry['run_id']}/probe/")
 
 
 def test_policy_6_offered_a_claim_only_for_a_handle_already_rescued() -> None:

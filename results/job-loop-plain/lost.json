@@ -1,0 +1,59 @@
+{
+ "lost": [
+  {
+   "arm": "plain",
+   "incident": "webssh-maxconn",
+   "exit": 2,
+   "wall_s": 608,
+   "started": "2026-12-20T08:36:06Z",
+   "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797756077881 [STALE]",
+   "run_id": "r8473953d51aa829b",
+   "stale_attempt": "r8473953d51aa829b/probe/8/0807cef9dbe7c7a1",
+   "dispatched_ms": 1797755777881
+  },
+  {
+   "arm": "fixed",
+   "incident": "sporco-plot",
+   "exit": 2,
+   "wall_s": 2109,
+   "started": "2026-12-20T09:18:32Z",
+   "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797758614762 [STALE]",
+   "run_id": "r790ad608bdc9ce00",
+   "stale_attempt": "r790ad608bdc9ce00/probe/1/19dd3765a82e7dce",
+   "dispatched_ms": 1797758314762
+  },
+  {
+   "arm": "plain",
+   "incident": "sporco-plot",
+   "exit": 2,
+   "wall_s": 2610,
+   "started": "2026-12-20T09:53:44Z",
+   "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797761799711 [STALE]",
+   "run_id": "rd12c3d930d7b326e",
+   "stale_attempt": "rd12c3d930d7b326e/probe/1/19dd3765a82e7dce",
+   "dispatched_ms": 1797761499712
+  },
+  {
+   "arm": "fixed",
+   "incident": "PyJsonFriendly-test-01",
+   "exit": 2,
+   "wall_s": 906,
+   "started": "2026-12-20T10:37:16Z",
+   "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797763340143 [STALE]",
+   "run_id": "rdb81235b3298a717",
+   "stale_attempt": "rdb81235b3298a717/probe/4/6b8684635b3e4301",
+   "dispatched_ms": 1797763040143
+  },
+  {
+   "arm": "plain",
+   "incident": "PyJsonFriendly-test-01",
+   "exit": 2,
+   "wall_s": 6315,
+   "started": "2026-12-20T10:52:23Z",
+   "message": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797764245152 [STALE]",
+   "run_id": "r5739e0459e0cabd5",
+   "stale_attempt": "r5739e0459e0cabd5/probe/3/f7e0d24d1d554a6b",
+   "dispatched_ms": 1797763945152
+  }
+ ]
+}

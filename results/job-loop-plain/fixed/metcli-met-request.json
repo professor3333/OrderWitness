@@ -1,0 +1,48 @@
+{
+  "run_id": "rbb7788df701a7af2",
+  "resumed": false,
+  "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "rbb7788df701a7af2",
+    "claim_level": "order_witness",
+    "polluter": "metcli/test_metcli.py::test_get_national",
+    "victim": "metcli/test_metcli.py::test_met_request_should_handle_connection_problem",
+    "handle": null,
+    "witness": "rbb7788df701a7af2/probe/2/7b33161728e1967c",
+    "rescue": null
+  },
+  "decided_by": "policy",
+  "stop": "inseparable",
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":2}} predicting \"the victim passes alone\" -> {\"actual_order\":[2],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (363 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1],\"recipe\":\"pair\",\"victim_id\":2}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2],\"event\":\"E2\",\"exception_type\":\"builtins.Failed\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (369 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"pair\",\"victim_id\":2}} predicting \"the victim fails after test 1 alone\" -> {\"actual_order\":[1,2],\"event\":\"E3\",\"exception_type\":\"builtins.Failed\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (390 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"observe\",\"victim_id\":2}} predicting \"the victim fails after test 1 again, while it is observed\" -> {\"actual_order\":[1,2],\"changed\":[],\"event\":\"E4\",\"exception_type\":\"builtins.Failed\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (471 ms)",
+    "5. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E3\"],\"polluter\":1,\"span_ids\":[],\"victim\":2}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 4,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 4,
+    "tool_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

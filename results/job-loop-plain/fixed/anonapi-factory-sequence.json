@@ -1,0 +1,53 @@
+{
+  "run_id": "r2221f0f446ea5c04",
+  "resumed": false,
+  "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "r2221f0f446ea5c04",
+    "claim_level": "order_witness",
+    "polluter": "tests/test_cli_create.py::test_job_parameter_set_validate",
+    "victim": "tests/test_cli_create.py::test_job_parameter_set",
+    "handle": null,
+    "witness": "r2221f0f446ea5c04/probe/7/83785dc981261f5a",
+    "rescue": null
+  },
+  "decided_by": "policy",
+  "stop": "inseparable",
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (590 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (778 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 7 earlier tests\" -> {\"actual_order\":[0,1,2,3,4,5,6,13],\"event\":\"E3\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (745 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 6 earlier tests\" -> {\"actual_order\":[7,8,9,10,11,12,13],\"event\":\"E4\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (750 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7,8,9],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[7,8,9,13],\"event\":\"E5\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (837 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[10,11,12,13],\"event\":\"E6\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (781 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[10,11],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[10,11,13],\"event\":\"E7\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (709 ms)",
+    "8. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[10],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 10 alone\" -> {\"actual_order\":[10,13],\"event\":\"E8\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1392 ms)",
+    "9. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[10],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 10 again, while it is observed\" -> {\"actual_order\":[10,13],\"changed\":[],\"event\":\"E9\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1034 ms)",
+    "10. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E8\"],\"polluter\":10,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 9,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 9,
+    "tool_calls": 9,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "run_id": "r34f435b929615991",
+  "resumed": false,
+  "policy_hash": "2b622e53f582c3c0af53b0b15448d93ace9a2e610a03a562825a291620261358",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "r34f435b929615991",
+    "claim_level": "mechanism",
+    "polluter": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+    "victim": "tests/test_add_classification.py::TestAddClassification::test_add_classification",
+    "handle": {
+      "kind": "attr",
+      "name": "cromulent.model:factory.auto_id_type"
+    },
+    "witness": "r34f435b929615991/probe/6/2fa0685f252f6f56",
+    "rescue": "r34f435b929615991/probe/8/5d91c8bb8cdce1b3"
+  },
+  "decided_by": "policy",
+  "stop": null,
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (306 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (387 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 7 earlier tests\" -> {\"actual_order\":[0,1,2,3,4,5,6,13],\"event\":\"E3\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (324 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 6 earlier tests\" -> {\"actual_order\":[7,8,9,10,11,12,13],\"event\":\"E4\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (483 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7,8,9],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[7,8,9,13],\"event\":\"E5\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (527 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7,8],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[7,8,13],\"event\":\"E6\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (458 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 7 alone\" -> {\"actual_order\":[7,13],\"event\":\"E7\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (503 ms)",
+    "8. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[7],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 7 again, while it is observed\" -> {\"actual_order\":[7,13],\"changed\":[\"H1\"],\"event\":\"E8\",\"exception_type\":\"cromulent.model.ConfigurationError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (532 ms)",
+    "9. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[7],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H1 after test 7 rescues the victim\" -> {\"actual_order\":[7,13],\"event\":\"E9\",\"outcome\":\"pass\",\"restore_changed\":true,\"restored\":\"H1\",\"unexpected_nodes\":0} (448 ms)",
+    "10. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"mechanism\",\"evidence_ids\":[\"E7\",\"E9\"],\"handle\":\"H1\",\"polluter\":7,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 9,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 9,
+    "tool_calls": 9,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

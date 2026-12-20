@@ -1,0 +1,60 @@
+{
+  "run_id": "rb1e49be16f25f659",
+  "resumed": false,
+  "policy_hash": "2b622e53f582c3c0af53b0b15448d93ace9a2e610a03a562825a291620261358",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "rb1e49be16f25f659",
+    "claim_level": "order_witness",
+    "polluter": "test/unit/test_vm.py::test_virtual_machine_winrm_upload_fail",
+    "victim": "test/unit/test_config.py::test_read",
+    "handle": null,
+    "witness": "rb1e49be16f25f659/probe/6/f78f06899d466259",
+    "rescue": null
+  },
+  "decided_by": "policy",
+  "stop": "inseparable",
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (540 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3373 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 7 earlier tests\" -> {\"actual_order\":[0,1,2,3,4,5,6,13],\"event\":\"E3\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3409 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 4 earlier tests\" -> {\"actual_order\":[0,1,2,3,13],\"event\":\"E4\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1964 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[0,1,13],\"event\":\"E5\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1898 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 0 alone\" -> {\"actual_order\":[0,13],\"event\":\"E6\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (1862 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 1 alone\" -> {\"actual_order\":[1,13],\"event\":\"E7\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (885 ms)",
+    "8. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 1 again, while it is observed\" -> {\"actual_order\":[1,13],\"changed\":[\"H8\"],\"event\":\"E8\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (947 ms)",
+    "9. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H1 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E9\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":false,\"restored\":\"H1\",\"unexpected_nodes\":0} (859 ms)",
+    "10. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H2\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H2 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E10\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":false,\"restored\":\"H2\",\"unexpected_nodes\":0} (1318 ms)",
+    "11. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H3\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H3 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E11\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":false,\"restored\":\"H3\",\"unexpected_nodes\":0} (1125 ms)",
+    "12. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H4\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H4 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E12\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":false,\"restored\":\"H4\",\"unexpected_nodes\":0} (976 ms)",
+    "13. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H5\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H5 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E13\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":false,\"restored\":\"H5\",\"unexpected_nodes\":0} (903 ms)",
+    "14. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H6\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H6 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E14\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":false,\"restored\":\"H6\",\"unexpected_nodes\":0} (883 ms)",
+    "15. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H7\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H7 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E15\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H7\",\"unexpected_nodes\":0} (856 ms)",
+    "16. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H8\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H8 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E16\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"other_fail\",\"restore_changed\":true,\"restored\":\"H8\",\"unexpected_nodes\":0} (853 ms)",
+    "17. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E7\"],\"polluter\":1,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 16,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 16,
+    "tool_calls": 16,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

@@ -21,9 +21,11 @@ const RUN_TEXT = {
   "job-loop-models": "job loop, policy 4, two models",
   "job-loop-policy5": "job loop, policy 5",
   "job-loop-policy6": "job loop, policy 6",
+  "job-loop-plain": "job loop, plain search check",
 };
 const ARM_TEXT = {
   "fixed": "fixed policy",
+  "plain": "plain search",
   "model": "with the 1.5B model",
   "1.5b": "with the 1.5B model",
   "1.5b-2": "with the 1.5B model, second run",

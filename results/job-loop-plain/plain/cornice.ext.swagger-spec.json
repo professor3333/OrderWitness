@@ -1,0 +1,54 @@
+{
+  "run_id": "r1b81cacdb0d3f75d",
+  "resumed": false,
+  "policy_hash": "2b622e53f582c3c0af53b0b15448d93ace9a2e610a03a562825a291620261358",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "r1b81cacdb0d3f75d",
+    "claim_level": "order_witness",
+    "polluter": "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+    "victim": "tests/test_app.py::AppSpecViewTest::test_validate_spec",
+    "handle": null,
+    "witness": "r1b81cacdb0d3f75d/probe/7/3cb89c7eb6331636",
+    "rescue": null
+  },
+  "decided_by": "policy",
+  "stop": "inseparable",
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (509 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"cornice_swagger.swagger.CorniceSwaggerException\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (590 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 7 earlier tests\" -> {\"actual_order\":[0,1,2,3,4,5,6,13],\"event\":\"E3\",\"exception_type\":\"cornice_swagger.swagger.CorniceSwaggerException\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (599 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 4 earlier tests\" -> {\"actual_order\":[0,1,2,3,13],\"event\":\"E4\",\"exception_type\":\"cornice_swagger.swagger.CorniceSwaggerException\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (589 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[0,1,13],\"event\":\"E5\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (565 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[2,3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[2,3,13],\"event\":\"E6\",\"exception_type\":\"cornice_swagger.swagger.CorniceSwaggerException\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (707 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[2],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 2 alone\" -> {\"actual_order\":[2,13],\"event\":\"E7\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (534 ms)",
+    "8. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 3 alone\" -> {\"actual_order\":[3,13],\"event\":\"E8\",\"exception_type\":\"cornice_swagger.swagger.CorniceSwaggerException\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (564 ms)",
+    "9. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[3],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 3 again, while it is observed\" -> {\"actual_order\":[3,13],\"changed\":[\"H1\"],\"event\":\"E9\",\"exception_type\":\"cornice_swagger.swagger.CorniceSwaggerException\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (594 ms)",
+    "10. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[3],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H1 after test 3 rescues the victim\" -> {\"actual_order\":[3,13],\"event\":\"E10\",\"exception_type\":\"cornice_swagger.swagger.CorniceSwaggerException\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"restore_changed\":true,\"restored\":\"H1\",\"unexpected_nodes\":0} (601 ms)",
+    "11. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E8\"],\"polluter\":3,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 10,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 10,
+    "tool_calls": 10,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

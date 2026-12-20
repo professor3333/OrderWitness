@@ -1,0 +1,51 @@
+{
+  "run_id": "re14a6c12f26baf89",
+  "resumed": false,
+  "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "re14a6c12f26baf89",
+    "claim_level": "order_witness",
+    "polluter": "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_04",
+    "victim": "tests/test_pyJsonFriendly.py::TestPyJsonFriendly::test_01",
+    "handle": null,
+    "witness": "re14a6c12f26baf89/probe/5/b150519cc86b88a4",
+    "rescue": null
+  },
+  "decided_by": "policy",
+  "stop": "inseparable",
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":6}} predicting \"the victim passes alone\" -> {\"actual_order\":[6],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (380 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5],\"recipe\":\"pair\",\"victim_id\":6}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (562 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2],\"recipe\":\"pair\",\"victim_id\":6}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[0,1,2,6],\"event\":\"E3\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (322 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[3,4,5],\"recipe\":\"pair\",\"victim_id\":6}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[3,4,5,6],\"event\":\"E4\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (339 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[3,4],\"recipe\":\"pair\",\"victim_id\":6}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[3,4,6],\"event\":\"E5\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (341 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[5],\"recipe\":\"pair\",\"victim_id\":6}} predicting \"the victim fails after test 5 alone\" -> {\"actual_order\":[5,6],\"event\":\"E6\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (272 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[5],\"recipe\":\"observe\",\"victim_id\":6}} predicting \"the victim fails after test 5 again, while it is observed\" -> {\"actual_order\":[5,6],\"changed\":[],\"event\":\"E7\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (315 ms)",
+    "8. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E6\"],\"polluter\":5,\"span_ids\":[],\"victim\":6}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 7,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 7,
+    "tool_calls": 7,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

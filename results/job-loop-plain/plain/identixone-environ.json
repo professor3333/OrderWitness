@@ -1,0 +1,52 @@
+{
+  "run_id": "ra9312638caeba9c2",
+  "resumed": false,
+  "policy_hash": "2b622e53f582c3c0af53b0b15448d93ace9a2e610a03a562825a291620261358",
+  "model_id": null,
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "ra9312638caeba9c2",
+    "claim_level": "order_witness",
+    "polluter": "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_valid_var",
+    "victim": "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix",
+    "handle": null,
+    "witness": "ra9312638caeba9c2/probe/6/0d52694d3f980561",
+    "rescue": null
+  },
+  "decided_by": "policy",
+  "stop": "inseparable",
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (268 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (379 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 7 earlier tests\" -> {\"actual_order\":[0,1,2,3,4,5,6,13],\"event\":\"E3\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (362 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 4 earlier tests\" -> {\"actual_order\":[0,1,2,3,13],\"event\":\"E4\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (340 ms)",
+    "5. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,5,6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 3 earlier tests\" -> {\"actual_order\":[4,5,6,13],\"event\":\"E5\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (376 ms)",
+    "6. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[4,5],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after these 2 earlier tests\" -> {\"actual_order\":[4,5,13],\"event\":\"E6\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (331 ms)",
+    "7. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[6],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 6 alone\" -> {\"actual_order\":[6,13],\"event\":\"E7\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (285 ms)",
+    "8. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[6],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 6 again, while it is observed\" -> {\"actual_order\":[6,13],\"changed\":[],\"event\":\"E8\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (326 ms)",
+    "9. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E7\"],\"polluter\":6,\"span_ids\":[],\"victim\":13}} -> accepted"
+  ],
+  "decisions_paid": 0,
+  "decisions_reused": 0,
+  "probes_paid": 8,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 0,
+    "executions": 8,
+    "tool_calls": 8,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}
