@@ -29,7 +29,7 @@ only as fair as what each of them is given. So this record fixes what every arm 
 | **Fixed** | job policy 6: the static reading's suspects first, then narrowing | restores the polluter's own handles, the likeliest first | none |
 | **Plain** | narrowing alone | restores every handle of the job: the keys in order of name, then the attributes | none |
 | **Adaptive** | as fixed | the model chooses which of the polluter's handles to restore, and when to stop | 7B |
-| **General** | the model chooses every replay after the shared first step, from the same tools | the same model, in the same loop | 7B |
+| **General** | the model chooses every replay after the shared first step, from the same tools, except the observing one | the same model, in the same loop | 7B |
 | **One-shot** | the model names it from the first context, with no further replay | in the same answer | 7B |
 | **Existing tool** | detect-test-pollution, as its documentation says to run it | it does not look for state | none |
 
@@ -41,6 +41,15 @@ only as fair as what each of them is given. So this record fixes what every arm 
   environment keys: attributes are known only after an observing replay.
 - **The general arm is a minimal loop of our own, not mini-SWE-agent.** That agent works through a shell. Giving it one
   would break the rule that a model's text never reaches execution, and taking it away would leave only its prompt.
+- **The general arm gets the same observing replay as the others.** No model may ask for one
+  ([ADR 0020](0020-observed-attribute-handles.md)), so the controller makes it once, on the first pair the model
+  witnesses, and charges the job for it. Without it, the arm could never claim an attribute, for a reason that has nothing
+  to do with its choices. It also has the guards of the adaptive arm: a claim is offered only after a rescue, a repeated
+  probe is answered from its receipt, and two decisions in a row that teach nothing end the job.
+- **A one-shot answer is a nomination, not a submission.** A submission rests on the job's own receipts, and that rule
+  does not change. A nomination rests on none, and the report says so.
+- **The commands** are `ow investigate` with `--strategy ddmin` for plain, and with `--model-decides answer` or
+  `--model-decides replays` for one-shot and general. Each is a policy with a digest of its own.
 - **The 1.5B is not an arm.** It has had no supported mechanism on the incidents it was asked about under policies 2 to
   6, so it would add hours and no information about the question.
 

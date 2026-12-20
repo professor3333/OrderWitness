@@ -43,6 +43,21 @@ class Submission(StrictModel):
         return hashlib.sha256(canonical_json(self.model_dump(mode="json")).encode()).hexdigest()
 
 
+class Nomination(StrictModel):
+    """A claim that no probe of its job tested: the one-shot arm's answer (ADR 0025).
+
+    It is never frozen as a :class:`Submission`, which always rests on receipts. Only the
+    independent verifier can say whether it is worth anything.
+    """
+
+    schema_version: Literal[1]
+    run_id: str
+    claim_level: ClaimLevel
+    polluter: NodeId
+    victim: NodeId
+    handle: StateHandle | None = None
+
+
 def rescued_handle(seen: Observed, pair: tuple[TestHandle, TestHandle]) -> str | None:
     """The state handle a restore probe of exactly ``pair`` put back, if that rescued the victim.
 

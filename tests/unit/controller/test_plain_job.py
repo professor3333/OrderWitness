@@ -1,6 +1,6 @@
 """The plain search: the same tools and handles as the fixed policy, without the static reading."""
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
@@ -36,17 +36,10 @@ from tests.unit.controller.world import (
     incident,
     ranking,
 )
-from tests.unit.ledger.helpers import FakeClock
 from tests.unit.ledger.test_metered import ORDER
 
 FOREIGN = StateHandle(kind="env", name="OW_AAA")
 """A key only another test writes, first by name."""
-
-
-@pytest.fixture
-def ledger(tmp_path: Path) -> Iterator[Ledger]:
-    with Ledger.open(tmp_path / "ledger.db", clock=FakeClock()) as opened:
-        yield opened
 
 
 def run(

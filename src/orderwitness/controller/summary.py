@@ -12,7 +12,7 @@ _CLAIMS = {ClaimLevel.MECHANISM: "a mechanism", ClaimLevel.ORDER_WITNESS: "an or
 
 def summarize(report: JobReport) -> str:
     lines = [_headline(report)]
-    submission = report.submission
+    submission = report.submission or report.nomination
     if submission is not None:
         lines += [f"  polluter: {submission.polluter}", f"  victim:   {submission.victim}"]
         if submission.handle is not None:
@@ -37,6 +37,12 @@ def summarize(report: JobReport) -> str:
 
 
 def _headline(report: JobReport) -> str:
+    if report.nomination is not None:
+        claim = _CLAIMS[report.nomination.claim_level]
+        return (
+            f"job nominated {claim}, by the model's one answer; nothing here tested it,"
+            " and the independent verifier decides"
+        )
     submission = report.submission
     if report.end is JobEnd.CLOSED or submission is None:
         verdict = "unknown" if report.verdict is None else report.verdict.value

@@ -110,7 +110,7 @@ def jobs(results: Path, signed: list[dict[str, Any]]) -> list[dict[str, Any]]:
         for job in json.loads(index.read_text())["jobs"]:
             report_path = index.parent / job["arm"] / f"{job['incident']}.json"
             report = json.loads(report_path.read_text())
-            submission = report.get("submission")
+            submission = report.get("submission") or report.get("nomination")
             handle = (submission or {}).get("handle")
             named = None if handle is None else f"{handle['kind']}:{handle['name']}"
             verdict = waiting.get((run, job["incident"]))

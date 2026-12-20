@@ -12,6 +12,13 @@ from importlib import resources
 
 SYSTEM = "system/v3"
 TASK = "task/v2"
+"""A model that chooses which state handle to restore, once the polluter is known."""
+LOOP_SYSTEM = "system/loop1"
+LOOP_TASK = "task/loop1"
+"""A model that chooses every replay after the references (ADR 0025)."""
+ANSWER_SYSTEM = "system/answer1"
+ANSWER_TASK = "task/answer1"
+"""A model that answers once, with no replay of its own (ADR 0025)."""
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,12 @@
+VICTIM: test $victim
+TARGET FAILURE: $failure
+EARLIER TESTS, IN CAPTURED ORDER: $predecessors
+
+DATA, suspects from a static reading of each earlier test's source (hints, not evidence):
+$suspects
+
+DATA, state handles a claim may name:
+$states
+
+DATA, steps so far:
+$steps

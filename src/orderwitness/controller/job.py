@@ -39,6 +39,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
+from typing import Any
 
 from pydantic import ValidationError
 
@@ -55,7 +56,7 @@ from orderwitness.controller.rules import (
     witnessed_pair,
 )
 from orderwitness.controller.steps import OUTAGE, Actor, Step, action_key
-from orderwitness.controller.submit import Submission, SubmissionDesk
+from orderwitness.controller.submit import Nomination, Submission, SubmissionDesk
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget, Charge
 from orderwitness.ledger.decisions import DecisionOutcome, DecisionStore, MeteredDecisions
 from orderwitness.ledger.durable import DurableStore
@@ -85,7 +86,16 @@ from orderwitness.models.handle import StateHandle, is_placebo
 from orderwitness.models.incident import IncidentManifest
 from orderwitness.probe.narrow import narrow
 from orderwitness.probe.search import Strategy, suspect_sets
-from orderwitness.prompts import SYSTEM, TASK, Prompt, load
+from orderwitness.prompts import (
+    ANSWER_SYSTEM,
+    ANSWER_TASK,
+    LOOP_SYSTEM,
+    LOOP_TASK,
+    SYSTEM,
+    TASK,
+    Prompt,
+    load,
+)
 from orderwitness.providers.base import Provider
 from orderwitness.tools.actions import (
     MAX_ORDER,
@@ -94,6 +104,7 @@ from orderwitness.tools.actions import (
     ProbeRecipe,
     StopDecision,
     StopReason,
+    SubmitDecision,
     Tool,
 )
 from orderwitness.tools.broker import Broker
@@ -129,9 +140,29 @@ class JobUnfinishedError(LedgerError):
     code = "UNFINISHED"
 
 
+class ModelRole(StrEnum):
+    """What a job's model decides. The first is the product's; ADR 0025 compares the others."""
+
+    HANDLES = "handles"
+    """Which of the polluter's state handles to restore, once the fixed policy found the pair."""
+    REPLAYS = "replays"
+    """Every replay after the references, from the same tools: the general agent."""
+    ANSWER = "answer"
+    """The whole claim, once, from the first context: the one-shot model."""
+
+
+PROMPTS = {
+    ModelRole.HANDLES: (SYSTEM, TASK),
+    ModelRole.REPLAYS: (LOOP_SYSTEM, LOOP_TASK),
+    ModelRole.ANSWER: (ANSWER_SYSTEM, ANSWER_TASK),
+}
+
+
 class JobEnd(StrEnum):
     SUBMITTED = "submitted"
     """A claim was frozen; the run waits for the independent verifier."""
+    NOMINATED = "nominated"
+    """The model named a claim that nothing in the job tested; the verifier decides alone."""
     CLOSED = "closed"
     """No claim: the run closed as inconclusive or unsupported."""
 
@@ -142,6 +173,8 @@ class LoopStop(StrEnum):
     TIMED_OUT = "timed_out"
     """The references did not hold, and each replay that failed to hold one hit its time limit.
     It showed nothing, so nothing says whether the failure reproduces."""
+    NO_ANSWER = "no_answer"
+    """A model with one answer gave none that the job could read, and gets no second."""
 
 
 class SubmissionStore(DurableStore[Submission]):
@@ -177,8 +210,10 @@ class JobReport(StrictModel):
     end: JobEnd
     references_held: bool
     submission: Submission | None
+    nomination: Nomination | None = None
+    """A one-shot model's untested claim; a job never has both."""
     decided_by: Actor | None
-    """Who made the accepted submission: the fixed policy or the model."""
+    """Who made the accepted submission or the nomination: the fixed policy or the model."""
     stop: StopReason | LoopStop | None
     verdict: Verdict | None
     steps: tuple[str, ...]
@@ -196,11 +231,12 @@ def job_policy(
     system: Prompt,
     task: Prompt,
     strategy: Strategy = Strategy.RANKED,
+    role: ModelRole = ModelRole.HANDLES,
 ) -> str:
     """Everything that decides a job's choices; changing any part makes a new job.
 
-    The strategy is written only when it is not the default, so the digest of every policy
-    recorded before there was a choice still names the same policy.
+    The strategy and the model's role are written only when they are not the default, so the
+    digest of every policy recorded before there was a choice still names the same policy.
     """
     described: dict[str, object] = {
         "tool": "investigate",
@@ -213,6 +249,8 @@ def job_policy(
     }
     if strategy is not Strategy.RANKED:
         described["strategy"] = strategy.value
+    if role is not ModelRole.HANDLES:
+        described["model_decides"] = role.value
     return digest(canonical_json(described))
 
 
@@ -294,6 +332,7 @@ def investigate(
     provider: Provider | None = None,
     budget: Budget = DEFAULT_BUDGET,
     strategy: Strategy = Strategy.RANKED,
+    role: ModelRole = ModelRole.HANDLES,
     replay: bool = False,
 ) -> JobReport:
     """Run the job for this incident, tree, image and policy, or resume or replay it.
@@ -302,16 +341,18 @@ def investigate(
     and the string literals the victim's code names. Without a provider, only the fixed
     policy decides. The ``ddmin`` strategy is the comparison's plain arm (ADR 0025): it
     narrows without suspects, then restores every handle of the job in order of name, and
-    it takes no model. A job is the incident on this source
-    tree and image under this policy, which names the model: a different model is a
-    different job, as the blueprint requires. With ``replay``, the job must already be in
+    it takes no model. ``role`` is what the model decides. A job is the incident on this
+    source tree and image under this policy, which names the model and its role: a different
+    model is a different job, as the blueprint requires. With ``replay``, the job must already be in
     the ledger, and is shown from its record without spending anything.
     """
     if provider is not None and strategy is not Strategy.RANKED:
         raise ValueError("a model chooses only among the handles a ranked search attributes")
-    system, task = load(SYSTEM), load(TASK)
+    if provider is None and role is not ModelRole.HANDLES:
+        raise ValueError("a job without a model has nothing for one to decide")
+    system, task = (load(name) for name in PROMPTS[role])
     model_id = None if provider is None else provider.model_id
-    policy_hash = job_policy(model_id, budget, system, task, strategy)
+    policy_hash = job_policy(model_id, budget, system, task, strategy, role)
     task_hash = digest(
         canonical_json(
             {"incident": manifest.model_dump(mode="json"), "tree": source_tree, "image": image}
@@ -355,6 +396,7 @@ def investigate(
         lease=lease,
         budget=budget,
         strategy=strategy,
+        role=role,
         prompts=(system, task),
     )
     job.explore()
@@ -400,6 +442,7 @@ class Investigation:
         lease: Lease | None,
         budget: Budget,
         strategy: Strategy,
+        role: ModelRole,
         prompts: tuple[Prompt, Prompt],
     ) -> None:
         self.ledger = ledger
@@ -407,6 +450,7 @@ class Investigation:
         self.ranking = tuple(ranking)
         self.named = named
         self.strategy = strategy
+        self.role = role
         self.victim_node = manifest.victim
         self.provider = provider
         self.run_id = run_id
@@ -437,6 +481,7 @@ class Investigation:
             )
         )
         self.steps: list[Step] = []
+        self.nominated: Nomination | None = None
         self.references_held = False
         self.stop: StopReason | LoopStop | None = None
         self._latest: dict[str, Step] = {}
@@ -505,6 +550,12 @@ class Investigation:
         try:
             self.references_held = self._references()
             if not self.references_held:
+                return
+            if self.role is ModelRole.ANSWER:
+                self._ask_once()
+                return
+            if self.role is ModelRole.REPLAYS:
+                self._let_the_model_loop()
                 return
             polluter = self._search()
             if polluter is not None:
@@ -606,7 +657,6 @@ class Investigation:
         self.stop = StopReason.INSEPARABLE
 
     def _ask_the_model(self, polluter: int) -> None:
-        assert self.decisions is not None  # noqa: S101 - only a job with a model asks one
         stalled = NoProgress()
         written = [option.id for option in self.facts.states if polluter in option.writers]
         while self.desk.accepted is None:
@@ -621,26 +671,94 @@ class Investigation:
                 claimable=self.desk.rescued(polluter),
                 explained=True,
             )
-            messages = pack(self.facts, self.steps, system=self.system, task=self.task)
-            reply = self.decisions.decide(messages, schema).receipt
-            if reply.outcome is DecisionOutcome.OUTAGE:
-                outage = ToolResult(
-                    tool=None, dispatched=False, code=OUTAGE, message="the model did not answer"
-                )
-                step = self._append(Actor.MODEL, None, outage)
-            else:
-                decision = self.registry.validate(reply.text, self.handles)
-                if isinstance(decision, ToolResult):
-                    step = self._append(Actor.MODEL, None, decision)
-                elif isinstance(decision, StopDecision):
-                    self._append(Actor.MODEL, decision, ToolResult(tool=Tool.STOP, dispatched=True))
-                    self.stop = decision.args.reason
-                    return
-                else:
-                    step = self.act(Actor.MODEL, decision)
-            if self.desk.accepted is None and stalled.record(step):
-                self.stop = StopReason.NO_PROGRESS
+            if not self._model_goes_on(schema, stalled):
                 return
+
+    def _let_the_model_loop(self) -> None:
+        """The general agent: the model chooses every replay, with the fixed policy's guards.
+
+        The first pair it witnesses is replayed once more to see which attributes changed, as
+        the fixed policy does, because no model may ask for that (ADR 0020).
+        """
+        stalled = NoProgress()
+        polluter: int | None = None
+        while self.desk.accepted is None:
+            found = witnessed_pair(self.steps, self.victim)
+            if polluter is None and found is not None:
+                polluter = found[0]
+                self._observe(polluter)
+            tried = {} if polluter is None else restored(self.steps, polluter)
+            schema = job_schema(
+                self.handles,
+                self.victim,
+                TOOLS,
+                recipes={ProbeRecipe.PAIR, ProbeRecipe.RESTORE},
+                restorable=[option.id for option in self.facts.states if option.id not in tried],
+                claimable=set() if polluter is None else self.desk.rescued(polluter),
+                explained=True,
+            )
+            if not self._model_goes_on(schema, stalled):
+                return
+
+    def _model_goes_on(self, schema: dict[str, Any], stalled: NoProgress) -> bool:
+        """Take one decision and its step; False once the model stopped or learns nothing more."""
+        decision = self._decide(schema)
+        if isinstance(decision, StopDecision):
+            self._stopped(decision)
+            return False
+        if isinstance(decision, ToolResult):
+            step = self._append(Actor.MODEL, None, decision)
+        else:
+            step = self.act(Actor.MODEL, decision)
+        if self.desk.accepted is None and stalled.record(step):
+            self.stop = StopReason.NO_PROGRESS
+            return False
+        return True
+
+    def _ask_once(self) -> None:
+        """The one-shot model: one claim from the first context, which no probe here tests."""
+        schema = job_schema(self.handles, self.victim, {Tool.SUBMIT}, explained=True)
+        decision = self._decide(schema)
+        if isinstance(decision, StopDecision):
+            self._stopped(decision)
+            return
+        if isinstance(decision, SubmitDecision) and decision.args.victim == self.victim:
+            args = decision.args
+            self.nominated = Nomination(
+                schema_version=1,
+                run_id=self.run_id,
+                claim_level=args.claim_level,
+                polluter=self.handles.node(args.polluter),
+                victim=self.victim_node,
+                handle=None if args.handle is None else self.handles.state_of(args.handle),
+            )
+            result = ToolResult(tool=Tool.SUBMIT, dispatched=True, output="nominated, untested")
+            self._append(Actor.MODEL, decision, result)
+            return
+        if not isinstance(decision, ToolResult):
+            decision = ToolResult(
+                tool=decision.action,
+                dispatched=False,
+                code=Refusal.BAD_ARGS,
+                message="this job takes one claim about its victim, or a stop",
+            )
+        self._append(Actor.MODEL, None, decision)
+        self.stop = LoopStop.NO_ANSWER
+
+    def _decide(self, schema: dict[str, Any]) -> Decision | ToolResult:
+        """One paid decision from the model, or what was wrong with it."""
+        assert self.decisions is not None  # noqa: S101 - only a job with a model asks one
+        messages = pack(self.facts, self.steps, system=self.system, task=self.task)
+        reply = self.decisions.decide(messages, schema).receipt
+        if reply.outcome is DecisionOutcome.OUTAGE:
+            return ToolResult(
+                tool=None, dispatched=False, code=OUTAGE, message="the model did not answer"
+            )
+        return self.registry.validate(reply.text, self.handles)
+
+    def _stopped(self, decision: StopDecision) -> None:
+        self._append(Actor.MODEL, decision, ToolResult(tool=Tool.STOP, dispatched=True))
+        self.stop = decision.args.reason
 
     # The end ------------------------------------------------------------------
 
@@ -649,16 +767,21 @@ class Investigation:
         decided_by = next(
             (s.actor for s in self.steps if s.result.tool is Tool.SUBMIT and s.result.ok), None
         )
-        if self.desk.accepted is None and self.references_held:
+        if self.desk.accepted is None and self.nominated is None and self.references_held:
             found = witnessed_pair(self.steps, self.victim)
             if found is not None:
                 polluter, event = found
                 self.act(Actor.POLICY, policy.witness(polluter, self.victim, [event]))
                 decided_by = Actor.POLICY
         accepted = self.desk.accepted
+        verdict: Verdict | None = None
         if accepted is not None:
             self._frozen(accepted)
-            end, verdict = JobEnd.SUBMITTED, None
+            end = JobEnd.SUBMITTED
+        elif self.nominated is not None:
+            self._replayed()
+            self._on_to_verifying()
+            end = JobEnd.NOMINATED
         else:
             verdict = self._closed()
             end = JobEnd.CLOSED
@@ -671,7 +794,8 @@ class Investigation:
             end=end,
             references_held=self.references_held,
             submission=accepted,
-            decided_by=decided_by if accepted is not None else None,
+            nomination=self.nominated,
+            decided_by=None if end is JobEnd.CLOSED else decided_by,
             stop=self.stop,
             verdict=verdict,
             steps=tuple(report(step) for step in self.steps),
@@ -699,13 +823,22 @@ class Investigation:
             if stored is None:
                 raise LedgerIntegrityError(f"the claim run {self.run_id} froze is missing")
             return
-        phase = self.ledger.run(self.run_id).phase
-        if phase is RunPhase.INCONCLUSIVE:
-            raise LedgerIntegrityError(f"run {self.run_id} was closing without a claim before")
+        self._not_closing()
         if stored is None:
             self.stores.submissions.put(self.run_id, accepted)
+        self._on_to_verifying()
+
+    def _not_closing(self) -> None:
+        if self.ledger.run(self.run_id).phase is RunPhase.INCONCLUSIVE:
+            raise LedgerIntegrityError(f"run {self.run_id} was closing without a claim before")
+
+    def _on_to_verifying(self) -> None:
+        """Hand the run over to the verifier; a replay, which has no lease, changes nothing."""
+        if self.lease is None:
+            return
+        self._not_closing()
         lease = self.ledger.renew(self.lease, ttl_ms=LEASE_TTL_MS)
-        if phase is RunPhase.EXPLORING:
+        if self.ledger.run(self.run_id).phase is RunPhase.EXPLORING:
             self.ledger.advance(lease, RunPhase.VERIFYING)
 
     def _closed(self) -> Verdict:

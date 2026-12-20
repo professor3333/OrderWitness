@@ -30,7 +30,7 @@ from orderwitness.console import (
     describe,
 )
 from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors, victim_names
-from orderwitness.controller.job import JobEnd, JobReport, JobStores, investigate
+from orderwitness.controller.job import JobEnd, JobReport, JobStores, ModelRole, investigate
 from orderwitness.controller.summary import summarize
 from orderwitness.ledger.errors import LedgerError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
@@ -216,7 +216,9 @@ def _add_investigate_parser(
             "instead. With --strategy ddmin nothing is ranked: the order is narrowed blindly and "
             "every handle is restored in order of name. Every replay and model call is reserved "
             "in the ledger before it starts, so the same job run again resumes. "
-            "Exit status 0 means a claim was frozen for the independent verifier and 1 means "
+            "--model-decides gives the model less or more to decide, for the comparison of the "
+            "product with a one-shot model and a general agent. "
+            "Exit status 0 means a claim was made for the independent verifier and 1 means "
             "the job closed without one. " + _EXIT_HELP
         ),
     )
@@ -234,6 +236,15 @@ def _add_investigate_parser(
         "--model",
         choices=sorted(PINS),
         help="ask this pinned local model which of several handles to restore (default: none)",
+    )
+    investigate.add_argument(
+        "--model-decides",
+        choices=[role.value for role in ModelRole],
+        default=ModelRole.HANDLES.value,
+        help=(
+            "which of several handles to restore (default), every replay after the references, "
+            "or the whole answer at once, which nothing in the job then tests"
+        ),
     )
     investigate.add_argument(
         "--strategy",
@@ -576,6 +587,9 @@ def _run_investigate(args: argparse.Namespace) -> int:
     strategy = Strategy(args.strategy)
     if args.model is not None and strategy is not Strategy.RANKED:
         raise InputError("--model needs --strategy ranked: a plain search asks no model")
+    role = ModelRole(args.model_decides)
+    if args.model is None and role is not ModelRole.HANDLES:
+        raise InputError(f"--model-decides {role.value} needs --model")
     if args.candidate is not None and args.container is None:
         raise InputError("--candidate needs --container: the verifier replays in containers")
     runner = _runner(
@@ -604,6 +618,7 @@ def _run_investigate(args: argparse.Namespace) -> int:
                 named=named,
                 provider=provider,
                 strategy=strategy,
+                role=role,
                 replay=args.replay,
             )
 
@@ -627,7 +642,7 @@ def _run_investigate(args: argparse.Namespace) -> int:
     print(summarize(report))
     for line in _investigate_next(args, manifest, report, tree, image):
         print(line)
-    return EXIT_OK if report.end is JobEnd.SUBMITTED else EXIT_NEGATIVE
+    return EXIT_NEGATIVE if report.end is JobEnd.CLOSED else EXIT_OK
 
 
 def _investigate_next(
@@ -637,7 +652,7 @@ def _investigate_next(
     tree: str,
     image: str,
 ) -> list[str]:
-    submission = report.submission
+    submission = report.submission or report.nomination
     if submission is None:
         return []
     if submission.handle is None:

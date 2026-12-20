@@ -28,7 +28,7 @@ from orderwitness.models.handle import StateHandle
 from orderwitness.models.signature import ExceptionType
 from orderwitness.prompts import SYSTEM, TASK, Prompt, load
 from orderwitness.providers.base import Message, Role
-from orderwitness.tools.actions import StateId, TestHandle, Tool
+from orderwitness.tools.actions import StateId, TestHandle
 
 PACK_TOKENS = 2_560
 """A prompt's budget: twelve of them fit the blueprint's 32k input tokens for a whole job."""
@@ -174,8 +174,6 @@ def _outcome(step: Step) -> str:
     result = step.result
     if not result.ok:
         return f"{result.code}: {result.message}"
-    if result.tool is Tool.SUBMIT:
-        return "accepted"
     return result.output + (" (truncated)" if result.truncated else "")
 
 

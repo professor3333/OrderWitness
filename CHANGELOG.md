@@ -22,6 +22,9 @@ projects.
 - `ow investigate --strategy ddmin`, the plain search of the paired comparison
   ([ADR 0025](docs/decisions/0025-comparison-arms.md), [#122]). It narrows the order without ranking any test, then
   restores every handle of the job. The default search and the digests of earlier policies do not change.
+- `ow investigate --model-decides`, the comparison's other two model arms ([#122]). With `answer`, the model names the
+  polluter and the state once, and nothing in the job tests it, so the report calls it a nomination. With `replays`, the
+  model chooses every replay after the first two. The default, `handles`, is unchanged.
 
 ### Changed
 

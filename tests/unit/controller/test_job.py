@@ -1,7 +1,7 @@
 """The job loop: references, the fixed fast path, model decisions, stop rules and resumption."""
 
 import json
-from collections.abc import Iterator, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -64,12 +64,6 @@ def submit(level: str, evidence: Sequence[str], handle: str | None = None) -> st
 
 def stop(reason: str) -> str:
     return json.dumps({"action": "stop", "args": {"reason": reason}})
-
-
-@pytest.fixture
-def ledger(tmp_path: Path) -> Iterator[Ledger]:
-    with Ledger.open(tmp_path / "ledger.db", clock=FakeClock()) as opened:
-        yield opened
 
 
 def run(
