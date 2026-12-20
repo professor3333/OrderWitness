@@ -46,6 +46,13 @@ stays at v2.
 - A rescue is still not a verdict. Under policies 4 and 5 the 1.5B claimed ljson's `test.data:data` after a real rescue,
   and the verifier did not support it.
 
+## Result
+
+Dated 2026-12-20. The [declared run](../../results/job-loop-policy6/README.md) on the 8 development incidents met every
+expectation, so by the rule declared before it, policy 6 is frozen for the comparison. The fixed policy was unchanged,
+and the 7B kept its three mechanisms. The 7B also claimed a handle on ljson that the verifier does not support, which
+it had not done under policy 4.
+
 ## Alternatives considered
 
 - **Keep policy 5.** The refusals would go on showing how often a model claims too early. That is known for both models,

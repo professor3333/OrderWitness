@@ -102,13 +102,17 @@ verifier supports it. All times are whole commands.
 | [Policy 5](../results/job-loop-policy5/README.md), a check of what a model is shown and offered | the 8 that reach a model | fixed | 3 | 4 | 0 | 80 | 0 | 94 s (20 s) |
 | | | 1.5B model | 0 | 7 | 0 | 65 | 22 | 213 s (32 s) |
 | | 2 of the 8 | 7B model | 1 | 0 | 1 | 17 | 4 | 446 s (323 s) |
+| [Policy 6](../results/job-loop-policy6/README.md), a claim only after a rescue | the same 8 | fixed | 3 | 4 | 0 | 80 | 0 | 112 s (31 s) |
+| | | 1.5B model | 0 | 7 | 0 | 65 | 15 | 211 s (51 s) |
+| | | 7B model | 3 | 3 | 1 | 81 | 35 | 2,150 s (417 s) |
 
 <sub>The model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed a second time.
 The exception is the 1.5B's claim on ljson, which the verifier refused under policy 4, because the transferred value
 gave a different failure; the 1.5B made the same claim under policy 5. In policy 4's development run, the fixed arm made
 10 claims and the verifier refused one, also ljson's, whose transfer could not be tested; in its held-out run, it
-supported both. Policy 5's check made no new claim, so nothing was signed, and the table leaves out two repeat runs of
-the 1.5B on two incidents. The 32 incidents of policy 4 are the 13 development incidents plus the 19 held-out ones,
+supported both. The checks of policies 5 and 6 made no claim the verifier had not already judged, so nothing was signed;
+under policy 6 the 7B joined the 1.5B in its claim on ljson. The table leaves out two repeat runs of the 1.5B on two
+incidents, under policy 5. The 32 incidents of policy 4 are the 13 development incidents plus the 19 held-out ones,
 which were seen by then.</sub>
 
 - **The fixed policy does the work.** Every mechanism above that the verifier supported was found by the fixed policy,
@@ -145,8 +149,10 @@ replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the 
 
 ## Not measured yet
 
-- **The paired comparison.** The fixed ranked policy against flakehound, a one-shot model, a constrained general
-  agent, and the adaptive loop, at matched budgets (milestone 5). The [set](../benchmark/locked/README.md) is locked: 24
+- **The paired comparison.** The fixed ranked policy against a plain search, an existing tool, a one-shot model, a
+  constrained general agent and the adaptive loop, at matched budgets (milestone 5,
+  [#122](https://github.com/professor3333/OrderWitness/issues/122)). flakehound, the closest tool, needs Python 3.10 or
+  newer, and the whole set runs on 3.6 to 3.8. The [set](../benchmark/locked/README.md) is locked: 24
   positives and 12 negative controls. No policy has run on it, and the run needs a declaration first.
 - **Writer recall@5.** Retrieval cannot be scored until there is a code index (`locate` and `read` are planned).
 - **Model variability over three seeds.** One source of it is known: the 1.5B's first choice can change with the replay

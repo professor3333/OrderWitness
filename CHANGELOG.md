@@ -41,6 +41,10 @@ projects.
   third victim, because the first two victims' orders run past the 15-second replay limit. 25 incidents are now held
   out, 24 of them never read for their state, the number the blueprint's locked evaluation asks for
   ([results](results/screening/README.md#thirteenth-batch-positions-120129), [#115]).
+- Job policy 6, declared before the run and checked on the 8 development incidents that reach a model. The fixed policy
+  was unchanged and the 7B kept its three verified mechanisms, so policy 6 is frozen for the paired comparison. The 1.5B
+  still verifies none, and the 7B added a claim on ljson that the verifier does not support
+  ([results](results/job-loop-policy6/README.md), [#114]).
 - Finding the 12 controls took 22 tries on 19 screened repositories, in an order fixed before the first one ran
   ([results](results/locked-set/README.md)).
 - A ninth published hosted run reproduced all 16 bundles at the commit tagged `v0.4.0`

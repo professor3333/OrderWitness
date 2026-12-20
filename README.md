@@ -337,8 +337,12 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   fixed policy on the incidents it was asked about, and no better
 - [x] Job policy 5: no replay times in a model's prompt, and only the polluter's own handles on offer
   ([results](results/job-loop-policy5/README.md))
+- [x] Job policy 6: a mechanism claim on offer only after a rescue. This is the version frozen for the paired
+  comparison ([results](results/job-loop-policy6/README.md))
 - [x] A [locked evaluation set](benchmark/locked/README.md): 24 incidents no policy has seen, and 12 negative controls
-- [ ] The paired comparison against deterministic baselines and flakehound, on that set (milestone 5)
+- [ ] The paired comparison on that set, against deterministic baselines and an existing tool (milestone 5,
+  [#122](https://github.com/professor3333/OrderWitness/issues/122)). flakehound needs Python 3.10 or newer, and every
+  incident in the set runs on 3.6 to 3.8, so it cannot be that tool
 - [ ] A code index for `locate` and `read`
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
