@@ -339,6 +339,8 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   ([results](results/job-loop-policy5/README.md))
 - [x] Job policy 6: a mechanism claim on offer only after a rescue. This is the version frozen for the paired
   comparison ([results](results/job-loop-policy6/README.md))
+- [x] The plain search the comparison needs: the same 11 mechanisms as the fixed policy on 37 development incidents, with
+  326 replays against 283 ([results](results/job-loop-plain/README.md))
 - [x] A [locked evaluation set](benchmark/locked/README.md): 24 incidents no policy has seen, and 12 negative controls
 - [ ] The paired comparison on that set, against deterministic baselines and an existing tool (milestone 5,
   [#122](https://github.com/professor3333/OrderWitness/issues/122)). flakehound needs Python 3.10 or newer, and every

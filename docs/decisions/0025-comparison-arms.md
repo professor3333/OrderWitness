@@ -69,6 +69,12 @@ those digests, the order of arms for each incident, the seeds, the margin and th
 - Three arms load the 7B, which slows the replays on this machine. The order of arms is therefore shuffled for each
   incident, and timeouts are reported per arm.
 
+## Result: fixed is the comparator
+
+Dated 2026-12-20. In the [declared run](../../results/job-loop-plain/README.md) on 37 development incidents, fixed and
+plain verified the same 11 mechanisms, with 283 replays against 326. By the rule declared before it, the adaptive arm is
+compared with **fixed**. Plain still runs on the locked set.
+
 ## Alternatives considered
 
 - **Leave plain without any handles,** since a purely mechanical search knows none. Then it could never claim a

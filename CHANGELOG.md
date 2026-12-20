@@ -48,6 +48,9 @@ projects.
   was unchanged and the 7B kept its three verified mechanisms, so policy 6 is frozen for the paired comparison. The 1.5B
   still verifies none, and the 7B added a claim on ljson that the verifier does not support
   ([results](results/job-loop-policy6/README.md), [#114]).
+- The plain search against the fixed policy, declared before the run, on 37 development incidents. Both verified the same
+  11 mechanisms. The fixed policy needed 283 replays and the plain search 326, so the fixed policy is the method the
+  model is compared with ([results](results/job-loop-plain/README.md), [#122]).
 - Finding the 12 controls took 22 tries on 19 screened repositories, in an order fixed before the first one ran
   ([results](results/locked-set/README.md)).
 - A ninth published hosted run reproduced all 16 bundles at the commit tagged `v0.4.0`

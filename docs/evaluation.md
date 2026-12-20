@@ -105,18 +105,24 @@ verifier supports it. All times are whole commands.
 | [Policy 6](../results/job-loop-policy6/README.md), a claim only after a rescue | the same 8 | fixed | 3 | 4 | 0 | 80 | 0 | 112 s (31 s) |
 | | | 1.5B model | 0 | 7 | 0 | 65 | 15 | 211 s (51 s) |
 | | | 7B model | 3 | 3 | 1 | 81 | 35 | 2,150 s (417 s) |
+| [Plain search check](../results/job-loop-plain/README.md), before the paired comparison | 37 development | fixed | 11 | 25 | 0 | 283 | 0 | not comparable |
+| | | plain search | 11 | 25 | 0 | 326 | 0 | not comparable |
 
 <sub>The model arms' mechanism claims were the fixed arm's own, on the same handles, and were not signed a second time.
 The exception is the 1.5B's claim on ljson, which the verifier refused under policy 4, because the transferred value
 gave a different failure; the 1.5B made the same claim under policy 5. In policy 4's development run, the fixed arm made
 10 claims and the verifier refused one, also ljson's, whose transfer could not be tested; in its held-out run, it
 supported both. The checks of policies 5 and 6 made no claim the verifier had not already judged, so nothing was signed;
-under policy 6 the 7B joined the 1.5B in its claim on ljson. The table leaves out two repeat runs of the 1.5B on two
+under policy 6 the 7B joined the 1.5B in its claim on ljson. Nor did the plain search check, whose times include the
+host being asleep. The table leaves out two repeat runs of the 1.5B on two
 incidents, under policy 5. The 32 incidents of policy 4 are the 13 development incidents plus the 19 held-out ones,
 which were seen by then.</sub>
 
 - **The fixed policy does the work.** Every mechanism above that the verifier supported was found by the fixed policy,
   with no model call. A model has found some of them too, and none of its own.
+- **The static reading saves replays, and has found nothing more.** A plain search with the same handles, told neither
+  which test writes what nor what the victim names, verified the same 11 mechanisms on 37 development incidents, with 326
+  replays against 283. The fixed policy is therefore the method the model has to beat.
 - **The 7B chose as well as the fixed policy, at a much higher cost.** Policy 4 asks a model on 8 of the 32 incidents.
   On those, the 7B claimed the same 3 verified mechanisms, with 37 restore replays against 22 and about 21 minutes of
   inference. Loading it also slowed the replays on this 8 GB machine, and two jobs that never reach a model timed out,
