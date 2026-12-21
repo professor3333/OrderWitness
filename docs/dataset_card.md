@@ -7,7 +7,7 @@ pinned to exact revisions, each confirmed by replaying it in fresh containers. T
 
 ## Contents
 
-[ACTUAL RESULT, 2026-12-21] **67 incidents from 65 repositories.**
+[ACTUAL RESULT, 2026-12-21] **73 incidents from 71 repositories.**
 
 | Split | Incidents | What they have been used for |
 |:--|:--:|:--|
@@ -16,7 +16,7 @@ pinned to exact revisions, each confirmed by replaying it in fresh containers. T
 | Held out, now seen | 5 (engfmt, sporco, PyJsonFriendly, l293d, policyuniverse) | held out until policy 4's held-out run ([results](../results/job-loop-policy4-heldout/README.md)); development cases for any later policy |
 | [Locked evaluation set](../benchmark/locked/README.md) | 24 (impedance.py, jupyter-sigplot, compilertools, python-httpproblem, pythondi, PySyncDroid, devtracker, colltools, py_ev, py-vkontakte, plai, jackfruit, base10, qgrid, docker-pretty-ps, filestack-python, nodal, Tale, QTAF, flask-smorest, plcx, HARK, schematics_to_swagger, wellpathpy) | screening only, never read for their state; no policy runs on them before a declaration is pushed |
 | Held out | 1 (Verifone) | screening only, but its two tests were read during it, so it is not in the locked set |
-| Held out, after the lock | 5 (elemental, pytidy, mdutils, pytm, OccamTools) | screening only; screened after the locked set was fixed, so not in it, and not read for their state |
+| Held out, after the lock | 11 (elemental, pytidy, mdutils, pytm, OccamTools, Flask-JWT-Router, freezegun, saga, ReactOBus, pyradigm, observed) | screening only; screened after the locked set was fixed, so not in it, and not read for their state |
 
 **12 negative controls** complete the locked set, from 12 more repositories: four whose reported order passes, four
 whose victim fails with no test before it, and four whose failure is reported in the wrong phase
@@ -72,20 +72,20 @@ The dataset's polluters are kept with the screening records and used only to gra
 - Every order is **reconstructed**, and none is a recorded CI order. Other tests are sampled from the real collection,
   and the polluter is put at a random position, with a recorded seed. The victim goes last.
 - A sampled test that does not pass in the replayed order is dropped and the order redrawn. Other recorded victims of
-  the same project are left out by hand only for the hand-screened incidents. The drafter does not exclude them, so 9
-  of the 58 incidents from the screening sample hold at least one, which passes in its place in that order.
+  the same project are left out by hand only for the hand-screened incidents. The drafter does not exclude them, so 11
+  of the 69 incidents from the screening sample hold at least one, which passes in its place in that order.
 - The order qualifies only after a clean replay of the whole order fails with the target signature (`ow confirm`).
 - Projects whose tests write into their own tree get a writable scratch copy of the source. The original stays
   read-only ([ADR 0009](decisions/0009-scratch-copy-workspace.md)).
 
-**Yield:** 62 of the 139 screened repositories reproduced. One more incident comes from a secondary pair: in
-scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 77 that did not reproduce are
+**Yield:** 68 of the 149 screened repositories reproduced. One more incident comes from a secondary pair: in
+scikit-hep, the first victim fails alone, but another recorded pair reproduced. The 81 that did not reproduce are
 recorded with their reasons:
-- 23 did not confirm;
+- 24 did not confirm;
 - 14 declare only an unsupported Python;
 - 11 gave only invalid runs, in 10 of them because the recorded polluter fails even alone;
-- 12 had a collection failure, and 5 a build failure;
-- 7 had source that is no longer available;
+- 14 had a collection failure, and 5 a build failure;
+- 8 had source that is no longer available;
 - 3 had a victim that fails alone;
 - 2 had a pair that was not collected.
 
@@ -109,7 +109,7 @@ the repository. None exist yet.
   variables and attributes holding plain data can be tested as mechanisms.
 - **Several polluters.** A victim can have several recorded polluters. Search results are compared against the whole
   set.
-- **Small numbers.** 67 incidents from 65 repositories cannot support precise rates. Every page that reports a rate
+- **Small numbers.** 73 incidents from 71 repositories cannot support precise rates. Every page that reports a rate
   gives its denominator.
 
 ## License

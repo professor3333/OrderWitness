@@ -56,6 +56,10 @@ projects.
 - Screening positions 130–139: 5 of 10 reproduced, so 62 of 139. pytidy ran on the first Python 3.9 guest. The five
   new incidents are held out, outside the locked set, which stays as it was
   ([results](results/screening/README.md#fourteenth-batch-positions-130139), [#132]).
+- Screening positions 140–149: 6 of 10 reproduced, so 68 of 149. freezegun's image is built for amd64. A new ADR 0008
+  note, pushed before the first draft, leaves out a package that only the tests import and no file declares. The six
+  new incidents are held out, outside the locked set
+  ([results](results/screening/README.md#fifteenth-batch-positions-140149), [#135]).
 - Job policy 6, declared before the run and checked on the 8 development incidents that reach a model. The fixed policy
   was unchanged and the 7B kept its three verified mechanisms, so policy 6 is frozen for the paired comparison. The 1.5B
   still verifies none, and the 7B added a claim on ljson that the verifier does not support
@@ -440,3 +444,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#124]: https://github.com/professor3333/OrderWitness/issues/124
 [#130]: https://github.com/professor3333/OrderWitness/issues/130
 [#132]: https://github.com/professor3333/OrderWitness/issues/132
+[#135]: https://github.com/professor3333/OrderWitness/issues/135
