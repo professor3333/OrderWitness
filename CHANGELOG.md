@@ -25,6 +25,9 @@ projects.
 - `ow investigate --model-decides`, the comparison's other two model arms ([#122]). With `answer`, the model names the
   polluter and the state once, and nothing in the job tests it, so the report calls it a nomination. With `replays`, the
   model chooses every replay after the first two. The default, `handles`, is unchanged.
+- `ow existing-tool`, the comparison's last arm ([#122]): the pinned detect-test-pollution on the captured order, in the
+  same container boundary as a replay. Its report keeps only the tool's own progress lines, and a named polluter is
+  checked with `ow witness` like any other.
 
 ### Changed
 

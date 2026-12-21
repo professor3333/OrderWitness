@@ -63,6 +63,27 @@ order witness. Version 1.2.0 needs Python 3.8 and 1.1.1 needs 3.7, so it can run
 5 on Python 3.6 are reported as not compatible, and its rate is given both over all 24 and over those it can run on.
 flakehound and flake-doctor need newer versions than any incident in the set has.
 
+### How the existing tool runs (2026-12-21)
+
+`ow existing-tool` runs it once per incident, in a container like a replay's: the same image, limits and mounts, and no
+network.
+
+- **The command is the documented one:** `detect-test-pollution --failing-test V --testids-file FILE`. The file holds
+  the captured order, so the tool starts from the same order as every other arm. It runs the entry point that the
+  installed script runs. `python -m` would not work, because the tool names its own module as a pytest plugin, and
+  under `-m` that name is `__main__`.
+- **The release is the newest one that declares the guest's Python:** 1.2.0 from 3.8, 1.1.1 on 3.7. The wheel's digest
+  and its module's are checked before anything runs. Neither is committed.
+- **Every pytest it starts gets our runner's options,** through `PYTEST_ADDOPTS`: the same root directory, no cache
+  and the incident's disabled plugins. Without the root, node IDs could differ from the captured ones. Without the
+  cache setting, pytest would try to write to the read-only source.
+- **The whole run may take 360 s,** the time of 24 replays of 15 s each. The tool runs its pytests one after another in
+  one container, as it would on a developer's machine, so state on disk can carry from one of its runs to the next.
+- **A report keeps only the tool's own progress lines,** the type of any error it ended with, and the pytest runs it
+  started. Nothing the project's tests printed is kept.
+- **It counts any failure of the victim as the target failure,** and never checks a complement. So a named polluter is
+  only a candidate until `ow witness` establishes the pair.
+
 ### What must be true before the run is declared
 
 Each arm is built and checked on development incidents only. The frozen version of an arm is the digest of its policy,
