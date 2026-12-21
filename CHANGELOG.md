@@ -11,10 +11,11 @@ projects.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
 ### Added
 
-- Recipes and benchmark incidents for six more repositories: QTAF, flask-smorest, plcx, HARK, schematics_to_swagger and
-  wellpathpy. All six are held out.
+- Recipes and benchmark incidents for 20 more repositories, from screening positions 120 to 154. All 20 are held out.
 - A locked evaluation set ([ADR 0023](docs/decisions/0023-locked-evaluation-set.md), [#119]): the 24 held-out incidents
   that were never read for their state, and 12 negative controls with recipes of their own. A test fails if a locked
   incident changes, or if published results show a policy run on one ([set](benchmark/locked/README.md)).
@@ -353,7 +354,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.5.0
 [0.4.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.4.0
 [0.3.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.3.0
 [0.2.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.2.0
