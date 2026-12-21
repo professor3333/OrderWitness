@@ -1,13 +1,13 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 to 2026-12-21] The first 150 positions of the pre-registered screening order,
-screened in order with none skipped, in fifteen batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-21] All 155 positions of the pre-registered screening order,
+screened in order with none skipped, in fifteen batches of ten and a last batch of five, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments. Position 86 repeats
-position 52's repository and revision, so it is recorded as a duplicate, and 149 repositories were screened.
+position 52's repository and revision, so it is recorded as a duplicate, and 154 repositories were screened.
 
 ## Primary result
 
-**68 of 149 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**71 of 154 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -28,7 +28,8 @@ fresh trial.
 | 120–129 (2026-12-19), with scratch copies | 10 | 6 |
 | 130–139 (2026-12-21), with scratch copies | 10 | 5 |
 | 140–149 (2026-12-21), with scratch copies | 10 | 6 |
-| **All** | **149** | **68** |
+| 150–154 (2026-12-21), with scratch copies | 5 | 3 |
+| **All** | **154** | **71** |
 
 Positions 80–89 count nine: position 86 is a duplicate and is left out of the yield.
 
@@ -375,25 +376,51 @@ package that only the tests import, and that no file declares, is left out (`sci
   [locked evaluation set](../../benchmark/locked/README.md) was fixed, so none of them joins it, and none has been read
   for its state.
 
+### Last batch, positions 150–154
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 150 | `tukiains/cloudnetpy` | **reproduced** | the first victim; the other two gave unclean orders after three redraws |
+| 151 | `jnoortheen/dynamic-conf` | **reproduced** | all three victims, on the versions its `poetry.lock` pins |
+| 152 | `h2non/pook` | collection failed | its pinned pytest, 3.0.7, does not know `--rootdir`, as at #63 and #77 |
+| 153 | `MirkoRossini/zanna` | **reproduced** | both victims |
+| 154 | `ww-tech/primrose` | source unavailable | the repository is gone, although its organization remains |
+
+These five end the sample: every sampled repository now has a recorded outcome. No new rule was needed, so no note was
+added to ADR 0008 before the drafts.
+
+- **Two amd64 retries.** cloudnetpy's matplotlib 3.3.4 has no arm64 wheel for Python 3.6, and pook's `multidict`, which
+  aiohttp needs, has none for Python 3.8, so both images were built on the one amd64 retry.
+- **What the tests use, again.** The first locks for dynamic-conf, pook and zanna took every package their lock or
+  development requirements name, as `poetry install` or tox would. Earlier recipes install only what the code and tests
+  import, leaving out linters, documentation tools and coverage reporters, so the locks were redone that way before any
+  draft. Two of those first locks could not have been used anyway: one needed a source package that builds only on
+  Linux, and one asked for a `typing` release that Python 3.6 refuses.
+- **dynamic-conf's** `pytest.ini` names IPython's debugger as `--pdbcls`. pytest loads it only when a debugger opens,
+  so IPython is left out, and every run collected and ran without it.
+- **The three new incidents are held out**, outside the [locked evaluation set](../../benchmark/locked/README.md), and
+  none has been read for its state.
+
 ## What the failures say
 
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
-| Upstream gone | 8 | nothing: the source is lost (#0, #29, #65, #99, #109, #115, #126, #147) |
-| Runner and recorder limits | 29 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121, #130); dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48, #107); installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only under `src/` (#102); system programs such as `git` in the guest image (#101); passing the recorder's options other than on the command line, which a test's own argument parser reads (#103) |
+| Upstream gone | 9 | nothing: the source is lost (#0, #29, #65, #99, #109, #115, #126, #147, #154) |
+| Runner and recorder limits | 30 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121, #130); dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135, #152); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48, #107); installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only under `src/` (#102); system programs such as `git` in the guest image (#101); passing the recorder's options other than on the command line, which a test's own argument parser reads (#103) |
 | Out of scope by design | 4 | nothing: external services need a different evidence contract (#2, a live API; #89 and #149, data downloaded at import; #96, a polluter that downloads from Google Play) |
 | Reconstructed order | 23 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128, #137, #139, #143); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91, #108 and #137 too many tests skip or fail without the network, at #139 without tkinter, and at #143 with the cutoff's PyYAML, for three redraws |
 | Environment, or the polluter itself | 13 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64, #85 and #110), an old pin cannot start with what the cutoff resolves (#31, #40, #148) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
 | Build tools | 4 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66, #131) |
-| Reproduced | 68 | |
+| Reproduced | 71 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third ten,
 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth, 6 of the ninth, 5 of the tenth, 5 of
-the eleventh, 8 of the twelfth, 7 of the thirteenth, 7 of the fourteenth and 7 of the fifteenth. Twenty-four of those 92
-did not survive as incidents: twenty-three because a random reconstructed order brought in tests that fail, skip or
-change the state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108,
-#119, #128, #137, #139 and #143), and rxpy-backpressure (#32), whose orders run at the confirmation time limit.
+the eleventh, 8 of the twelfth, 7 of the thirteenth, 7 of the fourteenth, 7 of the fifteenth and 3 of the last five.
+Twenty-four of those 95 did not survive as incidents: twenty-three because a random reconstructed order brought in tests
+that fail, skip or change the state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98,
+#104, #105, #108, #119, #128, #137, #139 and #143), and rxpy-backpressure (#32), whose orders run at the confirmation
+time limit.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
 
 ### What state the incidents share
@@ -536,6 +563,9 @@ recipe ([`confirmations/`](confirmations/)):
 | [`ReactOBus-db-run.json`](../../benchmark/public/ReactOBus-db-run.json) | [`recipes/ReactOBus`](../../recipes/ReactOBus/) | `AttributeError` at `tests/test_db.py:57` |
 | [`pyradigm-save-load.json`](../../benchmark/public/pyradigm-save-load.json) | [`recipes/pyradigm`](../../recipes/pyradigm/) | `ConstantValuesException` at `pyradigm/base.py:1380` |
 | [`observed-callbacks.json`](../../benchmark/public/observed-callbacks.json) | [`recipes/observed`](../../recipes/observed/) | `AssertionError` at `observed_test.py:270` |
+| [`cloudnetpy-find-rain.json`](../../benchmark/public/cloudnetpy-find-rain.json) | [`recipes/cloudnetpy`](../../recipes/cloudnetpy/) | `AssertionError` at `tests/unit/test_classify.py:43` |
+| [`dynamic-conf-config-writing.json`](../../benchmark/public/dynamic-conf-config-writing.json) | [`recipes/dynamic-conf`](../../recipes/dynamic-conf/) | `NotImplementedError` at `dynamic_conf/_conf.py:80` |
+| [`zanna-class-decorated.json`](../../benchmark/public/zanna-class-decorated.json) | [`recipes/zanna`](../../recipes/zanna/) | `TypeError` at `zanna/_default_binder.py:99` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
@@ -552,8 +582,9 @@ batch's six, the ninth, tenth and eleventh batches' two each, the twelfth batch'
 have informed nothing but screening: together, 25 incidents from 25 repositories. Verifone's two tests were read during
 screening (above). The other 24 are the positives of the
 [locked evaluation set](../../benchmark/locked/README.md), so no policy runs on them before a declaration is pushed.
-The fourteenth batch's five (elemental to OccamTools) and the fifteenth batch's six (Flask-JWT-Router to observed) were
-screened after the set was locked. They are held out too, outside the set.
+The fourteenth batch's five (elemental to OccamTools), the fifteenth batch's six (Flask-JWT-Router to observed) and the
+last batch's three (cloudnetpy, dynamic-conf and zanna) were screened after the set was locked. They are held out
+too, outside the set.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,
@@ -563,12 +594,12 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **149 repositories is a rough estimate.** 68 of 149 is consistent with a wide range of true rates.
-  The ledger continues in the same order.
+- **154 repositories is a rough estimate.** 71 of 154 is consistent with a wide range of true rates.
+  The sample is used up; a larger one needs a new pre-registered draw.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
-- **Builds ran on arm64,** with eighteen amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
-  #72, #89, #93, #106, #107, #111, #113, #141).
+- **Builds ran on arm64,** with twenty amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
+  #72, #89, #93, #106, #107, #111, #113, #141, #150, #152).
 - **Image IDs** in the ledger are those of the original screening builds. The published locks had local path
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
   reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost
