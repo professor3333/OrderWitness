@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/raamana/pyradigm",
+  "revision": "01d47cf34a9af4bb104e2891559059a522221b4d",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "pyradigm/tests/test_old_pyradigm.py::test_set_existing_sample",
+    "pyradigm/tests/test_regress_dataset.py::test_num_features",
+    "pyradigm/tests/test_regress_dataset.py::test_eq_copy",
+    "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_sanity_checks",
+    "pyradigm/tests/test_old_pyradigm.py::test_get_nonexisting_class",
+    "pyradigm/tests/test_old_pyradigm.py::test_get_subset",
+    "pyradigm/tests/test_old_pyradigm.py::test_classes_setter",
+    "pyradigm/tests/test_regress_dataset.py::test_num_samples",
+    "pyradigm/tests/test_classify_dataset.py::test_eq_self",
+    "pyradigm/tests/test_regress_dataset.py::test_get_target_list",
+    "pyradigm/tests/test_regress_dataset.py::test_num_targets",
+    "pyradigm/tests/test_classify_dataset.py::test_unpickling",
+    "pyradigm/tests/test_classify_dataset.py::test_add",
+    "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+  ],
+  "victim": "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load",
+  "signature": {
+    "phase": "call",
+    "exception_type": "pyradigm.base.ConstantValuesException",
+    "location": "pyradigm/base.py:1380",
+    "message_fingerprint": "708713b8ea851e347a63ab975c65dc9427d38213ec731c6cf86b191f6acd1372"
+  },
+  "provenance": "reconstructed"
+}

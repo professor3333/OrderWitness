@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/raamana/pyradigm",
+  "revision": "01d47cf34a9af4bb104e2891559059a522221b4d",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/raamana/pyradigm/tar.gz/01d47cf34a9af4bb104e2891559059a522221b4d",
+    "sha256": "b8d2da7d4085058f966f45503b5c577364add6f95376a360700a56fff4e4ef86"
+  },
+  "tree": {
+    "files": 63,
+    "sha256": "34a6a20600467edc59face980f07e9c57aa2dd6a50dc7c0257952fe53100cc18",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 14
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/pyradigm/requirements.txt",
+    "tag": "orderwitness-guest:pyradigm-01d47cf"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

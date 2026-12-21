@@ -1,0 +1,174 @@
+{
+  "incident_digest": "25e61740d5c07c2c5a3cfe173f45ecac13158edea9d0ce17bfad0aad31d987bb",
+  "victim": "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load",
+  "order": [
+    "pyradigm/tests/test_old_pyradigm.py::test_set_existing_sample",
+    "pyradigm/tests/test_regress_dataset.py::test_num_features",
+    "pyradigm/tests/test_regress_dataset.py::test_eq_copy",
+    "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_sanity_checks",
+    "pyradigm/tests/test_old_pyradigm.py::test_get_nonexisting_class",
+    "pyradigm/tests/test_old_pyradigm.py::test_get_subset",
+    "pyradigm/tests/test_old_pyradigm.py::test_classes_setter",
+    "pyradigm/tests/test_regress_dataset.py::test_num_samples",
+    "pyradigm/tests/test_classify_dataset.py::test_eq_self",
+    "pyradigm/tests/test_regress_dataset.py::test_get_target_list",
+    "pyradigm/tests/test_regress_dataset.py::test_num_targets",
+    "pyradigm/tests/test_classify_dataset.py::test_unpickling",
+    "pyradigm/tests/test_classify_dataset.py::test_add",
+    "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "pyradigm.base.ConstantValuesException",
+    "location": "pyradigm/base.py:1380",
+    "message_fingerprint": "708713b8ea851e347a63ab975c65dc9427d38213ec731c6cf86b191f6acd1372"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+      ],
+      "wall_ms": 911,
+      "image": "sha256:e6a2924bb383a0631d8c8a35c6bcd67137e4ace41d3a9898e913df8ccd39f0bb",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+      ],
+      "wall_ms": 604,
+      "image": "sha256:e6a2924bb383a0631d8c8a35c6bcd67137e4ace41d3a9898e913df8ccd39f0bb",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+      ],
+      "wall_ms": 695,
+      "image": "sha256:e6a2924bb383a0631d8c8a35c6bcd67137e4ace41d3a9898e913df8ccd39f0bb",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pyradigm.base.ConstantValuesException",
+          "location": "pyradigm/base.py:1380",
+          "message_fingerprint": "3447d12ca72bcc1174138ed25fe34607efd7fcad9bfd0d615c9e9e3cf4974c17"
+        }
+      },
+      "actual_order": [
+        "pyradigm/tests/test_old_pyradigm.py::test_set_existing_sample",
+        "pyradigm/tests/test_regress_dataset.py::test_num_features",
+        "pyradigm/tests/test_regress_dataset.py::test_eq_copy",
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_sanity_checks",
+        "pyradigm/tests/test_old_pyradigm.py::test_get_nonexisting_class",
+        "pyradigm/tests/test_old_pyradigm.py::test_get_subset",
+        "pyradigm/tests/test_old_pyradigm.py::test_classes_setter",
+        "pyradigm/tests/test_regress_dataset.py::test_num_samples",
+        "pyradigm/tests/test_classify_dataset.py::test_eq_self",
+        "pyradigm/tests/test_regress_dataset.py::test_get_target_list",
+        "pyradigm/tests/test_regress_dataset.py::test_num_targets",
+        "pyradigm/tests/test_classify_dataset.py::test_unpickling",
+        "pyradigm/tests/test_classify_dataset.py::test_add",
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+      ],
+      "wall_ms": 894,
+      "image": "sha256:e6a2924bb383a0631d8c8a35c6bcd67137e4ace41d3a9898e913df8ccd39f0bb",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pyradigm.base.ConstantValuesException",
+          "location": "pyradigm/base.py:1380",
+          "message_fingerprint": "608ba3c887632c7253dd62ce1e1b726f0f38e3eca6a33741db45bee3759f5005"
+        }
+      },
+      "actual_order": [
+        "pyradigm/tests/test_old_pyradigm.py::test_set_existing_sample",
+        "pyradigm/tests/test_regress_dataset.py::test_num_features",
+        "pyradigm/tests/test_regress_dataset.py::test_eq_copy",
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_sanity_checks",
+        "pyradigm/tests/test_old_pyradigm.py::test_get_nonexisting_class",
+        "pyradigm/tests/test_old_pyradigm.py::test_get_subset",
+        "pyradigm/tests/test_old_pyradigm.py::test_classes_setter",
+        "pyradigm/tests/test_regress_dataset.py::test_num_samples",
+        "pyradigm/tests/test_classify_dataset.py::test_eq_self",
+        "pyradigm/tests/test_regress_dataset.py::test_get_target_list",
+        "pyradigm/tests/test_regress_dataset.py::test_num_targets",
+        "pyradigm/tests/test_classify_dataset.py::test_unpickling",
+        "pyradigm/tests/test_classify_dataset.py::test_add",
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+      ],
+      "wall_ms": 795,
+      "image": "sha256:e6a2924bb383a0631d8c8a35c6bcd67137e4ace41d3a9898e913df8ccd39f0bb",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pyradigm.base.ConstantValuesException",
+          "location": "pyradigm/base.py:1380",
+          "message_fingerprint": "a730913ca2c10230709a1768a029e4634425ae03c18d55c9b51ca431e69eba21"
+        }
+      },
+      "actual_order": [
+        "pyradigm/tests/test_old_pyradigm.py::test_set_existing_sample",
+        "pyradigm/tests/test_regress_dataset.py::test_num_features",
+        "pyradigm/tests/test_regress_dataset.py::test_eq_copy",
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_sanity_checks",
+        "pyradigm/tests/test_old_pyradigm.py::test_get_nonexisting_class",
+        "pyradigm/tests/test_old_pyradigm.py::test_get_subset",
+        "pyradigm/tests/test_old_pyradigm.py::test_classes_setter",
+        "pyradigm/tests/test_regress_dataset.py::test_num_samples",
+        "pyradigm/tests/test_classify_dataset.py::test_eq_self",
+        "pyradigm/tests/test_regress_dataset.py::test_get_target_list",
+        "pyradigm/tests/test_regress_dataset.py::test_num_targets",
+        "pyradigm/tests/test_classify_dataset.py::test_unpickling",
+        "pyradigm/tests/test_classify_dataset.py::test_add",
+        "pyradigm/tests/test_BaseDataset_common_behaviours.py::test_save_load"
+      ],
+      "wall_ms": 835,
+      "image": "sha256:e6a2924bb383a0631d8c8a35c6bcd67137e4ace41d3a9898e913df8ccd39f0bb",
+      "intervention_changed": null
+    }
+  ]
+}

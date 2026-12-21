@@ -81,6 +81,7 @@ nothing of it is published but identifiers and digests.
 | pydbvolve | https://github.com/Teamworksapp/pydbvolve | `e18bb8cf98997c52de0cf30a8e106c480ba0bb57` | MIT |
 | PyJsonFriendly | https://github.com/maboualidev/PyJsonFriendly | `8b1ee498bc7a27024851b5101bf09913031e2477` | Apache-2.0 |
 | pyMeterBus | https://github.com/ganehag/pyMeterBus | `bc853aa38ac6b10301bdf97f13ac25b36985316f` | BSD-3-Clause |
+| pyradigm | https://github.com/raamana/pyradigm | `01d47cf34a9af4bb104e2891559059a522221b4d` | MIT |
 | PySyncDroid | https://github.com/DusanMadar/PySyncDroid | `9a217a54f4286af8e7505c184eb2a6775f52d815` | MIT |
 | python-aws-dataclasses | https://github.com/hypoport/python-aws-dataclasses | `30bfe90457a83957d10ec18fe7d61439b5b74280` | Apache-2.0 |
 | python-httpproblem | https://github.com/cbornet/python-httpproblem | `0b08139277e9cba02339eeb0996c0910d047274a` | MIT |
