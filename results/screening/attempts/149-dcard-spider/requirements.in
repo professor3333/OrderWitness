@@ -1,0 +1,4 @@
+six
+requests
+fake_useragent
+pytest==7.0.1

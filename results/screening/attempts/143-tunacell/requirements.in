@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+treelib
+matplotlib>=2
+future
+dill
+PyYAML
+tqdm
+tabulate
+pytest==7.0.1

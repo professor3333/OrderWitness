@@ -1,13 +1,13 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 to 2026-12-21] The first 140 positions of the pre-registered screening order,
-screened in order with none skipped, in fourteen batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-21] The first 150 positions of the pre-registered screening order,
+screened in order with none skipped, in fifteen batches of ten, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments. Position 86 repeats
-position 52's repository and revision, so it is recorded as a duplicate, and 139 repositories were screened.
+position 52's repository and revision, so it is recorded as a duplicate, and 149 repositories were screened.
 
 ## Primary result
 
-**62 of 139 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**68 of 149 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -27,7 +27,8 @@ fresh trial.
 | 110–119 (2026-12-19), with scratch copies | 10 | 7 |
 | 120–129 (2026-12-19), with scratch copies | 10 | 6 |
 | 130–139 (2026-12-21), with scratch copies | 10 | 5 |
-| **All** | **139** | **62** |
+| 140–149 (2026-12-21), with scratch copies | 10 | 6 |
+| **All** | **149** | **68** |
 
 Positions 80–89 count nine: position 86 is a duplicate and is left out of the yield.
 
@@ -343,26 +344,56 @@ commit but not the notes.
   [locked evaluation set](../../benchmark/locked/README.md) was fixed, so none of them joins it, and none has been read
   for its state.
 
+### Fifteenth batch, positions 140–149
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 140 | `joegasewicz/Flask-JWT-Router` | **reproduced** | the first of two victims, on the versions its `Pipfile.lock` pins |
+| 141 | `spulec/freezegun` | **reproduced** | both victims, with the same polluter, on an amd64 image |
+| 142 | `saga-vcs/saga` | **reproduced** | the second and third victims; the first timed out when run alone |
+| 143 | `LeBarbouze/tunacell` | not confirmed | the pair reproduces, but 7 tests fail with PyYAML 6.0 in every drawn order |
+| 144 | `ivoire/ReactOBus` | **reproduced** | one victim |
+| 145 | `raamana/pyradigm` | **reproduced** | all three victims tried, each with its only polluter |
+| 146 | `DanielSank/observed` | **reproduced** | one victim, in a suite of five tests |
+| 147 | `eillarra/carbonize` | source unavailable | the repository is gone, although its owner's account remains |
+| 148 | `metachris/logzero` | collection failed | its pinned pytest, 3.4.2, cannot start with the cutoff's attrs, as at #31 |
+| 149 | `leVirve/dcard-spider` | collection failed | importing the package downloads browser data, and guests have no network |
+
+Every image built natively for arm64 except freezegun's: `backports.zoneinfo`, which `maya` needs, has no arm64 wheel
+for Python 3.8, so the one amd64 retry built it. One note was added to ADR 0008 and pushed before the first draft: a
+package that only the tests import, and that no file declares, is left out (`scikit-learn`, at 145). It was pushed at
+10:49:46Z as `13acecd`. The branch was rebased onto `main` before it merged, which changed the commit but not the note.
+
+- **Two locks that disagree, again.** Flask-JWT-Router commits a `Pipfile.lock` and a frozen `requirements.txt`, which
+  pin pytest 5.3.1 and 5.2.2. The `Pipfile.lock` is used, under the note decided at position 123.
+- **A pin the CI does not install.** logzero pins pytest 3.4.2 in `requirements_dev.txt`, while tox installs pytest
+  unpinned. The pin is used, as at position 31, whose CI also installed pytest unpinned, and the result is the same.
+- **tunacell** fails like layeredconfig (#137): the pair reproduces, but too many tests fail in the guest. Here the
+  cause is the cutoff itself: PyYAML 6.0, released in October 2021, requires a `Loader` that the tests' fixtures never
+  pass.
+- **The six new incidents are held out.** Like the fourteenth batch's, they were screened after the
+  [locked evaluation set](../../benchmark/locked/README.md) was fixed, so none of them joins it, and none has been read
+  for its state.
+
 ## What the failures say
 
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
-| Upstream gone | 7 | nothing: the source is lost (#0, #29, #65, #99, #109, #115, #126) |
+| Upstream gone | 8 | nothing: the source is lost (#0, #29, #65, #99, #109, #115, #126, #147) |
 | Runner and recorder limits | 29 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121, #130); dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48, #107); installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only under `src/` (#102); system programs such as `git` in the guest image (#101); passing the recorder's options other than on the command line, which a test's own argument parser reads (#103) |
-| Out of scope by design | 3 | nothing: external services need a different evidence contract (#2, a live API; #89, data downloaded at import; #96, a polluter that downloads from Google Play) |
-| Reconstructed order | 22 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128, #137, #139); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91, #108 and #137 too many tests skip or fail without the network, and at #139 without tkinter, for three redraws |
-| Environment, or the polluter itself | 12 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64, #85 and #110), an old pin cannot start with what the cutoff resolves (#31, #40) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
+| Out of scope by design | 4 | nothing: external services need a different evidence contract (#2, a live API; #89 and #149, data downloaded at import; #96, a polluter that downloads from Google Play) |
+| Reconstructed order | 23 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128, #137, #139, #143); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91, #108 and #137 too many tests skip or fail without the network, at #139 without tkinter, and at #143 with the cutoff's PyYAML, for three redraws |
+| Environment, or the polluter itself | 13 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64, #85 and #110), an old pin cannot start with what the cutoff resolves (#31, #40, #148) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
 | Build tools | 4 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66, #131) |
-| Reproduced | 62 | |
+| Reproduced | 68 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
-alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third
-ten, 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth, 6 of the ninth, 5 of the tenth,
-5 of the eleventh, 8 of the twelfth, 7 of the thirteenth and 7 of the fourteenth. Twenty-three of those 85 did not
-survive as incidents: twenty-two because a random reconstructed order brought in tests that fail, skip or change the
-state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128,
-#137 and #139), and rxpy-backpressure
-(#32), whose orders run at the confirmation time limit.
+alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third ten,
+5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth, 6 of the ninth, 5 of the tenth, 5 of
+the eleventh, 8 of the twelfth, 7 of the thirteenth, 7 of the fourteenth and 7 of the fifteenth. Twenty-four of those 92
+did not survive as incidents: twenty-three because a random reconstructed order brought in tests that fail, skip or
+change the state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108,
+#119, #128, #137, #139 and #143), and rxpy-backpressure (#32), whose orders run at the confirmation time limit.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
 
 ### What state the incidents share
@@ -499,6 +530,12 @@ recipe ([`confirmations/`](confirmations/)):
 | [`mdutils-create-md-file.json`](../../benchmark/public/mdutils-create-md-file.json) | [`recipes/mdutils`](../../recipes/mdutils/) | `FileNotFoundError` at `mdutils/fileutils/fileutils.py:23` |
 | [`pytm-defaults.json`](../../benchmark/public/pytm-defaults.json) | [`recipes/pytm`](../../recipes/pytm/) | `AttributeError` at `pytm/pytm.py:957` |
 | [`OccamTools-progress-bars.json`](../../benchmark/public/OccamTools-progress-bars.json) | [`recipes/OccamTools`](../../recipes/OccamTools/) | `AssertionError` at `test/test_occam_data.py:211` |
+| [`Flask-JWT-Router-jwt-route.json`](../../benchmark/public/Flask-JWT-Router-jwt-route.json) | [`recipes/Flask-JWT-Router`](../../recipes/Flask-JWT-Router/) | `AssertionError` at `tests/test_routing.py:89` |
+| [`freezegun-import-after-start.json`](../../benchmark/public/freezegun-import-after-start.json) | [`recipes/freezegun`](../../recipes/freezegun/) | `AssertionError` at `tests/test_class_import.py:140` |
+| [`saga-excel-merge.json`](../../benchmark/public/saga-excel-merge.json) | [`recipes/saga`](../../recipes/saga/) | `FileNotFoundError` at `saga/file_types/excel_file.py:97` |
+| [`ReactOBus-db-run.json`](../../benchmark/public/ReactOBus-db-run.json) | [`recipes/ReactOBus`](../../recipes/ReactOBus/) | `AttributeError` at `tests/test_db.py:57` |
+| [`pyradigm-save-load.json`](../../benchmark/public/pyradigm-save-load.json) | [`recipes/pyradigm`](../../recipes/pyradigm/) | `ConstantValuesException` at `pyradigm/base.py:1380` |
+| [`observed-callbacks.json`](../../benchmark/public/observed-callbacks.json) | [`recipes/observed`](../../recipes/observed/) | `AssertionError` at `observed_test.py:270` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
@@ -515,8 +552,8 @@ batch's six, the ninth, tenth and eleventh batches' two each, the twelfth batch'
 have informed nothing but screening: together, 25 incidents from 25 repositories. Verifone's two tests were read during
 screening (above). The other 24 are the positives of the
 [locked evaluation set](../../benchmark/locked/README.md), so no policy runs on them before a declaration is pushed.
-The fourteenth batch's five (elemental to OccamTools) were screened after the set was locked. They are held out too,
-outside the set.
+The fourteenth batch's five (elemental to OccamTools) and the fifteenth batch's six (Flask-JWT-Router to observed) were
+screened after the set was locked. They are held out too, outside the set.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,
@@ -526,12 +563,12 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **139 repositories is a rough estimate.** 62 of 139 is consistent with a wide range of true rates.
+- **149 repositories is a rough estimate.** 68 of 149 is consistent with a wide range of true rates.
   The ledger continues in the same order.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
-- **Builds ran on arm64,** with seventeen amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
-  #72, #89, #93, #106, #107, #111, #113).
+- **Builds ran on arm64,** with eighteen amd64 builds under emulation (#1, #13, #23, #27, #34, #41, #45, #48, #52, #70,
+  #72, #89, #93, #106, #107, #111, #113, #141).
 - **Image IDs** in the ledger are those of the original screening builds. The published locks had local path
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
   reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost

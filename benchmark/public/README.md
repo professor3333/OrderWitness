@@ -84,9 +84,9 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   (`orderwitness.curation.reconstruct_order`, recorded seed). It only qualifies after a clean replay of the
   whole order fails with the target signature (`ow confirm`).
 - **Other recorded victims in an order.** The hand-screened incidents leave them out. The drafter does not: it only
-  drops a sampled test that does not pass in the replayed order. So 9 of the 63 screened incidents hold at least one
-  other recorded victim of the same project, which passes there: base10, config-better, crom, easypy, knack, ljson,
-  logx, metcli and plcx.
+  drops a sampled test that does not pass in the replayed order. So 11 of the 69 screened incidents hold at least one
+  other recorded victim of the same project, which passes there: base10, config-better, crom, easypy,
+  Flask-JWT-Router, knack, ljson, logx, metcli, plcx and pyradigm.
 - **Screened incidents** come from the pre-registered screening sample
   ([ADR 0008](../../docs/decisions/0008-pre-registered-screening.md), [`results/screening/`](../../results/screening/)).
   Their orders were drafted with `ow-curate draft`, which replays the order and drops unrelated tests that do not pass.
@@ -102,8 +102,8 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
   (PySyncDroid, devtracker, colltools, py_ev, py-vkontakte and plai), the twelfth batch's seven (jackfruit to Tale) and
   the thirteenth batch's six (QTAF to wellpathpy) have been used for nothing but screening, and are held out for the
   next policy; Verifone's two tests were read during screening, to judge whether they needed credentials. The
-  fourteenth batch's five (elemental to OccamTools) were screened after the locked set was fixed, and are held out
-  too, outside it. *Held out*
+  fourteenth batch's five (elemental to OccamTools) and the fifteenth batch's six (Flask-JWT-Router to observed) were
+  screened after the locked set was fixed, and are held out too, outside it. *Held out*
   means not used to develop what it is evaluated on.
 - **Contamination.** Disclosed examples and historical public iPFlakies pairs are graded HIGH: their revisions and
   fixes predate many models. They are for demonstration and development, never blind evaluation.

@@ -1,0 +1,5 @@
+PyYAML
+pyzmq
+SQLAlchemy
+setproctitle
+pytest==7.0.1
