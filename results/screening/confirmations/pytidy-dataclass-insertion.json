@@ -1,0 +1,134 @@
+{
+  "incident_digest": "bd2dc1b797502b129a89d80e7fe66e8005b8005ae28dbc95f9869c6e7a65c912",
+  "victim": "tests/test_dataclass.py::test_class_is_inserted_to_dataclass",
+  "order": [
+    "tests/test_registry.py::test_get_failure_not_registered",
+    "tests/test_registry.py::test_register_failure",
+    "tests/test_registry.py::test_get_failure_none_registered",
+    "tests/test_dataclass.py::test_class_is_inserted_to_dataclass"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "pytidy.error.RetrievingError",
+    "location": "pytidy/registry.py:42",
+    "message_fingerprint": "c4f4568b7a5298ffae61f9f8e75570036f5a0d0a14cd5c26af23c6e045241ca4"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_dataclass.py::test_class_is_inserted_to_dataclass"
+      ],
+      "wall_ms": 617,
+      "image": "sha256:c9ec589c6c4446db53ed0269b39c817222a5b4d79b4e392eaabf011f94e78e6f",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_dataclass.py::test_class_is_inserted_to_dataclass"
+      ],
+      "wall_ms": 449,
+      "image": "sha256:c9ec589c6c4446db53ed0269b39c817222a5b4d79b4e392eaabf011f94e78e6f",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_dataclass.py::test_class_is_inserted_to_dataclass"
+      ],
+      "wall_ms": 337,
+      "image": "sha256:c9ec589c6c4446db53ed0269b39c817222a5b4d79b4e392eaabf011f94e78e6f",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pytidy.error.RetrievingError",
+          "location": "pytidy/registry.py:42",
+          "message_fingerprint": "c4f4568b7a5298ffae61f9f8e75570036f5a0d0a14cd5c26af23c6e045241ca4"
+        }
+      },
+      "actual_order": [
+        "tests/test_registry.py::test_get_failure_not_registered",
+        "tests/test_registry.py::test_register_failure",
+        "tests/test_registry.py::test_get_failure_none_registered",
+        "tests/test_dataclass.py::test_class_is_inserted_to_dataclass"
+      ],
+      "wall_ms": 345,
+      "image": "sha256:c9ec589c6c4446db53ed0269b39c817222a5b4d79b4e392eaabf011f94e78e6f",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pytidy.error.RetrievingError",
+          "location": "pytidy/registry.py:42",
+          "message_fingerprint": "c4f4568b7a5298ffae61f9f8e75570036f5a0d0a14cd5c26af23c6e045241ca4"
+        }
+      },
+      "actual_order": [
+        "tests/test_registry.py::test_get_failure_not_registered",
+        "tests/test_registry.py::test_register_failure",
+        "tests/test_registry.py::test_get_failure_none_registered",
+        "tests/test_dataclass.py::test_class_is_inserted_to_dataclass"
+      ],
+      "wall_ms": 306,
+      "image": "sha256:c9ec589c6c4446db53ed0269b39c817222a5b4d79b4e392eaabf011f94e78e6f",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "pytidy.error.RetrievingError",
+          "location": "pytidy/registry.py:42",
+          "message_fingerprint": "c4f4568b7a5298ffae61f9f8e75570036f5a0d0a14cd5c26af23c6e045241ca4"
+        }
+      },
+      "actual_order": [
+        "tests/test_registry.py::test_get_failure_not_registered",
+        "tests/test_registry.py::test_register_failure",
+        "tests/test_registry.py::test_get_failure_none_registered",
+        "tests/test_dataclass.py::test_class_is_inserted_to_dataclass"
+      ],
+      "wall_ms": 297,
+      "image": "sha256:c9ec589c6c4446db53ed0269b39c817222a5b4d79b4e392eaabf011f94e78e6f",
+      "intervention_changed": null
+    }
+  ]
+}

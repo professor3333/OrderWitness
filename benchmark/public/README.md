@@ -68,6 +68,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `schematics_to_swagger-compound-type.json` | `Alexei-Kornienko/schematics_to_swagger` @ `d9c1c9e` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
 | `wellpathpy-wellhead.json` | `Zabamund/wellpathpy` @ `f29b14a` | reconstructed, scratch-copy workspace | [locked evaluation set](../locked/README.md) | HIGH |
 | `elemental-send-request.json` | `cbsinteractive/elemental` @ `ca570c9` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `pytidy-dataclass-insertion.json` | `taxpon/pytidy` @ `0a0a54b` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means the order was built around a pair known from iPFlakies: other tests sampled
   from the real collection, the polluter at a random position, the victim last

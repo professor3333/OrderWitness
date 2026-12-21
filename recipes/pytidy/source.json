@@ -1,0 +1,44 @@
+{
+  "repository": "https://github.com/taxpon/pytidy",
+  "revision": "0a0a54b80b53dadd8ecc8ff2db42444741b75865",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/taxpon/pytidy/tar.gz/0a0a54b80b53dadd8ecc8ff2db42444741b75865",
+    "sha256": "f6d2d32d36b6b59be2dbf13e9972ec1a4568d97c4dc88795e12bfcf860aebf27"
+  },
+  "tree": {
+    "files": 21,
+    "sha256": "a8e0d491dafe64bdb4e1e3dcfcc0c1b06f02524ac99064afc2c147a682a66efb",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 3
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b",
+    "lock": "recipes/pytidy/requirements.txt",
+    "tag": "orderwitness-guest:pytidy-0a0a54b"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "flake8",
+    "coveralls",
+    "coverage",
+    "pytest-cov",
+    "mypy",
+    "isort",
+    "twine",
+    "black",
+    "autoflake",
+    "autopep8"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

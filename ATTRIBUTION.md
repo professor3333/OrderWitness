@@ -81,6 +81,7 @@ nothing of it is published but identifiers and digests.
 | python-aws-dataclasses | https://github.com/hypoport/python-aws-dataclasses | `30bfe90457a83957d10ec18fe7d61439b5b74280` | Apache-2.0 |
 | python-httpproblem | https://github.com/cbornet/python-httpproblem | `0b08139277e9cba02339eeb0996c0910d047274a` | MIT |
 | pythondi | https://github.com/teamhide/pythondi | `913e6a60fc5d02c3db385ad322f970ecec36969b` | Apache-2.0 |
+| pytidy | https://github.com/taxpon/pytidy | `0a0a54b80b53dadd8ecc8ff2db42444741b75865` | MIT |
 | pyTrnsysType | https://github.com/samuelduchesne/pyTrnsysType | `6cf552e4ccd66f7b728e84654e580befe2061114` | MIT |
 | qgrid | https://github.com/quantopian/qgrid | `877b420d3bd83297bbcc97202b914001a85afff2` | Apache-2.0 |
 | QTAF | https://github.com/Tencent/QTAF | `c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8` | BSD-3-Clause |
