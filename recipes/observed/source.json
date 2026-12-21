@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/DanielSank/observed",
+  "revision": "d99fb99ff2a470a86efb2763685e8e2c021e799f",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/DanielSank/observed/tar.gz/d99fb99ff2a470a86efb2763685e8e2c021e799f",
+    "sha256": "787832e0ccbb805dc118ae44e3de1e112a6b5f3cf2b840673b23f41a74af024e"
+  },
+  "tree": {
+    "files": 9,
+    "sha256": "2700d88503cb7e7d010928b365b352ece0f590ca19501ede1d64bc3de70b1077",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/observed/requirements.txt",
+    "tag": "orderwitness-guest:observed-d99fb99"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "incident_digest": "58e0befb4032ca899e9b8be47777c07cc3fe199e6203fb05173ed8881df644d1",
+  "victim": "observed_test.py::TestBasics::test_callbacks",
+  "order": [
+    "observed_test.py::TestBasics::test_equality",
+    "observed_test.py::TestBasics::test_discard",
+    "observed_test.py::TestBasics::test_caller_identification",
+    "observed_test.py::TestBasics::test_unbound_method",
+    "observed_test.py::TestBasics::test_callbacks"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "observed_test.py:270",
+    "message_fingerprint": "d9b485aeeee5d56bbb13faee98eb0cce7609a525a283b612ca53ae9b2f392fa4"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "observed_test.py::TestBasics::test_callbacks"
+      ],
+      "wall_ms": 601,
+      "image": "sha256:02e9e493259b6a798b8e1d4027b2834edb0d6444dcc727df49993eb6ed5229c7",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "observed_test.py::TestBasics::test_callbacks"
+      ],
+      "wall_ms": 406,
+      "image": "sha256:02e9e493259b6a798b8e1d4027b2834edb0d6444dcc727df49993eb6ed5229c7",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "observed_test.py::TestBasics::test_callbacks"
+      ],
+      "wall_ms": 342,
+      "image": "sha256:02e9e493259b6a798b8e1d4027b2834edb0d6444dcc727df49993eb6ed5229c7",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "observed_test.py:270",
+          "message_fingerprint": "d9b485aeeee5d56bbb13faee98eb0cce7609a525a283b612ca53ae9b2f392fa4"
+        }
+      },
+      "actual_order": [
+        "observed_test.py::TestBasics::test_equality",
+        "observed_test.py::TestBasics::test_discard",
+        "observed_test.py::TestBasics::test_caller_identification",
+        "observed_test.py::TestBasics::test_unbound_method",
+        "observed_test.py::TestBasics::test_callbacks"
+      ],
+      "wall_ms": 341,
+      "image": "sha256:02e9e493259b6a798b8e1d4027b2834edb0d6444dcc727df49993eb6ed5229c7",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "observed_test.py:270",
+          "message_fingerprint": "d9b485aeeee5d56bbb13faee98eb0cce7609a525a283b612ca53ae9b2f392fa4"
+        }
+      },
+      "actual_order": [
+        "observed_test.py::TestBasics::test_equality",
+        "observed_test.py::TestBasics::test_discard",
+        "observed_test.py::TestBasics::test_caller_identification",
+        "observed_test.py::TestBasics::test_unbound_method",
+        "observed_test.py::TestBasics::test_callbacks"
+      ],
+      "wall_ms": 322,
+      "image": "sha256:02e9e493259b6a798b8e1d4027b2834edb0d6444dcc727df49993eb6ed5229c7",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "observed_test.py:270",
+          "message_fingerprint": "d9b485aeeee5d56bbb13faee98eb0cce7609a525a283b612ca53ae9b2f392fa4"
+        }
+      },
+      "actual_order": [
+        "observed_test.py::TestBasics::test_equality",
+        "observed_test.py::TestBasics::test_discard",
+        "observed_test.py::TestBasics::test_caller_identification",
+        "observed_test.py::TestBasics::test_unbound_method",
+        "observed_test.py::TestBasics::test_callbacks"
+      ],
+      "wall_ms": 386,
+      "image": "sha256:02e9e493259b6a798b8e1d4027b2834edb0d6444dcc727df49993eb6ed5229c7",
+      "intervention_changed": null
+    }
+  ]
+}

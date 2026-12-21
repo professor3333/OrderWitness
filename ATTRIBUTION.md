@@ -70,6 +70,7 @@ nothing of it is published but identifiers and digests.
 | multiindex | https://github.com/sushobhit27/multiindex | `b631e60bd47558eca9067a0dc87f0e713cddc6f2` | MIT |
 | myr-base | https://github.com/Vnet-as/myr-base | `56e347b4f4d70f53a6afe55e96c1f9e35f5454eb` | MIT |
 | nodal | https://github.com/thimic/nodal | `261eeefd50298765c5722c5f7da72e6f2927bd3e` | MIT |
+| observed | https://github.com/DanielSank/observed | `d99fb99ff2a470a86efb2763685e8e2c021e799f` | MIT |
 | OccamTools | https://github.com/mortele/OccamTools | `26c47709f6b870c89403f03ade0950de9f301639` | GPL-3.0 |
 | odinweb | https://github.com/python-odin/odinweb | `198424133584acc18cb41c8d18d91f803abc810f` | BSD-3-Clause |
 | parse_it | https://github.com/naorlivne/parse_it | `886d7de0e74e67edc136411a5220e35c1149e743` | LGPL-3.0 |
