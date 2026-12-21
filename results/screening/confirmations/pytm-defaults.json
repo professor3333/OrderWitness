@@ -1,0 +1,174 @@
+{
+  "incident_digest": "3d27d109623d7242922c1b8feff2aaae5b43b421396fe096cc2bbf329ca5b69c",
+  "victim": "tests/test_private_func.py::TestMethod::test_defaults",
+  "order": [
+    "tests/test_pytmfunc.py::Testpytm::test_DO02",
+    "tests/test_pytmfunc.py::Testpytm::test_INP17",
+    "tests/test_pytmfunc.py::Testpytm::test_INP39",
+    "tests/test_pytmfunc.py::TestTM::test_seq_unused",
+    "tests/test_pytmfunc.py::Testpytm::test_HA04",
+    "tests/test_pytmfunc.py::Testpytm::test_INP06",
+    "tests/test_pytmfunc.py::Testpytm::test_DS04",
+    "tests/test_pytmfunc.py::Testpytm::test_INP20",
+    "tests/test_pytmfunc.py::Testpytm::test_AC16",
+    "tests/test_pytmfunc.py::Testpytm::test_INP22",
+    "tests/test_pytmfunc.py::Testpytm::test_INP16",
+    "tests/test_pytmfunc.py::Testpytm::test_AC18",
+    "tests/test_pytmfunc.py::Testpytm::test_AC01",
+    "tests/test_private_func.py::TestMethod::test_defaults"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "pytm/pytm.py:957",
+    "message_fingerprint": "5e2b91256c85141bdd196c9a7a5b23db0077ff484137a11eeec345a8d057b53c"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_private_func.py::TestMethod::test_defaults"
+      ],
+      "wall_ms": 360,
+      "image": "sha256:24fecba36f19be45f35293e668d7149ac394e07b2c55a1024e61db7b51b6c5fd",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_private_func.py::TestMethod::test_defaults"
+      ],
+      "wall_ms": 363,
+      "image": "sha256:24fecba36f19be45f35293e668d7149ac394e07b2c55a1024e61db7b51b6c5fd",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_private_func.py::TestMethod::test_defaults"
+      ],
+      "wall_ms": 421,
+      "image": "sha256:24fecba36f19be45f35293e668d7149ac394e07b2c55a1024e61db7b51b6c5fd",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "pytm/pytm.py:957",
+          "message_fingerprint": "5e2b91256c85141bdd196c9a7a5b23db0077ff484137a11eeec345a8d057b53c"
+        }
+      },
+      "actual_order": [
+        "tests/test_pytmfunc.py::Testpytm::test_DO02",
+        "tests/test_pytmfunc.py::Testpytm::test_INP17",
+        "tests/test_pytmfunc.py::Testpytm::test_INP39",
+        "tests/test_pytmfunc.py::TestTM::test_seq_unused",
+        "tests/test_pytmfunc.py::Testpytm::test_HA04",
+        "tests/test_pytmfunc.py::Testpytm::test_INP06",
+        "tests/test_pytmfunc.py::Testpytm::test_DS04",
+        "tests/test_pytmfunc.py::Testpytm::test_INP20",
+        "tests/test_pytmfunc.py::Testpytm::test_AC16",
+        "tests/test_pytmfunc.py::Testpytm::test_INP22",
+        "tests/test_pytmfunc.py::Testpytm::test_INP16",
+        "tests/test_pytmfunc.py::Testpytm::test_AC18",
+        "tests/test_pytmfunc.py::Testpytm::test_AC01",
+        "tests/test_private_func.py::TestMethod::test_defaults"
+      ],
+      "wall_ms": 475,
+      "image": "sha256:24fecba36f19be45f35293e668d7149ac394e07b2c55a1024e61db7b51b6c5fd",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "pytm/pytm.py:957",
+          "message_fingerprint": "5e2b91256c85141bdd196c9a7a5b23db0077ff484137a11eeec345a8d057b53c"
+        }
+      },
+      "actual_order": [
+        "tests/test_pytmfunc.py::Testpytm::test_DO02",
+        "tests/test_pytmfunc.py::Testpytm::test_INP17",
+        "tests/test_pytmfunc.py::Testpytm::test_INP39",
+        "tests/test_pytmfunc.py::TestTM::test_seq_unused",
+        "tests/test_pytmfunc.py::Testpytm::test_HA04",
+        "tests/test_pytmfunc.py::Testpytm::test_INP06",
+        "tests/test_pytmfunc.py::Testpytm::test_DS04",
+        "tests/test_pytmfunc.py::Testpytm::test_INP20",
+        "tests/test_pytmfunc.py::Testpytm::test_AC16",
+        "tests/test_pytmfunc.py::Testpytm::test_INP22",
+        "tests/test_pytmfunc.py::Testpytm::test_INP16",
+        "tests/test_pytmfunc.py::Testpytm::test_AC18",
+        "tests/test_pytmfunc.py::Testpytm::test_AC01",
+        "tests/test_private_func.py::TestMethod::test_defaults"
+      ],
+      "wall_ms": 607,
+      "image": "sha256:24fecba36f19be45f35293e668d7149ac394e07b2c55a1024e61db7b51b6c5fd",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "pytm/pytm.py:957",
+          "message_fingerprint": "5e2b91256c85141bdd196c9a7a5b23db0077ff484137a11eeec345a8d057b53c"
+        }
+      },
+      "actual_order": [
+        "tests/test_pytmfunc.py::Testpytm::test_DO02",
+        "tests/test_pytmfunc.py::Testpytm::test_INP17",
+        "tests/test_pytmfunc.py::Testpytm::test_INP39",
+        "tests/test_pytmfunc.py::TestTM::test_seq_unused",
+        "tests/test_pytmfunc.py::Testpytm::test_HA04",
+        "tests/test_pytmfunc.py::Testpytm::test_INP06",
+        "tests/test_pytmfunc.py::Testpytm::test_DS04",
+        "tests/test_pytmfunc.py::Testpytm::test_INP20",
+        "tests/test_pytmfunc.py::Testpytm::test_AC16",
+        "tests/test_pytmfunc.py::Testpytm::test_INP22",
+        "tests/test_pytmfunc.py::Testpytm::test_INP16",
+        "tests/test_pytmfunc.py::Testpytm::test_AC18",
+        "tests/test_pytmfunc.py::Testpytm::test_AC01",
+        "tests/test_private_func.py::TestMethod::test_defaults"
+      ],
+      "wall_ms": 556,
+      "image": "sha256:24fecba36f19be45f35293e668d7149ac394e07b2c55a1024e61db7b51b6c5fd",
+      "intervention_changed": null
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/izar/pytm",
+  "revision": "724df0c6346706e9c3678bee11e23d9609d8fa4c",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/izar/pytm/tar.gz/724df0c6346706e9c3678bee11e23d9609d8fa4c",
+    "sha256": "6a17c385a3e5f008205155e59ac6281deba383ea6e55dc4101a83868fde1661a"
+  },
+  "tree": {
+    "files": 36,
+    "sha256": "a24320e53d0c4fd38227703f891dcf2d85aa99257d0c728ca64ede205924cb70",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/pytm/requirements.txt",
+    "tag": "orderwitness-guest:pytm-724df0c"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
