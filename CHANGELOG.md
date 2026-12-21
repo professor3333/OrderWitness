@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- A tenth published hosted run reproduced all 16 bundles at the commit tagged `v0.5.0`
+  ([record](results/reproduction/2026-12-21-github-hosted.json)). The workflow's first scheduled run, on a Monday, also
+  reproduced all 16, nine hours after its slot; as the policy says, it stays a workflow artifact.
+
 ## [0.5.0] - 2026-12-21
 
 ### Added

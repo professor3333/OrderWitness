@@ -16,6 +16,7 @@ outcome.
 | [`2026-12-12-github-hosted.json`](2026-12-12-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-15-github-hosted.json`](2026-12-15-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-19-github-hosted.json`](2026-12-19-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-21-github-hosted.json`](2026-12-21-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -69,12 +70,18 @@ sixteen signed verdicts ([run](https://github.com/professor3333/OrderWitness/act
 by hand after the release was published. No bundle was added in 0.4.0, so this run checks that the released code still
 reproduces the published ones.
 
+[ACTUAL RESULT, 2026-12-21] A tenth published hosted run, at commit `0f2b583`, the commit tagged `v0.5.0`, reproduced
+the same sixteen signed verdicts ([run](https://github.com/professor3333/OrderWitness/actions/runs/50846557982)). It was
+started by hand while the release was being published. No bundle was added in 0.5.0 either.
+
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
 versions of this page did not mention it.
 
 The workflow also runs every Monday. A scheduled run's summary stays a workflow artifact for 90 days; a record is
-published here when new bundles are published or a version is released.
+published here when new bundles are published or a version is released. The first scheduled run, on 2026-12-21, started
+at 15:30 UTC, about nine hours after its 06:17 slot (GitHub may delay scheduled runs), and reproduced all sixteen at
+commit `29a5950` ([run](https://github.com/professor3333/OrderWitness/actions/runs/50834652452)). It is not filed.
 
 This meets the blueprint's clean-machine gate (three bundles or more, including a partial verdict). It is not an
 outside review: the run was started from the owner's account, on the owner's repository, and trusts GitHub's runner
