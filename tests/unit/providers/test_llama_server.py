@@ -13,6 +13,7 @@ from orderwitness.providers.base import CallLimits
 from orderwitness.providers.llama import NotSentError, ProviderResponseError
 from orderwitness.providers.llama_server import (
     LlamaServer,
+    ServedPerDecision,
     ServerMismatchError,
     ServerStartError,
     UnixSocketTransport,
@@ -168,3 +169,62 @@ def test_the_server_log_is_kept_where_asked(tmp_path: Path) -> None:
     with Fake(tmp_path).server(log=log):
         pass
     assert log.exists()
+
+
+def served(fake: Fake, **options: Any) -> ServedPerDecision:
+    command = (sys.executable, "-I", str(fake.directory / FAKE.name))
+    return ServedPerDecision(fake.pin, fake.weights, command=command, **options)
+
+
+def test_a_model_served_per_decision_is_loaded_only_while_one_is_made(tmp_path: Path) -> None:
+    fake = Fake(tmp_path)
+    with served(fake) as provider:
+        assert not provider.loaded
+        measured = provider.count_tokens(MESSAGES, SCHEMA)
+        assert provider._server is not None
+        directory = provider._server.directory
+        assert directory is not None
+        assert directory.exists()
+        reply = provider.decide(MESSAGES, SCHEMA, LIMITS)
+        assert not provider.loaded
+        assert not directory.exists()
+        assert (reply.text, reply.usage.input_tokens) == (STOP, measured)
+        provider.decide(MESSAGES, SCHEMA, LIMITS)
+        assert (provider.loads, provider.loaded) == (2, False)
+
+
+def test_release_unloads_a_model_that_measured_a_prompt_but_was_never_asked(
+    tmp_path: Path,
+) -> None:
+    provider = served(Fake(tmp_path))
+    provider.count_tokens(MESSAGES, SCHEMA)
+    server = provider._server
+    assert server is not None
+    process = server.process
+    assert process is not None
+    provider.release()
+    assert process.poll() is not None
+    assert (server.process, server.directory, provider.loaded) == (None, None, False)
+    provider.release()
+
+
+def test_a_failed_decision_still_unloads_the_model(tmp_path: Path) -> None:
+    provider = served(Fake(tmp_path, mode="huge"))
+    with pytest.raises(ProviderResponseError):
+        provider.decide(MESSAGES, SCHEMA, LIMITS)
+    assert (provider.loads, provider.loaded) == (1, False)
+
+
+def test_weights_are_checked_once_before_any_model_is_loaded(tmp_path: Path) -> None:
+    fake = Fake(tmp_path)
+    fake.weights.write_bytes(b"GGUF stand-in weightz")
+    with pytest.raises(WeightsError):
+        served(fake)
+    assert not (fake.directory / "seen.json").exists()
+
+
+def test_a_model_that_cannot_be_loaded_leaves_nothing_running(tmp_path: Path) -> None:
+    provider = served(Fake(tmp_path, mode="exit"))
+    with pytest.raises(ServerStartError, match="status 3"):
+        provider.count_tokens(MESSAGES, SCHEMA)
+    assert (provider.loads, provider.loaded) == (0, False)
