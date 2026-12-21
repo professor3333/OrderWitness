@@ -237,3 +237,16 @@ These are not rule changes. They record how the rules were carried out.
 - **A tox matrix over a dependency's versions.** When tox runs the chosen Python against several major versions of a
   dependency, the newest one it names is used, as for the Python version itself. At position 122, that is marshmallow
   3, not 2. Decided before that position was drafted.
+- **A requirement with no release left before the cutoff.** When every release of a pinned requirement that predates
+  the cutoff has been deleted from PyPI, nothing can stand in for it without crossing the cutoff. If neither the package
+  nor its tests import it, it is left out and recorded, like any package the tests never import. Unlike `atomicwrites`,
+  no exception is made, since nothing needs it to run. At position 132, that is `codecov`, a tool that only uploads
+  coverage reports: its releases were removed in 2023, and the one restored was uploaded after the cutoff. Decided
+  before that position was drafted.
+- **A range that names only Python 3.** `python_requires >=3` names no minor version, so, like a `3.x` CI entry, it
+  declares nothing on its own. A Dockerfile's base image is a declaration, like the Python version of a conda
+  environment. At position 136, the two give the same answer: no version but the Dockerfile's `python:3.8.2` is
+  declared, and 3.8 is also the version when nothing is. Decided before that position was drafted.
+- **The first Python 3.9 guest.** The cap at 3.9 meets its first project at position 133, whose Travis entry `3.9-dev`
+  declares 3.9. Its guest uses `python:3.9-slim` at its last release, 3.9.25, pinned by digest like the others, and its
+  lock is resolved for 3.9.25. Decided before that position was drafted.
