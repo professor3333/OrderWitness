@@ -250,3 +250,8 @@ These are not rule changes. They record how the rules were carried out.
 - **The first Python 3.9 guest.** The cap at 3.9 meets its first project at position 133, whose Travis entry `3.9-dev`
   declares 3.9. Its guest uses `python:3.9-slim` at its last release, 3.9.25, pinned by digest like the others, and its
   lock is resolved for 3.9.25. Decided before that position was drafted.
+- **A package that only the tests import, which nothing declares.** The environment is what the project declares:
+  install requirements, requirements files, locks, and the dependencies its CI or tox installs. A package that a test
+  imports but no file names is left out and recorded, and a test that needs it fails, as it would in a fresh
+  environment built from the project's files. At position 145, `scikit-learn` is imported only inside a helper in
+  `pyradigm/tests/test_MultiDataset.py`, which the recorded pairs do not use. Decided before that position was drafted.
