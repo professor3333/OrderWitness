@@ -57,6 +57,10 @@ projects.
 - The plain search against the fixed policy, declared before the run, on 37 development incidents. Both verified the same
   11 mechanisms. The fixed policy needed 283 replays and the plain search 326, so the fixed policy is the method the
   model is compared with ([results](results/job-loop-plain/README.md), [#122]).
+- The existing tool on the same 37 development incidents, declared before the run. detect-test-pollution named the fixed
+  policy's polluter on all 25 it could run on, in 158 pytest runs, and `ow witness` established each pair. It was not
+  run on the 10 on Python 3.6, and it broke on the 2 whose pytest is older than 4.2
+  ([results](results/existing-tool-dev/README.md), [#122]).
 - Finding the 12 controls took 22 tries on 19 screened repositories, in an order fixed before the first one ran
   ([results](results/locked-set/README.md)).
 - A ninth published hosted run reproduced all 16 bundles at the commit tagged `v0.4.0`

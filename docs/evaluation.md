@@ -157,8 +157,10 @@ replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the 
 
 - **The paired comparison.** The fixed ranked policy against a plain search, an existing tool, a one-shot model, a
   constrained general agent and the adaptive loop, at matched budgets (milestone 5,
-  [#122](https://github.com/professor3333/OrderWitness/issues/122)). flakehound, the closest tool, needs Python 3.10 or
-  newer, and the whole set runs on 3.6 to 3.8. The [set](../benchmark/locked/README.md) is locked: 24
+  [#122](https://github.com/professor3333/OrderWitness/issues/122)). All six arms are built. The existing tool,
+  detect-test-pollution, named the fixed policy's polluter on all 25 development incidents it could run on
+  ([check](../results/existing-tool-dev/README.md)). flakehound, the closest tool, needs Python 3.10 or newer, and the
+  whole set runs on 3.6 to 3.8. The [set](../benchmark/locked/README.md) is locked: 24
   positives and 12 negative controls. No policy has run on it, and the run needs a declaration first.
 - **Writer recall@5.** Retrieval cannot be scored until there is a code index (`locate` and `read` are planned).
 - **Model variability over three seeds.** One source of it is known: the 1.5B's first choice can change with the replay

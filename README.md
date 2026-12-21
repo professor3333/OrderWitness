@@ -342,6 +342,10 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   comparison ([results](results/job-loop-policy6/README.md))
 - [x] The plain search the comparison needs: the same 11 mechanisms as the fixed policy on 37 development incidents, with
   326 replays against 283 ([results](results/job-loop-plain/README.md))
+- [x] The comparison's other arms: two model arms, a one-shot answer and a general agent, whose prompts are not frozen
+  yet ([#127](https://github.com/professor3333/OrderWitness/issues/127)), and an existing tool, detect-test-pollution.
+  On the 25 development incidents it could run on, it named the fixed policy's polluter every time
+  ([results](results/existing-tool-dev/README.md))
 - [x] A [locked evaluation set](benchmark/locked/README.md): 24 incidents no policy has seen, and 12 negative controls
 - [ ] The paired comparison on that set, against deterministic baselines and an existing tool (milestone 5,
   [#122](https://github.com/professor3333/OrderWitness/issues/122)). flakehound needs Python 3.10 or newer, and every
