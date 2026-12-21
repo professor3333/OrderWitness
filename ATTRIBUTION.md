@@ -51,6 +51,7 @@ nothing of it is published but identifiers and digests.
 | fastapi-sqlalchemy | https://github.com/mfreeborn/fastapi-sqlalchemy | `8ddf0edab22873365441757107ce21234bc09f8f` | MIT |
 | filestack-python | https://github.com/filestack/filestack-python | `1bd6749735e5c78dde767e0685ddfdf0cd7423e2` | Apache-2.0 |
 | fissa | https://github.com/rochefort-lab/fissa | `2077a8c8a029948dcf1d4c352f785700f42aff9f` | GPL-3.0 |
+| Flask-JWT-Router | https://github.com/joegasewicz/Flask-JWT-Router | `0fb1e256c81409be6f08d8be12f07e5f58b4f914` | GPL-3.0-or-later |
 | flask-smorest | https://github.com/marshmallow-code/flask-smorest | `02e9e84def5ace80522c76b830fbef9930a28771` | MIT |
 | HARK | https://github.com/econ-ark/HARK | `c9138af45fd0a0d97c718c8558f3ea8d9f2ae820` | Apache-2.0 |
 | identixone-python | https://github.com/identixone/identixone-python | `232e5dfcf98ebe91a3ed433a265be161ee965a5e` | MIT |

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/joegasewicz/Flask-JWT-Router",
+  "revision": "0fb1e256c81409be6f08d8be12f07e5f58b4f914",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "5.3.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client3-None-401]",
+    "tests/test_routing.py::TestRouting::test_dynamic_params",
+    "tests/test_routing.py::TestRouting::test_static_client",
+    "tests/test_routing.py::TestRouting::test_sub_paths",
+    "tests/test_jwt_router.py::TestJwtRouter::test_get_app_config",
+    "tests/test_jwt_router.py::TestJwtRouter::test_create_token",
+    "tests/test_entity.py::TestEntity::test_get_entity_from_token_multiple",
+    "tests/test_extensions.py::TestExtension::test_init_extensions",
+    "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client1-None-401]",
+    "tests/test_routing.py::TestRouting::test_ignored_route_path",
+    "tests/test_entity.py::TestEntity::test_get_attr_name",
+    "tests/test_routing.py::TestRouting::test_ignored_routes",
+    "tests/test_routing.py::TestRouting::test_static_routes",
+    "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+  ],
+  "victim": "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_routing.py:89",
+    "message_fingerprint": "be17fb20ee47d1eee782b2225266e0d77443856af7f82fe5d8a52fe4560c1aba"
+  },
+  "provenance": "reconstructed"
+}

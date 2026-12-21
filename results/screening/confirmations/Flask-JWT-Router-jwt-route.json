@@ -1,0 +1,174 @@
+{
+  "incident_digest": "4233423eeaecddacef574dec927fa647a6a5a72964f0780b2894f367596b4a58",
+  "victim": "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]",
+  "order": [
+    "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client3-None-401]",
+    "tests/test_routing.py::TestRouting::test_dynamic_params",
+    "tests/test_routing.py::TestRouting::test_static_client",
+    "tests/test_routing.py::TestRouting::test_sub_paths",
+    "tests/test_jwt_router.py::TestJwtRouter::test_get_app_config",
+    "tests/test_jwt_router.py::TestJwtRouter::test_create_token",
+    "tests/test_entity.py::TestEntity::test_get_entity_from_token_multiple",
+    "tests/test_extensions.py::TestExtension::test_init_extensions",
+    "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client1-None-401]",
+    "tests/test_routing.py::TestRouting::test_ignored_route_path",
+    "tests/test_entity.py::TestEntity::test_get_attr_name",
+    "tests/test_routing.py::TestRouting::test_ignored_routes",
+    "tests/test_routing.py::TestRouting::test_static_routes",
+    "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_routing.py:89",
+    "message_fingerprint": "be17fb20ee47d1eee782b2225266e0d77443856af7f82fe5d8a52fe4560c1aba"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+      ],
+      "wall_ms": 1027,
+      "image": "sha256:161f2312cf389d923f7d39c664c4fed28793b435777ce7e63c28f729e716e0bc",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+      ],
+      "wall_ms": 631,
+      "image": "sha256:161f2312cf389d923f7d39c664c4fed28793b435777ce7e63c28f729e716e0bc",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+      ],
+      "wall_ms": 610,
+      "image": "sha256:161f2312cf389d923f7d39c664c4fed28793b435777ce7e63c28f729e716e0bc",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_routing.py:89",
+          "message_fingerprint": "be17fb20ee47d1eee782b2225266e0d77443856af7f82fe5d8a52fe4560c1aba"
+        }
+      },
+      "actual_order": [
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client3-None-401]",
+        "tests/test_routing.py::TestRouting::test_dynamic_params",
+        "tests/test_routing.py::TestRouting::test_static_client",
+        "tests/test_routing.py::TestRouting::test_sub_paths",
+        "tests/test_jwt_router.py::TestJwtRouter::test_get_app_config",
+        "tests/test_jwt_router.py::TestJwtRouter::test_create_token",
+        "tests/test_entity.py::TestEntity::test_get_entity_from_token_multiple",
+        "tests/test_extensions.py::TestExtension::test_init_extensions",
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client1-None-401]",
+        "tests/test_routing.py::TestRouting::test_ignored_route_path",
+        "tests/test_entity.py::TestEntity::test_get_attr_name",
+        "tests/test_routing.py::TestRouting::test_ignored_routes",
+        "tests/test_routing.py::TestRouting::test_static_routes",
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+      ],
+      "wall_ms": 937,
+      "image": "sha256:161f2312cf389d923f7d39c664c4fed28793b435777ce7e63c28f729e716e0bc",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_routing.py:89",
+          "message_fingerprint": "be17fb20ee47d1eee782b2225266e0d77443856af7f82fe5d8a52fe4560c1aba"
+        }
+      },
+      "actual_order": [
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client3-None-401]",
+        "tests/test_routing.py::TestRouting::test_dynamic_params",
+        "tests/test_routing.py::TestRouting::test_static_client",
+        "tests/test_routing.py::TestRouting::test_sub_paths",
+        "tests/test_jwt_router.py::TestJwtRouter::test_get_app_config",
+        "tests/test_jwt_router.py::TestJwtRouter::test_create_token",
+        "tests/test_entity.py::TestEntity::test_get_entity_from_token_multiple",
+        "tests/test_extensions.py::TestExtension::test_init_extensions",
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client1-None-401]",
+        "tests/test_routing.py::TestRouting::test_ignored_route_path",
+        "tests/test_entity.py::TestEntity::test_get_attr_name",
+        "tests/test_routing.py::TestRouting::test_ignored_routes",
+        "tests/test_routing.py::TestRouting::test_static_routes",
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+      ],
+      "wall_ms": 751,
+      "image": "sha256:161f2312cf389d923f7d39c664c4fed28793b435777ce7e63c28f729e716e0bc",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_routing.py:89",
+          "message_fingerprint": "be17fb20ee47d1eee782b2225266e0d77443856af7f82fe5d8a52fe4560c1aba"
+        }
+      },
+      "actual_order": [
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client3-None-401]",
+        "tests/test_routing.py::TestRouting::test_dynamic_params",
+        "tests/test_routing.py::TestRouting::test_static_client",
+        "tests/test_routing.py::TestRouting::test_sub_paths",
+        "tests/test_jwt_router.py::TestJwtRouter::test_get_app_config",
+        "tests/test_jwt_router.py::TestJwtRouter::test_create_token",
+        "tests/test_entity.py::TestEntity::test_get_entity_from_token_multiple",
+        "tests/test_extensions.py::TestExtension::test_init_extensions",
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client1-None-401]",
+        "tests/test_routing.py::TestRouting::test_ignored_route_path",
+        "tests/test_entity.py::TestEntity::test_get_attr_name",
+        "tests/test_routing.py::TestRouting::test_ignored_routes",
+        "tests/test_routing.py::TestRouting::test_static_routes",
+        "tests/test_routing.py::TestRouting::test_jwt_route[jwt_router_client0-None-200]"
+      ],
+      "wall_ms": 883,
+      "image": "sha256:161f2312cf389d923f7d39c664c4fed28793b435777ce7e63c28f729e716e0bc",
+      "intervention_changed": null
+    }
+  ]
+}
