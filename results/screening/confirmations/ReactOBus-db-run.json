@@ -1,0 +1,174 @@
+{
+  "incident_digest": "444caf540774d822703868088fe9f352a9468a97e645e1511424e2c4c82a15e2",
+  "victim": "tests/test_db.py::test_run",
+  "order": [
+    "tests/test_matcher.py::test_run",
+    "tests/test_reactobus.py::test_help",
+    "tests/test_reactor.py::test_reactor",
+    "tests/test_db.py::test_errors",
+    "tests/test_matcher.py::test_run_raise_timeout",
+    "tests/test_outputs.py::test_zmq_class",
+    "tests/test_matcher.py::test_run_raise_subprocesserror",
+    "tests/test_worker.py::test_worker",
+    "tests/test_matcher.py::test_simple_matching",
+    "tests/test_reactobus.py::test_simple_forward",
+    "tests/test_outputs.py::test_zmq_pub",
+    "tests/test_matcher.py::test_simple_matching_2",
+    "tests/test_inputs.py::test_zmq_class",
+    "tests/test_db.py::test_run"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AttributeError",
+    "location": "tests/test_db.py:57",
+    "message_fingerprint": "863932d1b9df37a8db6ed1bbf10362cf4a5b26028e0ee7582dc0ba144b2305e7"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_db.py::test_run"
+      ],
+      "wall_ms": 819,
+      "image": "sha256:e78257d8a9411a419adec5fe6a40d70112116714dca2de5a32168e4d8c8272ec",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_db.py::test_run"
+      ],
+      "wall_ms": 558,
+      "image": "sha256:e78257d8a9411a419adec5fe6a40d70112116714dca2de5a32168e4d8c8272ec",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_db.py::test_run"
+      ],
+      "wall_ms": 530,
+      "image": "sha256:e78257d8a9411a419adec5fe6a40d70112116714dca2de5a32168e4d8c8272ec",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "tests/test_db.py:57",
+          "message_fingerprint": "863932d1b9df37a8db6ed1bbf10362cf4a5b26028e0ee7582dc0ba144b2305e7"
+        }
+      },
+      "actual_order": [
+        "tests/test_matcher.py::test_run",
+        "tests/test_reactobus.py::test_help",
+        "tests/test_reactor.py::test_reactor",
+        "tests/test_db.py::test_errors",
+        "tests/test_matcher.py::test_run_raise_timeout",
+        "tests/test_outputs.py::test_zmq_class",
+        "tests/test_matcher.py::test_run_raise_subprocesserror",
+        "tests/test_worker.py::test_worker",
+        "tests/test_matcher.py::test_simple_matching",
+        "tests/test_reactobus.py::test_simple_forward",
+        "tests/test_outputs.py::test_zmq_pub",
+        "tests/test_matcher.py::test_simple_matching_2",
+        "tests/test_inputs.py::test_zmq_class",
+        "tests/test_db.py::test_run"
+      ],
+      "wall_ms": 5579,
+      "image": "sha256:e78257d8a9411a419adec5fe6a40d70112116714dca2de5a32168e4d8c8272ec",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "tests/test_db.py:57",
+          "message_fingerprint": "863932d1b9df37a8db6ed1bbf10362cf4a5b26028e0ee7582dc0ba144b2305e7"
+        }
+      },
+      "actual_order": [
+        "tests/test_matcher.py::test_run",
+        "tests/test_reactobus.py::test_help",
+        "tests/test_reactor.py::test_reactor",
+        "tests/test_db.py::test_errors",
+        "tests/test_matcher.py::test_run_raise_timeout",
+        "tests/test_outputs.py::test_zmq_class",
+        "tests/test_matcher.py::test_run_raise_subprocesserror",
+        "tests/test_worker.py::test_worker",
+        "tests/test_matcher.py::test_simple_matching",
+        "tests/test_reactobus.py::test_simple_forward",
+        "tests/test_outputs.py::test_zmq_pub",
+        "tests/test_matcher.py::test_simple_matching_2",
+        "tests/test_inputs.py::test_zmq_class",
+        "tests/test_db.py::test_run"
+      ],
+      "wall_ms": 5500,
+      "image": "sha256:e78257d8a9411a419adec5fe6a40d70112116714dca2de5a32168e4d8c8272ec",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AttributeError",
+          "location": "tests/test_db.py:57",
+          "message_fingerprint": "863932d1b9df37a8db6ed1bbf10362cf4a5b26028e0ee7582dc0ba144b2305e7"
+        }
+      },
+      "actual_order": [
+        "tests/test_matcher.py::test_run",
+        "tests/test_reactobus.py::test_help",
+        "tests/test_reactor.py::test_reactor",
+        "tests/test_db.py::test_errors",
+        "tests/test_matcher.py::test_run_raise_timeout",
+        "tests/test_outputs.py::test_zmq_class",
+        "tests/test_matcher.py::test_run_raise_subprocesserror",
+        "tests/test_worker.py::test_worker",
+        "tests/test_matcher.py::test_simple_matching",
+        "tests/test_reactobus.py::test_simple_forward",
+        "tests/test_outputs.py::test_zmq_pub",
+        "tests/test_matcher.py::test_simple_matching_2",
+        "tests/test_inputs.py::test_zmq_class",
+        "tests/test_db.py::test_run"
+      ],
+      "wall_ms": 4976,
+      "image": "sha256:e78257d8a9411a419adec5fe6a40d70112116714dca2de5a32168e4d8c8272ec",
+      "intervention_changed": null
+    }
+  ]
+}

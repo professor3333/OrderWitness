@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/ivoire/ReactOBus",
+  "revision": "841d5c0442ffe92fcaec278e07053afe5b93d925",
+  "license": "AGPL-3.0-or-later",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/ivoire/ReactOBus/tar.gz/841d5c0442ffe92fcaec278e07053afe5b93d925",
+    "sha256": "07323dc35ae76a50f898d05347114f92d1329b85a79b7112d04c1fd146e90b39"
+  },
+  "tree": {
+    "files": 52,
+    "sha256": "029d3f7f0b6aec97f0c3fed127a9eda373e15aec4ac684c2ecb8410a5240b14d",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/ReactOBus/requirements.txt",
+    "tag": "orderwitness-guest:ReactOBus-841d5c0"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "coveralls"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

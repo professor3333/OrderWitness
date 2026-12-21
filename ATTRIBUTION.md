@@ -90,6 +90,7 @@ nothing of it is published but identifiers and digests.
 | pyTrnsysType | https://github.com/samuelduchesne/pyTrnsysType | `6cf552e4ccd66f7b728e84654e580befe2061114` | MIT |
 | qgrid | https://github.com/quantopian/qgrid | `877b420d3bd83297bbcc97202b914001a85afff2` | Apache-2.0 |
 | QTAF | https://github.com/Tencent/QTAF | `c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8` | BSD-3-Clause |
+| ReactOBus | https://github.com/ivoire/ReactOBus | `841d5c0442ffe92fcaec278e07053afe5b93d925` | AGPL-3.0-or-later |
 | rxpy-backpressure | https://github.com/daliclass/rxpy-backpressure | `b1a7bddfb370884135d6f2e7d9a3dd332a90d7cc` | MIT |
 | saga | https://github.com/saga-vcs/saga | `7beaae8831696ce813aa85620387e416719198db` | NONE |
 | schematics_to_swagger | https://github.com/Alexei-Kornienko/schematics_to_swagger | `d9c1c9e43a25c5a4ff60701b3bf22fc039c815c2` | MIT |
