@@ -28,6 +28,9 @@ class Engine:
         self.create_fails, self.start_fails, self.hangs = create_fails, start_fails, hangs
         self.states: dict[str, str] = {}
         self.calls: list[str] = []
+        self.created: tuple[str, ...] = ()
+        self.inputs: dict[str, bytes] = {}
+        """The files in the read-only inputs while the container ran."""
 
     def client(self, *args: str) -> subprocess.CompletedProcess[str]:
         name = args[-1]
@@ -39,6 +42,7 @@ class Engine:
                 return self._done(args, 1, err="Error response from daemon: invalid mount config")
             created = next(a.removeprefix("--name=") for a in args if a.startswith("--name="))
             self.states[created] = "created"
+            self.created = args
             return self._done(args, 0, "c" * 64)
         if args[0] == "kill":
             self.calls.append("kill")
@@ -64,6 +68,9 @@ class Engine:
         name = argv[-1]
         self.calls.append("start")
         assert name in self.states, "the timed run started before the container existed"
+        mount = next(a for a in self.created if a.endswith(",dst=/ow/in,readonly"))
+        inputs = Path(mount.split(",")[1].removeprefix("src="))
+        self.inputs = {path.name: path.read_bytes() for path in inputs.iterdir() if path.is_file()}
         if self.start_fails:
             message = "Error response from daemon: failed to create task"
             return Execution(1, False, 5, message, False)
@@ -135,3 +142,62 @@ def test_a_container_that_never_starts_is_infrastructure_and_is_removed(
         use(monkeypatch, engine).run(project, ORDER)
     assert engine.calls == ["create", "start", "rm"]
     assert engine.states == {}
+
+
+TOOL = ["python", "-c", "import tool"]
+
+
+def environment(created: tuple[str, ...]) -> dict[str, str]:
+    flags = (arg.removeprefix("--env=") for arg in created if arg.startswith("--env="))
+    return dict(flag.split("=", 1) for flag in flags)
+
+
+def test_a_tool_runs_in_a_replay_boundary_with_its_files_and_the_runner_options(
+    monkeypatch: pytest.MonkeyPatch, project: Path
+) -> None:
+    engine = Engine()
+    runner = use(monkeypatch, engine)
+    ran = runner.run_tool(project, {"tool.py": b"print(1)\n"}, TOOL, timeout_s=5.0)
+    assert not ran.timed_out
+    assert engine.calls == ["create", "start", "rm"]
+    assert engine.states == {}
+    assert engine.inputs == {"tool.py": b"print(1)\n"}
+    for flag in ("--network=none", "--read-only", "--cap-drop=ALL", "--pull=never"):
+        assert flag in engine.created
+    assert list(engine.created[-4:]) == ["guest", *TOOL]
+    env = environment(engine.created)
+    assert (env["PYTHONPATH"], env["PYTHONUNBUFFERED"]) == ("/ow/in", "1")
+    assert env["PYTEST_ADDOPTS"] == "-p no:cacheprovider --rootdir=/workspace/project"
+    assert env["PYTHONHASHSEED"] == runner.hash_seed
+
+
+def test_a_tool_in_a_scratch_copy_gets_its_root_and_the_disabled_plugins(
+    monkeypatch: pytest.MonkeyPatch, project: Path
+) -> None:
+    engine = Engine()
+    use(monkeypatch, engine)
+    runner = ContainerRunner(image="guest", scratch_copy=True, disabled_plugins=("randomly",))
+    runner.run_tool(project, {}, TOOL, timeout_s=5.0)
+    env = environment(engine.created)
+    assert env["PYTEST_ADDOPTS"] == "-p no:cacheprovider -p no:randomly --rootdir=/tmp/project"
+    prologue = ["/bin/sh", "-c", container_module.SCRATCH_PROLOGUE, "ow-scratch"]
+    assert list(engine.created[-8:]) == ["guest", *prologue, *TOOL]
+
+
+def test_a_tool_that_runs_too_long_is_killed_and_removed(
+    monkeypatch: pytest.MonkeyPatch, project: Path
+) -> None:
+    engine = Engine(hangs=True)
+    assert use(monkeypatch, engine).run_tool(project, {}, TOOL, timeout_s=5.0).timed_out
+    assert engine.calls == ["create", "start", "kill", "rm"]
+    assert engine.states == {}
+
+
+@pytest.mark.parametrize("name", ["../tool.py", "sub/tool.py", ".hidden"])
+def test_a_tool_file_must_have_a_plain_name(
+    monkeypatch: pytest.MonkeyPatch, project: Path, name: str
+) -> None:
+    engine = Engine()
+    with pytest.raises(ContainerRunnerError, match="plain file name"):
+        use(monkeypatch, engine).run_tool(project, {name: b""}, TOOL, timeout_s=5.0)
+    assert engine.calls == []

@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -44,7 +45,7 @@ from orderwitness.sandbox.command import (
     validate_paths,
 )
 from orderwitness.sandbox.intervention import HandleState, Intervention
-from orderwitness.sandbox.process import execute
+from orderwitness.sandbox.process import Execution, execute
 from orderwitness.sandbox.receipt import CollectionResult, RunReceipt
 
 DEFAULT_TIMEOUT_S = 15.0
@@ -121,6 +122,65 @@ class ContainerRunner:
     def collect(self, project: Path, paths: Sequence[str] = ()) -> CollectionResult:
         """List node IDs in pytest's natural order without running any test."""
         return CollectionResult.from_session(self._session(project, None, validate_paths(paths)))
+
+    def run_tool(
+        self,
+        project: Path,
+        files: Mapping[str, bytes],
+        argv: Sequence[str],
+        *,
+        timeout_s: float,
+    ) -> Execution:
+        """Run another tool's command in the same boundary, as a pytest run would see the project.
+
+        ``files`` are put in the read-only inputs, which are on ``PYTHONPATH`` in place of
+        the recorder. Every pytest the tool starts gets this runner's options through
+        ``PYTEST_ADDOPTS``: the same root, no cache and the same disabled plugins. Output
+        is unbuffered, so a tool cut off by ``timeout_s`` still shows how far it got.
+        """
+        for filename in files:
+            if Path(filename).name != filename or filename.startswith("."):
+                raise ContainerRunnerError(f"not a plain file name: {filename!r}")
+        project = project.resolve(strict=True)
+        self.image_id()
+        name = f"ow-run-{secrets.token_hex(8)}"
+        options = ["-p", "no:cacheprovider"]
+        for plugin in self.disabled_plugins:
+            options += ["-p", f"no:{plugin}"]
+        options.append(f"--rootdir={SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR}")
+        environment = {
+            **self.environment(),
+            "PYTHONPATH": INPUT_DIR,
+            "PYTHONUNBUFFERED": "1",
+            "PYTEST_ADDOPTS": shlex.join(options),
+        }
+        with tempfile.TemporaryDirectory(prefix="ow-tool-") as scratch_name:
+            scratch = Path(scratch_name).resolve()
+            inputs, outputs = scratch / "in", scratch / "out"
+            inputs.mkdir()
+            outputs.mkdir()
+            for filename, content in files.items():
+                (inputs / filename).write_bytes(content)
+            command = self._isolated(name, project, inputs, outputs, environment)
+            if self.scratch_copy:
+                command += ["/bin/sh", "-c", SCRATCH_PROLOGUE, "ow-scratch"]
+            command += list(argv)
+            started = False
+            try:
+                self._create(command)
+                result = execute(
+                    [self.docker, "start", "--attach", name],
+                    cwd=scratch,
+                    env=os.environ,
+                    timeout_s=timeout_s,
+                    on_timeout=lambda: self._kill(name),
+                )
+                started = self._started(name)
+            finally:
+                self._remove(name)
+        if not started:
+            raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
+        return result
 
     def _session(
         self,
@@ -220,6 +280,31 @@ class ContainerRunner:
         There is no ``--rm``: the runner removes every container itself, after it
         has read whether the container ever started.
         """
+        argv = self._isolated(name, project, inputs, outputs, self.environment())
+        if self.scratch_copy:
+            argv += ["/bin/sh", "-c", SCRATCH_PROLOGUE, "ow-scratch"]
+        argv += pytest_argv(
+            self.python,
+            rootdir=SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR,
+            events_path=f"{OUTPUT_DIR}/events.jsonl",
+            order_path=None if requested is None else f"{INPUT_DIR}/order.txt",
+            paths=collection_paths(requested) if requested is not None else paths,
+            disabled_plugins=self.disabled_plugins,
+            collect_only=requested is None,
+            intervention_path=f"{INPUT_DIR}/intervention.json" if intervention else None,
+            observe_path=f"{INPUT_DIR}/observe.json" if observe else None,
+        )
+        return argv
+
+    def _isolated(
+        self,
+        name: str,
+        project: Path,
+        inputs: Path,
+        outputs: Path,
+        environment: Mapping[str, str],
+    ) -> list[str]:
+        """The engine command up to the image: every limit, mount and variable of a run."""
         for path in (project, inputs, outputs):
             if any(ch in str(path) for ch in ",\n\r"):
                 raise ContainerRunnerError(f"path cannot be mounted safely: {str(path)!r}")
@@ -246,21 +331,8 @@ class ContainerRunner:
             f"--cpus={limits.cpus}",
             "--init",
         ]
-        argv += [f"--env={key}={value}" for key, value in sorted(self.environment().items())]
+        argv += [f"--env={key}={value}" for key, value in sorted(environment.items())]
         argv.append(self.image)
-        if self.scratch_copy:
-            argv += ["/bin/sh", "-c", SCRATCH_PROLOGUE, "ow-scratch"]
-        argv += pytest_argv(
-            self.python,
-            rootdir=SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR,
-            events_path=f"{OUTPUT_DIR}/events.jsonl",
-            order_path=None if requested is None else f"{INPUT_DIR}/order.txt",
-            paths=collection_paths(requested) if requested is not None else paths,
-            disabled_plugins=self.disabled_plugins,
-            collect_only=requested is None,
-            intervention_path=f"{INPUT_DIR}/intervention.json" if intervention else None,
-            observe_path=f"{INPUT_DIR}/observe.json" if observe else None,
-        )
         return argv
 
     def environment(self) -> dict[str, str]:
