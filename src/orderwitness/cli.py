@@ -32,6 +32,15 @@ from orderwitness.console import (
 from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors, victim_names
 from orderwitness.controller.job import JobEnd, JobReport, JobStores, ModelRole, investigate
 from orderwitness.controller.summary import summarize
+from orderwitness.existing_tool import NAME as TOOL_NAME
+from orderwitness.existing_tool import TIME_LIMIT_S as TOOL_TIME_LIMIT_S
+from orderwitness.existing_tool import (
+    ToolError,
+    ToolOutcome,
+    ToolReport,
+    module_from_wheel,
+    run_tool,
+)
 from orderwitness.ledger.errors import LedgerError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
 from orderwitness.ledger.records import digest
@@ -96,6 +105,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_search_parser(commands)
     _add_investigate_parser(commands)
     _add_witness_parser(commands)
+    _add_existing_tool_parser(commands)
     _add_verify_parser(commands)
     _add_freeze_parser(commands)
     _add_check_parser(commands)
@@ -290,6 +300,35 @@ def _add_witness_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
     witness.add_argument("--polluter", required=True, help="node ID of the suspected polluter")
 
 
+def _add_existing_tool_parser(
+    commands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
+    tool = commands.add_parser(
+        "existing-tool",
+        help="run detect-test-pollution on an incident, for the paired comparison",
+        description=(
+            "Run the pinned detect-test-pollution release for the incident's Python, as its "
+            "documentation says, on the captured order, inside the same container boundary as "
+            "a replay. It names a polluter and no state; check the pair with ow witness. Exit "
+            "status 0 means it named a polluter and 1 means it did not. " + _EXIT_HELP
+        ),
+    )
+    tool.add_argument("--project", type=Path, required=True, help="project root to replay")
+    tool.add_argument(
+        "--container", metavar="IMAGE", required=True, help="the project's guest image"
+    )
+    tool.add_argument("--python", help="the interpreter inside the image (default: python)")
+    tool.add_argument("--incident", type=Path, required=True, help="incident manifest (JSON)")
+    tool.add_argument(
+        "--wheels",
+        type=Path,
+        required=True,
+        help="a directory with the pinned wheels, as PyPI serves them; their digests are checked",
+    )
+    tool.add_argument("--json", type=Path, help="also write the report to this file")
+    tool.add_argument("--time-limit", type=float, default=TOOL_TIME_LIMIT_S, help=argparse.SUPPRESS)
+
+
 def _add_verify_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     verify = commands.add_parser(
         "verify",
@@ -450,6 +489,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "search": _run_search,
         "investigate": _run_investigate,
         "witness": _run_witness,
+        "existing-tool": _run_existing_tool,
         "verify": _run_verify,
         "freeze": _run_freeze,
         "check": _run_check,
@@ -711,6 +751,61 @@ def _run_witness(args: argparse.Namespace) -> int:
     return EXIT_OK if report.established else EXIT_NEGATIVE
 
 
+def _run_existing_tool(args: argparse.Namespace) -> int:
+    manifest = _load_incident(args.incident)
+    if not args.project.is_dir():
+        raise InputError(f"project directory not found: {args.project}")
+    if not args.wheels.is_dir():
+        raise InputError(f"wheel directory not found: {args.wheels}")
+    runner = ContainerRunner(
+        image=args.container,
+        hash_seed=manifest.runner.hash_seed or "0",
+        disabled_plugins=manifest.runner.disabled_plugins,
+        python=args.python or "python",
+        project_environment=manifest.runner.environment,
+        scratch_copy=manifest.runner.workspace is Workspace.SCRATCH_COPY,
+    )
+    try:
+        report = run_tool(
+            runner,
+            args.project,
+            manifest,
+            lambda pin: module_from_wheel(args.wheels / pin.wheel, pin),
+            time_limit_s=args.time_limit,
+        )
+    except ToolError as error:
+        raise InputError(str(error)) from error
+    _write_report(args.json, report)
+    print(_tool_summary(report))
+    if report.polluter is not None:
+        print(
+            f"next: check the pair with\n  ow witness --incident {args.incident} "
+            f"--polluter {report.polluter} ..."
+        )
+    return EXIT_OK if report.outcome is ToolOutcome.FOUND else EXIT_NEGATIVE
+
+
+_TOOL_ENDS = {
+    ToolOutcome.FAILS_ALONE: "found no polluter: it saw the victim fail alone",
+    ToolOutcome.ORDER_PASSES: "found no polluter: it saw the victim pass after the whole order",
+    ToolOutcome.BROKE: "ended with an error",
+    ToolOutcome.TIMED_OUT: "reached the time limit",
+}
+
+
+def _tool_summary(report: ToolReport) -> str:
+    if report.outcome is ToolOutcome.NOT_COMPATIBLE:
+        return f"{TOOL_NAME} was not run: no release declares Python {report.python_version}"
+    if report.outcome is ToolOutcome.FOUND:
+        said = f"named a polluter: {report.polluter}"
+    else:
+        said = _TOOL_ENDS[report.outcome]
+        if report.error is not None:
+            said += f" ({report.error})"
+    runs = f"{report.pytest_runs} pytest run{'s' if report.pytest_runs != 1 else ''}"
+    return f"{TOOL_NAME} {report.version} {said} ({runs}, {report.wall_ms / 1000:.1f} s)"
+
+
 def _run_verify(args: argparse.Namespace) -> int:
     manifest = _load_incident(args.incident)
     if args.polluter not in manifest.predecessors:
@@ -952,7 +1047,12 @@ def _run_model_smoke(args: argparse.Namespace) -> int:
 
 def _write_report(
     path: Path | None,
-    report: WitnessReport | ConfirmationReport | MechanismReport | SearchReport | ReplayReport,
+    report: WitnessReport
+    | ConfirmationReport
+    | MechanismReport
+    | SearchReport
+    | ReplayReport
+    | ToolReport,
 ) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
