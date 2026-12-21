@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/saga-vcs/saga",
+  "revision": "7beaae8831696ce813aa85620387e416719198db",
+  "license": "NONE",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/saga-vcs/saga/tar.gz/7beaae8831696ce813aa85620387e416719198db",
+    "sha256": "c24d2a2e9840c444e3998a1e63143b4a1511825813a3af3a6d2eec97c248f860"
+  },
+  "tree": {
+    "files": 134,
+    "sha256": "fb49153709873ba4a0e60ef64ba7fe9b04137fbd1ac2375e469f2fdfc0dabc1b",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 12
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/saga/requirements.txt",
+    "tag": "orderwitness-guest:saga-7beaae8"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

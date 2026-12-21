@@ -1,0 +1,174 @@
+{
+  "incident_digest": "2e313770fd90e916a5e806d4b0fd98caee44a411282d389fd955a1f6ca2d8736",
+  "victim": "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]",
+  "order": [
+    "tests/test_text.py::test_get_operations_remove",
+    "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/existing_file-xlsx]",
+    "tests/cli/test_checkout.py::test_cannot_checkout_create_branch",
+    "tests/cli/test_commit.py::test_can_commit_empty_with_flag",
+    "tests/cli/test_add.py::test_add_updates_index",
+    "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/shift-xlsx]",
+    "tests/test_merge_utils.py::test_list_simple_merge",
+    "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/txt/remove_line-txt]",
+    "tests/cli/test_add.py::test_add_adds_to_index",
+    "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/single_element-xlsx]",
+    "tests/test_merge_utils.py::test_dict_simple_merge",
+    "tests/test_diff_utils.py::test_list_rem_elements",
+    "tests/test_merge_utils.py::test_dict_simple_conflict",
+    "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.FileNotFoundError",
+    "location": "saga/file_types/excel_file.py:97",
+    "message_fingerprint": "bd5f6b82e1c06495427538a7ad4cb4cf884396dee5e5d179caf6f65822c4fc3f"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]"
+      ],
+      "wall_ms": 1144,
+      "image": "sha256:eb03bd87fe6b38f3cc630fdb4a3c1e7b4df466778176fe4e0e5a5069235b482c",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]"
+      ],
+      "wall_ms": 755,
+      "image": "sha256:eb03bd87fe6b38f3cc630fdb4a3c1e7b4df466778176fe4e0e5a5069235b482c",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]"
+      ],
+      "wall_ms": 689,
+      "image": "sha256:eb03bd87fe6b38f3cc630fdb4a3c1e7b4df466778176fe4e0e5a5069235b482c",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.FileNotFoundError",
+          "location": "saga/file_types/excel_file.py:97",
+          "message_fingerprint": "bd5f6b82e1c06495427538a7ad4cb4cf884396dee5e5d179caf6f65822c4fc3f"
+        }
+      },
+      "actual_order": [
+        "tests/test_text.py::test_get_operations_remove",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/existing_file-xlsx]",
+        "tests/cli/test_checkout.py::test_cannot_checkout_create_branch",
+        "tests/cli/test_commit.py::test_can_commit_empty_with_flag",
+        "tests/cli/test_add.py::test_add_updates_index",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/shift-xlsx]",
+        "tests/test_merge_utils.py::test_list_simple_merge",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/txt/remove_line-txt]",
+        "tests/cli/test_add.py::test_add_adds_to_index",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/single_element-xlsx]",
+        "tests/test_merge_utils.py::test_dict_simple_merge",
+        "tests/test_diff_utils.py::test_list_rem_elements",
+        "tests/test_merge_utils.py::test_dict_simple_conflict",
+        "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]"
+      ],
+      "wall_ms": 874,
+      "image": "sha256:eb03bd87fe6b38f3cc630fdb4a3c1e7b4df466778176fe4e0e5a5069235b482c",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.FileNotFoundError",
+          "location": "saga/file_types/excel_file.py:97",
+          "message_fingerprint": "bd5f6b82e1c06495427538a7ad4cb4cf884396dee5e5d179caf6f65822c4fc3f"
+        }
+      },
+      "actual_order": [
+        "tests/test_text.py::test_get_operations_remove",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/existing_file-xlsx]",
+        "tests/cli/test_checkout.py::test_cannot_checkout_create_branch",
+        "tests/cli/test_commit.py::test_can_commit_empty_with_flag",
+        "tests/cli/test_add.py::test_add_updates_index",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/shift-xlsx]",
+        "tests/test_merge_utils.py::test_list_simple_merge",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/txt/remove_line-txt]",
+        "tests/cli/test_add.py::test_add_adds_to_index",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/single_element-xlsx]",
+        "tests/test_merge_utils.py::test_dict_simple_merge",
+        "tests/test_diff_utils.py::test_list_rem_elements",
+        "tests/test_merge_utils.py::test_dict_simple_conflict",
+        "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]"
+      ],
+      "wall_ms": 724,
+      "image": "sha256:eb03bd87fe6b38f3cc630fdb4a3c1e7b4df466778176fe4e0e5a5069235b482c",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.FileNotFoundError",
+          "location": "saga/file_types/excel_file.py:97",
+          "message_fingerprint": "bd5f6b82e1c06495427538a7ad4cb4cf884396dee5e5d179caf6f65822c4fc3f"
+        }
+      },
+      "actual_order": [
+        "tests/test_text.py::test_get_operations_remove",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/existing_file-xlsx]",
+        "tests/cli/test_checkout.py::test_cannot_checkout_create_branch",
+        "tests/cli/test_commit.py::test_can_commit_empty_with_flag",
+        "tests/cli/test_add.py::test_add_updates_index",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/shift-xlsx]",
+        "tests/test_merge_utils.py::test_list_simple_merge",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/txt/remove_line-txt]",
+        "tests/cli/test_add.py::test_add_adds_to_index",
+        "tests/cli/test_merge.py::test_merge[/tmp/project/tests/merges/xlsx/single_element-xlsx]",
+        "tests/test_merge_utils.py::test_dict_simple_merge",
+        "tests/test_diff_utils.py::test_list_rem_elements",
+        "tests/test_merge_utils.py::test_dict_simple_conflict",
+        "tests/test_excel.py::test_merge[tests/merges/xlsx/existing_file]"
+      ],
+      "wall_ms": 703,
+      "image": "sha256:eb03bd87fe6b38f3cc630fdb4a3c1e7b4df466778176fe4e0e5a5069235b482c",
+      "intervention_changed": null
+    }
+  ]
+}

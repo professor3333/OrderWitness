@@ -91,6 +91,7 @@ nothing of it is published but identifiers and digests.
 | qgrid | https://github.com/quantopian/qgrid | `877b420d3bd83297bbcc97202b914001a85afff2` | Apache-2.0 |
 | QTAF | https://github.com/Tencent/QTAF | `c9141e8fbdfd89f5f13dd59dfab17f9e8193dcf8` | BSD-3-Clause |
 | rxpy-backpressure | https://github.com/daliclass/rxpy-backpressure | `b1a7bddfb370884135d6f2e7d9a3dd332a90d7cc` | MIT |
+| saga | https://github.com/saga-vcs/saga | `7beaae8831696ce813aa85620387e416719198db` | NONE |
 | schematics_to_swagger | https://github.com/Alexei-Kornienko/schematics_to_swagger | `d9c1c9e43a25c5a4ff60701b3bf22fc039c815c2` | MIT |
 | scikit-hep | https://github.com/scikit-hep/scikit-hep | `e78234da9e754e380a7d871afb56b20baa73b99b` | BSD-3-Clause |
 | SCout | https://github.com/holzkohlengrill/SCout | `8fd1eca0607b27d6e0c537b2ea1211d23356edff` | MIT |
