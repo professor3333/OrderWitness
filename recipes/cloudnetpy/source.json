@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/tukiains/cloudnetpy",
+  "revision": "26f2607b890630146469cfa410fce99438ceee3f",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/tukiains/cloudnetpy/tar.gz/26f2607b890630146469cfa410fce99438ceee3f",
+    "sha256": "846400125e025d40e2a949ce2d4de2256a68d4d51817c5c4bc2601a879f68c1c"
+  },
+  "tree": {
+    "files": 184,
+    "sha256": "002004042664b2ef02a70b791ca02741af2627a2464e970c9242e19cf8e95fe4",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 20
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "platform": "linux/amd64",
+    "lock": "recipes/cloudnetpy/requirements.txt",
+    "tag": "orderwitness-guest:cloudnetpy-26f2607"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-cov",
+    "pylint"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

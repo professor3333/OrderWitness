@@ -1,0 +1,174 @@
+{
+  "incident_digest": "5ddb101c0946528e623297d7e14ae517c1ddb0463f00b35a61fbda9d52f05ba4",
+  "victim": "tests/unit/test_classify.py::TestFindRain::test_1",
+  "order": [
+    "tests/unit/test_iwc.py::test_iwc_coeffs[Z]",
+    "tests/unit/test_radar.py::test_source",
+    "tests/unit/test_utils.py::TestRebin1D::test_rebin_1d",
+    "tests/unit/test_classify.py::TestFindRain::test_2",
+    "tests/unit/test_lwc.py::test_screen_rain_status[1]",
+    "tests/unit/test_melting.py::test_find_melting_layer",
+    "tests/unit/test_lwc.py::test_get_echo[lidar]",
+    "tests/unit/test_utils.py::test_isbit[1-0-True]",
+    "tests/unit/test_drizzle.py::test_append_data[drizzle_lwf_bias]",
+    "tests/unit/test_utils.py::test_seconds2hours[input1-12]",
+    "tests/unit/test_radar.py::test_wl_band",
+    "tests/unit/test_drizzle.py::test_db2lin_raise",
+    "tests/unit/test_drizzle.py::test_find_warm_liquid",
+    "tests/unit/test_classify.py::TestFindRain::test_1"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unit/test_classify.py:43",
+    "message_fingerprint": "6aee55803e26a370f42e783ff85d9adb7315455eb46a90e99d3f4636cbeb4482"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit/test_classify.py::TestFindRain::test_1"
+      ],
+      "wall_ms": 3242,
+      "image": "sha256:c79f1e343d0583426b0eebdeef3bc3033b96f6f7c7709f0bf14fecacf862cca3",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit/test_classify.py::TestFindRain::test_1"
+      ],
+      "wall_ms": 2267,
+      "image": "sha256:c79f1e343d0583426b0eebdeef3bc3033b96f6f7c7709f0bf14fecacf862cca3",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit/test_classify.py::TestFindRain::test_1"
+      ],
+      "wall_ms": 2077,
+      "image": "sha256:c79f1e343d0583426b0eebdeef3bc3033b96f6f7c7709f0bf14fecacf862cca3",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit/test_classify.py:43",
+          "message_fingerprint": "6aee55803e26a370f42e783ff85d9adb7315455eb46a90e99d3f4636cbeb4482"
+        }
+      },
+      "actual_order": [
+        "tests/unit/test_iwc.py::test_iwc_coeffs[Z]",
+        "tests/unit/test_radar.py::test_source",
+        "tests/unit/test_utils.py::TestRebin1D::test_rebin_1d",
+        "tests/unit/test_classify.py::TestFindRain::test_2",
+        "tests/unit/test_lwc.py::test_screen_rain_status[1]",
+        "tests/unit/test_melting.py::test_find_melting_layer",
+        "tests/unit/test_lwc.py::test_get_echo[lidar]",
+        "tests/unit/test_utils.py::test_isbit[1-0-True]",
+        "tests/unit/test_drizzle.py::test_append_data[drizzle_lwf_bias]",
+        "tests/unit/test_utils.py::test_seconds2hours[input1-12]",
+        "tests/unit/test_radar.py::test_wl_band",
+        "tests/unit/test_drizzle.py::test_db2lin_raise",
+        "tests/unit/test_drizzle.py::test_find_warm_liquid",
+        "tests/unit/test_classify.py::TestFindRain::test_1"
+      ],
+      "wall_ms": 2971,
+      "image": "sha256:c79f1e343d0583426b0eebdeef3bc3033b96f6f7c7709f0bf14fecacf862cca3",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit/test_classify.py:43",
+          "message_fingerprint": "6aee55803e26a370f42e783ff85d9adb7315455eb46a90e99d3f4636cbeb4482"
+        }
+      },
+      "actual_order": [
+        "tests/unit/test_iwc.py::test_iwc_coeffs[Z]",
+        "tests/unit/test_radar.py::test_source",
+        "tests/unit/test_utils.py::TestRebin1D::test_rebin_1d",
+        "tests/unit/test_classify.py::TestFindRain::test_2",
+        "tests/unit/test_lwc.py::test_screen_rain_status[1]",
+        "tests/unit/test_melting.py::test_find_melting_layer",
+        "tests/unit/test_lwc.py::test_get_echo[lidar]",
+        "tests/unit/test_utils.py::test_isbit[1-0-True]",
+        "tests/unit/test_drizzle.py::test_append_data[drizzle_lwf_bias]",
+        "tests/unit/test_utils.py::test_seconds2hours[input1-12]",
+        "tests/unit/test_radar.py::test_wl_band",
+        "tests/unit/test_drizzle.py::test_db2lin_raise",
+        "tests/unit/test_drizzle.py::test_find_warm_liquid",
+        "tests/unit/test_classify.py::TestFindRain::test_1"
+      ],
+      "wall_ms": 2489,
+      "image": "sha256:c79f1e343d0583426b0eebdeef3bc3033b96f6f7c7709f0bf14fecacf862cca3",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit/test_classify.py:43",
+          "message_fingerprint": "6aee55803e26a370f42e783ff85d9adb7315455eb46a90e99d3f4636cbeb4482"
+        }
+      },
+      "actual_order": [
+        "tests/unit/test_iwc.py::test_iwc_coeffs[Z]",
+        "tests/unit/test_radar.py::test_source",
+        "tests/unit/test_utils.py::TestRebin1D::test_rebin_1d",
+        "tests/unit/test_classify.py::TestFindRain::test_2",
+        "tests/unit/test_lwc.py::test_screen_rain_status[1]",
+        "tests/unit/test_melting.py::test_find_melting_layer",
+        "tests/unit/test_lwc.py::test_get_echo[lidar]",
+        "tests/unit/test_utils.py::test_isbit[1-0-True]",
+        "tests/unit/test_drizzle.py::test_append_data[drizzle_lwf_bias]",
+        "tests/unit/test_utils.py::test_seconds2hours[input1-12]",
+        "tests/unit/test_radar.py::test_wl_band",
+        "tests/unit/test_drizzle.py::test_db2lin_raise",
+        "tests/unit/test_drizzle.py::test_find_warm_liquid",
+        "tests/unit/test_classify.py::TestFindRain::test_1"
+      ],
+      "wall_ms": 2822,
+      "image": "sha256:c79f1e343d0583426b0eebdeef3bc3033b96f6f7c7709f0bf14fecacf862cca3",
+      "intervention_changed": null
+    }
+  ]
+}

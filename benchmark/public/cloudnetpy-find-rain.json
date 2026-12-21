@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/tukiains/cloudnetpy",
+  "revision": "26f2607b890630146469cfa410fce99438ceee3f",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/unit/test_iwc.py::test_iwc_coeffs[Z]",
+    "tests/unit/test_radar.py::test_source",
+    "tests/unit/test_utils.py::TestRebin1D::test_rebin_1d",
+    "tests/unit/test_classify.py::TestFindRain::test_2",
+    "tests/unit/test_lwc.py::test_screen_rain_status[1]",
+    "tests/unit/test_melting.py::test_find_melting_layer",
+    "tests/unit/test_lwc.py::test_get_echo[lidar]",
+    "tests/unit/test_utils.py::test_isbit[1-0-True]",
+    "tests/unit/test_drizzle.py::test_append_data[drizzle_lwf_bias]",
+    "tests/unit/test_utils.py::test_seconds2hours[input1-12]",
+    "tests/unit/test_radar.py::test_wl_band",
+    "tests/unit/test_drizzle.py::test_db2lin_raise",
+    "tests/unit/test_drizzle.py::test_find_warm_liquid",
+    "tests/unit/test_classify.py::TestFindRain::test_1"
+  ],
+  "victim": "tests/unit/test_classify.py::TestFindRain::test_1",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unit/test_classify.py:43",
+    "message_fingerprint": "6aee55803e26a370f42e783ff85d9adb7315455eb46a90e99d3f4636cbeb4482"
+  },
+  "provenance": "reconstructed"
+}

@@ -1,0 +1,7 @@
+# cloudnetpy 26f2607: install_requires from setup.py (requirements.txt installs only the package itself); pytest 7.0.1 (Travis installs it unpinned); pytest-cov and pylint left out (never imported). Python 3.6 (Travis's only version)
+matplotlib>=3.0.2
+netCDF4>=1.4.2
+numpy>=1.16
+pytest==7.0.1
+requests>=2.21
+scipy>=1.2

@@ -34,6 +34,7 @@ nothing of it is published but identifiers and digests.
 | cherry | https://github.com/Windsooon/cherry | `bc6ae1f0284d837fb95279098538530312313534` | MIT |
 | chuda | https://github.com/Varkal/chuda | `bd4d30c0f809d5349752ab2f322f30b01ab6b4a4` | MIT |
 | clashogram | https://github.com/mehdisadeghi/clashogram | `5b8cc18adfc92ad381040ee25b750df462122939` | MIT |
+| cloudnetpy | https://github.com/tukiains/cloudnetpy | `26f2607b890630146469cfa410fce99438ceee3f` | MIT |
 | coinbase-commerce-python | https://github.com/coinbase/coinbase-commerce-python | `d306fc562309edb909c8ace501c63327a7635975` | Apache-2.0 |
 | colltools | https://github.com/JakubTesarek/colltools | `e50f98ccda33ab409fcdba277a39f071824e24c7` | Apache-2.0 |
 | compilertools | https://github.com/JGoutin/compilertools | `7b898cb6970f5f25c5356b15a2efd0cb2e54d566` | BSD-2-Clause |
