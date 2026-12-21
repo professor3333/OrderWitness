@@ -50,6 +50,9 @@ projects.
   third victim, because the first two victims' orders run past the 15-second replay limit. 25 incidents are now held
   out, 24 of them never read for their state, the number the blueprint's locked evaluation asks for
   ([results](results/screening/README.md#thirteenth-batch-positions-120129), [#115]).
+- Screening positions 130–139: 5 of 10 reproduced, so 62 of 139. pytidy ran on the first Python 3.9 guest. The five
+  new incidents are held out, outside the locked set, which stays as it was
+  ([results](results/screening/README.md#fourteenth-batch-positions-130139), [#132]).
 - Job policy 6, declared before the run and checked on the 8 development incidents that reach a model. The fixed policy
   was unchanged and the 7B kept its three verified mechanisms, so policy 6 is frozen for the paired comparison. The 1.5B
   still verifies none, and the 7B added a claim on ljson that the verifier does not support
@@ -432,3 +435,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#120]: https://github.com/professor3333/OrderWitness/issues/120
 [#122]: https://github.com/professor3333/OrderWitness/issues/122
 [#124]: https://github.com/professor3333/OrderWitness/issues/124
+[#132]: https://github.com/professor3333/OrderWitness/issues/132

@@ -35,9 +35,9 @@ Sources for the table:
 
 ## Reproducing recorded pairs
 
-[ACTUAL RESULT] The first 130 positions of a [pre-registered, seeded order](../results/screening/) were screened
+[ACTUAL RESULT] The first 140 positions of a [pre-registered, seeded order](../results/screening/) were screened
 in order, none skipped, under fixed rules ([ADR 0008](decisions/0008-pre-registered-screening.md)). One position
-repeats an earlier repository and is not counted, so **57 of 129** repositories became confirmed incidents.
+repeats an earlier repository and is not counted, so **62 of 139** repositories became confirmed incidents.
 
 | Positions | Reproduced | Not confirmed | Invalid run | Victim fails alone | Pair not collected | Collection failed | Build failed | Unsupported Python | Source gone |
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -54,7 +54,8 @@ repeats an earlier repository and is not counted, so **57 of 129** repositories 
 | 100–109 | **2** | 3 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
 | 110–119 | **7** | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | 120–129 | **6** | 1 | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
-| **All 129** | **57** | 21 | 11 | 3 | 2 | 11 | 4 | 13 | 7 |
+| 130–139 | **5** | 2 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| **All 139** | **62** | 23 | 11 | 3 | 2 | 12 | 5 | 14 | 7 |
 
 Of the 29 incidents read for their state, only three are driven purely by environment variables. The others share
 state through:
