@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/MirkoRossini/zanna",
+  "revision": "4c28b5ea3940fba69bee3fdf965a039c9b8f45c5",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_type",
+    "tests/test_injector.py::TestInjector::test_is_singleton_by_default",
+    "tests/test_singleton_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_specs_empty",
+    "tests/test_decorators.py::TestDecorators::test_provider_decorated_needs_type_or_name",
+    "tests/test_injector.py::TestInjector::test_get_instance_of_class_with_arg",
+    "tests/test_injector.py::TestInjector::test_get_instance_using_type_without_binding",
+    "tests/test_injector.py::TestInjector::test_get_instance_fallback_name",
+    "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_binding_instance_raises",
+    "tests/test_binding_spec.py::TestInstanceBindingSpec::test_class_binding_spec_raises",
+    "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_construct_instance",
+    "tests/test_injector.py::TestInjector::test_init_module_is_called",
+    "tests/test_binding_spec.py::TestInstanceBindingSpec::test_dummyclass_instance_binding_spec",
+    "tests/test_binder.py::TestDefaultBinder::test_can_bind_provider",
+    "tests/test_decorators.py::TestDecorators::test_class_decorated"
+  ],
+  "victim": "tests/test_decorators.py::TestDecorators::test_class_decorated",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.TypeError",
+    "location": "zanna/_default_binder.py:99",
+    "message_fingerprint": "6e48b449810525baf9f07d9c805fa780e30f20af145ba12f3f8ef5fdf8f26e6a"
+  },
+  "provenance": "reconstructed"
+}

@@ -1,0 +1,2 @@
+# zanna 4c28b5e: requirements.txt is empty; pytest 7.0.1 (unpinned); from requirements_build.txt, nose, invoke, flake8, pytest-cov, Sphinx, tox and tox-travis left out (never imported). Python 3.6 (Travis's 3.6-dev, the newest declared)
+pytest==7.0.1

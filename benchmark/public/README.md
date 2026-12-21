@@ -80,6 +80,7 @@ source. Each manifest validates against `orderwitness.models.IncidentManifest`.
 | `observed-callbacks.json` | `DanielSank/observed` @ `d99fb99` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `cloudnetpy-find-rain.json` | `tukiains/cloudnetpy` @ `26f2607` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 | `dynamic-conf-config-writing.json` | `jnoortheen/dynamic-conf` @ `42257f0` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
+| `zanna-class-decorated.json` | `MirkoRossini/zanna` @ `4c28b5e` | reconstructed, scratch-copy workspace | screened, held out | HIGH |
 
 - **Provenance.** `reconstructed` means the order was built around a pair known from iPFlakies: other tests sampled
   from the real collection, the polluter at a random position, the victim last

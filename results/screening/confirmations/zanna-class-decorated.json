@@ -1,0 +1,174 @@
+{
+  "incident_digest": "28402cfb7188a5cd7abca1706b320240f61cceef777c07a67c770c59747bfdd6",
+  "victim": "tests/test_decorators.py::TestDecorators::test_class_decorated",
+  "order": [
+    "tests/test_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_type",
+    "tests/test_injector.py::TestInjector::test_is_singleton_by_default",
+    "tests/test_singleton_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_specs_empty",
+    "tests/test_decorators.py::TestDecorators::test_provider_decorated_needs_type_or_name",
+    "tests/test_injector.py::TestInjector::test_get_instance_of_class_with_arg",
+    "tests/test_injector.py::TestInjector::test_get_instance_using_type_without_binding",
+    "tests/test_injector.py::TestInjector::test_get_instance_fallback_name",
+    "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_binding_instance_raises",
+    "tests/test_binding_spec.py::TestInstanceBindingSpec::test_class_binding_spec_raises",
+    "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_construct_instance",
+    "tests/test_injector.py::TestInjector::test_init_module_is_called",
+    "tests/test_binding_spec.py::TestInstanceBindingSpec::test_dummyclass_instance_binding_spec",
+    "tests/test_binder.py::TestDefaultBinder::test_can_bind_provider",
+    "tests/test_decorators.py::TestDecorators::test_class_decorated"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.TypeError",
+    "location": "zanna/_default_binder.py:99",
+    "message_fingerprint": "6e48b449810525baf9f07d9c805fa780e30f20af145ba12f3f8ef5fdf8f26e6a"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_decorators.py::TestDecorators::test_class_decorated"
+      ],
+      "wall_ms": 603,
+      "image": "sha256:d5694245a116ae5dde25abd27885ea4e34cd3e3e31a104b044a0643aa411cb15",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_decorators.py::TestDecorators::test_class_decorated"
+      ],
+      "wall_ms": 435,
+      "image": "sha256:d5694245a116ae5dde25abd27885ea4e34cd3e3e31a104b044a0643aa411cb15",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_decorators.py::TestDecorators::test_class_decorated"
+      ],
+      "wall_ms": 495,
+      "image": "sha256:d5694245a116ae5dde25abd27885ea4e34cd3e3e31a104b044a0643aa411cb15",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "zanna/_default_binder.py:99",
+          "message_fingerprint": "6e48b449810525baf9f07d9c805fa780e30f20af145ba12f3f8ef5fdf8f26e6a"
+        }
+      },
+      "actual_order": [
+        "tests/test_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_type",
+        "tests/test_injector.py::TestInjector::test_is_singleton_by_default",
+        "tests/test_singleton_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_specs_empty",
+        "tests/test_decorators.py::TestDecorators::test_provider_decorated_needs_type_or_name",
+        "tests/test_injector.py::TestInjector::test_get_instance_of_class_with_arg",
+        "tests/test_injector.py::TestInjector::test_get_instance_using_type_without_binding",
+        "tests/test_injector.py::TestInjector::test_get_instance_fallback_name",
+        "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_binding_instance_raises",
+        "tests/test_binding_spec.py::TestInstanceBindingSpec::test_class_binding_spec_raises",
+        "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_construct_instance",
+        "tests/test_injector.py::TestInjector::test_init_module_is_called",
+        "tests/test_binding_spec.py::TestInstanceBindingSpec::test_dummyclass_instance_binding_spec",
+        "tests/test_binder.py::TestDefaultBinder::test_can_bind_provider",
+        "tests/test_decorators.py::TestDecorators::test_class_decorated"
+      ],
+      "wall_ms": 585,
+      "image": "sha256:d5694245a116ae5dde25abd27885ea4e34cd3e3e31a104b044a0643aa411cb15",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "zanna/_default_binder.py:99",
+          "message_fingerprint": "6e48b449810525baf9f07d9c805fa780e30f20af145ba12f3f8ef5fdf8f26e6a"
+        }
+      },
+      "actual_order": [
+        "tests/test_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_type",
+        "tests/test_injector.py::TestInjector::test_is_singleton_by_default",
+        "tests/test_singleton_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_specs_empty",
+        "tests/test_decorators.py::TestDecorators::test_provider_decorated_needs_type_or_name",
+        "tests/test_injector.py::TestInjector::test_get_instance_of_class_with_arg",
+        "tests/test_injector.py::TestInjector::test_get_instance_using_type_without_binding",
+        "tests/test_injector.py::TestInjector::test_get_instance_fallback_name",
+        "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_binding_instance_raises",
+        "tests/test_binding_spec.py::TestInstanceBindingSpec::test_class_binding_spec_raises",
+        "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_construct_instance",
+        "tests/test_injector.py::TestInjector::test_init_module_is_called",
+        "tests/test_binding_spec.py::TestInstanceBindingSpec::test_dummyclass_instance_binding_spec",
+        "tests/test_binder.py::TestDefaultBinder::test_can_bind_provider",
+        "tests/test_decorators.py::TestDecorators::test_class_decorated"
+      ],
+      "wall_ms": 485,
+      "image": "sha256:d5694245a116ae5dde25abd27885ea4e34cd3e3e31a104b044a0643aa411cb15",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.TypeError",
+          "location": "zanna/_default_binder.py:99",
+          "message_fingerprint": "6e48b449810525baf9f07d9c805fa780e30f20af145ba12f3f8ef5fdf8f26e6a"
+        }
+      },
+      "actual_order": [
+        "tests/test_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_type",
+        "tests/test_injector.py::TestInjector::test_is_singleton_by_default",
+        "tests/test_singleton_class_binding_spec.py::TestClassBindingSpec::test_get_argument_specs_specs_empty",
+        "tests/test_decorators.py::TestDecorators::test_provider_decorated_needs_type_or_name",
+        "tests/test_injector.py::TestInjector::test_get_instance_of_class_with_arg",
+        "tests/test_injector.py::TestInjector::test_get_instance_using_type_without_binding",
+        "tests/test_injector.py::TestInjector::test_get_instance_fallback_name",
+        "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_binding_instance_raises",
+        "tests/test_binding_spec.py::TestInstanceBindingSpec::test_class_binding_spec_raises",
+        "tests/test_provider_binding_spec.py::TestProviderBindingSpec::test_construct_instance",
+        "tests/test_injector.py::TestInjector::test_init_module_is_called",
+        "tests/test_binding_spec.py::TestInstanceBindingSpec::test_dummyclass_instance_binding_spec",
+        "tests/test_binder.py::TestDefaultBinder::test_can_bind_provider",
+        "tests/test_decorators.py::TestDecorators::test_class_decorated"
+      ],
+      "wall_ms": 555,
+      "image": "sha256:d5694245a116ae5dde25abd27885ea4e34cd3e3e31a104b044a0643aa411cb15",
+      "intervention_changed": null
+    }
+  ]
+}

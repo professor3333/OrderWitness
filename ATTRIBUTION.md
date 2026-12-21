@@ -111,6 +111,7 @@ nothing of it is published but identifiers and digests.
 | webssh | https://github.com/huashengdun/webssh | `51d527fe75a62aed239126a6697749a30baecb30` | MIT |
 | wellpathpy | https://github.com/Zabamund/wellpathpy | `f29b14a9a1c46e77ea98b141e3cdc43674654ea2` | LGPL-3.0 |
 | wopmars | https://github.com/aitgon/wopmars | `33680f94163d82ce43557cf7f87a5f9ead496fdc` | MIT |
+| zanna | https://github.com/MirkoRossini/zanna | `4c28b5ea3940fba69bee3fdf965a039c9b8f45c5` | BSD-3-Clause |
 
 ## Model
 

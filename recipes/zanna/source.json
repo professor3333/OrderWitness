@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/MirkoRossini/zanna",
+  "revision": "4c28b5ea3940fba69bee3fdf965a039c9b8f45c5",
+  "license": "BSD-3-Clause",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/MirkoRossini/zanna/tar.gz/4c28b5ea3940fba69bee3fdf965a039c9b8f45c5",
+    "sha256": "ddec1cb94139966b6c695f3349ab68d07309ce18ebf41e54b5457c9242ba30a6"
+  },
+  "tree": {
+    "files": 44,
+    "sha256": "009d744a4fa9b1195470e36d03b5e9ff88f183ce95f2e837bf8dd8e5b173d8e1",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/zanna/requirements.txt",
+    "tag": "orderwitness-guest:zanna-4c28b5e"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "nose",
+    "invoke",
+    "flake8",
+    "pytest-cov",
+    "Sphinx",
+    "tox",
+    "tox-travis"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
