@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.1.1",
+  "wheel_sha256": "055a0af7102b06fd7f1d65fa2319199ad97c86d6e6c426c7508141fc82786180",
+  "incident": "f1ad23f948140379ac8c44e53434361c04e9ca32da6042722270397f40592856",
+  "victim": "tests/test_globals.py::TestSequenceFunctions::test_debug_default_value",
+  "python_version": "3.7",
+  "image": "sha256:5549997983d830c72a22e5d776d5f415c13c79a4317ddb26dd89a17f85deb6fd",
+  "outcome": "found",
+  "polluter": "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 3806,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/test_globals.py::TestSequenceFunctions::test_debug_set_true"
+  ],
+  "truncated": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "048a0f93e14f2661e6f351c839770937f5b7d8ab356dd8d28f29f633167953ec",
+  "victim": "tests/wrappers/test_python_function.py::test_function_wrapper_function_exception",
+  "python_version": "3.8",
+  "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+  "outcome": "found",
+  "polluter": "tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 7022,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/test_epsagon_init.py::test_epsagon_disable_epsagon_and_disable_patch"
+  ],
+  "truncated": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "9cf1f30864f457c3e9aaff14933cf92c7056a63cba35d8ab903c331545c71ac3",
+  "victim": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_delete",
+  "python_version": "3.8",
+  "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+  "outcome": "found",
+  "polluter": "sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 1671,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 9 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 8 tests remaining (about 3 steps)",
+    "running step 2:",
+    "- 4 tests remaining (about 2 steps)",
+    "running step 3:",
+    "- 2 tests remaining (about 1 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: sqs_polling/tests/test_sqs_polling.py::TestSqsPolling::test_execute_with_whole"
+  ],
+  "truncated": false
+}

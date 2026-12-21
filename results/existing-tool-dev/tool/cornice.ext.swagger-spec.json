@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "56b2b5dedec2e9eab34f9206d18b7d90c52f5abd3a7533e3a5d9e0c657dff888",
+  "victim": "tests/test_app.py::AppSpecViewTest::test_validate_spec",
+  "python_version": "3.8",
+  "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+  "outcome": "found",
+  "polluter": "tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 3185,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/test_swagger.py::ExtractContentTypesTest::test_ignore_multiple_views_by_ctype"
+  ],
+  "truncated": false
+}

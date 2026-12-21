@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "2210b9cdd1da6b725184f11f136ba23ea6f320e61ddaa927703379c37675cb77",
+  "victim": "authnzerver/tests/test_auth_creation.py::test_create_user",
+  "python_version": "3.8",
+  "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+  "outcome": "found",
+  "polluter": "authnzerver/tests/test_auth_login.py::test_login",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 21389,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: authnzerver/tests/test_auth_login.py::test_login"
+  ],
+  "truncated": false
+}

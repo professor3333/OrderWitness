@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": null,
+  "wheel_sha256": null,
+  "incident": "47265390e1cb83f0f1f8d55c2342f70518a4548b87b0ecb8a470f91b4329b9a7",
+  "victim": "tests/unittests/test_00_initialization.py::test_09_get_migration_table_schema",
+  "python_version": "3.6",
+  "image": null,
+  "outcome": "not_compatible",
+  "polluter": null,
+  "error": null,
+  "pytest_runs": 0,
+  "wall_ms": 0,
+  "exit_code": null,
+  "progress": [],
+  "truncated": false
+}

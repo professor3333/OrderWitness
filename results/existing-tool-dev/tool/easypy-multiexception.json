@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "3fa638c0d2f43e2e19d607f993d1a391ea5881e8998608ff5cf3b9f8ec8e704d",
+  "victim": "tests/test_concurrency.py::test_multiexception_pickling",
+  "python_version": "3.8",
+  "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+  "outcome": "found",
+  "polluter": "test_package.py::test_package[_multithreading_init]",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 4515,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: test_package.py::test_package[_multithreading_init]"
+  ],
+  "truncated": false
+}

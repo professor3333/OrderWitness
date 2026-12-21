@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "6d6dc3d94992d1d2191cf6550190e1ba25afe38628152b169a512995949cb7b4",
+  "victim": "tests/test_cli_scenarios.py::TestCLIScenarios::test_case_insensitive_command_path",
+  "python_version": "3.8",
+  "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+  "outcome": "found",
+  "polluter": "tests/test_parser.py::TestParser::test_nargs_parameter",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 1628,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/test_parser.py::TestParser::test_nargs_parameter"
+  ],
+  "truncated": false
+}

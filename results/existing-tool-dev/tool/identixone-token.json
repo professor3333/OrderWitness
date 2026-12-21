@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": null,
+  "wheel_sha256": null,
+  "incident": "51a49bc3c508e6d5171c7058f851286e5a5cb504532d9949bf2fe90c7cadd59f",
+  "victim": "tests/api/test_api_client.py::TestAPIClient::test_no_token_raises_exception",
+  "python_version": "3.6",
+  "image": null,
+  "outcome": "not_compatible",
+  "polluter": null,
+  "error": null,
+  "pytest_runs": 0,
+  "wall_ms": 0,
+  "exit_code": null,
+  "progress": [],
+  "truncated": false
+}

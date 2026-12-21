@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "f9f1561be0b7e7ff0cf8c3702723ad651816ef4f96e54e6c709e2bff2cdad806",
+  "victim": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_1",
+  "python_version": "3.8",
+  "image": "sha256:2302cf8462da74324c0d70aa36d6717e94194204bf8c7c70bfd55c2ffd2fa0f0",
+  "outcome": "found",
+  "polluter": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 2237,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 11 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 10 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 5 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 2 tests remaining (about 1 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1"
+  ],
+  "truncated": false
+}

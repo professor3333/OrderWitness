@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": null,
+  "wheel_sha256": null,
+  "incident": "44dd69a014d9ed7e2768398a204eeb1f569c28dda18811009dba2e6c96e1f0a6",
+  "victim": "test/test_ljson_disk.py::test_delete",
+  "python_version": "3.6",
+  "image": null,
+  "outcome": "not_compatible",
+  "polluter": null,
+  "error": null,
+  "pytest_runs": 0,
+  "wall_ms": 0,
+  "exit_code": null,
+  "progress": [],
+  "truncated": false
+}

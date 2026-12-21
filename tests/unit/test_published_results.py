@@ -15,6 +15,7 @@ from orderwitness.bundle.replay import ReplayReport, ReplayStatus
 from orderwitness.controller.job import JobReport, LoopStop, job_policy
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
+from orderwitness.existing_tool import ToolOutcome, ToolReport
 from orderwitness.ledger.budget import DEFAULT_BUDGET
 from orderwitness.model_smoke import SmokeRecord
 from orderwitness.models import Verdict
@@ -291,6 +292,7 @@ JOB_LOOP_MODELS = REPO / "results" / "job-loop-models"
 JOB_LOOP_POLICY5 = REPO / "results" / "job-loop-policy5"
 JOB_LOOP_POLICY6 = REPO / "results" / "job-loop-policy6"
 JOB_LOOP_PLAIN = REPO / "results" / "job-loop-plain"
+EXISTING_TOOL_DEV = REPO / "results" / "existing-tool-dev"
 JOB_RESULTS = {
     # Mechanism, order-witness and closed jobs per arm, and the decisions each arm paid for.
     JOB_LOOP: ({"fixed": (2, 2, 9), "model": (2, 2, 9)}, {"fixed": 0, "model": 25}),
@@ -907,6 +909,52 @@ def _plain_polluter(incident: str) -> str:
     polluter = SearchReport.model_validate_json(path.read_text()).polluter
     assert polluter is not None
     return polluter
+
+
+def test_the_existing_tool_against_its_declaration() -> None:
+    """DECLARED.md: not run on 3.6, broken on old pytests, the fixed polluter on the other 25."""
+    record = json.loads((EXISTING_TOOL_DEV / "runs.json").read_text())
+    assert record["commit"] == "1b219c56257768bc02a5d057d6ed348ddb95aab7"
+    rows = {row["incident"]: row for row in record["runs"]}
+    assert set(rows) == {job["incident"] for job in _jobs(JOB_LOOP_PLAIN) if job["arm"] == "fixed"}
+    old_pytest = {"l293d-force-selection", "metcli-met-request"}
+    runs = Counter[str]()
+    for name, row in rows.items():
+        manifest = IncidentManifest.model_validate_json(
+            (REPO / "benchmark" / "public" / f"{name}.json").read_bytes()
+        )
+        tool = ToolReport.model_validate_json(
+            (EXISTING_TOOL_DEV / "tool" / f"{name}.json").read_text()
+        )
+        assert tool.incident == manifest.digest()
+        assert (row["outcome"], row["polluter"], row["pytest_runs"]) == (
+            tool.outcome,
+            tool.polluter,
+            tool.pytest_runs,
+        )
+        assert not [line for line in tool.progress if "Traceback" in line or 'File "' in line]
+        witness = EXISTING_TOOL_DEV / "witness" / f"{name}.json"
+        if manifest.runner.python_version == "3.6":
+            assert tool.outcome is ToolOutcome.NOT_COMPATIBLE
+            runs["not run"] += 1
+        elif name in old_pytest:
+            assert (tool.outcome, tool.error, tool.pytest_runs) == (
+                ToolOutcome.BROKE,
+                "FileNotFoundError",
+                1,
+            )
+        else:
+            assert tool.outcome is ToolOutcome.FOUND
+            pair = WitnessReport.model_validate_json(witness.read_text())
+            assert pair.established
+            assert pair.polluter == tool.polluter
+            fixed = _job_report(JOB_LOOP_PLAIN, "fixed", name).submission
+            assert fixed is not None
+            assert fixed.polluter == tool.polluter
+            runs["pytest"] += tool.pytest_runs
+            continue
+        assert not witness.exists()
+    assert runs == {"not run": 10, "pytest": 158}
 
 
 def test_the_plain_search_jobs_lost_to_sleep_are_reported_with_their_rerun() -> None:

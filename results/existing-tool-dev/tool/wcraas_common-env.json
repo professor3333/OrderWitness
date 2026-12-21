@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.1.1",
+  "wheel_sha256": "055a0af7102b06fd7f1d65fa2319199ad97c86d6e6c426c7508141fc82786180",
+  "incident": "061490e07aeb1bba0bd6bdd7498b8a6954702f686b7acb47c3075f5b9047549b",
+  "victim": "tests/test_wcraas_common.py::test_default_env_load",
+  "python_version": "3.7",
+  "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+  "outcome": "found",
+  "polluter": "tests/test_wcraas_common.py::test_custom_env_load",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 1455,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 7 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 2:",
+    "- 3 tests remaining (about 2 steps)",
+    "running step 3:",
+    "- 2 tests remaining (about 1 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/test_wcraas_common.py::test_custom_env_load"
+  ],
+  "truncated": false
+}

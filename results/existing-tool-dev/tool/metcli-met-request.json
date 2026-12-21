@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "f611ed4ab5845283a15d4c77f11057c4c0a2c00430d8e7b97cad4ab5d94881d7",
+  "victim": "metcli/test_metcli.py::test_met_request_should_handle_connection_problem",
+  "python_version": "3.8",
+  "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+  "outcome": "broke",
+  "polluter": null,
+  "error": "FileNotFoundError",
+  "pytest_runs": 1,
+  "wall_ms": 521,
+  "exit_code": 1,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 3 tests!",
+    "ensuring test passes by itself..."
+  ],
+  "truncated": false
+}

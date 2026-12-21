@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "caaff5cd6a9eeeba5226129ae7b2d68c48fca4707b0d1edb546c6c0f9fe01e3e",
+  "victim": "tests/test_terrascan.py::test_success",
+  "python_version": "3.8",
+  "image": "sha256:b3d81bfa3449c3179bd9ecd7639f0673412ed205c8cfe24beb619e08698564bd",
+  "outcome": "found",
+  "polluter": "tests/test_terrascan.py::test_fail",
+  "error": null,
+  "pytest_runs": 4,
+  "wall_ms": 2100,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 3 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 2 tests remaining (about 1 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/test_terrascan.py::test_fail"
+  ],
+  "truncated": false
+}

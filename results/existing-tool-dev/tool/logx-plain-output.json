@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "0d5cf40a8049b5e8b6af99ed35eb737a8e3681c30cba114be43e49c346627980",
+  "victim": "tests/test_logx.py::test_plain_output",
+  "python_version": "3.8",
+  "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+  "outcome": "found",
+  "polluter": "tests/test_logx.py::test_formatted_output",
+  "error": null,
+  "pytest_runs": 5,
+  "wall_ms": 904,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 6 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 5 tests remaining (about 3 steps)",
+    "running step 2:",
+    "- 2 tests remaining (about 1 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/test_logx.py::test_formatted_output"
+  ],
+  "truncated": false
+}

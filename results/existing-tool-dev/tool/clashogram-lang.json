@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": null,
+  "wheel_sha256": null,
+  "incident": "a998a725075157548d54007bb48a8cf6605f14ab09965e12d05a0cb57c259b83",
+  "victim": "test_everything.py::MessageFactoryTestCase::test_format_time_default",
+  "python_version": "3.6",
+  "image": null,
+  "outcome": "not_compatible",
+  "polluter": null,
+  "error": null,
+  "pytest_runs": 0,
+  "wall_ms": 0,
+  "exit_code": null,
+  "progress": [],
+  "truncated": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": null,
+  "wheel_sha256": null,
+  "incident": "542265277d20d139a4cf4ce6e68fad703eacf6ab0d8a53a101df39e9bc1f1da3",
+  "victim": "tests/api/test_api_client.py::TestAPIClient::test_unsupported_version_raises_exception",
+  "python_version": "3.6",
+  "image": null,
+  "outcome": "not_compatible",
+  "polluter": null,
+  "error": null,
+  "pytest_runs": 0,
+  "wall_ms": 0,
+  "exit_code": null,
+  "progress": [],
+  "truncated": false
+}

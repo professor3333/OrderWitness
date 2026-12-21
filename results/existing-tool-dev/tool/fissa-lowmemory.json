@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "854c4e8f69dfe6dbed91e180aeb5b77c003cd08bffea9b85304b2c41b0542a76",
+  "victim": "fissa/tests/test_core.py::TestExperimentA::test_imagelistloaded_roizip",
+  "python_version": "3.8",
+  "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+  "outcome": "found",
+  "polluter": "fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 13922,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: fissa/tests/test_core.py::TestExperimentA::test_lowmemorymode"
+  ],
+  "truncated": false
+}

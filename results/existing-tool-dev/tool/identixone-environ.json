@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": null,
+  "wheel_sha256": null,
+  "incident": "57e86bc9af975ae2af63bf20f830a462596fc804f018f6b35e60120f37369469",
+  "victim": "tests/utils/test_environment.py::TestEnvironmentVar::test_os_environ_invalid_without_prefix",
+  "python_version": "3.6",
+  "image": null,
+  "outcome": "not_compatible",
+  "polluter": null,
+  "error": null,
+  "pytest_runs": 0,
+  "wall_ms": 0,
+  "exit_code": null,
+  "progress": [],
+  "truncated": false
+}

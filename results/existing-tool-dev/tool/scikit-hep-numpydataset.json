@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tool": "detect-test-pollution",
+  "version": "1.2.0",
+  "wheel_sha256": "96095425dadf95d4ceabd585659ccc3197e88dfb1efb02a8479b27d8ad1a3afb",
+  "incident": "c1e9f4cb0dadc0e80f595d06a3842acc6be10cb81d1dfb676886409b38f47af6",
+  "victim": "tests/dataset/test_numpydataset.py::test_methods",
+  "python_version": "3.8",
+  "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+  "outcome": "found",
+  "polluter": "tests/dataset/test_numpydataset.py::test_transformations",
+  "error": null,
+  "pytest_runs": 6,
+  "wall_ms": 17255,
+  "exit_code": 0,
+  "progress": [
+    "discovering all tests...",
+    "-> pre-discovered 14 tests!",
+    "ensuring test passes by itself...",
+    "-> OK!",
+    "ensuring test fails with test group...",
+    "-> OK!",
+    "running step 1:",
+    "- 13 tests remaining (about 4 steps)",
+    "running step 2:",
+    "- 6 tests remaining (about 3 steps)",
+    "running step 3:",
+    "- 3 tests remaining (about 2 steps)",
+    "double checking we found it...",
+    "-> the polluting test is: tests/dataset/test_numpydataset.py::test_transformations"
+  ],
+  "truncated": false
+}
