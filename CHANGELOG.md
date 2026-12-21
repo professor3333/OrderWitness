@@ -60,6 +60,9 @@ projects.
   note, pushed before the first draft, leaves out a package that only the tests import and no file declares. The six
   new incidents are held out, outside the locked set
   ([results](results/screening/README.md#fifteenth-batch-positions-140149), [#135]).
+- Screening positions 150–154, the last of the pre-registered sample: 3 of 5 reproduced, so 71 of 154. Every sampled
+  repository now has a recorded outcome. The three new incidents are held out, outside the locked set
+  ([results](results/screening/README.md#last-batch-positions-150154), [#138]).
 - Job policy 6, declared before the run and checked on the 8 development incidents that reach a model. The fixed policy
   was unchanged and the 7B kept its three verified mechanisms, so policy 6 is frozen for the paired comparison. The 1.5B
   still verifies none, and the 7B added a claim on ljson that the verifier does not support
@@ -445,3 +448,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#130]: https://github.com/professor3333/OrderWitness/issues/130
 [#132]: https://github.com/professor3333/OrderWitness/issues/132
 [#135]: https://github.com/professor3333/OrderWitness/issues/135
+[#138]: https://github.com/professor3333/OrderWitness/issues/138
