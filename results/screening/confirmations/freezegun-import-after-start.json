@@ -1,0 +1,174 @@
+{
+  "incident_digest": "c997e5f50afece36929eb0ca46aeeafe5fea645b24f3c4cd3f7aa0f2ce530f75",
+  "victim": "tests/test_class_import.py::test_import_after_start",
+  "order": [
+    "tests/test_datetimes.py::Tester::test_class_decorator_respects_staticmethod",
+    "tests/test_errors.py::test_ignore_errors_in_start[TypeError]",
+    "tests/test_ticking.py::test_pypy_compat",
+    "tests/test_utils.py::test_should_not_skip_cpython",
+    "tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_name_preserved_by_decorator",
+    "tests/test_datetimes.py::TestOldStyleClasses::test_direct_method",
+    "tests/test_datetimes.py::test_isinstance_without_active",
+    "tests/test_import_alias.py::TestCallOtherFuncInTestClassDecoratorWithAlias::test_calls_other_method",
+    "tests/test_datetimes.py::test_strftime",
+    "tests/test_operations.py::test_subtraction",
+    "tests/test_errors.py::test_ignore_errors_in_start[ImportError]",
+    "tests/test_datetimes.py::test_date_object",
+    "tests/test_datetimes.py::test_simple_api",
+    "tests/test_class_import.py::test_import_after_start"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_class_import.py:140",
+    "message_fingerprint": "3585edc09f85fee3c482cfb709c0252e21966d72fee435585d77fbfda3597bf2"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_class_import.py::test_import_after_start"
+      ],
+      "wall_ms": 1868,
+      "image": "sha256:965f68ad1cdd83f7c795668fe1babd17cb72bc4dbd8f790fcc19c5d8f7c79a4d",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_class_import.py::test_import_after_start"
+      ],
+      "wall_ms": 1409,
+      "image": "sha256:965f68ad1cdd83f7c795668fe1babd17cb72bc4dbd8f790fcc19c5d8f7c79a4d",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_class_import.py::test_import_after_start"
+      ],
+      "wall_ms": 1693,
+      "image": "sha256:965f68ad1cdd83f7c795668fe1babd17cb72bc4dbd8f790fcc19c5d8f7c79a4d",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_class_import.py:140",
+          "message_fingerprint": "3585edc09f85fee3c482cfb709c0252e21966d72fee435585d77fbfda3597bf2"
+        }
+      },
+      "actual_order": [
+        "tests/test_datetimes.py::Tester::test_class_decorator_respects_staticmethod",
+        "tests/test_errors.py::test_ignore_errors_in_start[TypeError]",
+        "tests/test_ticking.py::test_pypy_compat",
+        "tests/test_utils.py::test_should_not_skip_cpython",
+        "tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_name_preserved_by_decorator",
+        "tests/test_datetimes.py::TestOldStyleClasses::test_direct_method",
+        "tests/test_datetimes.py::test_isinstance_without_active",
+        "tests/test_import_alias.py::TestCallOtherFuncInTestClassDecoratorWithAlias::test_calls_other_method",
+        "tests/test_datetimes.py::test_strftime",
+        "tests/test_operations.py::test_subtraction",
+        "tests/test_errors.py::test_ignore_errors_in_start[ImportError]",
+        "tests/test_datetimes.py::test_date_object",
+        "tests/test_datetimes.py::test_simple_api",
+        "tests/test_class_import.py::test_import_after_start"
+      ],
+      "wall_ms": 2505,
+      "image": "sha256:965f68ad1cdd83f7c795668fe1babd17cb72bc4dbd8f790fcc19c5d8f7c79a4d",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_class_import.py:140",
+          "message_fingerprint": "3585edc09f85fee3c482cfb709c0252e21966d72fee435585d77fbfda3597bf2"
+        }
+      },
+      "actual_order": [
+        "tests/test_datetimes.py::Tester::test_class_decorator_respects_staticmethod",
+        "tests/test_errors.py::test_ignore_errors_in_start[TypeError]",
+        "tests/test_ticking.py::test_pypy_compat",
+        "tests/test_utils.py::test_should_not_skip_cpython",
+        "tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_name_preserved_by_decorator",
+        "tests/test_datetimes.py::TestOldStyleClasses::test_direct_method",
+        "tests/test_datetimes.py::test_isinstance_without_active",
+        "tests/test_import_alias.py::TestCallOtherFuncInTestClassDecoratorWithAlias::test_calls_other_method",
+        "tests/test_datetimes.py::test_strftime",
+        "tests/test_operations.py::test_subtraction",
+        "tests/test_errors.py::test_ignore_errors_in_start[ImportError]",
+        "tests/test_datetimes.py::test_date_object",
+        "tests/test_datetimes.py::test_simple_api",
+        "tests/test_class_import.py::test_import_after_start"
+      ],
+      "wall_ms": 2426,
+      "image": "sha256:965f68ad1cdd83f7c795668fe1babd17cb72bc4dbd8f790fcc19c5d8f7c79a4d",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_class_import.py:140",
+          "message_fingerprint": "3585edc09f85fee3c482cfb709c0252e21966d72fee435585d77fbfda3597bf2"
+        }
+      },
+      "actual_order": [
+        "tests/test_datetimes.py::Tester::test_class_decorator_respects_staticmethod",
+        "tests/test_errors.py::test_ignore_errors_in_start[TypeError]",
+        "tests/test_ticking.py::test_pypy_compat",
+        "tests/test_utils.py::test_should_not_skip_cpython",
+        "tests/test_datetimes.py::TestUnitTestClassDecorator::test_class_name_preserved_by_decorator",
+        "tests/test_datetimes.py::TestOldStyleClasses::test_direct_method",
+        "tests/test_datetimes.py::test_isinstance_without_active",
+        "tests/test_import_alias.py::TestCallOtherFuncInTestClassDecoratorWithAlias::test_calls_other_method",
+        "tests/test_datetimes.py::test_strftime",
+        "tests/test_operations.py::test_subtraction",
+        "tests/test_errors.py::test_ignore_errors_in_start[ImportError]",
+        "tests/test_datetimes.py::test_date_object",
+        "tests/test_datetimes.py::test_simple_api",
+        "tests/test_class_import.py::test_import_after_start"
+      ],
+      "wall_ms": 1602,
+      "image": "sha256:965f68ad1cdd83f7c795668fe1babd17cb72bc4dbd8f790fcc19c5d8f7c79a4d",
+      "intervention_changed": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/spulec/freezegun",
+  "revision": "b46da782a7a051081fd51577749cfc0074db0cc6",
+  "license": "Apache-2.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/spulec/freezegun/tar.gz/b46da782a7a051081fd51577749cfc0074db0cc6",
+    "sha256": "8f0ff0d79d6262cfea41a7c0b5b7c808f2b1973273f6530e0c5b0ba3c04d1d37"
+  },
+  "tree": {
+    "files": 34,
+    "sha256": "62bc5d4dfbd8739dbb736d892fe17d0edce65f449284e93bcc51ebb380ef1b65",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "platform": "linux/amd64",
+    "lock": "recipes/freezegun/requirements.txt",
+    "tag": "orderwitness-guest:freezegun-b46da78"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "pytest-coverage",
+    "coveralls"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

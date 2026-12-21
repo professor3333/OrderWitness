@@ -53,6 +53,7 @@ nothing of it is published but identifiers and digests.
 | fissa | https://github.com/rochefort-lab/fissa | `2077a8c8a029948dcf1d4c352f785700f42aff9f` | GPL-3.0 |
 | Flask-JWT-Router | https://github.com/joegasewicz/Flask-JWT-Router | `0fb1e256c81409be6f08d8be12f07e5f58b4f914` | GPL-3.0-or-later |
 | flask-smorest | https://github.com/marshmallow-code/flask-smorest | `02e9e84def5ace80522c76b830fbef9930a28771` | MIT |
+| freezegun | https://github.com/spulec/freezegun | `b46da782a7a051081fd51577749cfc0074db0cc6` | Apache-2.0 |
 | HARK | https://github.com/econ-ark/HARK | `c9138af45fd0a0d97c718c8558f3ea8d9f2ae820` | Apache-2.0 |
 | identixone-python | https://github.com/identixone/identixone-python | `232e5dfcf98ebe91a3ed433a265be161ee965a5e` | MIT |
 | impedance.py | https://github.com/ECSHackWeek/impedance.py | `d1019c161be9e967ae227117b72acae4351e198f` | MIT |
