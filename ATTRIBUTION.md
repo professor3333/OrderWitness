@@ -63,6 +63,7 @@ nothing of it is published but identifiers and digests.
 | limitediterables | https://github.com/Poogles/limitediterables | `3ce3bc28d5c4092db3d5499ad60339c007f4c0e0` | MIT |
 | ljson | https://github.com/daknuett/ljson | `1d3dc13001d9d2f61bcfbf9d5c5b16d44fb8076e` | AGPL-3.0 |
 | logx | https://github.com/djrobstep/logx | `c53fabbc160fb8d70fa878684ea36f0c22fd5caa` | Unlicense |
+| mdutils | https://github.com/didix21/mdutils | `2ef859ecc1e4f1a3e24f4150c96f61180bc57ceb` | MIT |
 | metcli | https://github.com/ozzywalsh/metcli | `4658176034cea68955849bf488494c8ce3ffcbcd` | MIT |
 | multiindex | https://github.com/sushobhit27/multiindex | `b631e60bd47558eca9067a0dc87f0e713cddc6f2` | MIT |
 | myr-base | https://github.com/Vnet-as/myr-base | `56e347b4f4d70f53a6afe55e96c1f9e35f5454eb` | MIT |

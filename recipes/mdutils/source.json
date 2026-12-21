@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/didix21/mdutils",
+  "revision": "2ef859ecc1e4f1a3e24f4150c96f61180bc57ceb",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/didix21/mdutils/tar.gz/2ef859ecc1e4f1a3e24f4150c96f61180bc57ceb",
+    "sha256": "785cdfe1335af8c9277f5bf65f87fa306c67ae32e49031d3e12d9343d7e08621"
+  },
+  "tree": {
+    "files": 72,
+    "sha256": "ba40cb8dd74bbcfbd18b2d54ebaab634bce46e07e46def05de28037ced41efb4",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 8
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/mdutils/requirements.txt",
+    "tag": "orderwitness-guest:mdutils-2ef859e"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "coverage",
+    "coveralls"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

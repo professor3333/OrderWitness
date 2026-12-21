@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/didix21/mdutils",
+  "revision": "2ef859ecc1e4f1a3e24f4150c96f61180bc57ceb",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_tools/test_html.py::TestHtmlSize::test_raise_exception",
+    "tests/test_tools/test_reference.py::TestReference::test_get_references_in_markdown_format_check_they_are_sorted",
+    "tests/test_tools/test_inline.py::TestLink::test_link_is_not_defined",
+    "tests/test_tools/test_mdcheckbox.py::TestMDCheckbox::test_checkbox_with_some_items_checked",
+    "tests/test_tools/test_image.py::TestLink::test_new_inline_image",
+    "tests/test_tools/test_reference.py::TestReference::test_reference_link_if_already_exists_in_global_references",
+    "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_create_file_case_1",
+    "tests/test_tools/test_table.py::TestTable::test_create_table",
+    "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_append_end",
+    "tests/test_tools/test_reference.py::TestReference::test_get_reference_when_references_are_empty",
+    "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_rewrite_all_file",
+    "tests/test_mdutils.py::TestMdUtils::test_new_inline_link_text_empty",
+    "tests/test_fileutils/test_fileutils.py::TestMarkdownFile::test_read",
+    "tests/test_mdutils.py::TestMdUtils::test_create_md_file"
+  ],
+  "victim": "tests/test_mdutils.py::TestMdUtils::test_create_md_file",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.FileNotFoundError",
+    "location": "mdutils/fileutils/fileutils.py:23",
+    "message_fingerprint": "3922150a97f6f2eca19241f09cec75b5b11bb56c066383ac70b6b8bd86b5f85a"
+  },
+  "provenance": "reconstructed"
+}
