@@ -114,3 +114,10 @@ compared with **fixed**. Plain still runs on the locked set.
 - **Give plain the fixed policy's attribution.** Then both arms would restore nearly the same handles, and the static
   reading's value would be hidden.
 - **Use flakehound's results from newer projects instead.** The incidents would differ, so the arms would not be paired.
+
+## Amendment, 2026-12-21: no model beside a replay
+
+The three arms that ask the 7B load it for each decision and unload it before every replay
+([ADR 0026](0026-model-unloaded-during-replays.md), [#127](https://github.com/professor3333/OrderWitness/issues/127)).
+The consequence above, that a loaded 7B slows the replays, is then removed rather than only reported. The order of arms
+stays shuffled for each incident, and timeouts are still reported per arm.

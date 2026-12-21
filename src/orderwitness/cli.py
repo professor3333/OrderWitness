@@ -32,6 +32,7 @@ from orderwitness.console import (
 )
 from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors, victim_names
 from orderwitness.controller.job import JobEnd, JobReport, JobStores, ModelRole, investigate
+from orderwitness.controller.quiet import QuietRunner
 from orderwitness.controller.summary import summarize
 from orderwitness.existing_tool import NAME as TOOL_NAME
 from orderwitness.existing_tool import TIME_LIMIT_S as TOOL_TIME_LIMIT_S
@@ -71,7 +72,12 @@ from orderwitness.probe.witness import (
     check_order_witness,
 )
 from orderwitness.providers.base import Provider
-from orderwitness.providers.llama_server import LlamaServer, ServerMismatchError, ServerStartError
+from orderwitness.providers.llama_server import (
+    LlamaServer,
+    ServedPerDecision,
+    ServerMismatchError,
+    ServerStartError,
+)
 from orderwitness.providers.pins import PINS, QWEN_CODER_1_5B, WeightsError
 from orderwitness.providers.recorded import RecordedOnly
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRunner
@@ -274,6 +280,15 @@ def _add_investigate_parser(
         "--server", default="llama-server", help="the llama.cpp server (default: llama-server)"
     )
     investigate.add_argument("--server-log", type=Path, help="keep the server's log in this file")
+    investigate.add_argument(
+        "--model-loaded",
+        choices=("job", "decision"),
+        default="job",
+        help=(
+            "keep the model loaded for the whole job (default), or load it for each decision "
+            "and unload it before every replay, so replays never share memory with it"
+        ),
+    )
     investigate.add_argument(
         "--replay",
         action="store_true",
@@ -662,6 +677,8 @@ def _run_investigate(args: argparse.Namespace) -> int:
     role = ModelRole(args.model_decides)
     if args.model is None and role is not ModelRole.HANDLES:
         raise InputError(f"--model-decides {role.value} needs --model")
+    if args.model_loaded == "decision" and (args.model is None or args.replay):
+        raise InputError("--model-loaded decision needs --model and a job that asks it")
     if args.candidate is not None and args.container is None:
         raise InputError("--candidate needs --container: the verifier replays in containers")
     runner = _runner(
@@ -676,12 +693,15 @@ def _run_investigate(args: argparse.Namespace) -> int:
     ranking = rank_predecessors(args.project, manifest.order)
     named = victim_names(args.project, manifest.victim)
 
-    def job(provider: Provider | None) -> JobReport:
+    def job(
+        provider: Provider | None, before_replay: Callable[[], None] | None = None
+    ) -> JobReport:
+        replays = runner if before_replay is None else QuietRunner(runner, before_replay)
         with _open_ledger(args.ledger) as ledger:
             return investigate(
                 ledger,
                 JobStores.beside(args.ledger),
-                runner,
+                replays,
                 manifest,
                 args.project,
                 source_tree=tree,
@@ -700,10 +720,16 @@ def _run_investigate(args: argparse.Namespace) -> int:
         report = job(RecordedOnly(PINS[args.model].model_id))
     else:
         try:
-            with LlamaServer(
-                PINS[args.model], args.weights, command=(args.server,), log=args.server_log
-            ) as provider:
-                report = job(provider)
+            if args.model_loaded == "decision":
+                with ServedPerDecision(
+                    PINS[args.model], args.weights, command=(args.server,), log=args.server_log
+                ) as served:
+                    report = job(served, served.release)
+            else:
+                with LlamaServer(
+                    PINS[args.model], args.weights, command=(args.server,), log=args.server_log
+                ) as provider:
+                    report = job(provider)
         except WeightsError as error:
             raise InputError(str(error)) from error
         except (ServerStartError, ServerMismatchError) as error:

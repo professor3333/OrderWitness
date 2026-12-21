@@ -24,6 +24,7 @@ from pathlib import Path
 from types import TracebackType
 from typing import Any, BinaryIO
 
+from orderwitness.providers.base import CallLimits, Message, Pricing, ProviderReply
 from orderwitness.providers.llama import (
     HttpReply,
     LlamaProvider,
@@ -175,7 +176,10 @@ class LlamaServer:
         self._log_handle: BinaryIO | None = None
 
     def __enter__(self) -> LlamaProvider:
-        weights = verify_weights(self.weights, self.pin)
+        return self.serve(verify_weights(self.weights, self.pin))
+
+    def serve(self, weights: Path) -> LlamaProvider:
+        """Start the server on ``weights``, already checked against the pin, and check it."""
         self.directory = Path(tempfile.mkdtemp(prefix="ow-llama-"))
         try:
             socket_path = self.directory / "model.sock"
@@ -251,3 +255,87 @@ class LlamaServer:
         directory, self.directory = self.directory, None
         if directory is not None:
             shutil.rmtree(directory, ignore_errors=True)
+
+
+class ServedPerDecision:
+    """The pinned model, loaded for each decision and unloaded after it (ADR 0026).
+
+    On a host with little memory, a model held between decisions slows the replays that run
+    beside it, sometimes past their limit. Here the server starts when a prompt is first
+    measured or sent and stops as soon as its answer is back, and ``release`` stops it at any
+    other time, so no replay shares the machine with the model. The weights are checked once.
+    Decoding is fixed by the pin and no prompt is cached, so a decision does not depend on
+    whether the model was loaded for it alone.
+    """
+
+    def __init__(
+        self,
+        pin: LocalModelPin,
+        weights: Path,
+        *,
+        command: Sequence[str] = ("llama-server",),
+        log: Path | None = None,
+        startup_timeout_s: float = 120.0,
+    ) -> None:
+        self.pin = pin
+        self.weights = verify_weights(weights, pin)
+        self.command = tuple(command)
+        self.log = log
+        self.startup_timeout_s = startup_timeout_s
+        self.loads = 0
+        self._server: LlamaServer | None = None
+        self._provider: LlamaProvider | None = None
+
+    @property
+    def model_id(self) -> str:
+        return self.pin.model_id
+
+    @property
+    def pricing(self) -> Pricing:
+        return Pricing()
+
+    @property
+    def loaded(self) -> bool:
+        return self._provider is not None
+
+    def count_tokens(self, messages: Sequence[Message], schema: Mapping[str, Any]) -> int:
+        return self._loaded().count_tokens(messages, schema)
+
+    def decide(
+        self, messages: Sequence[Message], schema: Mapping[str, Any], limits: CallLimits
+    ) -> ProviderReply:
+        try:
+            return self._loaded().decide(messages, schema, limits)
+        finally:
+            self.release()
+
+    def release(self) -> None:
+        """Stop the server if it is running; nothing happens if it is not."""
+        server, self._server, self._provider = self._server, None, None
+        if server is not None:
+            server.close()
+
+    def _loaded(self) -> LlamaProvider:
+        if self._provider is None:
+            server = LlamaServer(
+                self.pin,
+                self.weights,
+                command=self.command,
+                log=self.log,
+                startup_timeout_s=self.startup_timeout_s,
+            )
+            self._provider = server.serve(self.weights)
+            self._server = server
+            self.loads += 1
+        return self._provider
+
+    def __enter__(self) -> ServedPerDecision:
+        return self
+
+    def __exit__(
+        self,
+        kind: type[BaseException] | None,
+        error: BaseException | None,
+        trace: TracebackType | None,
+    ) -> None:
+        self.release()

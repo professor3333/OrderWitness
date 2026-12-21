@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- `ow investigate --model-loaded decision` loads the model for each decision and unloads it before every replay, so no
+  replay shares memory with it. The comparison's model arms will use it, since a loaded 7B slowed replays past their
+  limit on an 8 GB host ([ADR 0026](docs/decisions/0026-model-unloaded-during-replays.md), [#127]).
+
 ### Results
 
 - A tenth published hosted run reproduced all 16 bundles at the commit tagged `v0.5.0`
@@ -453,6 +459,7 @@ The first release: everything from the first commit to the searching job loop (p
 [#120]: https://github.com/professor3333/OrderWitness/issues/120
 [#122]: https://github.com/professor3333/OrderWitness/issues/122
 [#124]: https://github.com/professor3333/OrderWitness/issues/124
+[#127]: https://github.com/professor3333/OrderWitness/issues/127
 [#130]: https://github.com/professor3333/OrderWitness/issues/130
 [#132]: https://github.com/professor3333/OrderWitness/issues/132
 [#135]: https://github.com/professor3333/OrderWitness/issues/135

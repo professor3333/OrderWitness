@@ -211,7 +211,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
-| `ow investigate` | Runs one incident as a ledger job: the references, a ranked search, one observing replay of the pair, then restores of what the polluter changed, chosen by the fixed policy or, when given, a pinned local model; `--replay` shows a finished job from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
+| `ow investigate` | Runs one incident as a ledger job: the references, a ranked search, one observing replay of the pair, then restores of what the polluter changed, chosen by the fixed policy or, when given, a pinned local model; `--model-loaded decision` unloads the model before every replay; `--replay` shows a finished job from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow existing-tool` | Runs the pinned detect-test-pollution on the captured order, in the same container boundary, for the paired comparison | it named a polluter | it did not, or it was not run |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
@@ -502,6 +502,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0023](docs/decisions/0023-locked-evaluation-set.md) | The locked evaluation set: 24 unread incidents and 12 negative controls, chosen by a rule written before any control is run |
 | [0024](docs/decisions/0024-claim-only-what-was-rescued.md) | Job policy 6: offer a model a mechanism claim only for a handle whose restore rescued the victim |
 | [0025](docs/decisions/0025-comparison-arms.md) | The arms of the paired comparison: what each one gets, and what it may use |
+| [0026](docs/decisions/0026-model-unloaded-during-replays.md) | No model in memory while a replay runs: the comparison's model arms load it for each decision |
 </details>
 
 ## Limitations
