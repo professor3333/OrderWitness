@@ -1,13 +1,13 @@
 # Screening the iPFlakies dataset: pre-registered batches
 
-[ACTUAL RESULT, 2026-12-06 to 2026-12-19] The first 130 positions of the pre-registered screening order,
-screened in order with none skipped, in thirteen batches of ten, under the protocol in
+[ACTUAL RESULT, 2026-12-06 to 2026-12-21] The first 140 positions of the pre-registered screening order,
+screened in order with none skipped, in fourteen batches of ten, under the protocol in
 [ADR 0008](../../docs/decisions/0008-pre-registered-screening.md) and its dated amendments. Position 86 repeats
-position 52's repository and revision, so it is recorded as a duplicate, and 129 repositories were screened.
+position 52's repository and revision, so it is recorded as a duplicate, and 139 repositories were screened.
 
 ## Primary result
 
-**57 of 129 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
+**62 of 139 screened repositories reproduced at least one recorded pair.** A pair counts only when its drafted incident
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
@@ -26,7 +26,8 @@ fresh trial.
 | 100–109 (2026-12-17), with scratch copies | 10 | 2 |
 | 110–119 (2026-12-19), with scratch copies | 10 | 7 |
 | 120–129 (2026-12-19), with scratch copies | 10 | 6 |
-| **All** | **129** | **57** |
+| 130–139 (2026-12-21), with scratch copies | 10 | 5 |
+| **All** | **139** | **62** |
 
 Positions 80–89 count nine: position 86 is a duplicate and is left out of the yield.
 
@@ -306,24 +307,61 @@ that a rewritten history no longer holds is an unavailable source, a `Pipfile.lo
 The full reasons, environments, image IDs and every pair's outcome are in [`records.jsonl`](records.jsonl). Each
 attempt's dependency input and hash-locked resolution are in [`attempts/`](attempts/).
 
+### Fourteenth batch, positions 130–139
+
+| # | Repository | Outcome | Why |
+|--:|:--|:--|:--|
+| 130 | `googkit/googkit` | unsupported Python | declares only Python 3.4 and older |
+| 131 | `OpenDataServices/lib-cove` | build failed | a dependency of `flattentool` is published only as source that needs a compiler |
+| 132 | `cbsinteractive/elemental` | **reproduced** | one victim |
+| 133 | `taxpon/pytidy` | **reproduced** | all three victims tried, with the same polluter, on the first Python 3.9 guest |
+| 134 | `didix21/mdutils` | **reproduced** | all three victims tried, with the same polluter |
+| 135 | `michaelpb/stowage` | collection failed | its pinned pytest, 3.1.2, rejects `--rootdir` |
+| 136 | `izar/pytm` | **reproduced** | both victims, with the same polluter |
+| 137 | `staffanm/layeredconfig` | not confirmed | the pair reproduces, but 11 tests need an etcd server and fail in every drawn order |
+| 138 | `mortele/OccamTools` | **reproduced** | one victim |
+| 139 | `benjaminp/six` | not confirmed | the pair reproduces, but 15 tests skip without tkinter, in every drawn order |
+
+Every image built natively for arm64 except lib-cove's, whose one amd64 retry failed the same way. Three notes were
+added to ADR 0008 and pushed before the first draft:
+- a pinned requirement with no release left before the cutoff is left out when nothing imports it (`codecov`, at 132);
+- `python_requires >=3` names no version, while a Dockerfile's base image counts as a declaration (136);
+- the first Python 3.9 guest is described (133).
+
+They were pushed at 10:19:42Z as `0f8f76f`. The branch was rebased onto `main` before it merged, which changed the
+commit but not the notes.
+
+- **The first Python 3.9 guest.** pytidy's Travis lists `3.9-dev`, which declares 3.9 under the protocol's cap. Its
+  guest runs `python:3.9-slim` at 3.9.25, and all three victims confirmed.
+- **The host was busy.** The drafts began with a load average of 54, from work outside this project. All eight drafts
+  that ran gave clear outcomes, every confirmation passed on the first try, and the five re-confirmations on the recipes'
+  images ran at a load of about 7.
+- **layeredconfig and six** fail like firestore (#91) and mmpy_bot (#108): the pair reproduces, but too many tests in
+  the suite fail or skip in the guest. layeredconfig's need a server that its CI starts, and six's need tkinter, which
+  the slim images leave out.
+- **The five new incidents are held out.** They were screened after the
+  [locked evaluation set](../../benchmark/locked/README.md) was fixed, so none of them joins it, and none has been read
+  for its state.
+
 ## What the failures say
 
 | Cause | Repositories | Could change with |
 |:--|:--:|:--|
 | Upstream gone | 7 | nothing: the source is lost (#0, #29, #65, #99, #109, #115, #126) |
-| Runner and recorder limits | 27 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121); dropping `--rootdir` for old pytest (#5, #63, #77, #93); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48, #107); installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only under `src/` (#102); system programs such as `git` in the guest image (#101); passing the recorder's options other than on the command line, which a test's own argument parser reads (#103) |
+| Runner and recorder limits | 29 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121, #130); dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48, #107); installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only under `src/` (#102); system programs such as `git` in the guest image (#101); passing the recorder's options other than on the command line, which a test's own argument parser reads (#103) |
 | Out of scope by design | 3 | nothing: external services need a different evidence contract (#2, a live API; #89, data downloaded at import; #96, a polluter that downloads from Google Play) |
-| Reconstructed order | 20 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91 and #108 too many tests skip or fail without the network for three redraws |
+| Reconstructed order | 22 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128, #137, #139); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91, #108 and #137 too many tests skip or fail without the network, and at #139 without tkinter, for three redraws |
 | Environment, or the polluter itself | 12 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64, #85 and #110), an old pin cannot start with what the cutoff resolves (#31, #40) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
-| Build tools | 3 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66) |
-| Reproduced | 57 | |
+| Build tools | 4 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66, #131) |
+| Reproduced | 62 | |
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third
 ten, 5 of the fourth, 5 of the fifth, 7 of the sixth, 5 of the seventh, 6 of the eighth, 6 of the ninth, 5 of the tenth,
-5 of the eleventh, 8 of the twelfth and 7 of the thirteenth. Twenty-one of those 78 did not survive as incidents:
-twenty because a random reconstructed order brought in tests that fail, skip or change the state (five in the first two
-batches, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119 and #128), and rxpy-backpressure
+5 of the eleventh, 8 of the twelfth, 7 of the thirteenth and 7 of the fourteenth. Twenty-three of those 85 did not
+survive as incidents: twenty-two because a random reconstructed order brought in tests that fail, skip or change the
+state (five in the first two batches, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128,
+#137 and #139), and rxpy-backpressure
 (#32), whose orders run at the confirmation time limit.
 Whether a pair reproduces is not the same question as whether an incident built around it reproduces.
 
@@ -378,7 +416,8 @@ five were not read for their state before job policy 4's held-out run, which ver
 ([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)); sporco, PyJsonFriendly and l293d have not
 been read. The eighth to thirteenth batches have not been read for their state either, with one exception: Verifone's
 two tests were read during screening, to judge whether they needed the service's credentials. The other 24
-are the positives of the [locked evaluation set](../../benchmark/locked/README.md).
+are the positives of the [locked evaluation set](../../benchmark/locked/README.md). The fourteenth batch's five,
+screened after the set was locked, have not been read either.
 
 ### Secondary analysis after the scratch copy, 2026-12-06
 
@@ -455,6 +494,11 @@ recipe ([`confirmations/`](confirmations/)):
 | [`HARK-simulated-values.json`](../../benchmark/public/HARK-simulated-values.json) | [`recipes/HARK`](../../recipes/HARK/) | `AssertionError` at `HARK/ConsumptionSaving/tests/test_IndShockConsumerType.py:105` |
 | [`schematics_to_swagger-compound-type.json`](../../benchmark/public/schematics_to_swagger-compound-type.json) | [`recipes/schematics_to_swagger`](../../recipes/schematics_to_swagger/) | `AssertionError` at `tests/test_model.py:121` |
 | [`wellpathpy-wellhead.json`](../../benchmark/public/wellpathpy-wellhead.json) | [`recipes/wellpathpy`](../../recipes/wellpathpy/) | `AssertionError` at `wellpathpy/test/test_location.py:44` |
+| [`elemental-send-request.json`](../../benchmark/public/elemental-send-request.json) | [`recipes/elemental`](../../recipes/elemental/) | `AssertionError` at `elemental/client_test.py:74` |
+| [`pytidy-dataclass-insertion.json`](../../benchmark/public/pytidy-dataclass-insertion.json) | [`recipes/pytidy`](../../recipes/pytidy/) | `RetrievingError` at `pytidy/registry.py:42` |
+| [`mdutils-create-md-file.json`](../../benchmark/public/mdutils-create-md-file.json) | [`recipes/mdutils`](../../recipes/mdutils/) | `FileNotFoundError` at `mdutils/fileutils/fileutils.py:23` |
+| [`pytm-defaults.json`](../../benchmark/public/pytm-defaults.json) | [`recipes/pytm`](../../recipes/pytm/) | `AttributeError` at `pytm/pytm.py:957` |
+| [`OccamTools-progress-bars.json`](../../benchmark/public/OccamTools-progress-bars.json) | [`recipes/OccamTools`](../../recipes/OccamTools/) | `AssertionError` at `test/test_occam_data.py:211` |
 
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
@@ -471,6 +515,8 @@ batch's six, the ninth, tenth and eleventh batches' two each, the twelfth batch'
 have informed nothing but screening: together, 25 incidents from 25 repositories. Verifone's two tests were read during
 screening (above). The other 24 are the positives of the
 [locked evaluation set](../../benchmark/locked/README.md), so no policy runs on them before a declaration is pushed.
+The fourteenth batch's five (elemental to OccamTools) were screened after the set was locked. They are held out too,
+outside the set.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,
@@ -480,7 +526,7 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
 
 ## Limits
 
-- **129 repositories is a rough estimate.** 57 of 129 is consistent with a wide range of true rates.
+- **139 repositories is a rough estimate.** 62 of 139 is consistent with a wide range of true rates.
   The ledger continues in the same order.
 - **Rules, not tuning.** Environments follow fixed rules. A repository might reproduce under a hand-tuned environment
   or another seed, and the records say exactly what was tried.
@@ -490,7 +536,7 @@ both, with every run between 2 and 6 seconds. The timed-out attempts are publish
   comments rewritten to `requirements.in`, which changes no requirement but does change an image's ID, so the
   reproduced repositories' images were rebuilt from their recipes and re-confirmed. The third batch's locks lost
   uv's header instead, a comment naming the local interpreter path, with the same effect; all six re-confirmed on
-  the first attempt. The fourth to thirteenth batches' locks were compiled without the header, and their incidents also
+  the first attempt. The fourth to fourteenth batches' locks were compiled without the header, and their incidents also
   re-confirmed on the first attempt.
 - **Contamination:** these are public historical pairs, graded HIGH.
 

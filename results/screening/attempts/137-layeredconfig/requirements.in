@@ -1,0 +1,5 @@
+requests
+PyYAML
+six
+future
+pytest==7.0.1
