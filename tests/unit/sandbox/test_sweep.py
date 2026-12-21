@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
+from orderwitness.cli import main
 from orderwitness.sandbox import ContainerRunnerError
 from orderwitness.sandbox.container import RUN_LABEL
 from orderwitness.sandbox.sweep import Labelled, created_at, labelled, left_over
@@ -141,3 +142,63 @@ def test_only_containers_past_the_age_are_left_over() -> None:
 def test_a_container_that_may_still_be_created_is_never_left_over() -> None:
     with pytest.raises(ValueError, match="may still be created"):
         left_over([], NOW, 59)
+
+
+def test_the_sweep_lists_without_removing(
+    engine: Engine, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["sweep"]) == 1
+    out = capsys.readouterr().out
+    assert "2 labelled containers left over (1 younger one left alone" in out
+    assert "ow-run-old  created  20.0 h old" in out
+    assert "ow-run-exited  exited  2.0 h old" in out
+    assert "ow-run-young" not in out
+    assert "ow sweep --remove" in out
+    assert engine.removed == []
+
+
+def test_the_sweep_removes_only_left_over_containers(
+    engine: Engine, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["sweep", "--remove"]) == 0
+    assert engine.removed == ["ow-run-old", "ow-run-exited"]
+    assert [c[0] for c in engine.containers.values()] == ["ow-run-young"]
+    assert capsys.readouterr().out.count("  removed") == 2
+
+
+def test_a_refused_removal_is_reported(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = Engine({"a" * 64: ("ow-run-old", "dead", stamp(timedelta(days=3)))}, refuses_rm=True)
+    monkeypatch.setattr(subprocess, "run", fake.run)
+    assert main(["sweep", "--remove"]) == 1
+    assert "ow-run-old  dead  3.0 days old  NOT removed" in capsys.readouterr().out
+
+
+def test_nothing_left_over_is_a_clean_exit(
+    engine: Engine, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["sweep", "--older-than", "86400"]) == 0
+    assert capsys.readouterr().out.strip() == (
+        "no labelled container was created 86400 s ago or more "
+        "(3 younger ones left alone: a run may still own them)"
+    )
+
+
+def test_an_age_a_live_run_could_reach_is_refused(
+    engine: Engine, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["sweep", "--older-than", "30", "--remove"]) == 2
+    assert "at least 60 seconds" in capsys.readouterr().err
+    assert engine.calls == []
+
+
+def test_an_engine_failure_ends_the_sweep_as_infrastructure(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def hang(argv: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+        raise subprocess.TimeoutExpired(argv, 60)
+
+    monkeypatch.setattr(subprocess, "run", hang)
+    assert main(["sweep"]) == 3
+    assert "replay infrastructure failed" in capsys.readouterr().err

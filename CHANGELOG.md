@@ -37,6 +37,9 @@ projects.
 
 ### Fixed
 
+- A replay whose `ow` process is killed outright, for example by `SIGKILL`, cannot remove its container. `ow sweep` lists
+  the labelled containers old enough that no run still going can own them, an hour by default, and `--remove` removes
+  them. Younger containers are left alone, so two runs at once never remove each other's ([#130]).
 - When a replay of a drawn order hit its time limit or crashed, `ow-curate` also dropped the sampled tests it had never
   reached, as if each had failed. It now drops only tests that ran. This applies from screening position 130, and
   recorded outcomes do not change ([#120]).
@@ -435,4 +438,5 @@ The first release: everything from the first commit to the searching job loop (p
 [#120]: https://github.com/professor3333/OrderWitness/issues/120
 [#122]: https://github.com/professor3333/OrderWitness/issues/122
 [#124]: https://github.com/professor3333/OrderWitness/issues/124
+[#130]: https://github.com/professor3333/OrderWitness/issues/130
 [#132]: https://github.com/professor3333/OrderWitness/issues/132

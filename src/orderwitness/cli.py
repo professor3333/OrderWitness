@@ -7,6 +7,7 @@ import os
 import sqlite3
 import sys
 from collections.abc import Callable, Sequence
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -74,6 +75,9 @@ from orderwitness.providers.llama_server import LlamaServer, ServerMismatchError
 from orderwitness.providers.pins import PINS, QWEN_CODER_1_5B, WeightsError
 from orderwitness.providers.recorded import RecordedOnly
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRunner
+from orderwitness.sandbox.sweep import MIN_AGE_S as SWEEP_MIN_AGE_S
+from orderwitness.sandbox.sweep import SHORTEST_AGE_S as SWEEP_SHORTEST_AGE_S
+from orderwitness.sandbox.sweep import labelled, left_over, remove
 from orderwitness.tree import tree_digest
 from orderwitness.verifier.manifest import VerdictRejectedError, check_verdict
 from orderwitness.verifier.signing import key_id, load_public_key
@@ -113,6 +117,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_replay_parser(commands)
     _add_review_parser(commands)
     _add_model_smoke_parser(commands)
+    _add_sweep_parser(commands)
     return parser
 
 
@@ -329,6 +334,32 @@ def _add_existing_tool_parser(
     tool.add_argument("--time-limit", type=float, default=TOOL_TIME_LIMIT_S, help=argparse.SUPPRESS)
 
 
+def _add_sweep_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    sweep = commands.add_parser(
+        "sweep",
+        help="list, or remove, the containers left by a run that was killed outright",
+        description=(
+            "Every replay removes its container when it ends, but a run killed outright, for "
+            "example by SIGKILL, cannot. This lists the labelled containers created long enough "
+            "ago that no run still going can own them, and removes them with --remove. Younger "
+            "ones are left alone. Exit status 0 means none is left and 1 means some are listed "
+            "but were not removed. " + _EXIT_HELP
+        ),
+    )
+    sweep.add_argument(
+        "--older-than",
+        type=float,
+        default=SWEEP_MIN_AGE_S,
+        metavar="SECONDS",
+        help=(
+            "only containers created at least this long ago; keep it above the longest time "
+            f"limit of any run still going (default: {SWEEP_MIN_AGE_S:.0f})"
+        ),
+    )
+    sweep.add_argument("--remove", action="store_true", help="remove them, not only list them")
+    sweep.add_argument("--docker", default="docker", help=argparse.SUPPRESS)
+
+
 def _add_verify_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     verify = commands.add_parser(
         "verify",
@@ -497,6 +528,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "replay": _run_replay,
         "review": _run_review,
         "model-smoke": _run_model_smoke,
+        "sweep": _run_sweep,
     }
     handler = handlers.get(args.command)
     if handler is None:
@@ -749,6 +781,49 @@ def _run_witness(args: argparse.Namespace) -> int:
     _write_report(args.json, report)
     print(_witness_summary(report))
     return EXIT_OK if report.established else EXIT_NEGATIVE
+
+
+def _run_sweep(args: argparse.Namespace) -> int:
+    if args.older_than < SWEEP_SHORTEST_AGE_S:
+        raise InputError(
+            f"--older-than must be at least {SWEEP_SHORTEST_AGE_S:.0f} seconds: "
+            "creating a container can take that long"
+        )
+    now = datetime.now(UTC)
+    containers = labelled(args.docker)
+    old = left_over(containers, now, args.older_than)
+    younger = len(containers) - len(old)
+    kept = (
+        f" ({younger} younger {'one' if younger == 1 else 'ones'} left alone: a run may still "
+        f"own {'it' if younger == 1 else 'them'})"
+        if younger
+        else ""
+    )
+    if not old:
+        print(f"no labelled container was created {args.older_than:.0f} s ago or more{kept}")
+        return EXIT_OK
+    failed = 0
+    print(f"{len(old)} labelled {'container' if len(old) == 1 else 'containers'} left over{kept}:")
+    for container in old:
+        line = f"  {container.name}  {container.state}  {_age(container.age(now))} old"
+        if args.remove:
+            removed = remove(container, args.docker)
+            failed += not removed
+            line += "  removed" if removed else "  NOT removed: the engine refused"
+        print(line)
+    if not args.remove:
+        print("next: remove them with\n  ow sweep --remove")
+        return EXIT_NEGATIVE
+    return EXIT_NEGATIVE if failed else EXIT_OK
+
+
+def _age(age: timedelta) -> str:
+    seconds = age.total_seconds()
+    if seconds < 3600:
+        return f"{seconds / 60:.0f} min"
+    if seconds < 2 * 86400:
+        return f"{seconds / 3600:.1f} h"
+    return f"{seconds / 86400:.1f} days"
 
 
 def _run_existing_tool(args: argparse.Namespace) -> int:

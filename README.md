@@ -221,6 +221,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow export` | Packages a signed verdict with its candidate, key, report and replay recipe | bundle written | |
 | `ow replay` | Checks a bundle, then re-runs its five arms against the same source tree | verdict reproduced | different verdict, or not the verdict's source tree |
 | `ow review` | Appends the owner's decision to the bundle's log, or shows the log | recorded | |
+| `ow sweep` | Lists the labelled containers left by a run that was killed outright, old enough that no live run owns them; `--remove` removes them | none left | some listed, or a removal refused |
 
 Every command exits `2` when input is rejected and `3` when the replay infrastructure fails. Add `--json report.json`
 to keep the full per-trial report. `--unsandboxed-local --python PATH` runs replays on your machine instead, for
