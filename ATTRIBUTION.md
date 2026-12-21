@@ -45,6 +45,7 @@ nothing of it is published but identifiers and digests.
 | devtracker | https://github.com/ConSou/devtracker | `ea892d6d48aa5d4627b429469b59ae3f0ce7f10f` | MIT |
 | django-hug | https://github.com/jounderwood/django-hug | `778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7` | MIT |
 | docker-pretty-ps | https://github.com/politeauthority/docker-pretty-ps | `2fcc9db4e391df2b96ccc2e967b41b6263fdcc2d` | MIT |
+| dynamic-conf | https://github.com/jnoortheen/dynamic-conf | `42257f06a66765ac4f5de1c6a4637f4db779c5ab` | MIT |
 | easypy | https://github.com/weka-io/easypy | `9501c3ee03dcb1630e58cbb73b1647056907bcea` | BSD-3-Clause |
 | elemental | https://github.com/cbsinteractive/elemental.git | `ca570c9f5fc43e20a4db23fc0137380f87be63f0` | MIT |
 | engfmt | https://github.com/kenkundert/engfmt | `b908ef69aa7941e561019e24f969703f3234753b` | GPL-3.0-or-later |

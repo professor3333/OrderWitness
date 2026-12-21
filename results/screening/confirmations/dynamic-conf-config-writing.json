@@ -1,0 +1,134 @@
+{
+  "incident_digest": "58217b0555642e4f60c467f7f93d9c51618c64a210eb34121ddae641815f65ca",
+  "victim": "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]",
+  "order": [
+    "tests/test_env.py::test_to_bool",
+    "tests/test_env.py::test_parse_dotenv",
+    "tests/test_conf.py::test_singleton",
+    "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.NotImplementedError",
+    "location": "dynamic_conf/_conf.py:80",
+    "message_fingerprint": "8fe7599c5773eda5acd64b13053dcccd1e7159a544885d65b09c43d644e72339"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+      ],
+      "wall_ms": 912,
+      "image": "sha256:a02994aea36584d544158e07a7f91af8f70a281501505767d2d1e68fb42ac5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+      ],
+      "wall_ms": 565,
+      "image": "sha256:a02994aea36584d544158e07a7f91af8f70a281501505767d2d1e68fb42ac5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+      ],
+      "wall_ms": 419,
+      "image": "sha256:a02994aea36584d544158e07a7f91af8f70a281501505767d2d1e68fb42ac5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.NotImplementedError",
+          "location": "dynamic_conf/_conf.py:80",
+          "message_fingerprint": "8fe7599c5773eda5acd64b13053dcccd1e7159a544885d65b09c43d644e72339"
+        }
+      },
+      "actual_order": [
+        "tests/test_env.py::test_to_bool",
+        "tests/test_env.py::test_parse_dotenv",
+        "tests/test_conf.py::test_singleton",
+        "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+      ],
+      "wall_ms": 479,
+      "image": "sha256:a02994aea36584d544158e07a7f91af8f70a281501505767d2d1e68fb42ac5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.NotImplementedError",
+          "location": "dynamic_conf/_conf.py:80",
+          "message_fingerprint": "8fe7599c5773eda5acd64b13053dcccd1e7159a544885d65b09c43d644e72339"
+        }
+      },
+      "actual_order": [
+        "tests/test_env.py::test_to_bool",
+        "tests/test_env.py::test_parse_dotenv",
+        "tests/test_conf.py::test_singleton",
+        "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+      ],
+      "wall_ms": 462,
+      "image": "sha256:a02994aea36584d544158e07a7f91af8f70a281501505767d2d1e68fb42ac5f4",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.NotImplementedError",
+          "location": "dynamic_conf/_conf.py:80",
+          "message_fingerprint": "8fe7599c5773eda5acd64b13053dcccd1e7159a544885d65b09c43d644e72339"
+        }
+      },
+      "actual_order": [
+        "tests/test_env.py::test_to_bool",
+        "tests/test_env.py::test_parse_dotenv",
+        "tests/test_conf.py::test_singleton",
+        "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+      ],
+      "wall_ms": 503,
+      "image": "sha256:a02994aea36584d544158e07a7f91af8f70a281501505767d2d1e68fb42ac5f4",
+      "intervention_changed": null
+    }
+  ]
+}

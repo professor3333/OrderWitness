@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/jnoortheen/dynamic-conf",
+  "revision": "42257f06a66765ac4f5de1c6a4637f4db779c5ab",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/jnoortheen/dynamic-conf/tar.gz/42257f06a66765ac4f5de1c6a4637f4db779c5ab",
+    "sha256": "7215947b77e768f51cd1ec80d00b3859f9f45be8bdc087925a5d7da985c9a982"
+  },
+  "tree": {
+    "files": 17,
+    "sha256": "ab13bcc2f9812f10decc7a2156958a29e15ff8decad4922a59286a076c2840e2",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 5
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/dynamic-conf/requirements.txt",
+    "tag": "orderwitness-guest:dynamic-conf-42257f0"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "ipython",
+    "pytest-cov",
+    "coverage",
+    "tox",
+    "sniffer",
+    "pyinotify",
+    "nose"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

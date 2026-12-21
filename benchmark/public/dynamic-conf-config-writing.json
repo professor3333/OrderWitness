@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/jnoortheen/dynamic-conf",
+  "revision": "42257f06a66765ac4f5de1c6a4637f4db779c5ab",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.8",
+    "pytest_version": "5.4.2",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_env.py::test_to_bool",
+    "tests/test_env.py::test_parse_dotenv",
+    "tests/test_conf.py::test_singleton",
+    "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]"
+  ],
+  "victim": "tests/test_conf.py::test_cofig_writing[.env-ARG1=VAL1\\nARG2=VAL2]",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.NotImplementedError",
+    "location": "dynamic_conf/_conf.py:80",
+    "message_fingerprint": "8fe7599c5773eda5acd64b13053dcccd1e7159a544885d65b09c43d644e72339"
+  },
+  "provenance": "reconstructed"
+}

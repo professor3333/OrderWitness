@@ -1,0 +1,10 @@
+# dynamic-conf 42257f0: pins from poetry.lock for what the code and tests use: six (the install requirement), pytest 5.4.2 (the project's pin) and the dependencies pytest needs on Python 3.8; ipython (named only as pytest.ini's --pdbcls, used when a debugger opens), pytest-cov, coverage, tox, sniffer, pyinotify and nose left out. Python 3.8 (tox's newest)
+attrs==19.3.0
+more-itertools==8.3.0
+packaging==20.4
+pluggy==0.13.1
+py==1.8.1
+pyparsing==2.4.7
+pytest==5.4.2
+six==1.15.0
+wcwidth==0.1.9
