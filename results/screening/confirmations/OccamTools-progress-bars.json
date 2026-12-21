@@ -1,0 +1,174 @@
+{
+  "incident_digest": "ba12f4a8e2ed791fffd3a104e953c13c4586a8d755fe55b83ee376bff66f8526",
+  "victim": "test/test_occam_data.py::test_occam_data_progress_bars",
+  "order": [
+    "test/test_replace_in_fort3.py::test_replace_in_fort3_parse_fort_3_file",
+    "test/test_xyz_to_fort5.py::test_xyz_to_fort5_file",
+    "test/test_histogram.py::test_histogram_dimension",
+    "test/test_replace_in_fort3.py::test_replace_in_fort3_check_new_kappa",
+    "test/test_replace_in_fort1.py::test_replace_in_fort1_float",
+    "test/test_histogram.py::test_histogram_time_steps",
+    "test/test_replace_in_fort3.py::test_replace_in_fort3_replace_scf",
+    "test/test_replace_in_fort1.py::test_replace_in_fort1_str",
+    "test/test_replace_in_fort1.py::test_replace_in_fort1_file",
+    "test/test_histogram.py::test_histogram_values",
+    "test/test_generate_fort5.py::test_generate_random_uniform_header",
+    "test/test_xyz_to_fort5.py::test_xyz_to_occam_parse_comment_line",
+    "test/test_read_xyz.py::test_read_xyz_types",
+    "test/test_occam_data.py::test_occam_data_progress_bars"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/test_occam_data.py:211",
+    "message_fingerprint": "c15f1cee5b49812a6368f38b569f210a83c388a85f7818821b78065e09a8e055"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_occam_data.py::test_occam_data_progress_bars"
+      ],
+      "wall_ms": 1102,
+      "image": "sha256:4c8f7cd31dd5ffce3fe6ff5d51059dac71c825cc2042db31ae529f028c7094f6",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_occam_data.py::test_occam_data_progress_bars"
+      ],
+      "wall_ms": 710,
+      "image": "sha256:4c8f7cd31dd5ffce3fe6ff5d51059dac71c825cc2042db31ae529f028c7094f6",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_occam_data.py::test_occam_data_progress_bars"
+      ],
+      "wall_ms": 886,
+      "image": "sha256:4c8f7cd31dd5ffce3fe6ff5d51059dac71c825cc2042db31ae529f028c7094f6",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_occam_data.py:211",
+          "message_fingerprint": "c15f1cee5b49812a6368f38b569f210a83c388a85f7818821b78065e09a8e055"
+        }
+      },
+      "actual_order": [
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_parse_fort_3_file",
+        "test/test_xyz_to_fort5.py::test_xyz_to_fort5_file",
+        "test/test_histogram.py::test_histogram_dimension",
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_check_new_kappa",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_float",
+        "test/test_histogram.py::test_histogram_time_steps",
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_replace_scf",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_str",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_file",
+        "test/test_histogram.py::test_histogram_values",
+        "test/test_generate_fort5.py::test_generate_random_uniform_header",
+        "test/test_xyz_to_fort5.py::test_xyz_to_occam_parse_comment_line",
+        "test/test_read_xyz.py::test_read_xyz_types",
+        "test/test_occam_data.py::test_occam_data_progress_bars"
+      ],
+      "wall_ms": 1005,
+      "image": "sha256:4c8f7cd31dd5ffce3fe6ff5d51059dac71c825cc2042db31ae529f028c7094f6",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_occam_data.py:211",
+          "message_fingerprint": "c15f1cee5b49812a6368f38b569f210a83c388a85f7818821b78065e09a8e055"
+        }
+      },
+      "actual_order": [
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_parse_fort_3_file",
+        "test/test_xyz_to_fort5.py::test_xyz_to_fort5_file",
+        "test/test_histogram.py::test_histogram_dimension",
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_check_new_kappa",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_float",
+        "test/test_histogram.py::test_histogram_time_steps",
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_replace_scf",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_str",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_file",
+        "test/test_histogram.py::test_histogram_values",
+        "test/test_generate_fort5.py::test_generate_random_uniform_header",
+        "test/test_xyz_to_fort5.py::test_xyz_to_occam_parse_comment_line",
+        "test/test_read_xyz.py::test_read_xyz_types",
+        "test/test_occam_data.py::test_occam_data_progress_bars"
+      ],
+      "wall_ms": 788,
+      "image": "sha256:4c8f7cd31dd5ffce3fe6ff5d51059dac71c825cc2042db31ae529f028c7094f6",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_occam_data.py:211",
+          "message_fingerprint": "c15f1cee5b49812a6368f38b569f210a83c388a85f7818821b78065e09a8e055"
+        }
+      },
+      "actual_order": [
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_parse_fort_3_file",
+        "test/test_xyz_to_fort5.py::test_xyz_to_fort5_file",
+        "test/test_histogram.py::test_histogram_dimension",
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_check_new_kappa",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_float",
+        "test/test_histogram.py::test_histogram_time_steps",
+        "test/test_replace_in_fort3.py::test_replace_in_fort3_replace_scf",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_str",
+        "test/test_replace_in_fort1.py::test_replace_in_fort1_file",
+        "test/test_histogram.py::test_histogram_values",
+        "test/test_generate_fort5.py::test_generate_random_uniform_header",
+        "test/test_xyz_to_fort5.py::test_xyz_to_occam_parse_comment_line",
+        "test/test_read_xyz.py::test_read_xyz_types",
+        "test/test_occam_data.py::test_occam_data_progress_bars"
+      ],
+      "wall_ms": 788,
+      "image": "sha256:4c8f7cd31dd5ffce3fe6ff5d51059dac71c825cc2042db31ae529f028c7094f6",
+      "intervention_changed": null
+    }
+  ]
+}

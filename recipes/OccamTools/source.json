@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/mortele/OccamTools",
+  "revision": "26c47709f6b870c89403f03ade0950de9f301639",
+  "license": "GPL-3.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/mortele/OccamTools/tar.gz/26c47709f6b870c89403f03ade0950de9f301639",
+    "sha256": "cdc21e292f38e26d02d0c754d3c3b6ca22895d11b7feae2022d511e5b88323c9"
+  },
+  "tree": {
+    "files": 43,
+    "sha256": "39491968178d6f9b53eb38c62e2ed05da57f5cb4fab00bad0b82efb00d1c4456",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/OccamTools/requirements.txt",
+    "tag": "orderwitness-guest:OccamTools-26c4770"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "setuptools-scm",
+    "codecov",
+    "codacy-coverage"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}
