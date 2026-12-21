@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/cbsinteractive/elemental.git",
+  "revision": "ca570c9f5fc43e20a4db23fc0137380f87be63f0",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/cbsinteractive/elemental/tar.gz/ca570c9f5fc43e20a4db23fc0137380f87be63f0",
+    "sha256": "4e0e8d7b14975a238460beee0a82a9c995a3e972cae782c1a48093828694b778"
+  },
+  "tree": {
+    "files": 25,
+    "sha256": "4dee0d0feb2385c93dbbbfc9792d8ccad2c38602763c505848b2c5453ff48cb9",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.6-slim@sha256:2cfebc27956e6a55f78606864d91fe527696f9e32a724e6f9702b5f9602d0474",
+    "lock": "recipes/elemental/requirements.txt",
+    "tag": "orderwitness-guest:elemental-ca570c9"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [
+    "codecov"
+  ],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

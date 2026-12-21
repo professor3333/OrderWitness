@@ -1,0 +1,174 @@
+{
+  "incident_digest": "aa494d57fe80322fb28d1bdabc7ccb00fc0e54deeb93b801157aa1d8599da1cc",
+  "victim": "elemental/client_test.py::test_send_request_should_call_request_as_expected",
+  "order": [
+    "elemental/client_test.py::test_get_input_devices_will_call_send_request_as_expect",
+    "elemental/client_test.py::test_get_preview_will_parse_response_json_as_expect",
+    "elemental/client_test.py::test_get_input_device_by_id_will_get_right_devices_info",
+    "elemental/client_test.py::test_describe_event_will_call_send_request_as_expect",
+    "elemental/client_test.py::test_get_input_device_by_id_will_call_send_request_as_expect",
+    "elemental/client_test.py::test_delete_event_should_call_send_request_as_expect",
+    "elemental/client_test.py::test_find_devices_in_use_will_call_send_request_as_expect",
+    "elemental/client_test.py::test_stop_event_should_call_send_request_as_expect",
+    "elemental/client_test.py::test_send_request_should_raise_InvalidRequest_on_RequestException",
+    "elemental/client_test.py::test_generate_header_with_authentication_should_contain_user",
+    "elemental/client_test.py::test_send_request_should_return_response_on_correct_status_code",
+    "elemental/client_test.py::test_start_event_should_call_send_request_as_expect",
+    "elemental/client_test.py::test_genterate_header_without_authentication_should_not_contain_user",
+    "elemental/client_test.py::test_send_request_should_call_request_as_expected"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "elemental/client_test.py:74",
+    "message_fingerprint": "648816e0468bab7ad3a73bb930e1b79f8dd0d80e57e90347f1adc660d800cd56"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "elemental/client_test.py::test_send_request_should_call_request_as_expected"
+      ],
+      "wall_ms": 1132,
+      "image": "sha256:f671461666b2f4d1016f3709f846e894cfe81f001d5b157411c4fb7715e29e74",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "elemental/client_test.py::test_send_request_should_call_request_as_expected"
+      ],
+      "wall_ms": 640,
+      "image": "sha256:f671461666b2f4d1016f3709f846e894cfe81f001d5b157411c4fb7715e29e74",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "elemental/client_test.py::test_send_request_should_call_request_as_expected"
+      ],
+      "wall_ms": 514,
+      "image": "sha256:f671461666b2f4d1016f3709f846e894cfe81f001d5b157411c4fb7715e29e74",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "elemental/client_test.py:74",
+          "message_fingerprint": "648816e0468bab7ad3a73bb930e1b79f8dd0d80e57e90347f1adc660d800cd56"
+        }
+      },
+      "actual_order": [
+        "elemental/client_test.py::test_get_input_devices_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_get_preview_will_parse_response_json_as_expect",
+        "elemental/client_test.py::test_get_input_device_by_id_will_get_right_devices_info",
+        "elemental/client_test.py::test_describe_event_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_get_input_device_by_id_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_delete_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_find_devices_in_use_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_stop_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_send_request_should_raise_InvalidRequest_on_RequestException",
+        "elemental/client_test.py::test_generate_header_with_authentication_should_contain_user",
+        "elemental/client_test.py::test_send_request_should_return_response_on_correct_status_code",
+        "elemental/client_test.py::test_start_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_genterate_header_without_authentication_should_not_contain_user",
+        "elemental/client_test.py::test_send_request_should_call_request_as_expected"
+      ],
+      "wall_ms": 587,
+      "image": "sha256:f671461666b2f4d1016f3709f846e894cfe81f001d5b157411c4fb7715e29e74",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "elemental/client_test.py:74",
+          "message_fingerprint": "648816e0468bab7ad3a73bb930e1b79f8dd0d80e57e90347f1adc660d800cd56"
+        }
+      },
+      "actual_order": [
+        "elemental/client_test.py::test_get_input_devices_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_get_preview_will_parse_response_json_as_expect",
+        "elemental/client_test.py::test_get_input_device_by_id_will_get_right_devices_info",
+        "elemental/client_test.py::test_describe_event_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_get_input_device_by_id_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_delete_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_find_devices_in_use_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_stop_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_send_request_should_raise_InvalidRequest_on_RequestException",
+        "elemental/client_test.py::test_generate_header_with_authentication_should_contain_user",
+        "elemental/client_test.py::test_send_request_should_return_response_on_correct_status_code",
+        "elemental/client_test.py::test_start_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_genterate_header_without_authentication_should_not_contain_user",
+        "elemental/client_test.py::test_send_request_should_call_request_as_expected"
+      ],
+      "wall_ms": 504,
+      "image": "sha256:f671461666b2f4d1016f3709f846e894cfe81f001d5b157411c4fb7715e29e74",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "elemental/client_test.py:74",
+          "message_fingerprint": "648816e0468bab7ad3a73bb930e1b79f8dd0d80e57e90347f1adc660d800cd56"
+        }
+      },
+      "actual_order": [
+        "elemental/client_test.py::test_get_input_devices_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_get_preview_will_parse_response_json_as_expect",
+        "elemental/client_test.py::test_get_input_device_by_id_will_get_right_devices_info",
+        "elemental/client_test.py::test_describe_event_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_get_input_device_by_id_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_delete_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_find_devices_in_use_will_call_send_request_as_expect",
+        "elemental/client_test.py::test_stop_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_send_request_should_raise_InvalidRequest_on_RequestException",
+        "elemental/client_test.py::test_generate_header_with_authentication_should_contain_user",
+        "elemental/client_test.py::test_send_request_should_return_response_on_correct_status_code",
+        "elemental/client_test.py::test_start_event_should_call_send_request_as_expect",
+        "elemental/client_test.py::test_genterate_header_without_authentication_should_not_contain_user",
+        "elemental/client_test.py::test_send_request_should_call_request_as_expected"
+      ],
+      "wall_ms": 506,
+      "image": "sha256:f671461666b2f4d1016f3709f846e894cfe81f001d5b157411c4fb7715e29e74",
+      "intervention_changed": null
+    }
+  ]
+}

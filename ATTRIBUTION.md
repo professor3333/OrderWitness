@@ -45,6 +45,7 @@ nothing of it is published but identifiers and digests.
 | django-hug | https://github.com/jounderwood/django-hug | `778b16f568ce9fdb01f360b7bff89c9d8b6c2ef7` | MIT |
 | docker-pretty-ps | https://github.com/politeauthority/docker-pretty-ps | `2fcc9db4e391df2b96ccc2e967b41b6263fdcc2d` | MIT |
 | easypy | https://github.com/weka-io/easypy | `9501c3ee03dcb1630e58cbb73b1647056907bcea` | BSD-3-Clause |
+| elemental | https://github.com/cbsinteractive/elemental.git | `ca570c9f5fc43e20a4db23fc0137380f87be63f0` | MIT |
 | engfmt | https://github.com/kenkundert/engfmt | `b908ef69aa7941e561019e24f969703f3234753b` | GPL-3.0-or-later |
 | epsagon-python | https://github.com/epsagon/epsagon-python | `b985d8412848f9a0c98e2f15ae0967a6dba3517f` | MIT |
 | fastapi-sqlalchemy | https://github.com/mfreeborn/fastapi-sqlalchemy | `8ddf0edab22873365441757107ce21234bc09f8f` | MIT |
