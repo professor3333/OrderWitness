@@ -93,6 +93,7 @@ count the whole arm, including jobs that never reach a model:
 | | 2 | 1 | 7B | 1 | 4, all on one incident; the other job timed out first |
 | [Policy 6](../results/job-loop-policy6/README.md), a claim only after a rescue | 8 | 3 | 1.5B | 0 | 15 |
 | | 8 | 3 | 7B | 3 | 35; one job timed out before it was asked |
+| [Policy 7](../results/job-loop-policy7/README.md), with `locate` and `read` | 8 | – | 1.5B | 0 | 14 |
 
 - **The 1.5B claims too early.** Under policies 2 to 4 it was asked in 12 jobs in all. Each time it claimed a mechanism
   after one restore or none. The submission gate refused 11 of those claims, whose handle no restore had shown to
@@ -101,6 +102,9 @@ count the whole arm, including jobs that never reach a model:
   claims, and no mechanism claim of its own got past the gate. It used 37 restore replays where the fixed policy used
   22, and about 21 minutes of inference. Under policy 6 it made the same three, and a fourth on ljson, which the
   verifier had refused when the 1.5B made it.
+- **Reading code did not help the 1.5B.** Under policy 7 it located or read on 4 of the 8 jobs, looked up the
+  explaining state on none of them, and claimed only order witnesses. It restored one handle in all, where under
+  policy 6 it restored one on 7 jobs.
 - **The 7B is heavy for this machine.** Replays took a median of 2.8 times as long as beside the 1.5B. Two jobs that
   never reach a model closed on timeouts, which cost the arm one mechanism the fixed policy has.
 

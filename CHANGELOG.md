@@ -20,6 +20,11 @@ projects.
   signed it mechanism supported (15 of 15 arm outcomes), an offline replay reproduced it, and the accepted finding was
   posted, once, as a neutral check on that commit only. A second worker showed the job again from the ledger, paying
   for nothing. The failure was written on purpose, so this shows the integration, not diagnostic accuracy.
+- Job policy 7 with the 1.5B, against its declaration
+  ([record](results/job-loop-policy7/README.md), [ADR 0030](docs/decisions/0030-a-model-that-reads-code.md)). On the 8
+  development incidents that reach a model, it located or read code on 4, verified no mechanism and made no mechanism
+  claim, and took 59 replays against policy 6's 65, by restoring less. All three expectations held, and the decision
+  rule keeps policy 6 as the model policy. One job, lost when the Mac slept past its lease, ran once more as declared.
 - An eleventh published hosted run reproduced all 16 bundles with `ow 0.6.0` at the commit tagged `v0.6.0`
   ([record](results/reproduction/2026-12-22-github-hosted.json)), so the release that moved the ledger schema from 1
   to 6 still reproduces every published verdict on a clean machine.

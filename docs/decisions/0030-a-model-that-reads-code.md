@@ -77,3 +77,18 @@ only if a declaration names it before that comparison runs.
 - Source text reaches the model's prompt. It stays out of every published record, as before: results show only step
   lines with paths, qualnames, line ranges and digests.
 - Policy 6 jobs are unchanged. A test holds their digest and their prompts.
+
+## Amendment, 2026-12-22: the 1.5B measured
+
+The 1.5B ran policy 7 on the 8 declared incidents ([results](../../results/job-loop-policy7/README.md)). All three
+declared expectations held: no verified mechanism, `locate` or `read` on 4 of the 8 jobs, and 59 replays against
+policy 6's 65. **The decision rule was not met, so policy 6 stays the model policy.**
+
+- **The 6 replays saved are restores the model did not make.** It restored one handle in all, where under policy 6 it
+  restored one on 7 jobs. Under policy 6 one of those restores rescued ljson's victim and led to a claim the verifier
+  refused; here there was no such claim, and no supported one.
+- **Its lookups missed the state that explains the failure.** It looked up a neighbouring key on config-better, the
+  signed control on terrascan, and, on wcraas, a key whose restore is known not to rescue the victim, which it then did
+  not restore. Every job ended with the model's order-witness claim.
+- The 7B is still to be measured under a declaration of its own, when the machine has the memory for it
+  ([#127](https://github.com/professor3333/OrderWitness/issues/127)).
