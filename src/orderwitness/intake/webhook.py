@@ -98,20 +98,25 @@ class Allowlist(StrictModel):
             raise IntakeConfigError(f"the allowlist {path} cannot be used: {error}") from error
 
 
-def load_secret(path: Path) -> bytes:
-    """The webhook secret, from a file only its owner may read. It is never printed or stored."""
+def read_private(path: Path, what: str) -> bytes:
+    """A credential file's bytes, refused unless it is a regular file only its owner may read."""
     try:
         mode = path.stat().st_mode
-        secret = path.read_bytes().strip()
+        content = path.read_bytes().strip()
     except OSError as error:
-        raise IntakeConfigError(f"the secret file {path} cannot be read: {error}") from error
+        raise IntakeConfigError(f"the {what} file {path} cannot be read: {error}") from error
     if not stat.S_ISREG(mode) or mode & (stat.S_IRWXG | stat.S_IRWXO):
         raise IntakeConfigError(
-            f"the secret file {path} must be a regular file only its owner may read (chmod 600)"
+            f"the {what} file {path} must be a regular file only its owner may read (chmod 600)"
         )
-    if not secret:
-        raise IntakeConfigError(f"the secret file {path} is empty")
-    return secret
+    if not content:
+        raise IntakeConfigError(f"the {what} file {path} is empty")
+    return content
+
+
+def load_secret(path: Path) -> bytes:
+    """The webhook secret, from a file only its owner may read. It is never printed or stored."""
+    return read_private(path, "secret")
 
 
 def signature_of(secret: bytes, body: bytes) -> str:
