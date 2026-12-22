@@ -226,6 +226,12 @@ answer is lost, the command stops with exit status 3. Running it again first loo
 records it as `found` instead of posting a second one. `ow status --ledger ~/orderwitness/intake.db --checks` lists
 every approval and what was posted.
 
+## Shown on a real repository
+
+This guide was followed once, on [`professor3333/orderwitness-demo`](https://github.com/professor3333/orderwitness-demo),
+from a failed CI run to a neutral check on its commit; the record, with every command's output, is in
+[results/github-app-demonstration](../../results/github-app-demonstration/README.md).
+
 ## What each answer means
 
 | Answer | Status | When |

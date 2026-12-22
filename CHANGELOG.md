@@ -11,6 +11,19 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- The GitHub App was shown end to end on a repository the owner controls
+  ([record](results/github-app-demonstration/README.md)). A failed CI run of
+  [`orderwitness-demo`](https://github.com/professor3333/orderwitness-demo) went from webhook delivery, through one
+  `ow work` pass of 19 s, to a mechanism claim on `env:DEMO_GREETING_STYLE` after 5 replays. The independent verifier
+  signed it mechanism supported (15 of 15 arm outcomes), an offline replay reproduced it, and the accepted finding was
+  posted, once, as a neutral check on that commit only. A second worker showed the job again from the ledger, paying
+  for nothing. The failure was written on purpose, so this shows the integration, not diagnostic accuracy.
+- An eleventh published hosted run reproduced all 16 bundles with `ow 0.6.0` at the commit tagged `v0.6.0`
+  ([record](results/reproduction/2026-12-22-github-hosted.json)), so the release that moved the ledger schema from 1
+  to 6 still reproduces every published verdict on a clean machine.
+
 ### Fixed
 
 - A signed delivery of an allowlisted installation for an event other than `workflow_run` is ignored (200) and stored,
@@ -18,12 +31,6 @@ projects.
   every push once it has the Checks permission, and `installation` when it is installed, whatever it subscribes to; a
   400 listed each as a failed delivery, and an `installation` event was judged malformed. A delivery from another
   installation is still refused.
-
-### Results
-
-- An eleventh published hosted run reproduced all 16 bundles with `ow 0.6.0` at the commit tagged `v0.6.0`
-  ([record](results/reproduction/2026-12-22-github-hosted.json)), so the release that moved the ledger schema from 1
-  to 6 still reproduces every published verdict on a clean machine.
 
 ## [0.6.0] - 2026-12-22
 
