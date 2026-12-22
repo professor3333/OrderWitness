@@ -14,12 +14,15 @@ from orderwitness.ledger.budget import Charge
 from orderwitness.ledger.records import (
     Attempt,
     AttemptState,
+    Delivery,
     DeliveryAnswer,
     EventKind,
+    FetchCode,
     IntakeCode,
     LedgerEvent,
     RunPhase,
     RunState,
+    SnapshotCode,
 )
 from orderwitness.ledger.store import Ledger
 
@@ -77,7 +80,24 @@ def delivery_lines(ledger: Ledger) -> list[str]:
                 lines.append(
                     f"    fetched {utc(fetched.fetched_ms)}: {fetched.code}: {fetched.reason}"
                 )
+                if fetched.code is FetchCode.CAPTURED:
+                    lines.append(_snapshot_line(ledger, delivery))
     return lines
+
+
+def _snapshot_line(ledger: Ledger, delivery: Delivery) -> str:
+    """The latest attempt to snapshot a captured delivery's commit (ADR 0036)."""
+    taken = None
+    if delivery.repository_id is not None and delivery.sha is not None:
+        taken = ledger.snapshot(delivery.repository_id, delivery.sha)
+    if taken is None:
+        return "    commit not snapshotted yet"
+    line = f"    snapshot {utc(taken.attempted_ms)}: {taken.code}: {taken.reason}"
+    if taken.tree_sha256 is not None:
+        line += f" (tree {taken.tree_sha256[:16]})"
+    elif taken.code is SnapshotCode.REFUSED:
+        line += ", tried again by the next ow snapshot"
+    return line
 
 
 def check_lines(ledger: Ledger) -> list[str]:

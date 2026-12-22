@@ -10,6 +10,7 @@ from orderwitness.models.enums import Verdict
 from tests.unit.ledger.helpers import START_MS, FakeClock, admission
 from tests.unit.ledger.test_deliveries import FIRST, SECOND, delivery
 from tests.unit.ledger.test_fetches import fetch
+from tests.unit.ledger.test_snapshots import denied, snapshot
 
 TTL = 60_000
 SPENT = Charge(decisions=1, input_tokens=900, output_tokens=40, api_microusd=1_250)
@@ -158,6 +159,26 @@ def test_a_recorded_delivery_shows_what_fetching_it_gave(tmp_path: Path, clock: 
         clock.advance(2_000)
         ledger.record_fetch(fetch())
         lines = delivery_lines(ledger)
-    assert lines[-1] == (
-        f"    fetched {utc(START_MS + 2_000)}: captured: tests/t.py::test_v failed in call"
+    assert lines[-2:] == [
+        f"    fetched {utc(START_MS + 2_000)}: captured: tests/t.py::test_v failed in call",
+        "    commit not snapshotted yet",
+    ]
+
+
+def test_a_captured_delivery_shows_its_commits_latest_snapshot(
+    tmp_path: Path, clock: FakeClock
+) -> None:
+    with Ledger.open(tmp_path / "ledger.db", clock=clock) as ledger:
+        ledger.record_delivery(delivery())
+        ledger.record_fetch(fetch())
+        clock.advance(3_000)
+        ledger.record_snapshot(denied())
+        refused = delivery_lines(ledger)[-1]
+        clock.advance(1_000)
+        ledger.record_snapshot(snapshot())
+        made = delivery_lines(ledger)[-1]
+    assert refused == (
+        f"    snapshot {utc(START_MS + 3_000)}: refused: GitHub answered 403 to the source archive,"
+        " tried again by the next ow snapshot"
     )
+    assert made == f"    snapshot {utc(START_MS + 4_000)}: snapshotted: 41 files (tree {'e' * 16})"
