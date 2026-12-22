@@ -46,6 +46,7 @@ from orderwitness.models.incident import IncidentManifest
 from orderwitness.probe.search import SearchReport, Strategy, search_polluter
 from orderwitness.sandbox.intervention import Intervention
 from orderwitness.sandbox.receipt import RunReceipt
+from orderwitness.telemetry.spans import Value, span
 
 WORKER = "ow-search"
 """Every search on this machine works as one worker: after a crash or an interrupt, the next
@@ -178,6 +179,26 @@ class MeteredRunner:
         a run that may pay must have an inner runner able to observe (ADR 0020): that is
         checked before anything is reserved. A replay pays for nothing, so never needs one.
         """
+        described: dict[str, Value] = {
+            "ow.tests": len(order),
+            "ow.restores": intervention is not None,
+            "ow.observes": observe is not None,
+        }
+        with span("ow.replay", described) as traced:
+            reused = len(self.reused)
+            receipt = self._run(project, order, intervention, observe)
+            traced.set_attribute("ow.attempt_key", self.last_key or "")
+            traced.set_attribute("ow.reused", len(self.reused) > reused)
+            traced.set_attribute("ow.wall_ms", receipt.wall_ms)
+            return receipt
+
+    def _run(
+        self,
+        project: Path,
+        order: Sequence[str],
+        intervention: Intervention | None,
+        observe: str | None,
+    ) -> RunReceipt:
         if observe is not None and (not order or order[-1] != observe):
             raise ValueError("a probe observes only before its victim, the last test")
         if (

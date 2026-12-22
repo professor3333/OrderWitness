@@ -54,6 +54,7 @@ from orderwitness.providers.base import (
     TransientProviderError,
     Usage,
 )
+from orderwitness.telemetry.spans import span
 
 MAX_RETRIES = 2
 """Transient errors retried per decision, as the blueprint allows."""
@@ -225,6 +226,17 @@ class MeteredDecisions:
 
     def decide(self, messages: Sequence[Message], schema: Mapping[str, Any]) -> Decided:
         """The next step's decision, from its stored reply if it was committed before."""
+        with span("ow.model_request") as traced:
+            decided = self._decide(messages, schema)
+            reply = decided.receipt
+            traced.set_attribute("ow.attempt_key", decided.key)
+            traced.set_attribute("ow.reused", decided.reused)
+            traced.set_attribute("ow.outcome", reply.outcome.value)
+            traced.set_attribute("ow.input_tokens", reply.usage.input_tokens)
+            traced.set_attribute("ow.output_tokens", reply.usage.output_tokens)
+            return decided
+
+    def _decide(self, messages: Sequence[Message], schema: Mapping[str, Any]) -> Decided:
         index = self._index
         self._index += 1
         request = request_digest(self.provider.model_id, messages, schema)

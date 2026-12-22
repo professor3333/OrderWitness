@@ -61,6 +61,7 @@ from orderwitness.ledger.records import (
     shape_error,
 )
 from orderwitness.models.enums import Verdict
+from orderwitness.telemetry.spans import event
 
 Clock = Callable[[], int]
 """Wall-clock time in milliseconds since the epoch. Deadlines must survive restarts."""
@@ -305,7 +306,9 @@ class Ledger:
                 fence=lease.fence,
                 payload={"from": current.value, "to": phase.value},
             )
-            return self._state(db, lease.run_id)
+            state = self._state(db, lease.run_id)
+        event("ow.transition", {"ow.phase_before": current.value, "ow.phase_after": phase.value})
+        return state
 
     def conclude(self, lease: Lease, verdict: Verdict, *, reason: str) -> RunState:
         """Close the run with its verdict. Every attempt must be settled first.
@@ -340,7 +343,16 @@ class Ledger:
                 fence=lease.fence,
                 payload={"from": current.value, "verdict": verdict.value, "reason": reason},
             )
-            return self._state(db, lease.run_id)
+            state = self._state(db, lease.run_id)
+        event(
+            "ow.transition",
+            {
+                "ow.phase_before": current.value,
+                "ow.phase_after": RunPhase.CLOSED.value,
+                "ow.verdict": verdict.value,
+            },
+        )
+        return state
 
     def request_cancel(self, run_id: str, *, reason: str) -> Cancellation:
         """Ask for the run to stop. Anyone may, without its lease (ADR 0027).

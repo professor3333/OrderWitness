@@ -110,6 +110,7 @@ from orderwitness.prompts import (
     load,
 )
 from orderwitness.providers.base import Provider
+from orderwitness.telemetry.spans import Value, span
 from orderwitness.tools.actions import (
     MAX_ORDER,
     Decision,
@@ -421,44 +422,69 @@ def investigate(
         incident_digest=task_hash,
         policy=policy_hash,
     )
-    if replay:
-        run = next((r for r in ledger.runs() if r.job_key == job_key), None)
-        if run is None:
-            raise UnknownRunError("this ledger holds no such job to replay")
-        lease = None
-    else:
-        run = ledger.admit(
-            Admission(
-                tenant=TENANT,
-                job_key=job_key,
-                task_hash=task_hash,
-                source_sha=source_tree,
-                image=image,
-                policy_hash=policy_hash,
-                budget=budget,
+    described: dict[str, Value] = {
+        "ow.job_key": job_key,
+        "ow.task_hash": task_hash,
+        "ow.policy_hash": policy_hash,
+        "ow.policy_version": READING_POLICY_VERSION if reads_code else POLICY_VERSION,
+        "ow.model_id": model_id or "none",
+        "ow.system_prompt_sha256": system.sha256,
+        "ow.task_prompt_sha256": task.sha256,
+        "ow.image": image,
+        "ow.tree_sha256": source_tree,
+        "ow.strategy": strategy.value,
+        "ow.role": role.value,
+        "ow.reads_code": reads_code,
+        "ow.replay": replay,
+    }
+    with span("ow.job", described) as traced:
+        if replay:
+            run = next((r for r in ledger.runs() if r.job_key == job_key), None)
+            if run is None:
+                raise UnknownRunError("this ledger holds no such job to replay")
+            lease = None
+        else:
+            run = ledger.admit(
+                Admission(
+                    tenant=TENANT,
+                    job_key=job_key,
+                    task_hash=task_hash,
+                    source_sha=source_tree,
+                    image=image,
+                    policy_hash=policy_hash,
+                    budget=budget,
+                )
             )
+            binding = Binding(source_sha=source_tree, image=image, policy_hash=policy_hash)
+            lease = _take(ledger, run, stores, binding)
+        traced.set_attribute("ow.run_id", run.run_id)
+        job = Investigation(
+            ledger,
+            stores,
+            runner,
+            manifest,
+            project,
+            ranking,
+            provider,
+            named=named,
+            run_id=run.run_id,
+            lease=lease,
+            budget=budget,
+            strategy=strategy,
+            role=role,
+            prompts=(system, task),
+            index=index,
         )
-        binding = Binding(source_sha=source_tree, image=image, policy_hash=policy_hash)
-        lease = _take(ledger, run, stores, binding)
-    job = Investigation(
-        ledger,
-        stores,
-        runner,
-        manifest,
-        project,
-        ranking,
-        provider,
-        named=named,
-        run_id=run.run_id,
-        lease=lease,
-        budget=budget,
-        strategy=strategy,
-        role=role,
-        prompts=(system, task),
-        index=index,
-    )
-    job.explore()
-    return job.finish(resumed=run.phase is not RunPhase.QUEUED, policy_hash=policy_hash)
+        job.explore()
+        finished = job.finish(resumed=run.phase is not RunPhase.QUEUED, policy_hash=policy_hash)
+        traced.set_attribute("ow.resumed", finished.resumed)
+        traced.set_attribute("ow.end", finished.end.value)
+        traced.set_attribute("ow.steps", len(finished.steps))
+        if finished.stop is not None:
+            traced.set_attribute("ow.stop", finished.stop.value)
+        if finished.submission is not None:
+            traced.set_attribute("ow.claim_level", finished.submission.claim_level.value)
+        return finished
 
 
 def _take(ledger: Ledger, run: RunState, stores: JobStores, binding: Binding) -> Lease | None:
@@ -552,6 +578,21 @@ class Investigation:
 
     def act(self, actor: Actor, decision: Decision, *, fresh: bool = False) -> Step:
         """Dispatch a typed decision, or answer a repeated probe or read from its last step."""
+        described: dict[str, Value] = {
+            "ow.step": len(self.steps) + 1,
+            "ow.actor": actor.value,
+            "ow.action": decision.action,
+        }
+        with span("ow.tool", described) as traced:
+            step = self._act(actor, decision, fresh=fresh)
+            traced.set_attribute("ow.dispatched", step.result.dispatched)
+            if step.result.code is not None:
+                traced.set_attribute("ow.code", step.result.code)
+            if step.repeat_of is not None:
+                traced.set_attribute("ow.repeat_of", step.repeat_of)
+            return step
+
+    def _act(self, actor: Actor, decision: Decision, *, fresh: bool) -> Step:
         if (
             actor is Actor.MODEL
             and isinstance(decision, ProbeDecision)
@@ -823,13 +864,26 @@ class Investigation:
     def _decide(self, schema: dict[str, Any]) -> Decision | ToolResult:
         """One paid decision from the model, or what was wrong with it."""
         assert self.decisions is not None  # noqa: S101 - only a job with a model asks one
-        messages = pack(self.facts, self.steps, system=self.system, task=self.task)
-        reply = self.decisions.decide(messages, schema).receipt
-        if reply.outcome is DecisionOutcome.OUTAGE:
-            return ToolResult(
-                tool=None, dispatched=False, code=OUTAGE, message="the model did not answer"
-            )
-        return self.registry.validate(reply.text, self.handles)
+        with span("ow.decision", {"ow.step": len(self.steps) + 1}):
+            with span("ow.context_pack") as packing:
+                messages = pack(self.facts, self.steps, system=self.system, task=self.task)
+                packing.set_attribute("ow.messages", len(messages))
+                packing.set_attribute(
+                    "ow.prompt_bytes", sum(len(m.content.encode("utf-8")) for m in messages)
+                )
+            reply = self.decisions.decide(messages, schema).receipt
+            with span("ow.validation") as validating:
+                if reply.outcome is DecisionOutcome.OUTAGE:
+                    validating.set_attribute("ow.code", OUTAGE)
+                    return ToolResult(
+                        tool=None, dispatched=False, code=OUTAGE, message="the model did not answer"
+                    )
+                checked = self.registry.validate(reply.text, self.handles)
+                if isinstance(checked, ToolResult):
+                    validating.set_attribute("ow.code", checked.code or "")
+                else:
+                    validating.set_attribute("ow.action", checked.action)
+                return checked
 
     def _stopped(self, decision: StopDecision) -> None:
         self._append(Actor.MODEL, decision, ToolResult(tool=Tool.STOP, dispatched=True))
