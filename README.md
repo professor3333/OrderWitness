@@ -212,6 +212,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
 | `ow investigate` | Runs one incident as a ledger job: the references, a ranked search, one observing replay of the pair, then restores of what the polluter changed, chosen by the fixed policy or, when given, a pinned local model; `--replay` shows a finished job from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
+| `ow cancel` | Records a request to cancel a ledger run: its job stops before the next replay or model call, freezes nothing and closes the run as cancelled. A run no worker holds is closed at once, with what it left open settled | the run is closed as cancelled | a worker still holds it, and will close it |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow existing-tool` | Runs the pinned detect-test-pollution on the captured order, in the same container boundary, for the paired comparison | it named a polluter | it did not, or it was not run |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
@@ -282,8 +283,9 @@ flowchart LR
    verdict. Anyone can check it with the public key alone, using `ow check`.
 
 `ow investigate` runs steps 1 to 4 as one **job**. Every replay is paid for in a SQLite ledger that reserves its worst
-case first, so a crashed job resumes instead of paying twice. The fixed policy decides each step. A pinned local model
-is asked only when the polluter changed several values. Neither can accept its own claim.
+case first, so a crashed job resumes instead of paying twice, and `ow cancel` stops one before its next paid step. The
+fixed policy decides each step. A pinned local model is asked only when the polluter changed several values. Neither can
+accept its own claim.
 
 <p align="center">
   <img alt="Terminal output of ow verify on parse_it: all five arms hold for env:TEST_ENV. The victim passes alone, fails after the polluter, passes when TEST_ENV is restored, still fails after a sham restore, and fails when only a donor's TEST_ENV is transferred; mechanism supported" src="docs/assets/verify-parse-it.svg" width="100%">
@@ -324,7 +326,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 - [x] Independent signing verifier, and offline-replayable evidence bundles with a review log
 - [x] Pre-registered screening of the iPFlakies dataset: 154 repositories screened, 71 reproduced, every outcome
   recorded
-- [x] Job ledger: worst-case reservations, fenced leases, and crash recovery that never pays twice
+- [x] Job ledger: worst-case reservations, fenced leases, crash recovery that never pays twice, and cancellation
 - [x] Typed tool actions, a provider contract, and two pinned local models (Qwen2.5-Coder 1.5B and 7B) behind a
   grammar
 - [x] Job loop (`ow investigate`): references, search, observed attributes and restores, with claims only on the job's
@@ -502,6 +504,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0023](docs/decisions/0023-locked-evaluation-set.md) | The locked evaluation set: 24 unread incidents and 12 negative controls, chosen by a rule written before any control is run |
 | [0024](docs/decisions/0024-claim-only-what-was-rescued.md) | Job policy 6: offer a model a mechanism claim only for a handle whose restore rescued the victim |
 | [0025](docs/decisions/0025-comparison-arms.md) | The arms of the paired comparison: what each one gets, and what it may use |
+| [0027](docs/decisions/0027-cancelling-a-job.md) | Cancel a job by a request in the ledger: its next step is refused, and its run closes as cancelled |
 </details>
 
 ## Limitations

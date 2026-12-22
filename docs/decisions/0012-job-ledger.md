@@ -118,3 +118,7 @@ conflict. A duplicated submission or webhook delivery therefore maps to one run.
   - A search does not close its run. A polluter is where the witness and the verifier start, and they do not use
     the ledger yet. Past its deadline, a job still answers from its receipts but buys no more replays.
   - Without `--ledger`, `ow search` is unchanged.
+- **2026-12-22: cancellation, and schema version 2.** A run can be asked to stop without its lease. From then on
+  `reserve()` refuses it, so its job stops before its next paid step and closes the run as cancelled. The request is
+  a row in a new append-only table, which is added to a version 1 ledger when it opens
+  ([ADR 0027](0027-cancelling-a-job.md)).

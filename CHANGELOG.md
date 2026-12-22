@@ -11,6 +11,19 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- `ow cancel --ledger PATH RUN` cancels a job ([ADR 0027](docs/decisions/0027-cancelling-a-job.md), [#142]). It records
+  a request in the ledger, and the run reserves nothing more. The job stops before its next replay or model call,
+  freezes nothing and closes the run as cancelled, keeping every receipt. A run that no worker holds is closed at
+  once, and what it left open is settled as resuming settles it.
+
+### Changed
+
+- The ledger's schema is version 2: it adds a table of cancellation requests. A version 1 ledger opens by having the
+  table added, and earlier builds refuse a version 2 ledger. Policy 6's 24 jobs replay exactly from copies of their
+  version 1 ledgers.
+
 ### Results
 
 - A tenth published hosted run reproduced all 16 bundles at the commit tagged `v0.5.0`
@@ -457,3 +470,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#132]: https://github.com/professor3333/OrderWitness/issues/132
 [#135]: https://github.com/professor3333/OrderWitness/issues/135
 [#138]: https://github.com/professor3333/OrderWitness/issues/138
+[#142]: https://github.com/professor3333/OrderWitness/issues/142
