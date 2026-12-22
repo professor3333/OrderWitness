@@ -101,9 +101,13 @@ def test_cancelling_again_reports_the_close_and_the_first_request(ledger: Ledger
 # The command, on a ledger with a wall clock, as a person runs it.
 
 
-def on_disk(path: Path, *, worker_ttl_ms: int | None) -> str:
-    """A run in a ledger file, held by a worker for ``worker_ttl_ms``, or by none."""
-    with Ledger.open(path) as ledger:
+def on_disk(path: Path, *, worker_ttl_ms: int | None, ago_ms: int = 0) -> str:
+    """A run in a ledger file, held by a worker for ``worker_ttl_ms``, or by none.
+
+    The worker claims and starts the run ``ago_ms`` before now, by the wall clock.
+    """
+    then = FakeClock(time.time_ns() // 1_000_000 - ago_ms)
+    with Ledger.open(path, clock=then) as ledger:
         run = ledger.admit(admission())
         if worker_ttl_ms is not None:
             lease = ledger.claim(run.run_id, "worker-a", ttl_ms=worker_ttl_ms)
@@ -115,8 +119,7 @@ def test_ow_cancel_closes_a_run_whose_worker_is_gone(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     path = tmp_path / "ledger.db"
-    run_id = on_disk(path, worker_ttl_ms=1)
-    time.sleep(0.01)
+    run_id = on_disk(path, worker_ttl_ms=1_000, ago_ms=60_000)
     assert main(["cancel", "--ledger", str(path), run_id, "--reason", REASON]) == 0
     out = capsys.readouterr().out
     assert out.startswith(f"run {run_id} closed as cancelled; cancellation requested ")
