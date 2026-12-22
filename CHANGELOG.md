@@ -96,9 +96,12 @@ projects.
 
 - The `ci` job may run for 30 minutes, not 20. Over the last 60 completed runs, successful ones took 11 to 17 minutes,
   and on one slow runner the job reached 20 minutes with every test passing so far and was cancelled.
-- The ledger's schema is version 3. Version 2 adds a table of cancellation requests, and version 3 a table of webhook
-  deliveries. An older ledger opens by having the tables added, and earlier builds refuse a newer one. Policy 6's 24
-  jobs replay exactly from copies of their version 1 ledgers.
+- The ledger's schema is version 6. Version 2 adds a table of cancellation requests, version 3 webhook deliveries,
+  version 4 fetches, version 5 approvals and publications, and version 6 snapshots. An older ledger opens by having
+  the tables added. Earlier builds, 0.5.0 included, refuse a newer one without changing it, so the upgrade cannot be
+  undone on the same ledger: take `ow backup` first, or keep the ledger aside for rolling forward
+  ([ADR 0039](docs/decisions/0039-rolling-back-a-release.md)). Policy 6's 24 jobs replay exactly from copies of their
+  version 1 ledgers.
 
 ### Fixed
 
