@@ -144,16 +144,42 @@ commit 3f2a9c41d0b7 of repository 812345678: snapshotted: 41 files
   tree /Users/you/orderwitness/intake.db.snapshots/7dff3aca…
 ```
 
-A job replays the incident against that tree: pass it as `--project`, with the incident `ow fetch` wrote and the
-project's reviewed image as `--container`. A refusal is tried again by the next `ow snapshot`, so granting a missing
-permission is enough. An archive of the wrong commit, or one over a bound or holding an entry that could escape, is
+A job replays the incident against that tree (step 8). A refusal is tried again by the next `ow snapshot`, so granting
+a missing permission is enough. An archive of the wrong commit, or one over a bound or holding an entry that could escape, is
 recorded and not tried again.
 
 Backups leave the trees out. If a recorded tree is missing, `ow snapshot` downloads it again and keeps it only if its
 digest is the recorded one. The archive is `git archive`'s view of the commit, so files marked `export-ignore` in
 `.gitattributes` are not in it. To delete a tree, first make it writable (`chmod -R u+w`).
 
-## 8. Publish a finding as a check
+## 8. Run the delivery as a job
+
+A job runs on the image you approved for the repository
+([ADR 0037](../decisions/0037-jobs-from-deliveries.md)). Build the project's guest image from its locked
+dependencies, as for any recipe, and note its ID (`docker image inspect --format '{{.Id}}' TAG`). Then write
+`~/.config/orderwitness-intake/profiles.json`, listing every file the image's dependencies were built from with its
+SHA-256 (`shasum -a 256 requirements.txt`):
+
+```json
+{"projects": [{"repository_id": 812345678, "repository": "you/your-project",
+  "image": "sha256:3b4f…",
+  "dependencies": {"requirements.txt": "9c1e…"}}]}
+```
+
+The image is named by its ID, never a tag: a rebuilt image gets a new ID, so the profile always names exactly what
+you approved. Then run the delivery:
+
+```bash
+uv run ow investigate --delivery 0b7c… --ledger ~/orderwitness/intake.db \
+  --profiles ~/.config/orderwitness-intake/profiles.json
+```
+
+It takes the delivery's incident and its commit's snapshot from the ledger, checks each against its recorded digest,
+and runs the job on the approved image, in the same ledger. If the commit changed a listed dependency file, it refuses
+and names the file: build an image from the new file, approve it in the profile, and run it again. Every other option
+of `ow investigate`, such as a model, works as for any job, and the claim goes to the verifier the same way.
+
+## 9. Publish a finding as a check
 
 A finding becomes a check only after you accept its bundle and approve the exact check it renders to. First record
 your decision, then approve:

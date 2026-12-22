@@ -81,6 +81,11 @@ projects.
   symlinks that stay in the tree. The tree is kept read-only beside the ledger under its digest, for a job's
   `--project`. The ledger (schema 6) keeps every attempt: only a refusal is tried again, and a missing tree is
   downloaded again and must match. `ow status --deliveries` shows each captured commit's snapshot.
+- `ow investigate --delivery ID --profiles PATH` runs a captured delivery as a job
+  ([ADR 0037](docs/decisions/0037-jobs-from-deliveries.md)). It takes the incident and the commit's snapshot from the
+  ledger, each checked against its recorded digest. It runs them on the image the owner's profiles file approves for
+  the repository, named by content ID with the dependency files it was built from. A commit that changed one of those
+  files is refused before any run. A container test runs the whole path from a recorded red run to a mechanism claim.
 
 ### Changed
 
