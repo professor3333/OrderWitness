@@ -14,6 +14,8 @@ EXIT_OK = 0
 EXIT_NEGATIVE = 1
 EXIT_USAGE = 2
 EXIT_INFRASTRUCTURE = 3
+EXIT_INTERRUPTED = 130
+"""128 plus SIGINT, as a shell reports a command stopped by Ctrl-C."""
 
 
 class InputError(Exception):

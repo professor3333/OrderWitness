@@ -27,6 +27,7 @@ from orderwitness.bundle.replay import ReplayReport, ReplayStatus, replay_bundle
 from orderwitness.bundle.review import Decision, append_review, disposition, read_reviews
 from orderwitness.console import (
     EXIT_INFRASTRUCTURE,
+    EXIT_INTERRUPTED,
     EXIT_NEGATIVE,
     EXIT_OK,
     EXIT_USAGE,
@@ -79,6 +80,13 @@ from orderwitness.intake.webhook import (
     load_secret,
     receive,
 )
+from orderwitness.intake.worker import (
+    MIN_EVERY_S,
+    Stop,
+    WorkerBusyError,
+    exclusive,
+    waiting_for_a_job,
+)
 from orderwitness.ledger import status as ledger_status
 from orderwitness.ledger.backup import (
     BackupError,
@@ -91,7 +99,13 @@ from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
 from orderwitness.ledger.decisions import DecisionStore
 from orderwitness.ledger.errors import LedgerError, UnknownRunError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
-from orderwitness.ledger.records import CANCEL_REASON_MAX, DeliveryAnswer, IntakeCode, digest
+from orderwitness.ledger.records import (
+    CANCEL_REASON_MAX,
+    Delivery,
+    DeliveryAnswer,
+    IntakeCode,
+    digest,
+)
 from orderwitness.ledger.resume import ReceiptLookup, any_receipt
 from orderwitness.ledger.store import Ledger
 from orderwitness.model_smoke import describe as describe_smoke
@@ -170,6 +184,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_capture_parser(commands)
     _add_fetch_parser(commands)
     _add_snapshot_parser(commands)
+    _add_work_parser(commands)
     _add_approve_check_parser(commands)
     _add_publish_check_parser(commands)
     _add_intake_parser(commands)
@@ -522,6 +537,51 @@ def _add_snapshot_parser(commands: argparse._SubParsersAction[argparse.ArgumentP
         required=True,
         help="the App's private key (PEM), in a file only its owner may read (chmod 600)",
     )
+
+
+def _add_work_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    work = commands.add_parser(
+        "work",
+        help="take recorded deliveries through fetch, snapshot and their job",
+        description=(
+            "One pass over the ledger, or one pass every --every seconds until stopped "
+            "(ADR 0040): fetch every recorded delivery not yet fetched, as ow fetch does; "
+            "snapshot every captured commit without a tree, as ow snapshot does; then run the "
+            "job of every delivery the profiles admit, in arrival order, as ow investigate "
+            "--delivery does, with the fixed policy. A delivery not yet admitted is reported "
+            "once and kept for the next pass. Nothing is published and no model is asked. Only "
+            "one worker may hold a ledger. SIGTERM or a first Ctrl-C ends the worker after the "
+            "current step. Exit status 2 means the input was rejected or another worker holds "
+            "the ledger, and 3 that GitHub or the container engine failed during a single pass."
+        ),
+    )
+    work.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    work.add_argument(
+        "--allowlist",
+        type=Path,
+        required=True,
+        help="the installations to accept, each with its one repository, as JSON",
+    )
+    work.add_argument(
+        "--profiles",
+        type=Path,
+        required=True,
+        help="the images the owner approved, one per repository, as JSON",
+    )
+    work.add_argument("--app-client-id", required=True, help="the GitHub App's client ID")
+    work.add_argument(
+        "--app-key",
+        type=Path,
+        required=True,
+        help="the App's private key (PEM), in a file only its owner may read (chmod 600)",
+    )
+    work.add_argument(
+        "--every",
+        type=int,
+        metavar="SECONDS",
+        help=f"repeat the pass every SECONDS (at least {MIN_EVERY_S}) until stopped",
+    )
+    _add_trace_arg(work)
 
 
 def _add_approve_check_parser(
@@ -973,6 +1033,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "capture": _run_capture,
         "fetch": _run_fetch,
         "snapshot": _run_snapshot,
+        "work": _run_work,
         "approve-check": _run_approve_check,
         "publish-check": _run_publish_check,
         "intake": _run_intake,
@@ -1426,6 +1487,115 @@ def _run_snapshot(args: argparse.Namespace) -> int:
         if not waiting and not missing:
             print("nothing to snapshot: every captured commit has its tree")
     return status
+
+
+def _run_work(args: argparse.Namespace) -> int:
+    if args.every is not None and args.every < MIN_EVERY_S:
+        raise InputError(f"--every must be at least {MIN_EVERY_S} seconds")
+    try:
+        Allowlist.load(args.allowlist)
+        Profiles.load(args.profiles)
+        load_app_key(args.app_key)
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    reported: dict[str, str] = {}
+    finished: set[str] = set()
+    try:
+        with exclusive(args.ledger), Stop().installed() as stop:
+            if args.every is None:
+                status = _work_pass(args, stop, reported, finished)
+                if status == EXIT_OK and not reported and not finished:
+                    print("nothing to do: no delivery waits for a fetch, a snapshot or a job")
+                return status
+            print(f"working on {args.ledger} every {args.every} s; stop with Ctrl-C or SIGTERM")
+            while not stop:
+                try:
+                    status = _work_pass(args, stop, reported, finished)
+                except InputError as error:
+                    print(f"ow work: {error}", file=sys.stderr)
+                    status = EXIT_USAGE
+                if status == EXIT_INFRASTRUCTURE:
+                    print(f"ow work: pass ended early; trying again in {args.every} s")
+                stop.wait(args.every)
+            print("ow work: stopped")
+            return EXIT_OK
+    except WorkerBusyError as error:
+        raise InputError(str(error)) from error
+    except KeyboardInterrupt:
+        print("ow work: interrupted; a job cut short resumes from its ledger", file=sys.stderr)
+        return EXIT_INTERRUPTED
+
+
+def _work_pass(
+    args: argparse.Namespace, stop: Stop, reported: dict[str, str], finished: set[str]
+) -> int:
+    """One pass: fetch, snapshot, then each admitted delivery's job, through the commands' code."""
+    common = [
+        f"--ledger={args.ledger}",
+        f"--allowlist={args.allowlist}",
+        f"--app-client-id={args.app_client_id}",
+        f"--app-key={args.app_key}",
+    ]
+    with _open_ledger(args.ledger) as ledger:
+        fetching = bool(ledger.unfetched())
+    if fetching and (status := main(["fetch", *common])) != EXIT_OK:
+        return status
+    root = snapshot_root(args.ledger)
+    with _open_ledger(args.ledger) as ledger:
+        snapshotting = bool(ledger.unsnapshotted() or missing_trees(ledger, root))
+    if not stop and snapshotting:
+        status = main(["snapshot", *common])
+        if status in (EXIT_USAGE, EXIT_INFRASTRUCTURE):
+            return status
+    try:
+        profiles = Profiles.load(args.profiles)
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    with _open_ledger(args.ledger) as ledger:
+        waiting = [d for d in waiting_for_a_job(ledger) if d.delivery_id not in finished]
+        try:
+            refusals = {
+                d.delivery_id: _not_admitted(ledger, args.ledger, d, profiles) for d in waiting
+            }
+        except ContainerRunnerError as error:
+            print(f"ow work: the container engine failed: {error}", file=sys.stderr)
+            return EXIT_INFRASTRUCTURE
+    for delivery in waiting:
+        if stop:
+            break
+        reason = refusals[delivery.delivery_id]
+        if reason is not None:
+            if reported.get(delivery.delivery_id) != reason:
+                print(f"delivery {delivery.delivery_id}: not admitted yet: {reason}")
+                reported[delivery.delivery_id] = reason
+            continue
+        reported.pop(delivery.delivery_id, None)
+        job = [
+            "investigate",
+            f"--delivery={delivery.delivery_id}",
+            f"--ledger={args.ledger}",
+            f"--profiles={args.profiles}",
+        ]
+        if args.trace is not None:
+            job.append(f"--trace={args.trace}")
+        status = main(job)
+        if status in (EXIT_OK, EXIT_NEGATIVE):
+            finished.add(delivery.delivery_id)
+        elif status == EXIT_INFRASTRUCTURE:
+            return status
+    return EXIT_OK
+
+
+def _not_admitted(ledger: Ledger, path: Path, delivery: Delivery, profiles: Profiles) -> str | None:
+    """Why a delivery cannot run as a job yet, checked as ow investigate --delivery would."""
+    try:
+        admitted = admit_delivery(ledger, path, delivery.delivery_id, profiles)
+    except AdmissionError as error:
+        return str(error)
+    found = ContainerRunner(image=admitted.image).image_id()
+    if found != admitted.image:
+        return f"the approved image {admitted.image[:19]} is not on this machine"
+    return None
 
 
 def _trusted_key(path: Path) -> Ed25519PublicKey:
