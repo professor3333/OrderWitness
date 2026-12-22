@@ -10,10 +10,15 @@ The pack is fitted to a token budget by a local estimate, so a finished job can 
 again without its model; the metered call still measures the exact count before it reserves
 anything. The facts always stay; when the steps do not fit, the oldest are left out and the
 prompt says how many were.
+
+A job whose model reads code (policy 7, ADR 0030) is also shown the newest read's lines, in a
+section of its own with a budget of its own. A read's step line names only the span and its
+lines, so a job's report, which shows the same lines, never holds source.
 """
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable, Sequence
 from string import Template
 
@@ -28,10 +33,12 @@ from orderwitness.models.handle import StateHandle
 from orderwitness.models.signature import ExceptionType
 from orderwitness.prompts import SYSTEM, TASK, Prompt, load
 from orderwitness.providers.base import Message, Role
-from orderwitness.tools.actions import StateId, TestHandle
+from orderwitness.tools.actions import ReadDecision, StateId, TestHandle
 
 PACK_TOKENS = 2_560
 """A prompt's budget: twelve of them fit the blueprint's 32k input tokens for a whole job."""
+SOURCE_TOKENS = 1_536
+"""The most the newest read's lines may add to a prompt, by the same estimate (ADR 0030)."""
 MAX_SUSPECTS = 10
 MAX_REASONS = 3
 
@@ -100,10 +107,12 @@ def pack(
     """
     system = system or load(SYSTEM)
     task = task or load(TASK)
+    source = newest_source(steps)
+    room = limit if source is None else limit + _estimate(source)
     omitted = 0
     while True:
-        messages = render(facts, steps, omitted, system=system, task=task)
-        if omitted == len(steps) or count(messages) <= limit:
+        messages = render(facts, steps, omitted, system=system, task=task, source=source)
+        if omitted == len(steps) or count(messages) <= room:
             return messages
         omitted += 1
 
@@ -115,6 +124,7 @@ def render(
     *,
     system: Prompt,
     task: Prompt,
+    source: str | None = None,
 ) -> list[Message]:
     """The two messages, showing every step but the first ``omitted``."""
     decided = sum(step.actor is Actor.MODEL for step in steps)
@@ -132,6 +142,7 @@ def render(
         polluter=_polluter(facts, found),
         candidates=_candidates(facts, steps, found),
         steps="\n".join(shown) or "none yet",
+        source=source or "none read yet",
         decision=decided + 1,
         decisions=facts.decisions,
         replays=sum(step.replayed for step in steps),
@@ -174,7 +185,50 @@ def _outcome(step: Step) -> str:
     result = step.result
     if not result.ok:
         return f"{result.code}: {result.message}"
+    if isinstance(step.decision, ReadDecision):
+        return _read(json.loads(result.output))
     return result.output + (" (truncated)" if result.truncated else "")
+
+
+def newest_source(steps: Sequence[Step], tokens: int = SOURCE_TOKENS) -> str | None:
+    """The newest read's lines, cut at a line to fit ``tokens``, or None before any read."""
+    for step in reversed(steps):
+        if isinstance(step.decision, ReadDecision) and step.result.ok:
+            return _source(step, step.decision, tokens)
+    return None
+
+
+def _read(answer: dict[str, object]) -> str:
+    lines = answer["lines"]
+    assert isinstance(lines, list)  # noqa: S101 - the read handler's own answer
+    where = f"{answer['path']} {answer['qualname']}"
+    if not lines:
+        return f"{answer['span']}: no lines there in {where}"
+    first, last = (str(line).split("|", 1)[0] for line in (lines[0], lines[-1]))
+    return f"{answer['span']}: lines {first}-{last} of {where}"
+
+
+def _source(step: Step, decision: ReadDecision, tokens: int) -> str:
+    answer = json.loads(step.result.output)
+    header = f"step {step.number}, {_read(answer)}"
+    room = tokens * BYTES_PER_TOKEN - len(header.encode()) - _FOOTER_BYTES
+    shown: list[str] = []
+    following = answer["next_offset"]
+    for line in answer["lines"]:
+        room -= len(line.encode()) + 1
+        if room < 0:
+            following = decision.args.offset + len(shown)
+            break
+        shown.append(line)
+    footer = [] if following is None else [f"(read {answer['span']} from offset {following} on)"]
+    return "\n".join([header, *shown, *footer])
+
+
+_FOOTER_BYTES = 64
+
+
+def _estimate(text: str) -> int:
+    return -(-len(text.encode()) // BYTES_PER_TOKEN)
 
 
 def _tests(count: int) -> str:
