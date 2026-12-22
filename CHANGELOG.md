@@ -47,8 +47,8 @@ projects.
   is stored. A signed delivery is then judged against an allowlist of installations, one repository each: only a
   completed, failed `workflow_run` of that repository, with its head in it and a full SHA, is recorded. A fork's run is
   refused. Every signed answer is stored in the ledger before it is given, so a redelivery gets the same answer, a
-  known ID with another body is a conflict, and a run attempt is recorded once. Nothing runs because of a delivery
-  yet.
+  known ID with another body is a conflict, and a run attempt is recorded once. Intake itself runs nothing: a
+  delivery's job starts only through `ow investigate --delivery` or `ow work`.
 - `ow serve` listens for deliveries ([ADR 0032](docs/decisions/0032-webhook-listener.md), [#151]). It binds a loopback
   address only, so exposing it takes a forwarder the owner chooses, and serves `POST /webhook` one request at a time.
   A request is bounded before its body is read: a length is required and at most 1 MiB, and a stalled connection is

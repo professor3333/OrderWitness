@@ -5,8 +5,10 @@
 downloads the stream each recorded run kept and captures its incident
 ([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md)), `ow snapshot` downloads the source of that commit
 ([ADR 0036](../decisions/0036-commit-snapshots.md)), and `ow publish-check` posts a finding you accepted and approved
-to its commit as an advisory, neutral check ([ADR 0035](../decisions/0035-advisory-check.md)). Nothing runs because of
-a delivery yet. This guide sets it up once, for one repository you own.
+to its commit as an advisory, neutral check ([ADR 0035](../decisions/0035-advisory-check.md)). The listener itself
+runs nothing: a delivery's job starts when you run `ow investigate --delivery`
+([ADR 0037](../decisions/0037-jobs-from-deliveries.md)), or when a worker you started with `ow work` takes it up
+([ADR 0040](../decisions/0040-delivery-worker.md)). This guide sets it up once, for one repository you own.
 
 ## 1. Create a private GitHub App
 
