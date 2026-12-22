@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/professor3333/orderwitness-demo",
+    "revision": "9eb3dc466571a13c1328070bd1a600e7e49c4d8c",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.12.16",
+      "pytest_version": "9.2.0",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {}
+    },
+    "order": [
+      "tests/test_cli.py::test_the_cli_prints_a_greeting",
+      "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+      "tests/test_cli.py::test_the_cli_needs_a_name",
+      "tests/test_config.py::test_the_default_style_is_plain"
+    ],
+    "victim": "tests/test_config.py::test_the_default_style_is_plain",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/test_config.py:5",
+      "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+    },
+    "provenance": "captured"
+  },
+  "polluter": "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+  "handle": {
+    "kind": "env",
+    "name": "DEMO_GREETING_STYLE"
+  },
+  "project_tree": "4ab71b5ac2a888413b04df6b6944f3c432d689c954c5e62f84abc924ef836ad3",
+  "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3"
+}

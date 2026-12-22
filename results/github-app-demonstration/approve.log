@@ -1,0 +1,32 @@
+check for professor3333/orderwitness-demo at 9eb3dc466571: Mechanism supported: env:DEMO_GREETING_STYLE
+  digest 2e1171d88b8b9574ac966394f3f2f809bc2dbadf2e51bb98f1bc02ac504f9bf4
+  what will be posted, with the conclusion neutral:
+  | **Advisory.** This check never passes or fails a commit; CI does that. OrderWitness's independent verifier signed this finding, and the project's owner approved posting it.
+  | 
+  | | | |
+  | |:--|:--|
+  | | Verdict | mechanism supported |
+  | | Polluter | `tests/test_cli.py::test_the_cli_honours_the_loud_style` |
+  | | Victim | `tests/test_config.py::test_the_default_style_is_plain` |
+  | | State handle | `env:DEMO_GREETING_STYLE` |
+  | | Target failure | call phase · `builtins.AssertionError` · `tests/test_config.py:5` |
+  | 
+  | The victim passes alone and fails after the polluter. Restoring **`env:DEMO_GREETING_STYLE`** before the victim rescued it in every trial, a sham restore of an untouched key did not, and transferring only that value into a clean victim reproduced the failure. The handle is sufficient to explain this failure. Other shared state may be sufficient too. This supports triage; it is not a guarantee about any fix.
+  | 
+  | Five arms, 3 fresh trials each, in a schedule the verifier chose (seed 47937338):
+  | 
+  | | Arm | Expected | Observed |
+  | |:--|:--|:--|
+  | | alone | `pass` | 3/3 |
+  | | pair | `target_fail` | 3/3 |
+  | | restore | `pass` | 3/3 |
+  | | sham | `target_fail` | 3/3 |
+  | | transfer | `target_fail` | 3/3 |
+  | 
+  | **Evidence.** Bundle `orderwitness-demo-claim-DEMO_GREETING_STYLE`: manifest SHA-256 `41c736edb06aa7f2c7892b0574bed16c4b12f967713e308d17fff3c2892f2600`, verdict SHA-256 `1d2b9081bfc929be1cf6047ad9107ba598e0b8f0f75dafedb85cbc60888a13c6`, signed by verifier key `4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b`.
+  | 
+  | ```bash
+  | ow check --verdict orderwitness-demo-claim-DEMO_GREETING_STYLE/verdict.json --candidate orderwitness-demo-claim-DEMO_GREETING_STYLE/candidate.json --public-key verifier.pub
+  | ow replay orderwitness-demo-claim-DEMO_GREETING_STYLE/manifest.json --project PATH/TO/PROJECT --public-key verifier.pub
+  | ```
+approved by Niroj33 until 2026-12-23 14:12:26 UTC

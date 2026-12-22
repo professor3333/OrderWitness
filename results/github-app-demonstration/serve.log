@@ -1,0 +1,9 @@
+listening on http://127.0.0.1:8787/webhook; stop with Ctrl-C
+a delivery: refused, missing_header (400): no x-hub-signature-256 header; nothing stored
+a delivery: ignored, ping (200): ping; nothing stored
+delivery 1db566ce-fe10-11f1-8448-396ef99a2d01: ignored, not_a_failure (200): the run is requested
+delivery 1d30507e-fe10-11f1-9efd-36c9ed0d8849: refused, unsupported_event (400): intake does not accept check_suite events
+delivery 202bcc7c-fe10-11f1-91d3-4d865f7a5029: ignored, not_a_failure (200): the run is in_progress
+delivery 29a6039e-fe10-11f1-842a-08f6a651a196: recorded (202): run 51076372485 failed
+listening on http://127.0.0.1:8787/webhook; stop with Ctrl-C
+delivery 1d30507e-fe10-11f1-9efd-36c9ed0d8849: ignored, unsupported_event (200), as first answered: intake does not accept check_suite events

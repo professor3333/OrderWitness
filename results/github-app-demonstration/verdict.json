@@ -1,0 +1,351 @@
+{
+  "statement": {
+    "schema_version": 1,
+    "candidate": {
+      "schema_version": 1,
+      "incident": {
+        "schema_version": 1,
+        "repository": "https://github.com/professor3333/orderwitness-demo",
+        "revision": "9eb3dc466571a13c1328070bd1a600e7e49c4d8c",
+        "image_digest": null,
+        "runner": {
+          "python_version": "3.12.16",
+          "pytest_version": "9.2.0",
+          "disabled_plugins": [],
+          "hash_seed": "0",
+          "environment": {}
+        },
+        "order": [
+          "tests/test_cli.py::test_the_cli_prints_a_greeting",
+          "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+          "tests/test_cli.py::test_the_cli_needs_a_name",
+          "tests/test_config.py::test_the_default_style_is_plain"
+        ],
+        "victim": "tests/test_config.py::test_the_default_style_is_plain",
+        "signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_config.py:5",
+          "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+        },
+        "provenance": "captured"
+      },
+      "polluter": "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+      "handle": {
+        "kind": "env",
+        "name": "DEMO_GREETING_STYLE"
+      },
+      "project_tree": "4ab71b5ac2a888413b04df6b6944f3c432d689c954c5e62f84abc924ef836ad3",
+      "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3"
+    },
+    "candidate_digest": "683e72f6b3d31b4b1dd0e973f54e9fd8de9eb473ca2a3ff1593950a1f7c36b0e",
+    "verdict": "mechanism_supported",
+    "stale_reasons": [],
+    "project_tree_before": "4ab71b5ac2a888413b04df6b6944f3c432d689c954c5e62f84abc924ef836ad3",
+    "project_tree_after": "4ab71b5ac2a888413b04df6b6944f3c432d689c954c5e62f84abc924ef836ad3",
+    "report": {
+      "polluter": "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+      "victim": "tests/test_config.py::test_the_default_style_is_plain",
+      "target": {
+        "phase": "call",
+        "exception_type": "builtins.AssertionError",
+        "location": "tests/test_config.py:5",
+        "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+      },
+      "handle": {
+        "kind": "env",
+        "name": "DEMO_GREETING_STYLE"
+      },
+      "seed": 47937338,
+      "trials_per_arm": 3,
+      "trials": [
+        {
+          "index": 0,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 16858,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": true
+        },
+        {
+          "index": 1,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 2974,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": null
+        },
+        {
+          "index": 2,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 5885,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": null
+        },
+        {
+          "index": 3,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 7396,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": true
+        },
+        {
+          "index": 4,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 2011,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": null
+        },
+        {
+          "index": 5,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 1715,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": false
+        },
+        {
+          "index": 6,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 1284,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": false
+        },
+        {
+          "index": 7,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 1654,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": true
+        },
+        {
+          "index": 8,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 1364,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": true
+        },
+        {
+          "index": 9,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 3561,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": true
+        },
+        {
+          "index": 10,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 656,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": null
+        },
+        {
+          "index": 11,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 872,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": null
+        },
+        {
+          "index": 12,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 701,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": true
+        },
+        {
+          "index": 13,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 617,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": false
+        },
+        {
+          "index": 14,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.AssertionError",
+              "location": "tests/test_config.py:5",
+              "message_fingerprint": "0f9c5c18ed9e15c8055bf7362f36d4e1d0bb76b3f244d902931d2a3d26ab381a"
+            }
+          },
+          "actual_order": [
+            "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+            "tests/test_config.py::test_the_default_style_is_plain"
+          ],
+          "wall_ms": 730,
+          "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+          "intervention_changed": null
+        }
+      ]
+    },
+    "verifier": {
+      "key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+      "software": "orderwitness 0.6.0",
+      "os_uid": 501
+    },
+    "issued_at": "2026-12-22T14:05:39Z"
+  },
+  "signature": "RBH5Iq47EzcPEG9Ni4+woOJOdnicU/elnZhLqa0kvtTtLpKQBVl1jTgqO4XMdKQcct6nBFutEAUJZ5xqv4BrAA=="
+}

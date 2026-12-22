@@ -1,0 +1,158 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "orderwitness-demo-claim-DEMO_GREETING_STYLE",
+  "created_by": "orderwitness 0.6.0",
+  "verdict": "mechanism_supported",
+  "candidate_digest": "683e72f6b3d31b4b1dd0e973f54e9fd8de9eb473ca2a3ff1593950a1f7c36b0e",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "1d2b9081bfc929be1cf6047ad9107ba598e0b8f0f75dafedb85cbc60888a13c6",
+      "size": 12932
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "a9680d760d8e915fe633a1a98513026eeec63cbead4b712792517aead0c3dfa8",
+      "size": 1316
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "1022cced78fdb5d73868ecb864419f772f6aed38b90fcddc14ff7ada0b7630ca",
+      "size": 2861
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/professor3333/orderwitness-demo",
+    "revision": "9eb3dc466571a13c1328070bd1a600e7e49c4d8c",
+    "image": "sha256:a500c38687f8a7be152d7a82f61690574a7dac92d54a5050fae8dc2de26009f3",
+    "project_tree": "4ab71b5ac2a888413b04df6b6944f3c432d689c954c5e62f84abc924ef836ad3",
+    "runner": {
+      "python_version": "3.12.16",
+      "pytest_version": "9.2.0",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {}
+    },
+    "seed": 47937338,
+    "trials_per_arm": 3,
+    "schedule": [
+      "transfer",
+      "alone",
+      "alone",
+      "transfer",
+      "pair",
+      "sham",
+      "sham",
+      "restore",
+      "restore",
+      "transfer",
+      "alone",
+      "pair",
+      "restore",
+      "sham",
+      "pair"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_config.py::test_the_default_style_is_plain"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+              "tests/test_config.py::test_the_default_style_is_plain"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+              "tests/test_config.py::test_the_default_style_is_plain"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "DEMO_GREETING_STYLE"
+            },
+            "at": "tests/test_config.py::test_the_default_style_is_plain"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_cli.py::test_the_cli_honours_the_loud_style",
+              "tests/test_config.py::test_the_default_style_is_plain"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "env",
+              "name": "OW_SHAM_PLACEBO"
+            },
+            "at": "tests/test_config.py::test_the_default_style_is_plain"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/test_cli.py::test_the_cli_honours_the_loud_style"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "env",
+              "name": "DEMO_GREETING_STYLE"
+            },
+            "at": "tests/test_cli.py::test_the_cli_honours_the_loud_style"
+          },
+          {
+            "order": [
+              "tests/test_config.py::test_the_default_style_is_plain"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "env",
+              "name": "DEMO_GREETING_STYLE"
+            },
+            "at": "tests/test_config.py::test_the_default_style_is_plain"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -12,6 +12,7 @@ import pytest
 
 from orderwitness.bundle.manifest import load_bundle
 from orderwitness.bundle.replay import ReplayReport, ReplayStatus
+from orderwitness.bundle.review import Decision, disposition, read_reviews
 from orderwitness.controller.job import JobReport, LoopStop, job_policy
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
@@ -29,6 +30,7 @@ from orderwitness.probe.search import SearchReport, Strategy
 from orderwitness.probe.witness import Recipe, WitnessReport
 from orderwitness.prompts import SYSTEM, TASK, load
 from orderwitness.providers.pins import PINS
+from orderwitness.publish.check import load_check
 from orderwitness.tools.actions import StopReason
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
@@ -1240,3 +1242,49 @@ def test_rolling_forward_replayed_the_job_from_its_ledger_paying_nothing() -> No
     assert forward.steps == current.steps
     assert (forward.probes_paid, forward.probes_reused) == (0, current.probes_paid)
     assert record["ledger_after_roll_forward"] == record["ledger_after_refusal"]
+
+
+APP_DEMO = REPO / "results" / "github-app-demonstration"
+APP_DEMO_BUNDLE = APP_DEMO / "orderwitness-demo-claim-DEMO_GREETING_STYLE"
+
+
+def test_the_app_demonstration_verdict_is_authentic_and_its_bundle_was_accepted() -> None:
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    candidate = Candidate.model_validate_json((APP_DEMO / "candidate.json").read_bytes())
+    verdict = (APP_DEMO / "verdict.json").read_text()
+    statement = check_verdict(verdict, public, candidate=candidate).statement
+    assert statement.verdict is Verdict.MECHANISM_SUPPORTED
+    assert str(candidate.handle) == "env:DEMO_GREETING_STYLE"
+    assert candidate.polluter == "tests/test_cli.py::test_the_cli_honours_the_loud_style"
+    bundle = load_bundle(APP_DEMO_BUNDLE / "manifest.json", trusted_key=public)
+    assert (APP_DEMO_BUNDLE / "verdict.json").read_text() == verdict
+    reviewed = disposition(read_reviews(bundle))
+    assert reviewed is not None
+    assert reviewed.decision is Decision.ACCEPTED
+
+
+def test_the_posted_check_is_the_one_its_signed_bundle_renders() -> None:
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    _, check = load_check(APP_DEMO_BUNDLE, public)
+    posted = json.loads((APP_DEMO / "check.json").read_text())
+    assert posted["digest"] == check.digest()
+    assert (posted["repository"], posted["sha"], posted["title"]) == (
+        check.repository,
+        check.sha,
+        check.title,
+    )
+    assert posted["conclusion"] == "neutral"
+    assert posted["url"].startswith(f"https://github.com/{check.repository}/runs/")
+
+
+def test_the_app_demonstration_names_no_local_path_and_records_the_failed_run() -> None:
+    for path in APP_DEMO.rglob("*"):
+        if path.is_file():
+            text = path.read_text()
+            assert "/Users/" not in text
+            assert "/home/" not in text
+    deliveries = json.loads((APP_DEMO / "deliveries.json").read_text())
+    completed = [
+        d for d in deliveries if (d["event"], d["action"]) == ("workflow_run", "completed")
+    ]
+    assert [d["status_code"] for d in completed] == [202]

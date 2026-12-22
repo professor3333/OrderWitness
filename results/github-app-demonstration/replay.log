@@ -1,0 +1,10 @@
+replay: REPRODUCED
+  bundle:         orderwitness-demo-claim-DEMO_GREETING_STYLE
+  signed verdict: mechanism_supported
+  replayed:       mechanism_supported (seed 47937338)
+    alone    signed 3/3, replayed 3/3 pass
+    pair     signed 3/3, replayed 3/3 target_fail
+    restore  signed 3/3, replayed 3/3 pass
+    sham     signed 3/3, replayed 3/3 target_fail
+    transfer signed 3/3, replayed 3/3 target_fail
+replay exit=0
