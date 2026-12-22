@@ -45,10 +45,18 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from orderwitness.context.index import INDEX_VERSION, CodeIndex, build_index
 from orderwitness.context.rank import RankedTest
 from orderwitness.context.writes import WriteKind
 from orderwitness.controller import policy
-from orderwitness.controller.pack import JobFacts, StateOption, Suspect, pack, report
+from orderwitness.controller.pack import (
+    SOURCE_TOKENS,
+    JobFacts,
+    StateOption,
+    Suspect,
+    pack,
+    report,
+)
 from orderwitness.controller.rules import (
     INCONSISTENT_LIMIT,
     NoProgress,
@@ -94,6 +102,8 @@ from orderwitness.prompts import (
     ANSWER_TASK,
     LOOP_SYSTEM,
     LOOP_TASK,
+    READING_SYSTEM,
+    READING_TASK,
     SYSTEM,
     TASK,
     Prompt,
@@ -111,6 +121,7 @@ from orderwitness.tools.actions import (
     Tool,
 )
 from orderwitness.tools.broker import Broker
+from orderwitness.tools.code import CodeTools
 from orderwitness.tools.grammar import job_schema
 from orderwitness.tools.handles import HandleTable
 from orderwitness.tools.observe import Observed
@@ -122,7 +133,13 @@ LEASE_TTL_MS = 300_000
 OUTPUT_TOKENS = 512
 """A decision's output cap: a decision is a few dozen tokens, and an order of 128 tests fits."""
 TOOLS = frozenset({Tool.PROBE, Tool.EVIDENCE, Tool.SUBMIT})
-"""The actions a job offers. Locate and read wait for a code index."""
+"""The actions a job offers a model."""
+CODE_TOOLS = frozenset({Tool.LOCATE, Tool.READ})
+"""What a reading model is offered besides (ADR 0030)."""
+LOCATED = 8
+"""The most results a reading model's locate may ask for."""
+READ_LINES = 50
+"""The most lines a reading model's read may ask for."""
 MAX_STATES = 8
 POLICY_VERSION = 6
 """1: one clear suspect, then the model. 2: ranked narrowing, then restores on the pair.
@@ -132,9 +149,18 @@ saw change issued as handles too (ADR 0020). 5: as 4, with replay times left out
 model is shown, and only the handles the witnessed polluter writes offered to it (ADR 0022).
 6: as 5, with a mechanism claim offered only for a handle whose restore rescued the victim
 (ADR 0024)."""
+READING_POLICY_VERSION = 7
+"""7: as 6, with locate and read offered to the model while it chooses restores, only when the
+job asks for it (ADR 0030); a job that does not is still policy 6."""
 OBSERVING_REPLAYS = 1
 """Kept in reserve during the search for the observing replay of the witnessed pair."""
+ANSWERED_AGAIN = frozenset({Tool.PROBE, Tool.EVIDENCE, Tool.LOCATE, Tool.READ})
+"""Actions a repeat of which is answered from its earlier step, without paying again."""
 LIVE = frozenset({RunPhase.QUEUED, RunPhase.PREPARING, RunPhase.EXPLORING, RunPhase.INCONCLUSIVE})
+
+
+class TreeChangedError(ValueError):
+    """The tree a reading job indexed is not the tree the job is bound to."""
 
 
 class JobUnfinishedError(LedgerError):
@@ -238,11 +264,14 @@ def job_policy(
     task: Prompt,
     strategy: Strategy = Strategy.RANKED,
     role: ModelRole = ModelRole.HANDLES,
+    *,
+    reads_code: bool = False,
 ) -> str:
     """Everything that decides a job's choices; changing any part makes a new job.
 
-    The strategy and the model's role are written only when they are not the default, so the
-    digest of every policy recorded before there was a choice still names the same policy.
+    The strategy, the model's role and reading code are written only when they are not the
+    default, so the digest of every policy recorded before there was a choice still names the
+    same policy.
     """
     described: dict[str, object] = {
         "tool": "investigate",
@@ -257,6 +286,15 @@ def job_policy(
         described["strategy"] = strategy.value
     if role is not ModelRole.HANDLES:
         described["model_decides"] = role.value
+    if reads_code:
+        described["version"] = READING_POLICY_VERSION
+        described["tools"] = sorted(TOOLS | CODE_TOOLS)
+        described["code"] = {
+            "index": INDEX_VERSION,
+            "located": LOCATED,
+            "read_lines": READ_LINES,
+            "source_tokens": SOURCE_TOKENS,
+        }
     return digest(canonical_json(described))
 
 
@@ -339,6 +377,7 @@ def investigate(
     budget: Budget = DEFAULT_BUDGET,
     strategy: Strategy = Strategy.RANKED,
     role: ModelRole = ModelRole.HANDLES,
+    reads_code: bool = False,
     replay: bool = False,
 ) -> JobReport:
     """Run the job for this incident, tree, image and policy, or resume or replay it.
@@ -349,16 +388,28 @@ def investigate(
     narrows without suspects, then restores every handle of the job in order of name, and
     it takes no model. ``role`` is what the model decides. A job is the incident on this
     source tree and image under this policy, which names the model and its role: a different
-    model is a different job, as the blueprint requires. With ``replay``, the job must already be in
+    model is a different job, as the blueprint requires. With ``reads_code``, the model may also
+    locate and read the tree's code while it chooses restores (policy 7, ADR 0030); the tree is
+    indexed first, and must still be the one named. With ``replay``, the job must already be in
     the ledger, and is shown from its record without spending anything.
     """
     if provider is not None and strategy is not Strategy.RANKED:
         raise ValueError("a model chooses only among the handles a ranked search attributes")
     if provider is None and role is not ModelRole.HANDLES:
         raise ValueError("a job without a model has nothing for one to decide")
-    system, task = (load(name) for name in PROMPTS[role])
+    if reads_code and (provider is None or role is not ModelRole.HANDLES):
+        raise ValueError("only a model choosing the polluter's handles reads code")
+    index: CodeIndex | None = None
+    if reads_code:
+        index = build_index(project)
+        if index.tree != source_tree:
+            raise TreeChangedError(
+                f"the tree indexed is {index.tree[:12]}, not the job's {source_tree[:12]}"
+            )
+    names = (READING_SYSTEM, READING_TASK) if reads_code else PROMPTS[role]
+    system, task = (load(name) for name in names)
     model_id = None if provider is None else provider.model_id
-    policy_hash = job_policy(model_id, budget, system, task, strategy, role)
+    policy_hash = job_policy(model_id, budget, system, task, strategy, role, reads_code=reads_code)
     task_hash = digest(
         canonical_json(
             {"incident": manifest.model_dump(mode="json"), "tree": source_tree, "image": image}
@@ -404,6 +455,7 @@ def investigate(
         strategy=strategy,
         role=role,
         prompts=(system, task),
+        index=index,
     )
     job.explore()
     return job.finish(resumed=run.phase is not RunPhase.QUEUED, policy_hash=policy_hash)
@@ -450,6 +502,7 @@ class Investigation:
         strategy: Strategy,
         role: ModelRole,
         prompts: tuple[Prompt, Prompt],
+        index: CodeIndex | None = None,
     ) -> None:
         self.ledger = ledger
         self.stores = stores
@@ -473,6 +526,9 @@ class Investigation:
         self.registry = Registry()
         self.broker.register(self.registry)
         self.registry.register(Tool.SUBMIT, self.desk.submit)
+        self.reads_code = index is not None
+        if index is not None:
+            CodeTools(index, project, reads).register(self.registry)
         self.decisions = (
             None
             if provider is None
@@ -526,7 +582,7 @@ class Investigation:
             result,
             observed=self.broker.last if result.tool is Tool.PROBE else None,
         )
-        if result.dispatched and decision.action in (Tool.PROBE, Tool.EVIDENCE):
+        if result.dispatched and decision.action in ANSWERED_AGAIN:
             self._latest[key] = step
         return step
 
@@ -677,12 +733,14 @@ class Investigation:
             schema = job_schema(
                 self.handles,
                 self.victim,
-                TOOLS,
+                TOOLS | CODE_TOOLS if self.reads_code else TOOLS,
                 recipes={ProbeRecipe.RESTORE},
                 polluter=polluter,
                 restorable=[handle for handle in written if handle not in tried],
                 claimable=self.desk.rescued(polluter),
                 explained=True,
+                located=LOCATED if self.reads_code else None,
+                read_lines=READ_LINES if self.reads_code else None,
             )
             if not self._model_goes_on(schema, stalled):
                 return
