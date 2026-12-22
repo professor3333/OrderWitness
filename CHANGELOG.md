@@ -91,6 +91,11 @@ projects.
   decision's context pack, model request and validation, each tool call and metered replay, phase changes, and the
   verifier's trials. They carry identifiers, digests, codes and timings only. `ow traces` summarizes a file. Adds the
   `opentelemetry-api` and `opentelemetry-sdk` dependencies.
+- A rollback procedure ([ADR 0039](docs/decisions/0039-rolling-back-a-release.md),
+  [guide](docs/operations/rollback.md)), rehearsed from `b079779` back to 0.5.0 and forward again
+  ([record](results/rollback/README.md)). 0.5.0 refused the schema 6 ledger in 0.41 s without changing it, made the
+  same parse_it claim in a new ledger, and replayed three signed bundles to their verdicts; the newer build then
+  replayed its job from the ledger it had kept, paying for nothing.
 
 ### Changed
 

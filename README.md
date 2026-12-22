@@ -387,7 +387,8 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   ([ADR 0037](docs/decisions/0037-jobs-from-deliveries.md)). A container test runs that whole path, from a recorded
   red run to a mechanism claim, against GitHub stand-ins. `--trace` writes a job's and a verification's
   OpenTelemetry spans to a local file, holding identifiers, digests, codes and timings but nothing of the project
-  ([ADR 0038](docs/decisions/0038-traces.md)). A demonstration on an owned repository remains
+  ([ADR 0038](docs/decisions/0038-traces.md)). A rollback to the previous release was rehearsed and timed
+  ([ADR 0039](docs/decisions/0039-rolling-back-a-release.md)). A demonstration on an owned repository remains
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
@@ -407,7 +408,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
-| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037); jobs and verifications traced (ADR 0038) |
+| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037); jobs and verifications traced (ADR 0038); a rollback to 0.5.0 rehearsed (ADR 0039) |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
@@ -441,7 +442,8 @@ hand ([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
 [reproducing on a second machine](docs/operations/second-machine.md) and
 [running the verifier under its own account](docs/operations/verifier-account.md) and
 [receiving webhook deliveries from a GitHub App](docs/operations/github-app.md) and
-[recording a project's CI run](docs/operations/recording-ci.md) and [tracing a job](docs/operations/tracing.md).
+[recording a project's CI run](docs/operations/recording-ci.md) and [tracing a job](docs/operations/tracing.md) and
+[rolling back a release](docs/operations/rollback.md).
 
 </details>
 
@@ -486,6 +488,13 @@ The tag starts the workflow:
 - it runs every check, then builds the package and installs it in a clean environment;
 - the installed CLI runs the demo job and re-checks every signed verdict;
 - finally, it publishes the release.
+
+A bad release is never moved or deleted. Roll back by installing the previous release's wheel from its assets,
+checked against its `SHA256SUMS`, then fix forward with a new release. Ledgers only move forward: an older release
+refuses a newer ledger schema without writing to it, so keep that ledger aside, start a new one, and reopen it after
+rolling forward ([guide](docs/operations/rollback.md), [ADR 0039](docs/decisions/0039-rolling-back-a-release.md)).
+The rehearsal from `b079779` back to 0.5.0 went back in under 3 seconds and still replayed three signed bundles
+([record](results/rollback/README.md)).
 
 </details>
 
@@ -549,6 +558,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0036](docs/decisions/0036-commit-snapshots.md) | A captured commit's source comes from its archive, checked to be that commit, bounded, unpacked with every entry checked first, and kept read-only under its tree digest |
 | [0037](docs/decisions/0037-jobs-from-deliveries.md) | A captured delivery runs as a job against its commit's snapshot on the image the owner approved for its repository by content ID, refused if the commit changed a dependency file the image was built from |
 | [0038](docs/decisions/0038-traces.md) | `--trace` writes a job's and a verification's OpenTelemetry spans as OTLP JSON lines to a local file, through the command's own tracer provider, with allowlisted attributes holding identifiers, digests, codes and timings only, and exceptions kept by type alone |
+| [0039](docs/decisions/0039-rolling-back-a-release.md) | A rollback reinstalls the previous release from its checked assets; ledgers only move forward, so an older release refuses a newer schema without writing and the newer ledger is kept for rolling forward; the rehearsal against 0.5.0 is declared, timed and published |
 </details>
 
 ## Limitations
