@@ -118,3 +118,10 @@ further is the rest of the design: source goes only to the local model, never in
 needs the owner's consent to see source.
 
 The index also stops passing on the parser's `SyntaxWarning`s, such as old projects' invalid escapes.
+
+## Amendment, 2026-12-22: a query spelled as a handle
+
+[ADR 0030](0030-a-model-that-reads-code.md) offers both tools to a model, and its task lists state handles as `env:KEY`
+and `attr:MODULE:QUALNAME`. A smoke run showed the 1.5B passing such a handle to `locate` as it was written, which
+matched nothing, because the index holds the bare key. A query spelled as a whole handle is now matched by the name it
+names: `KEY`, or `QUALNAME`. Any other query matches as before.
