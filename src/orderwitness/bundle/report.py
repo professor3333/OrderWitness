@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Final
 
-from orderwitness.models.enums import Verdict
+from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle, placebo_for
 from orderwitness.probe.mechanism import EXPECTED, MechanismReport
 from orderwitness.probe.witness import Recipe
@@ -77,7 +77,7 @@ def render_report(signed: SignedVerdict, *, bundle_name: str = "BUNDLE") -> str:
         "",
         "## What this means",
         "",
-        _MEANING[statement.verdict].format(handle=f"`{candidate.handle}`"),
+        meaning(statement.verdict, candidate.handle),
         "",
     ]
     if statement.report is not None:
@@ -87,6 +87,24 @@ def render_report(signed: SignedVerdict, *, bundle_name: str = "BUNDLE") -> str:
     lines += _environment(statement)
     lines += _instructions(statement, bundle_name)
     return "\n".join(lines).rstrip() + "\n"
+
+
+def meaning(verdict: Verdict, handle: StateHandle) -> str:
+    """What an issued verdict says about the handle, in the report's words."""
+    return _MEANING[verdict].format(handle=f"`{handle}`")
+
+
+def arm_counts(
+    report: MechanismReport,
+) -> list[tuple[Recipe, ProbeResult, int, int, list[str]]]:
+    """Each arm's expected result, how many trials gave it, of how many, and what else came."""
+    counts = []
+    for recipe, expected in EXPECTED.items():
+        results = report.results(recipe)
+        matching = sum(result is expected for result in results)
+        others = sorted({r.value for r in results if r is not expected})
+        counts.append((recipe, expected, matching, len(results), others))
+    return counts
 
 
 def _evidence(report: MechanismReport, handle: StateHandle) -> list[str]:
@@ -99,15 +117,12 @@ def _evidence(report: MechanismReport, handle: StateHandle) -> list[str]:
         "| Arm | What runs | Expected | Observed |",
         "|:--|:--|:--|:--|",
     ]
-    for recipe, expected in EXPECTED.items():
-        results = report.results(recipe)
-        matching = sum(result is expected for result in results)
-        others = sorted({r.value for r in results if r is not expected})
+    for recipe, expected, matching, total, others in arm_counts(report):
         detail = f" (other: {', '.join(others)})" if others else ""
         lines.append(
             f"| {recipe.value} | {_ARM_RUNS[recipe].format(placebo=placebo_for(handle))} | "
             f"`{expected.value}` | "
-            f"{matching}/{len(results)}{detail} |"
+            f"{matching}/{total}{detail} |"
         )
     dissent = [t for t in report.trials if t.observation.result is not EXPECTED[t.recipe]]
     lines += ["", "### Observations that disagree with the claim", ""]
