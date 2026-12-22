@@ -43,10 +43,11 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
+from orderwitness.ledger import status as ledger_status
 from orderwitness.ledger.backup import BackupError, backup, restore, stop_unfinished
 from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
 from orderwitness.ledger.decisions import DecisionStore
-from orderwitness.ledger.errors import LedgerError
+from orderwitness.ledger.errors import LedgerError, UnknownRunError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
 from orderwitness.ledger.records import CANCEL_REASON_MAX, digest
 from orderwitness.ledger.resume import ReceiptLookup, any_receipt
@@ -118,6 +119,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_search_parser(commands)
     _add_investigate_parser(commands)
     _add_cancel_parser(commands)
+    _add_status_parser(commands)
     _add_backup_parsers(commands)
     _add_witness_parser(commands)
     _add_existing_tool_parser(commands)
@@ -324,6 +326,25 @@ def _add_cancel_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
         help=f"why, kept with the request; at most {CANCEL_REASON_MAX} characters "
         f"(default: {CANCEL_REASON!r})",
     )
+
+
+def _add_status_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    status = commands.add_parser(
+        "status",
+        help="show a job ledger's runs, or one run's state, spending and events, changing nothing",
+        description=(
+            "Read a job ledger without changing it; a worker may go on writing while it is read. "
+            "With no run, list every run with its phase or verdict, its lease and what it spent. "
+            "With a run, show what it is bound to, its lease and fence, what it spent against "
+            "every limit and holds reserved, its attempts, what is in flight, a cancellation "
+            "request and how it closed. --events adds the run's event log, which holds digests "
+            "and charges, never guest output. Exit status 0 means the ledger was read. "
+            + _EXIT_HELP
+        ),
+    )
+    status.add_argument("run", metavar="RUN", nargs="?", help="a run's id; omit it to list them")
+    status.add_argument("--ledger", type=Path, required=True, help="the job ledger to read")
+    status.add_argument("--events", action="store_true", help="with a run, add its event log")
 
 
 def _add_backup_parsers(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -601,6 +622,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "search": _run_search,
         "investigate": _run_investigate,
         "cancel": _run_cancel,
+        "status": _run_status,
         "backup": _run_backup,
         "restore": _run_restore,
         "witness": _run_witness,
@@ -860,6 +882,30 @@ def _run_cancel(args: argparse.Namespace) -> int:
         print(line)
     if report.outcome is CancelOutcome.WAITING or report.verdict is not Verdict.CANCELLED:
         return EXIT_NEGATIVE
+    return EXIT_OK
+
+
+def _run_status(args: argparse.Namespace) -> int:
+    if args.events and args.run is None:
+        raise InputError("--events needs a run")
+    try:
+        reading = Ledger.read(args.ledger)
+    except LedgerError as error:
+        raise InputError(str(error)) from error
+    with reading as ledger:
+        if args.run is None:
+            lines = ledger_status.overview(ledger)
+        else:
+            try:
+                lines = ledger_status.describe(ledger, args.run)
+            except UnknownRunError as error:
+                raise InputError(f"there is no run {args.run} in {args.ledger}") from error
+            if args.events:
+                lines += [
+                    "  events:",
+                    *(f"  {line}" for line in ledger_status.event_lines(ledger, args.run)),
+                ]
+    print("\n".join(lines))
     return EXIT_OK
 
 
