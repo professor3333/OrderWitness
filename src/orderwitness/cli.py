@@ -62,6 +62,12 @@ from orderwitness.intake.github import (
 )
 from orderwitness.intake.listener import PATH as WEBHOOK_PATH
 from orderwitness.intake.listener import WebhookServer, is_loopback
+from orderwitness.intake.snapshot import (
+    ArchiveError,
+    restore_tree,
+    snapshot_commit,
+    snapshot_root,
+)
 from orderwitness.intake.webhook import (
     MAX_BODY_BYTES,
     Allowlist,
@@ -158,6 +164,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_cancel_parser(commands)
     _add_capture_parser(commands)
     _add_fetch_parser(commands)
+    _add_snapshot_parser(commands)
     _add_approve_check_parser(commands)
     _add_publish_check_parser(commands)
     _add_intake_parser(commands)
@@ -448,6 +455,37 @@ def _add_fetch_parser(commands: argparse._SubParsersAction[argparse.ArgumentPars
     )
     fetch.add_argument(
         "--delivery", help="fetch only this delivery ID; one fetched before shows its outcome"
+    )
+
+
+def _add_snapshot_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    snapshot = commands.add_parser(
+        "snapshot",
+        help="download the source of each captured delivery's commit from GitHub",
+        description=(
+            "For every commit a captured delivery names and no snapshot covers, ask for a token "
+            "limited to the repository and contents: read, and download the commit's archive; "
+            "keep it only if it is that commit and every member passes the checks, read-only "
+            "beside the ledger under its tree digest (ADR 0036). Every attempt is recorded, and "
+            "only a refused one is tried again. A recorded tree that is missing is downloaded "
+            "again and kept only if its digest matches. If GitHub cannot be reached, the command "
+            "stops with exit status 3, and running it again tries again. Exit status 1 means a "
+            "missing tree could not be restored."
+        ),
+    )
+    snapshot.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    snapshot.add_argument(
+        "--allowlist",
+        type=Path,
+        required=True,
+        help="the installations to accept, each with its one repository, as JSON",
+    )
+    snapshot.add_argument("--app-client-id", required=True, help="the GitHub App's client ID")
+    snapshot.add_argument(
+        "--app-key",
+        type=Path,
+        required=True,
+        help="the App's private key (PEM), in a file only its owner may read (chmod 600)",
     )
 
 
@@ -883,6 +921,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "cancel": _run_cancel,
         "capture": _run_capture,
         "fetch": _run_fetch,
+        "snapshot": _run_snapshot,
         "approve-check": _run_approve_check,
         "publish-check": _run_publish_check,
         "intake": _run_intake,
@@ -1234,6 +1273,60 @@ def _run_fetch(args: argparse.Namespace) -> int:
             if fetched.incident_digest is not None:
                 print(f"  incident {stores.incident(fetched.incident_digest)}")
     return EXIT_OK
+
+
+def _run_snapshot(args: argparse.Namespace) -> int:
+    try:
+        allowlist = Allowlist.load(args.allowlist)
+        app = GitHubApp(args.app_client_id, load_app_key(args.app_key))
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    root = snapshot_root(args.ledger)
+    status = EXIT_OK
+    with _open_ledger(args.ledger) as ledger:
+        waiting = ledger.unsnapshotted()
+        for delivery in waiting:
+            commit = f"commit {(delivery.sha or '')[:12]} of repository {delivery.repository_id}"
+            try:
+                made = snapshot_commit(ledger, delivery, app=app, allowlist=allowlist, root=root)
+            except SkippedError as error:
+                print(f"{commit}: skipped: {error}")
+                continue
+            except GitHubUnavailableError as error:
+                print(f"{commit}: not snapshotted, GitHub is unavailable: {error}")
+                return EXIT_INFRASTRUCTURE
+            print(f"{commit}: {made.code}: {made.reason}")
+            if made.tree_sha256 is not None:
+                print(f"  tree {root / made.tree_sha256}")
+        latest = {(s.repository_id, s.sha): s for s in ledger.snapshots()}
+        missing = [
+            s
+            for s in latest.values()
+            if s.tree_sha256 is not None and not (root / s.tree_sha256).is_dir()
+        ]
+        for recorded in missing:
+            commit = f"commit {recorded.sha[:12]} of repository {recorded.repository_id}"
+            try:
+                tree = restore_tree(recorded, app=app, allowlist=allowlist, root=root)
+            except SkippedError as error:
+                print(f"{commit}: tree missing, skipped: {error}")
+                continue
+            except GitHubRefusedError as error:
+                print(f"{commit}: tree missing, not restored: {error}")
+                status = EXIT_NEGATIVE
+                continue
+            except ArchiveError as error:
+                print(f"{commit}: tree missing, not restored: {error.reason}")
+                status = EXIT_NEGATIVE
+                continue
+            except GitHubUnavailableError as error:
+                print(f"{commit}: tree missing, GitHub is unavailable: {error}")
+                return EXIT_INFRASTRUCTURE
+            print(f"{commit}: tree restored, {tree.files} files")
+            print(f"  tree {tree.path}")
+        if not waiting and not missing:
+            print("nothing to snapshot: every captured commit has its tree")
+    return status
 
 
 def _trusted_key(path: Path) -> Ed25519PublicKey:
