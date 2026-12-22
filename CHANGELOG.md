@@ -48,6 +48,11 @@ projects.
 
 ### Results
 
+- Writer recall of the code index on the development incidents ([results](results/code-index/README.md)), as
+  declared beforehand: for 5 of the 11 verified handles, `locate` put the polluter's writer among its first five
+  results, against 3 for a plain text search, so the work goes on to offering the tools to a model. The measurement
+  also showed the index refusing 91 files as secret-looking by a rule that matched any part of a name; judged by
+  words, it refuses 3, with no unit's result changed.
 - Backup and restore on real ledgers ([results](results/ledger-backup/README.md)). Policy 6's three ledgers were backed
   up and restored, and their 24 jobs replay identically from the copies, paying for nothing. A backup taken while a
   job ran held three committed replays and a fourth in flight; the job went on to 11 in the original. Run again on the

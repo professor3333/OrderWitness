@@ -165,7 +165,10 @@ replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the 
   ([check](../results/existing-tool-dev/README.md)). flakehound, the closest tool, needs Python 3.10 or newer, and the
   whole set runs on 3.6 to 3.8. The [set](../benchmark/locked/README.md) is locked: 24
   positives and 12 negative controls. No policy has run on it, and the run needs a declaration first.
-- **Writer recall@5.** Retrieval cannot be scored until there is a code index (`locate` and `read` are planned).
+- **Writer recall@5.** Measured once, on development incidents only
+  ([results](../results/code-index/README.md)): for 5 of the 11 verified handles, the code index's `locate` put the
+  polluter's writer among its first five results, against 3 for a plain text search. The units are handles the fixed
+  policy had already verified, so this is not yet a held-out recall, and no model has used the tools.
 - **Model variability over three seeds.** One source of it is known: the 1.5B's first choice can change with the replay
   times in its prompt ([#108](https://github.com/professor3333/OrderWitness/issues/108)).
 - **Review time, maintainer acceptance, and any productivity effect.** These need a pilot with people.
