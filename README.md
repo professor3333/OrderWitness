@@ -362,7 +362,9 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   incident in the set runs on 3.6 to 3.8, so it cannot be that tool
 - [ ] A code index for `locate` and `read`: the index and both tools exist
   ([ADR 0029](docs/decisions/0029-code-index.md)), and found the writer for 5 of 11 verified handles against 3 for a
-  text search ([results](results/code-index/README.md)); offering them to a model remains
+  text search ([results](results/code-index/README.md)). Policy 7 offers them to a model choosing restores
+  (`ow investigate --reads-code`, [ADR 0030](docs/decisions/0030-a-model-that-reads-code.md)); whether that helps is
+  not yet measured
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
 - [x] Backup and restore of a job ledger and its receipts ([ADR 0028](docs/decisions/0028-ledger-backup-and-restore.md))
@@ -386,7 +388,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms signed on eight repositories, six from the pre-registered sample; the job loop runs incidents end to end; a dedicated OS account for the verifier remains |
-| 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index and its two tools built and measured on development incidents, not yet offered to a model (ADR 0029) |
+| 🚧 | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index and its two tools built and measured on development incidents (ADR 0029), and offered to a model by the opt-in policy 7, not yet measured (ADR 0030) |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
@@ -523,6 +525,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0027](docs/decisions/0027-cancelling-a-job.md) | Cancel a job by a request in the ledger: its next step is refused, and its run closes as cancelled |
 | [0028](docs/decisions/0028-ledger-backup-and-restore.md) | Back up a ledger with SQLite's backup API and its receipts; a restore cancels every run that could still spend |
 | [0029](docs/decisions/0029-code-index.md) | Index a tree's Python definitions and their literal facts with `ast`, for `locate` and `read` |
+| [0030](docs/decisions/0030-a-model-that-reads-code.md) | Job policy 7, opt-in: a model choosing restores may also locate and read the tree's code |
 | [0031](docs/decisions/0031-webhook-intake.md) | Webhook intake: check size and signature before parsing, then store every signed delivery with its answer |
 | [0032](docs/decisions/0032-webhook-listener.md) | The webhook listener binds a loopback address only and serves one bounded request at a time |
 | [0033](docs/decisions/0033-captured-incidents.md) | A recorded CI run gives at most one incident: its first failure, with every test before it, and nothing relaxed to keep one |

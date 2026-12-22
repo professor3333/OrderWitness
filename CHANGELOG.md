@@ -32,7 +32,15 @@ projects.
   qualname, kind, lines and literal facts: environment keys written and read, attributes written and names mentioned.
   `locate` ranks a literal writer before a definition that only mentions the name; `read` shows at most 100 numbered
   lines of an issued span after checking its file. Links, generated paths, secret-looking names and changed files are
-  refused before anything is paid. No job offers the tools to a model yet.
+  refused before anything is paid.
+- Job policy 7, `ow investigate --model M --reads-code`
+  ([ADR 0030](docs/decisions/0030-a-model-that-reads-code.md), [#149]). While the model chooses which handle to
+  restore, it may also locate and read the job's code, at most 8 results and 50 lines at a time. Its next prompt holds
+  the newest read's lines, numbered as in the file, within 1,536 estimated tokens of their own; earlier reads stay as
+  one line each. A repeated locate or read is answered from its earlier step, unpaid, and makes no progress. A query
+  spelled as a state handle matches the name it names. The index is built when the job starts, and a tree that is not
+  the job's is refused. Without the option, a job runs policy 6 with the same digest as before, so the frozen
+  comparison is unchanged.
 
 - `ow intake` judges one GitHub webhook delivery as the listener will ([ADR 0031](docs/decisions/0031-webhook-intake.md),
   [#151]). The body's size and its `X-Hub-Signature-256` are checked before it is parsed, and nothing that fails them
