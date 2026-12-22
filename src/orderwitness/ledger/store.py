@@ -81,9 +81,13 @@ _MOVE = (
 class Ledger:
     """The authoritative record of every run's budget, lease, attempts and events."""
 
-    def __init__(self, connection: sqlite3.Connection, clock: Clock) -> None:
+    def __init__(
+        self, connection: sqlite3.Connection, clock: Clock, *, reading: int | None = None
+    ) -> None:
         self._db = connection
         self._clock = clock
+        self._reading = reading
+        """The schema version of a ledger opened only to read it, or None."""
 
     @classmethod
     def open(cls, path: Path, *, clock: Clock = wall_clock_ms) -> Self:
@@ -96,6 +100,33 @@ class Ledger:
         ledger = cls(connection, clock)
         ledger._migrate()
         return ledger
+
+    @classmethod
+    def read(cls, path: Path, *, clock: Clock = wall_clock_ms) -> Self:
+        """Open an existing ledger only to read it: nothing is created, upgraded or written.
+
+        The connection may not change the database, so a worker can go on writing while it is
+        read. A version 1 ledger is read as it is; it has no cancellation requests.
+        """
+        if not path.is_file():
+            raise LedgerError(f"{path} is not a ledger: there is no such file")
+        connection = sqlite3.connect(
+            f"{path.resolve().as_uri()}?mode=rw", uri=True, isolation_level=None, timeout=10.0
+        )
+        try:
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA query_only = ON")
+            version = connection.execute("PRAGMA user_version").fetchone()[0]
+        except sqlite3.DatabaseError as error:
+            connection.close()
+            raise LedgerError(f"{path} is not a ledger: {error}") from error
+        if not 1 <= version <= schema.SCHEMA_VERSION:
+            connection.close()
+            raise LedgerError(
+                f"{path} is not a ledger this build reads: schema {version}, and this build reads"
+                f" versions 1 to {schema.SCHEMA_VERSION}"
+            )
+        return cls(connection, clock, reading=version)
 
     def close(self) -> None:
         self._db.close()
@@ -128,6 +159,8 @@ class Ledger:
     @contextmanager
     def _write(self) -> Iterator[sqlite3.Connection]:
         """One immediate transaction: the write lock is taken before anything is read."""
+        if self._reading is not None:
+            raise LedgerError("this ledger was opened only to read it")
         self._db.execute("BEGIN IMMEDIATE")
         try:
             yield self._db
@@ -577,6 +610,8 @@ class Ledger:
         db.execute(_MOVE, (*params, run_id))
 
     def _cancellation(self, db: sqlite3.Connection, run_id: str) -> Cancellation | None:
+        if self._reading == 1:
+            return None
         row = db.execute("SELECT * FROM cancellations WHERE run_id = ?", (run_id,)).fetchone()
         if row is None:
             return None
