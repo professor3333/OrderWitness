@@ -44,6 +44,8 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
+from orderwitness.intake.listener import PATH as WEBHOOK_PATH
+from orderwitness.intake.listener import WebhookServer, is_loopback
 from orderwitness.intake.webhook import (
     MAX_BODY_BYTES,
     Allowlist,
@@ -135,6 +137,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_investigate_parser(commands)
     _add_cancel_parser(commands)
     _add_intake_parser(commands)
+    _add_serve_parser(commands)
     _add_status_parser(commands)
     _add_backup_parsers(commands)
     _add_witness_parser(commands)
@@ -352,6 +355,40 @@ def _add_intake_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
         type=Path,
         required=True,
         help="the installations to accept, each with its one repository, as JSON",
+    )
+
+
+def _add_serve_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    serve = commands.add_parser(
+        "serve",
+        help="listen for GitHub webhook deliveries on a loopback address",
+        description=(
+            "Serve POST /webhook on a loopback address, one request at a time, and judge each "
+            "delivery as ow intake does, storing the answer in the ledger before the status code "
+            "is sent (ADR 0031, ADR 0032). Only a loopback address is accepted: to receive "
+            "deliveries from GitHub, forward to it with a tunnel or a reverse proxy. Each answer "
+            "is printed as one line; the secret and the bodies never are. Stop it with Ctrl-C. "
+            + _EXIT_HELP
+        ),
+    )
+    serve.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    serve.add_argument(
+        "--secret-file",
+        type=Path,
+        required=True,
+        help="the App's webhook secret, in a file only its owner may read (chmod 600)",
+    )
+    serve.add_argument(
+        "--allowlist",
+        type=Path,
+        required=True,
+        help="the installations to accept, each with its one repository, as JSON",
+    )
+    serve.add_argument(
+        "--bind", default="127.0.0.1", help="a loopback address to listen on (default: 127.0.0.1)"
+    )
+    serve.add_argument(
+        "--port", type=int, default=8787, help="the port to listen on; 0 picks one (default: 8787)"
     )
 
 
@@ -675,6 +712,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "investigate": _run_investigate,
         "cancel": _run_cancel,
         "intake": _run_intake,
+        "serve": _run_serve,
         "status": _run_status,
         "backup": _run_backup,
         "restore": _run_restore,
@@ -943,6 +981,41 @@ def _run_intake(args: argparse.Namespace) -> int:
             f"{stored.sha}, run {stored.workflow_run_id} attempt {stored.run_attempt}"
         )
     return EXIT_NEGATIVE if answer.answer is DeliveryAnswer.REFUSED else EXIT_OK
+
+
+def _run_serve(args: argparse.Namespace) -> int:
+    if not is_loopback(args.bind):
+        raise InputError(
+            f"--bind {args.bind} is not a loopback address; forward to the listener with a "
+            "tunnel or a reverse proxy instead"
+        )
+    if not 0 <= args.port <= 65535:
+        raise InputError(f"--port must be 0 to 65535, not {args.port}")
+    try:
+        secret = load_secret(args.secret_file)
+        allowlist = Allowlist.load(args.allowlist)
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+
+    def report(line: str) -> None:
+        print(line, flush=True)
+
+    with _open_ledger(args.ledger) as ledger:
+        try:
+            server = WebhookServer(
+                (args.bind, args.port), ledger, secret=secret, allowlist=allowlist, report=report
+            )
+        except OSError as error:
+            raise InputError(f"cannot listen on {args.bind} port {args.port}: {error}") from error
+        with server:
+            shown = f"[{args.bind}]" if ":" in args.bind else args.bind
+            url = f"http://{shown}:{server.server_port}{WEBHOOK_PATH}"
+            report(f"listening on {url}; stop with Ctrl-C")
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                report("stopped")
+    return EXIT_OK
 
 
 def _run_cancel(args: argparse.Namespace) -> int:
