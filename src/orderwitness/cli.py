@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sqlite3
 import sys
@@ -43,6 +44,13 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
+from orderwitness.intake.webhook import (
+    MAX_BODY_BYTES,
+    Allowlist,
+    IntakeConfigError,
+    load_secret,
+    receive,
+)
 from orderwitness.ledger import status as ledger_status
 from orderwitness.ledger.backup import (
     BackupError,
@@ -55,7 +63,7 @@ from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
 from orderwitness.ledger.decisions import DecisionStore
 from orderwitness.ledger.errors import LedgerError, UnknownRunError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
-from orderwitness.ledger.records import CANCEL_REASON_MAX, digest
+from orderwitness.ledger.records import CANCEL_REASON_MAX, DeliveryAnswer, digest
 from orderwitness.ledger.resume import ReceiptLookup, any_receipt
 from orderwitness.ledger.store import Ledger
 from orderwitness.model_smoke import describe as describe_smoke
@@ -125,6 +133,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_search_parser(commands)
     _add_investigate_parser(commands)
     _add_cancel_parser(commands)
+    _add_intake_parser(commands)
     _add_status_parser(commands)
     _add_backup_parsers(commands)
     _add_witness_parser(commands)
@@ -307,6 +316,42 @@ def _add_investigate_parser(
         help="for a mechanism claim, write the candidate the independent verifier takes",
     )
     investigate.add_argument("--json", type=Path, help="also write the full report to this file")
+
+
+def _add_intake_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    intake = commands.add_parser(
+        "intake",
+        help="check one GitHub webhook delivery and store the answer in the ledger",
+        description=(
+            "Judge one delivery from a GitHub App installation, given as its headers and its "
+            "raw body, as the webhook listener would (ADR 0031). The body's size and its "
+            "X-Hub-Signature-256 are checked before it is parsed, and a delivery that fails them "
+            "is not stored. A signed delivery is stored with its answer before the answer is "
+            "given: recorded (a failed workflow run of an approved repository), ignored, or "
+            "refused. The same delivery again gets the same answer. Nothing runs because of a "
+            "delivery. Exit status 0 means recorded or ignored, and 1 refused. " + _EXIT_HELP
+        ),
+    )
+    intake.add_argument("body", metavar="BODY", type=Path, help="the delivery's raw body")
+    intake.add_argument(
+        "--headers",
+        type=Path,
+        required=True,
+        help="a JSON object of the delivery's headers, by name",
+    )
+    intake.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    intake.add_argument(
+        "--secret-file",
+        type=Path,
+        required=True,
+        help="the App's webhook secret, in a file only its owner may read (chmod 600)",
+    )
+    intake.add_argument(
+        "--allowlist",
+        type=Path,
+        required=True,
+        help="the installations to accept, each with its one repository, as JSON",
+    )
 
 
 def _add_cancel_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -628,6 +673,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "search": _run_search,
         "investigate": _run_investigate,
         "cancel": _run_cancel,
+        "intake": _run_intake,
         "status": _run_status,
         "backup": _run_backup,
         "restore": _run_restore,
@@ -868,6 +914,43 @@ def _investigate_next(
         f"  ow-verifier verify --candidate {args.candidate} --project {args.project}"
         " --out verdict.json",
     ]
+
+
+def _run_intake(args: argparse.Namespace) -> int:
+    try:
+        secret = load_secret(args.secret_file)
+        allowlist = Allowlist.load(args.allowlist)
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    try:
+        headers = json.loads(args.headers.read_text(encoding="utf-8"))
+        with args.body.open("rb") as file:
+            body = file.read(MAX_BODY_BYTES + 1)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise InputError(f"cannot read the delivery: {error}") from error
+    if not isinstance(headers, dict) or not all(
+        isinstance(name, str) and isinstance(value, str) for name, value in headers.items()
+    ):
+        raise InputError(f"{args.headers} must be a JSON object of header names to strings")
+    with _open_ledger(args.ledger) as ledger:
+        answer = receive(ledger, headers, body, secret=secret, allowlist=allowlist)
+    stored = answer.delivery
+    named = f"delivery {stored.delivery_id}" if stored is not None else "the delivery"
+    again = ", as first answered" if answer.repeated else ""
+    said = answer.answer.value
+    if answer.code.value != said:
+        said += f", {answer.code}"
+    print(f"{named}: {said} ({answer.status}){again}: {answer.reason}")
+    if stored is None:
+        print(
+            "  not stored: nothing in it can be trusted, or the ledger already holds another body"
+        )
+    elif stored.sha is not None:
+        print(
+            f"  installation {stored.installation}, repository {stored.repository_id}, commit "
+            f"{stored.sha}, run {stored.workflow_run_id} attempt {stored.run_attempt}"
+        )
+    return EXIT_NEGATIVE if answer.answer is DeliveryAnswer.REFUSED else EXIT_OK
 
 
 def _run_cancel(args: argparse.Namespace) -> int:
