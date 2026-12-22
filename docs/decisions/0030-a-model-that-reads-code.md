@@ -34,7 +34,8 @@ digest of its policy, so whatever this adds must leave a policy 6 job exactly as
 - **What the schema allows.** Besides policy 6's restores, claims and stop, a decision may be `locate` with at most 8
   results, or `read` of an issued span with at most 50 lines. Span handles are issued only by `locate`. Both are paid
   as reads (ADR 0029): one decision, one tool call and the tokens of the prompts that follow. Nothing they return is
-  run.
+  run. A query spelled as a state handle, as the task lists them (`env:KEY`, `attr:MODULE:QUALNAME`), is matched by
+  the name it names.
 - **What the model is shown.**
   - A `locate` is one step line, with its results as the tool gave them.
   - A `read` is one step line naming the span, and its lines go into a `SOURCE` section of the task, marked as data

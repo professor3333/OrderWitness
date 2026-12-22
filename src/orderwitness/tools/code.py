@@ -55,7 +55,12 @@ class Located:
 
 
 def locate(index: CodeIndex, query: str, kind: LocateKind) -> list[Located]:
-    """Every definition the query matches, strongest match first, then by path and line."""
+    """Every definition the query matches, strongest match first, then by path and line.
+
+    A query spelled as a state handle, as a job's task lists them, is matched by what the
+    handle names: ``env:KEY`` as ``KEY`` and ``attr:MODULE:QUALNAME`` as ``QUALNAME``.
+    """
+    query = handle_name(query)
     wanted = _KINDS[kind]
     found: list[Located] = []
     for definition in index.definitions:
@@ -68,6 +73,18 @@ def locate(index: CodeIndex, query: str, kind: LocateKind) -> list[Located]:
         found,
         key=lambda hit: (hit.tier, hit.definition.path, hit.definition.start_line),
     )
+
+
+def handle_name(query: str) -> str:
+    """The name a query spelled as a state handle names, or the query as it is."""
+    kind, _, rest = query.partition(":")
+    if kind == "env" and rest:
+        return rest
+    if kind == "attr":
+        module, _, qualname = rest.partition(":")
+        if module and qualname:
+            return qualname
+    return query
 
 
 def _match(definition: Definition, query: str, kind: LocateKind) -> tuple[int, str] | None:

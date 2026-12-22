@@ -12,7 +12,7 @@ from orderwitness.ledger.budget import DEFAULT_BUDGET, Charge
 from orderwitness.ledger.reads import MeteredReads
 from orderwitness.ledger.records import AttemptKind, Lease, RunPhase
 from orderwitness.ledger.store import Ledger
-from orderwitness.tools.code import CodeTools
+from orderwitness.tools.code import CodeTools, handle_name
 from orderwitness.tools.handles import HandleTable, Span
 from orderwitness.tools.registry import MAX_OUTPUT_BYTES, Registry, ToolResult
 from tests.unit.context.test_index import project
@@ -119,6 +119,32 @@ def test_locate_finds_readers_attribute_writers_and_tests_by_name(job: Job) -> N
     fixtures = shown(job.locate("home", "fixture"))["results"]
     assert [f["qualname"] for f in fixtures] == ["home"]
     assert shown(job.locate("no_such_name", "symbol")) == {"results": [], "truncated": False}
+
+
+def test_a_query_spelled_as_a_state_handle_matches_what_the_handle_names(job: Job) -> None:
+    by_name = shown(job.locate("APP_HOME", "reader"))
+    assert shown(job.locate("env:APP_HOME", "reader")) == by_name
+    assert by_name["results"]
+    writers = shown(job.locate("attr:pkg:SETTING", "writer"))["results"]
+    assert [(w["qualname"], w["edge"]) for w in writers] == [
+        ("test_settings", "writes attribute pkg.SETTING")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("query", "name"),
+    [
+        ("env:OW_KEY", "OW_KEY"),
+        ("attr:app.config:Settings.mode", "Settings.mode"),
+        ("OW_KEY", "OW_KEY"),
+        ("env:", "env:"),
+        ("attr:app.config", "attr:app.config"),
+        ("attr::mode", "attr::mode"),
+        ("tests/test_app.py::test_writer", "tests/test_app.py::test_writer"),
+    ],
+)
+def test_only_a_whole_handle_spelling_is_read_as_one(query: str, name: str) -> None:
+    assert handle_name(query) == name
 
 
 def test_locate_issues_the_same_span_for_the_same_definition(job: Job) -> None:
