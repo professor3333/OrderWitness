@@ -1,5 +1,6 @@
 """Backing up a ledger and restoring it (ADR 0028)."""
 
+import os
 import sqlite3
 import threading
 from pathlib import Path
@@ -14,14 +15,18 @@ from orderwitness.ledger.backup import (
     BackupManifest,
     backup,
     read_manifest,
+    restore,
+    stop_unfinished,
 )
 from orderwitness.ledger.budget import Charge
+from orderwitness.ledger.cancel import CancelOutcome
 from orderwitness.ledger.durable import DurableStore
-from orderwitness.ledger.records import AttemptKind, Lease, RunPhase
+from orderwitness.ledger.records import AttemptKind, AttemptState, Lease, RunPhase
 from orderwitness.ledger.store import Ledger
 from orderwitness.models.base import StrictModel
+from orderwitness.models.enums import Verdict
 from tests.unit.ledger.helpers import START_MS, FakeClock, admission
-from tests.unit.ledger.test_resume import TTL
+from tests.unit.ledger.test_resume import TTL, no_receipts
 
 REPLAYS = 150
 
@@ -201,13 +206,153 @@ def test_a_backup_taken_while_a_worker_writes_is_consistent(
         thread.join()
     assert failures == []
     assert 1 <= manifest.attempts <= REPLAYS
+    restored = tmp_path / "restored.db"
+    restore(tmp_path / "backup", restored)
+    with Ledger.open(restored, clock=clock) as copy:
+        attempts = copy.attempts(run.run_id)
+        assert len(attempts) == manifest.attempts
+        assert all(a.state is AttemptState.COMMITTED for a in attempts[:-1])
+
+
+def test_a_restore_rebuilds_the_ledger_and_its_stores_under_a_new_name(
+    tmp_path: Path, clock: FakeClock
+) -> None:
+    path = tmp_path / "ledger.db"
+    done, _ = a_ledger(path, clock)
+    backup(path, tmp_path / "backup", clock=clock)
+    restored = tmp_path / "elsewhere" / "restored.db"
+    restore(tmp_path / "backup", restored)
+    with Ledger.open(restored, clock=clock) as copy, Ledger.open(path, clock=clock) as original:
+        assert copy.runs() == original.runs()
+        for run in original.runs():
+            assert copy.events(run.run_id) == original.events(run.run_id)
+            assert copy.attempts(run.run_id) == original.attempts(run.run_id)
+    assert store(restored, "receipts").get("done-1") == store(path, "receipts").get("done-1")
+    assert store(restored, "submissions").get(done) == store(path, "submissions").get(done)
+
+
+def test_a_restore_never_overwrites(tmp_path: Path, clock: FakeClock) -> None:
+    path = tmp_path / "ledger.db"
+    a_ledger(path, clock)
+    backup(path, tmp_path / "backup", clock=clock)
+    with pytest.raises(BackupError, match=r"ledger\.db already exists; a restore never overwrites"):
+        restore(tmp_path / "backup", path)
+    lonely = tmp_path / "new.db"
+    Path(f"{lonely}.decisions").mkdir()
+    with pytest.raises(BackupError, match=r"new\.db\.decisions already exists"):
+        restore(tmp_path / "backup", lonely)
+    assert not lonely.exists()
+
+
+@pytest.mark.parametrize(
+    ("damage", "message"),
+    [
+        (lambda b: next((b / "receipts").iterdir()).write_text("{}"), "has changed since the"),
+        (lambda b: next((b / "receipts").iterdir()).unlink(), "json is missing"),
+        (lambda b: (b / "receipts" / f"{'b' * 64}.json").write_text("{}"), "not in the manifest"),
+        (lambda b: (b / MANIFEST).unlink(), "holds no MANIFEST.json"),
+        (lambda b: (b / MANIFEST).write_text("{}"), "does not parse"),
+    ],
+    ids=["changed", "missing", "extra", "no manifest", "bad manifest"],
+)
+def test_a_restore_refuses_a_backup_that_is_not_whole_and_unchanged(
+    tmp_path: Path, clock: FakeClock, damage: object, message: str
+) -> None:
+    path = tmp_path / "ledger.db"
+    a_ledger(path, clock)
+    backup(path, tmp_path / "backup", clock=clock)
+    assert callable(damage)
+    damage(tmp_path / "backup")
+    with pytest.raises(BackupError, match=message):
+        restore(tmp_path / "backup", tmp_path / "restored.db")
+    assert [p.name for p in tmp_path.iterdir() if p.name.startswith("restored")] == []
+
+
+def test_a_restore_refuses_a_link_in_the_backup(tmp_path: Path, clock: FakeClock) -> None:
+    path = tmp_path / "ledger.db"
+    a_ledger(path, clock)
+    backup(path, tmp_path / "backup", clock=clock)
+    outside = tmp_path / "outside.txt"
+    outside.write_text("not part of any backup")
+    (tmp_path / "backup" / "receipts" / f"{'c' * 64}.json").symlink_to(outside)
+    with pytest.raises(BackupError, match="is a link, not a file"):
+        restore(tmp_path / "backup", tmp_path / "restored.db")
+
+
+def test_a_failed_restore_removes_what_it_copied(
+    tmp_path: Path, clock: FakeClock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "ledger.db"
+    a_ledger(path, clock)
+    backup(path, tmp_path / "backup", clock=clock)
+    original = Path.rename
+
+    def fails(self: Path, target: str | os.PathLike[str]) -> Path:
+        if Path(target).name == "restored.db":
+            raise OSError("the disk filled up")
+        return original(self, target)
+
+    monkeypatch.setattr(Path, "rename", fails)
+    with pytest.raises(OSError, match="the disk filled up"):
+        restore(tmp_path / "backup", tmp_path / "restored.db")
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "backup",
+        "ledger.db",
+        "ledger.db.receipts",
+        "ledger.db.submissions",
+    ]
+
+
+def test_a_restored_ledger_stops_every_run_that_could_still_spend(
+    tmp_path: Path, clock: FakeClock
+) -> None:
+    path = tmp_path / "ledger.db"
+    done, open_ = a_ledger(path, clock)
+    manifest = backup(path, tmp_path / "backup", clock=clock)
+    restored = tmp_path / "restored.db"
+    restore(tmp_path / "backup", restored)
+    clock.advance(TTL)
+    with Ledger.open(restored, clock=clock) as copy:
+        (report,) = stop_unfinished(copy, manifest, find_receipt=no_receipts, ttl_ms=TTL)
+        assert (report.run_id, report.outcome, report.verdict) == (
+            open_,
+            CancelOutcome.CLOSED,
+            Verdict.CANCELLED,
+        )
+        assert report.request.reason == (
+            "restored from a backup taken at 2027-01-15T08:00:00+00:00;"
+            " what this run did after it is unknown"
+        )
+        assert report.settled is not None
+        assert report.settled.lost == ("open-2",)
+        assert copy.run(done).phase is RunPhase.VERIFYING
+        assert copy.cancellation(done) is None
+    with Ledger.open(path, clock=clock) as original:
+        assert original.run(open_).phase is RunPhase.PREPARING
+        assert original.cancellation(open_) is None
+
+
+def test_a_run_whose_lease_has_not_ended_waits_and_still_cannot_spend(
+    tmp_path: Path, clock: FakeClock
+) -> None:
+    path = tmp_path / "ledger.db"
+    _, open_ = a_ledger(path, clock)
+    manifest = backup(path, tmp_path / "backup", clock=clock)
+    restored = tmp_path / "restored.db"
+    restore(tmp_path / "backup", restored)
+    with Ledger.open(restored, clock=clock) as copy:
+        (report,) = stop_unfinished(copy, manifest, find_receipt=no_receipts, ttl_ms=TTL)
+        assert (report.outcome, report.held_by) == (CancelOutcome.WAITING, "worker-b")
+        assert copy.cancellation(open_) == report.request
 
 
 def test_still_spending_means_queued_preparing_or_exploring() -> None:
     assert {phase.value for phase in STILL_SPENDING} == {"queued", "preparing", "exploring"}
 
 
-def test_a_version_1_ledger_is_backed_up_as_it_is(tmp_path: Path, clock: FakeClock) -> None:
+def test_a_version_1_ledger_is_backed_up_as_it_is_and_upgraded_on_restore(
+    tmp_path: Path, clock: FakeClock
+) -> None:
     path = tmp_path / "ledger.db"
     a_ledger(path, clock)
     with sqlite3.connect(path) as db:
@@ -218,6 +363,9 @@ def test_a_version_1_ledger_is_backed_up_as_it_is(tmp_path: Path, clock: FakeClo
         db.execute("PRAGMA user_version = 1")
     manifest = backup(path, tmp_path / "backup", clock=clock)
     assert manifest.schema_version == 1
+    restore(tmp_path / "backup", tmp_path / "restored.db")
+    with sqlite3.connect(tmp_path / "restored.db") as db:
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 2
 
 
 def test_the_manifest_names_no_path_outside_the_backup(tmp_path: Path, clock: FakeClock) -> None:

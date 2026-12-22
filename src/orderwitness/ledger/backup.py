@@ -1,10 +1,11 @@
-"""Backing up a ledger (ADR 0028).
+"""Backing up a ledger, and restoring it without paying twice (ADR 0028).
 
 A backup is a directory. The database is copied first, in one step, with SQLite's online
 backup API, so the copy is consistent even while a worker writes. The stores beside the
 ledger are copied next: every receipt is on disk before its attempt is committed, so the
 snapshot's receipts are all there by then. The copy is checked, and a manifest is written
-last.
+last. A restore never overwrites, checks every file against the manifest, and then stops
+each run the backup held where it could still spend.
 """
 
 from __future__ import annotations
@@ -16,15 +17,18 @@ import shutil
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, ValidationError
 
+from orderwitness.ledger.cancel import CancelReport, cancel
 from orderwitness.ledger.errors import LedgerError
 from orderwitness.ledger.records import RESERVING_PHASES, AttemptKind, RunPhase, digest
+from orderwitness.ledger.resume import ReceiptLookup
 from orderwitness.ledger.schema import SCHEMA_VERSION
-from orderwitness.ledger.store import Clock, wall_clock_ms
+from orderwitness.ledger.store import Clock, Ledger, wall_clock_ms
 from orderwitness.models.base import StrictModel
 
 MANIFEST = "MANIFEST.json"
@@ -62,7 +66,7 @@ class BackupManifest(StrictModel):
     attempts: int = Field(ge=0)
     events: int = Field(ge=0)
     still_spending: tuple[str, ...]
-    """The runs that could still reserve something when the backup was taken."""
+    """The runs a restore stops, because they could still reserve something."""
     files: tuple[BackedUpFile, ...]
 
 
@@ -103,6 +107,59 @@ def read_manifest(backup_dir: Path) -> BackupManifest:
         return BackupManifest.model_validate_json(text)
     except ValidationError as error:
         raise BackupError(f"the {MANIFEST} in {backup_dir} does not parse") from error
+
+
+def restore(backup_dir: Path, ledger: Path) -> BackupManifest:
+    """Copy a checked backup to a new ledger at ``ledger``; nothing there may exist yet."""
+    manifest = read_manifest(backup_dir)
+    _unchanged(backup_dir, manifest)
+    targets = [ledger, Path(f"{ledger}-wal"), Path(f"{ledger}-shm")]
+    targets += [_store(ledger, store) for store in STORES]
+    for target in targets:
+        if target.exists() or target.is_symlink():
+            raise BackupError(f"{target} already exists; a restore never overwrites")
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    made: list[Path] = []
+    try:
+        for store in STORES:
+            if (backup_dir / store).is_dir():
+                made.append(_store(ledger, store))
+                _copy_store(backup_dir / store, made[-1])
+        # The database goes last, under a temporary name: a restore cut short leaves no ledger.
+        staged = ledger.with_name(f".{ledger.name}.restoring-{os.getpid()}")
+        made.append(staged)
+        _copy_durably(backup_dir / DATABASE, staged)
+        staged.rename(ledger)
+        made[-1] = ledger
+        _sync_directory(ledger.parent)
+        with Ledger.open(ledger):
+            pass  # opening upgrades an older schema, as any ledger is upgraded
+        _integrity(ledger)
+    except BaseException:
+        for path in made:
+            if path.is_dir():
+                shutil.rmtree(path, ignore_errors=True)
+            else:
+                path.unlink(missing_ok=True)
+        raise
+    return manifest
+
+
+def stop_unfinished(
+    ledger: Ledger, manifest: BackupManifest, *, find_receipt: ReceiptLookup, ttl_ms: int
+) -> tuple[CancelReport, ...]:
+    """Ask every run that could still spend to stop, and close those no live lease holds.
+
+    The original may have gone on after the backup. Its later steps are unknown here, so the
+    restored ledger must never let a run pay for them again (invariant 3).
+    """
+    when = datetime.fromtimestamp(manifest.taken_ms / 1000, UTC).isoformat(timespec="seconds")
+    reason = f"restored from a backup taken at {when}; what this run did after it is unknown"
+    spending = sorted(run.run_id for run in ledger.runs() if run.phase in STILL_SPENDING)
+    return tuple(
+        cancel(ledger, run_id, reason=reason, find_receipt=find_receipt, ttl_ms=ttl_ms)
+        for run_id in spending
+    )
 
 
 def _store(ledger: Path, store: str) -> Path:
@@ -187,6 +244,25 @@ def _holds(path: Path, committed: str, *, what: str) -> None:
         raise BackupError(f"the ledger committed {what}, and its file is not stored") from error
     if digest(text) != committed:
         raise BackupError(f"the file stored for {what} is not the one the ledger committed")
+
+
+def _unchanged(root: Path, manifest: BackupManifest) -> None:
+    """Every file the manifest lists, as it lists it, and no other."""
+    expected = {entry.path: entry for entry in manifest.files}
+    found = {entry.path: entry for entry in _describe(root)}
+    missing = sorted(expected.keys() - found.keys())
+    extra = sorted(found.keys() - expected.keys())
+    changed = sorted(p for p in expected.keys() & found.keys() if expected[p] != found[p])
+    for problem, paths in (
+        ("is missing", missing),
+        ("is not in the manifest", extra),
+        ("has changed since the backup", changed),
+    ):
+        if paths:
+            more = f" (and {len(paths) - 1} more)" if len(paths) > 1 else ""
+            raise BackupError(f"{root}: {paths[0]} {problem}{more}")
+    if DATABASE not in found:
+        raise BackupError(f"{root} holds no {DATABASE}")
 
 
 def _describe(root: Path) -> Iterator[BackedUpFile]:
