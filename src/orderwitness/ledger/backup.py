@@ -168,10 +168,13 @@ def _store(ledger: Path, store: str) -> Path:
 
 def _copy_database(ledger: Path, target: Path) -> None:
     """One step of the online backup API, over a connection that may not change the original."""
-    with closing(_read_only(ledger)) as source, closing(sqlite3.connect(target)) as copy:
-        source.backup(copy)
-        # A single file, with no write-ahead log beside it; a restore opens it in WAL mode.
-        copy.execute("PRAGMA journal_mode = DELETE")
+    try:
+        with closing(_read_only(ledger)) as source, closing(sqlite3.connect(target)) as copy:
+            source.backup(copy)
+            # A single file, with no write-ahead log beside it; a restore opens it in WAL mode.
+            copy.execute("PRAGMA journal_mode = DELETE")
+    except sqlite3.Error as error:
+        raise BackupError(f"{ledger} cannot be copied as a ledger: {error}") from error
     _sync_file(target)
 
 
@@ -280,8 +283,11 @@ def _describe(root: Path) -> Iterator[BackedUpFile]:
 
 
 def _integrity(database: Path) -> None:
-    with closing(_read_only(database)) as db:
-        answer = [row[0] for row in db.execute("PRAGMA integrity_check")]
+    try:
+        with closing(_read_only(database)) as db:
+            answer = [row[0] for row in db.execute("PRAGMA integrity_check")]
+    except sqlite3.Error as error:
+        raise BackupError(f"{database.name} cannot be read as a ledger: {error}") from error
     if answer != ["ok"]:
         raise BackupError(f"{database.name} fails SQLite's integrity check: {answer[0]}")
 

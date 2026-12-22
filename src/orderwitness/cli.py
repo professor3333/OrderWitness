@@ -6,6 +6,7 @@ import argparse
 import os
 import sqlite3
 import sys
+from collections import Counter
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -42,6 +43,7 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
+from orderwitness.ledger.backup import BackupError, backup, restore, stop_unfinished
 from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
 from orderwitness.ledger.decisions import DecisionStore
 from orderwitness.ledger.errors import LedgerError
@@ -116,6 +118,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_search_parser(commands)
     _add_investigate_parser(commands)
     _add_cancel_parser(commands)
+    _add_backup_parsers(commands)
     _add_witness_parser(commands)
     _add_existing_tool_parser(commands)
     _add_verify_parser(commands)
@@ -320,6 +323,51 @@ def _add_cancel_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
         default=CANCEL_REASON,
         help=f"why, kept with the request; at most {CANCEL_REASON_MAX} characters "
         f"(default: {CANCEL_REASON!r})",
+    )
+
+
+def _add_backup_parsers(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    taking = commands.add_parser(
+        "backup",
+        help="copy a job ledger and the receipts beside it into a new, checked directory",
+        description=(
+            "Copy the ledger with SQLite's online backup API, so the copy is consistent even "
+            "while a job runs, then the receipt, decision and submission stores beside it. The "
+            "copy must pass SQLite's integrity check and hold every receipt and frozen claim the "
+            "ledger committed, with the digests it committed. A manifest of every file's SHA-256 "
+            "is written last. A backup holds guest output and model replies, so keep it local. "
+            "Exit status 0 means the backup is whole. " + _EXIT_HELP
+        ),
+    )
+    taking.add_argument("--ledger", type=Path, required=True, help="the job ledger to back up")
+    taking.add_argument(
+        "--to",
+        type=Path,
+        required=True,
+        metavar="DIR",
+        help="the backup directory; it must not exist yet",
+    )
+    restoring = commands.add_parser(
+        "restore",
+        help="rebuild a job ledger from a backup; runs that could still spend are cancelled",
+        description=(
+            "Check every file of a backup against its manifest, then copy the ledger and its "
+            "stores to a new path, where nothing may exist yet. Every run the backup held as "
+            "queued, preparing or exploring is then cancelled: the original may have paid for "
+            "steps after the backup, and the copy must never pay for them again. Such a run is "
+            "closed now, or by ow cancel once a lease recorded in the backup ends. Runs that "
+            "froze a claim, and closed runs, stay as they were. Exit status 0 means every run is "
+            "settled and 1 means some wait for a lease to end. " + _EXIT_HELP
+        ),
+    )
+    restoring.add_argument(
+        "backup", metavar="DIR", type=Path, help="a directory that ow backup wrote"
+    )
+    restoring.add_argument(
+        "--ledger",
+        type=Path,
+        required=True,
+        help="where to put the restored ledger; nothing may exist there yet",
     )
 
 
@@ -553,6 +601,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "search": _run_search,
         "investigate": _run_investigate,
         "cancel": _run_cancel,
+        "backup": _run_backup,
+        "restore": _run_restore,
         "witness": _run_witness,
         "existing-tool": _run_existing_tool,
         "verify": _run_verify,
@@ -809,6 +859,58 @@ def _run_cancel(args: argparse.Namespace) -> int:
     for line in _cancel_lines(report, args.ledger):
         print(line)
     if report.outcome is CancelOutcome.WAITING or report.verdict is not Verdict.CANCELLED:
+        return EXIT_NEGATIVE
+    return EXIT_OK
+
+
+def _run_backup(args: argparse.Namespace) -> int:
+    try:
+        manifest = backup(args.ledger, args.to)
+    except BackupError as error:
+        raise InputError(str(error)) from error
+    except OSError as error:
+        raise InputError(f"cannot back up {args.ledger}: {error}") from error
+    stored = Counter(entry.path.split("/")[0] for entry in manifest.files)
+    print(
+        f"backed up {args.ledger} to {args.to} as of {_utc(manifest.taken_ms)}:"
+        f" {manifest.runs} runs, {manifest.attempts} attempts, {manifest.events} events"
+    )
+    print(
+        f"  stored: {stored['receipts']} receipts, {stored['decisions']} decisions,"
+        f" {stored['submissions']} frozen claims; each one the ledger committed has its digest"
+    )
+    if manifest.still_spending:
+        print(
+            f"  {len(manifest.still_spending)} runs could still spend;"
+            " ow restore cancels them in the restored copy"
+        )
+    return EXIT_OK
+
+
+def _run_restore(args: argparse.Namespace) -> int:
+    try:
+        manifest = restore(args.backup, args.ledger)
+    except BackupError as error:
+        raise InputError(str(error)) from error
+    except OSError as error:
+        raise InputError(f"cannot restore {args.backup}: {error}") from error
+    with _open_ledger(args.ledger) as ledger:
+        reports = stop_unfinished(
+            ledger,
+            manifest,
+            find_receipt=_stored_receipts(args.ledger),
+            ttl_ms=CANCEL_TTL_MS,
+        )
+    print(
+        f"restored {args.ledger} from {args.backup}, a backup as of {_utc(manifest.taken_ms)}:"
+        f" {manifest.runs} runs, {manifest.attempts} attempts, {manifest.events} events"
+    )
+    if not reports:
+        print("  no run could still spend; every run is as the backup holds it")
+    for report in reports:
+        for line in _cancel_lines(report, args.ledger):
+            print(f"  {line}")
+    if any(report.outcome is CancelOutcome.WAITING for report in reports):
         return EXIT_NEGATIVE
     return EXIT_OK
 
