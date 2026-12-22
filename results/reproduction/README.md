@@ -17,6 +17,7 @@ outcome.
 | [`2026-12-15-github-hosted.json`](2026-12-15-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-19-github-hosted.json`](2026-12-19-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-21-github-hosted.json`](2026-12-21-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-22-github-hosted.json`](2026-12-22-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -73,6 +74,12 @@ reproduces the published ones.
 [ACTUAL RESULT, 2026-12-21] A tenth published hosted run, at commit `0f2b583`, the commit tagged `v0.5.0`, reproduced
 the same sixteen signed verdicts ([run](https://github.com/professor3333/OrderWitness/actions/runs/50846557982)). It was
 started by hand while the release was being published. No bundle was added in 0.5.0 either.
+
+[ACTUAL RESULT, 2026-12-22] An eleventh published hosted run, at commit `993406c`, the commit tagged `v0.6.0`,
+reproduced the same sixteen signed verdicts with `ow 0.6.0`
+([run](https://github.com/professor3333/OrderWitness/actions/runs/51026544575)). It was started by hand right after
+the tag, while the release was being published. No bundle was added in 0.6.0, so this run checks that the released
+code, whose ledger schema moved from 1 to 6, still reproduces the published ones.
 
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier

@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- An eleventh published hosted run reproduced all 16 bundles with `ow 0.6.0` at the commit tagged `v0.6.0`
+  ([record](results/reproduction/2026-12-22-github-hosted.json)), so the release that moved the ledger schema from 1
+  to 6 still reproduces every published verdict on a clean machine.
+
 ## [0.6.0] - 2026-12-22
 
 ### Added
