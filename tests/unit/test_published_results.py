@@ -1088,3 +1088,50 @@ def test_a_restored_copy_never_paid_for_what_the_original_did_after_its_backup()
     (reason,) = restored["cancellation"]
     assert reason.startswith("restored from a backup taken at ")
     assert original["cancellation"] == []
+
+
+CODE_INDEX = REPO / "results" / "code-index"
+SHOWN = {"path", "qualname", "kind", "lines", "edge", "hit"}
+
+
+def test_code_index_writer_recall_against_its_declaration() -> None:
+    """DECLARED.md: 11 verified handles; locate's first five against a plain text search's."""
+    declared = (CODE_INDEX / "DECLARED.md").read_text(encoding="utf-8")
+    record = json.loads((CODE_INDEX / "stage-2" / "units.json").read_text())
+    summary, units = record["summary"], {u["incident"]: u for u in record["units"]}
+    assert summary["code_commit"].startswith("46b9abf")
+    assert set(units) == set(re.findall(r"^\| `([\w-]+)` \| `", declared, flags=re.MULTILINE))
+    assert (summary["units_measured"], summary["left_out"]) == (11, [])
+    for incident, unit in units.items():
+        assert f"| `{incident}` | `{unit['handle']}` | `{unit['polluter']}` |" in declared
+        for arm in ("index", "text"):
+            top = unit[arm]["top"]
+            assert len(top) <= 5
+            assert all(set(entry) <= SHOWN for entry in top)
+            hits = [n for n, entry in enumerate(top, 1) if entry["hit"]]
+            assert unit[arm]["first_hit"] == (hits[0] if hits else None)
+    found = {i for i, u in units.items() if u["index"]["first_hit"] is not None}
+    assert found == {
+        "clashogram-lang",
+        "config-better-xdg-cache",
+        "crom-auto-id",
+        "identixone-version",
+        "parse_it-envvar",
+    }
+    text = {i for i, u in units.items() if u["text"]["first_hit"] is not None}
+    assert text == {"crom-auto-id", "identixone-version", "policyuniverse-expand"}
+    assert (summary["index_hits_at_5"], summary["text_hits_at_5"]) == (5, 3)
+    # Stage 3 goes ahead: the index found more writers than the text search.
+    assert summary["index_hits_at_5"] > summary["text_hits_at_5"]
+
+
+def test_code_index_trees_are_the_trees_the_jobs_ran_on() -> None:
+    trees = json.loads((CODE_INDEX / "stage-2" / "trees.json").read_text())["trees"]
+    jobs = {job["incident"]: job for job in _jobs(JOB_LOOP_PLAIN) if job["arm"] == "fixed"}
+    assert sorted(i for tree in trees for i in tree["incidents"]) == sorted(jobs)
+    assert len(trees) == 35
+    for tree in trees:
+        assert tree["same_tree_as_jobs"]
+        assert all(jobs[i]["source_tree"] == tree["tree"] for i in tree["incidents"])
+    notes = Counter(file["note"] for tree in trees for file in tree["unsupported"])
+    assert notes == {"its path looks like a secret": 91, "does not parse under this Python": 5}
