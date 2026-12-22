@@ -3,9 +3,10 @@
 `ow serve` receives GitHub's deliveries, checks each one and stores the answer in a job ledger
 ([ADR 0031](../decisions/0031-webhook-intake.md), [ADR 0032](../decisions/0032-webhook-listener.md)). `ow fetch` then
 downloads the stream each recorded run kept and captures its incident
-([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md)), and `ow publish-check` posts a finding you accepted and
-approved to its commit as an advisory, neutral check ([ADR 0035](../decisions/0035-advisory-check.md)). Nothing runs
-because of a delivery yet. This guide sets it up once, for one repository you own.
+([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md)), `ow snapshot` downloads the source of that commit
+([ADR 0036](../decisions/0036-commit-snapshots.md)), and `ow publish-check` posts a finding you accepted and approved
+to its commit as an advisory, neutral check ([ADR 0035](../decisions/0035-advisory-check.md)). Nothing runs because of
+a delivery yet. This guide sets it up once, for one repository you own.
 
 ## 1. Create a private GitHub App
 
@@ -22,10 +23,10 @@ On GitHub, go to Settings › Developer settings › GitHub Apps › New GitHub 
   ```
 
   Paste the same value into the App's settings. `ow serve` refuses a secret file that anyone else may read.
-- **Permissions:** Actions, read-only, so that `ow fetch` can download the failed run's stream, and Checks, read and
-  write, so that `ow publish-check` can post an advisory check. Nothing else. Each token OrderWitness asks for is
-  limited to one repository and the one permission its call needs. OrderWitness never needs write access to code,
-  pull requests or branches.
+- **Permissions:** Actions, read-only, so that `ow fetch` can download the failed run's stream; Contents, read-only,
+  so that `ow snapshot` can download the commit's source; and Checks, read and write, so that `ow publish-check` can
+  post an advisory check. Nothing else. Each token OrderWitness asks for is limited to one repository and the one
+  permission its call needs. OrderWitness never needs write access to code, pull requests or branches.
 - **Events:** Workflow run only.
 - **Where can this App be installed:** only on this account. A public App could be installed by anyone, and every
   delivery from their installations would be stored as refused.
@@ -111,7 +112,7 @@ delivery 0b7c…: captured: tests/test_config.py::test_default failed in call wi
 
 Each delivery is fetched once; `--delivery ID` shows the outcome again. If GitHub cannot be reached, the command
 stops with exit status 3 and records nothing for that delivery, so running it again tries again. A captured incident
-still needs a recipe and an approved image before `ow confirm` can replay it.
+still needs its commit's source (step 7) and an approved image before `ow confirm` can replay it.
 
 | Fetch | When |
 |:--|:--|
@@ -122,7 +123,37 @@ still needs a recipe and an approved image before `ow confirm` can replay it.
 | too_large, bad_archive | The artifact or its file is over 32 MiB, or the archive does not hold exactly `ow-events.jsonl` |
 | refused | GitHub refused the token or a request, with its status: check the App's permission and installation |
 
-## 7. Publish a finding as a check
+## 7. Snapshot the commit's source
+
+```bash
+uv run ow snapshot --ledger ~/orderwitness/intake.db \
+  --allowlist ~/.config/orderwitness-intake/allowlist.json \
+  --app-client-id YOUR_CLIENT_ID --app-key ~/.config/orderwitness-intake/app.pem
+```
+
+For each commit a captured delivery names, it asks GitHub for a token limited to that repository and Contents read,
+and downloads the commit's archive. The archive is kept only if:
+- its header names that commit;
+- it is within the bounds: 64 MiB to download, 256 MiB unpacked, 20,000 entries;
+- every entry is a plain file, directory or symlink that stays inside the tree.
+
+The tree is kept read-only beside the ledger, in `intake.db.snapshots/`, under its digest:
+
+```text
+commit 3f2a9c41d0b7 of repository 812345678: snapshotted: 41 files
+  tree /Users/you/orderwitness/intake.db.snapshots/7dff3aca…
+```
+
+A job replays the incident against that tree: pass it as `--project`, with the incident `ow fetch` wrote and the
+project's reviewed image as `--container`. A refusal is tried again by the next `ow snapshot`, so granting a missing
+permission is enough. An archive of the wrong commit, or one over a bound or holding an entry that could escape, is
+recorded and not tried again.
+
+Backups leave the trees out. If a recorded tree is missing, `ow snapshot` downloads it again and keeps it only if its
+digest is the recorded one. The archive is `git archive`'s view of the commit, so files marked `export-ignore` in
+`.gitattributes` are not in it. To delete a tree, first make it writable (`chmod -R u+w`).
+
+## 8. Publish a finding as a check
 
 A finding becomes a check only after you accept its bundle and approve the exact check it renders to. First record
 your decision, then approve:

@@ -74,6 +74,13 @@ projects.
   decision in force is `accepted`. The ledger (schema 5) records approvals and publications; a publication is
   recorded before GitHub is asked, and a lost answer is looked up by the check's `external_id` before anything is
   posted again. `ow status --checks` lists them.
+- `ow snapshot` downloads the source of each captured delivery's commit
+  ([ADR 0036](docs/decisions/0036-commit-snapshots.md)). As the App, it asks for a token limited to the repository and
+  Contents read, requires the archive's header to name the commit, decompresses it within 256 MiB, and checks every
+  entry before writing any. Entries must be relative paths, unique ignoring case, and only files, directories and
+  symlinks that stay in the tree. The tree is kept read-only beside the ledger under its digest, for a job's
+  `--project`. The ledger (schema 6) keeps every attempt: only a refusal is tried again, and a missing tree is
+  downloaded again and must match. `ow status --deliveries` shows each captured commit's snapshot.
 
 ### Changed
 
