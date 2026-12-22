@@ -8,7 +8,7 @@ from orderwitness.ledger.schema import SCHEMA_VERSION
 
 START_MS = 1_800_000_000_000
 
-ADDED_TABLES = {2: "cancellations", 3: "deliveries"}
+ADDED_TABLES = {2: "cancellations", 3: "deliveries", 4: "fetches"}
 """The table each schema version after the first added: dropping it takes its triggers too."""
 
 

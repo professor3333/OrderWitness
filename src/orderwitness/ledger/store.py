@@ -44,6 +44,8 @@ from orderwitness.ledger.records import (
     Cancellation,
     Delivery,
     EventKind,
+    Fetch,
+    FetchCode,
     IntakeCode,
     Lease,
     LedgerEvent,
@@ -429,6 +431,71 @@ class Ledger:
         rows = self._db.execute("SELECT * FROM deliveries ORDER BY received_ms, rowid")
         return tuple(_delivery(row) for row in rows)
 
+    def record_fetch(self, fetch: Fetch) -> tuple[Fetch, bool]:
+        """Store what fetching a recorded delivery's stream gave (ADR 0034).
+
+        Returns the stored fetch and whether it is new: a delivery is fetched once, and a
+        second record keeps the first. Only a delivery stored as recorded can be fetched.
+        The ledger's clock stamps the time.
+        """
+        with self._write() as db:
+            delivery = self._delivery(db, fetch.installation, fetch.delivery_id)
+            if delivery is None or delivery.code is not IntakeCode.RECORDED:
+                raise LedgerError(
+                    f"delivery {fetch.delivery_id} is not a recorded delivery of installation"
+                    f" {fetch.installation}"
+                )
+            found = self._fetch(db, fetch.installation, fetch.delivery_id)
+            if found is not None:
+                return found, False
+            stored = fetch.model_copy(update={"fetched_ms": self._clock()})
+            db.execute(
+                "INSERT INTO fetches (installation, delivery_id, fetched_ms, code, reason, status,"
+                " stream_sha256, incident_digest) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    stored.installation,
+                    stored.delivery_id,
+                    stored.fetched_ms,
+                    stored.code.value,
+                    stored.reason,
+                    stored.status,
+                    stored.stream_sha256,
+                    stored.incident_digest,
+                ),
+            )
+            return stored, True
+
+    def fetch(self, installation: int, delivery_id: str) -> Fetch | None:
+        """What fetching one delivery's stream gave, if it was fetched."""
+        return self._fetch(self._db, installation, delivery_id)
+
+    def fetches(self) -> tuple[Fetch, ...]:
+        """Every fetch, in the order made."""
+        if self._reading is not None and self._reading < 4:
+            return ()
+        rows = self._db.execute("SELECT * FROM fetches ORDER BY fetched_ms, rowid")
+        return tuple(_fetch(row) for row in rows)
+
+    def unfetched(self) -> tuple[Delivery, ...]:
+        """Recorded deliveries whose stream has not been fetched, in the order received."""
+        recorded = [d for d in self.deliveries() if d.code is IntakeCode.RECORDED]
+        if self._reading is not None and self._reading < 4:
+            return tuple(recorded)
+        done = {
+            (row["installation"], row["delivery_id"])
+            for row in self._db.execute("SELECT installation, delivery_id FROM fetches")
+        }
+        return tuple(d for d in recorded if (d.installation, d.delivery_id) not in done)
+
+    def _fetch(self, db: sqlite3.Connection, installation: int, delivery_id: str) -> Fetch | None:
+        if self._reading is not None and self._reading < 4:
+            return None
+        row = db.execute(
+            "SELECT * FROM fetches WHERE installation = ? AND delivery_id = ?",
+            (installation, delivery_id),
+        ).fetchone()
+        return None if row is None else _fetch(row)
+
     def _delivery(
         self, db: sqlite3.Connection, installation: int, delivery_id: str
     ) -> Delivery | None:
@@ -789,6 +856,19 @@ def _attempt(row: sqlite3.Row) -> Attempt:
         reserved_ms=row["reserved_ms"],
         dispatched_ms=row["dispatched_ms"],
         settled_ms=row["settled_ms"],
+    )
+
+
+def _fetch(row: sqlite3.Row) -> Fetch:
+    return Fetch(
+        installation=row["installation"],
+        delivery_id=row["delivery_id"],
+        fetched_ms=row["fetched_ms"],
+        code=FetchCode(row["code"]),
+        reason=row["reason"],
+        status=row["status"],
+        stream_sha256=row["stream_sha256"],
+        incident_digest=row["incident_digest"],
     )
 
 

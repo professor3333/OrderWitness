@@ -18,12 +18,13 @@ from orderwitness.ledger.records import (
     AttemptKind,
     AttemptState,
     EventKind,
+    FetchCode,
     IntakeCode,
     RunPhase,
 )
 from orderwitness.models.enums import Verdict
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 """Stored in SQLite's ``user_version``.
 
 Version 2 added cancellation requests (ADR 0027), and version 3 webhook deliveries (ADR 0031).
@@ -236,9 +237,29 @@ DELIVERY_RULES = [
     ),
 ]
 
+FETCHES = f"""CREATE TABLE fetches (
+  installation INTEGER NOT NULL,
+  delivery_id TEXT NOT NULL,
+  fetched_ms INTEGER NOT NULL CHECK (fetched_ms >= 0),
+  code TEXT NOT NULL CHECK ({_one_of("code", list(FetchCode))}),
+  reason TEXT NOT NULL CHECK (length(reason) BETWEEN 1 AND {DELIVERY_REASON_MAX}),
+  status INTEGER CHECK (status IS NULL OR status BETWEEN 100 AND 599),
+  stream_sha256 TEXT CHECK (stream_sha256 IS NULL OR length(stream_sha256) = 64),
+  incident_digest TEXT CHECK (incident_digest IS NULL OR length(incident_digest) = 64),
+  PRIMARY KEY (installation, delivery_id),
+  FOREIGN KEY (installation, delivery_id) REFERENCES deliveries (installation, delivery_id),
+  CHECK ((incident_digest IS NOT NULL) = (code = 'captured'))
+) STRICT"""
+
+FETCH_RULES = [
+    _abort("fetches_are_never_updated", "BEFORE UPDATE ON fetches", "fetches are never changed"),
+    _abort("fetches_are_never_deleted", "BEFORE DELETE ON fetches", "fetches are never deleted"),
+]
+
 ADDED: dict[int, list[str]] = {
     2: [CANCELLATIONS, *CANCELLATION_TRIGGERS],
     3: [DELIVERIES, *DELIVERY_RULES],
+    4: [FETCHES, *FETCH_RULES],
 }
 """What each version after the first adds to the one before it. Nothing is ever rebuilt."""
 

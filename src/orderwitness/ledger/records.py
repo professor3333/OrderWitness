@@ -217,6 +217,66 @@ class Delivery(StrictModel):
         return self
 
 
+class FetchCode(StrEnum):
+    """What fetching a recorded delivery's stream gave (ADR 0034)."""
+
+    CAPTURED = "captured"
+    # The stream was fetched but gave no incident (ADR 0033).
+    MISSING_WORKER_ORDER = "missing_worker_order"
+    MALFORMED_STREAM = "malformed_stream"
+    INCOMPLETE = "incomplete"
+    COLLECTION_ERROR = "collection_error"
+    NO_FAILURE = "no_failure"
+    FIRST_TEST = "first_test"
+    NO_SIGNATURE = "no_signature"
+    PREDECESSOR_NOT_CLEAN = "predecessor_not_clean"
+    INVALID_INCIDENT = "invalid_incident"
+    # The stream was not fetched.
+    NO_ARTIFACT = "no_artifact"
+    AMBIGUOUS = "ambiguous"
+    WRONG_RUN = "wrong_run"
+    TOO_LARGE = "too_large"
+    BAD_ARCHIVE = "bad_archive"
+    REFUSED = "refused"
+
+
+NOT_READ = frozenset(
+    {
+        FetchCode.NO_ARTIFACT,
+        FetchCode.AMBIGUOUS,
+        FetchCode.WRONG_RUN,
+        FetchCode.TOO_LARGE,
+        FetchCode.BAD_ARCHIVE,
+        FetchCode.REFUSED,
+    }
+)
+"""Outcomes reached before a stream could be read, so none has a stream digest."""
+
+
+class Fetch(StrictModel):
+    """The one fetch of a recorded delivery's stream, and what it gave."""
+
+    installation: int = Field(ge=1)
+    delivery_id: str = Field(pattern=DELIVERY_ID_PATTERN)
+    fetched_ms: int = Field(ge=0)
+    code: FetchCode
+    reason: str = Field(min_length=1, max_length=DELIVERY_REASON_MAX)
+    status: int | None = Field(default=None, ge=100, le=599)
+    """GitHub's status code, for a refusal."""
+    stream_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    incident_digest: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+    @model_validator(mode="after")
+    def _digests_match_the_code(self) -> Self:
+        if (self.stream_sha256 is None) != (self.code in NOT_READ):
+            raise ValueError("a fetch has a stream digest exactly when its stream was read")
+        if (self.incident_digest is None) != (self.code is not FetchCode.CAPTURED):
+            raise ValueError("a fetch has an incident digest exactly when it captured one")
+        if (self.status is None) != (self.code is not FetchCode.REFUSED):
+            raise ValueError("a fetch has a status code exactly when GitHub refused it")
+        return self
+
+
 class Lease(StrictModel):
     """A worker's claim on a run. Only the holder of the run's current fence may write."""
 

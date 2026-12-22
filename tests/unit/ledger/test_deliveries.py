@@ -154,6 +154,4 @@ def test_a_version_2_ledger_opens_with_the_table_added_and_reads_without(
         assert reading.delivery(7, FIRST) is None
     with Ledger.open(ledger_path, clock=clock) as ledger:
         ledger.record_delivery(delivery())
-    assert (
-        raw(ledger_path).execute("PRAGMA user_version").fetchone()[0] == schema.SCHEMA_VERSION == 3
-    )
+    assert raw(ledger_path).execute("PRAGMA user_version").fetchone()[0] == schema.SCHEMA_VERSION
