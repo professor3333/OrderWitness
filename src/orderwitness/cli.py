@@ -12,7 +12,7 @@ from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from pydantic import ValidationError
+from pydantic import TypeAdapter, ValidationError
 
 from orderwitness import __version__
 from orderwitness.bundle.manifest import (
@@ -44,6 +44,7 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
+from orderwitness.intake.capture import MAX_CAPTURED_BYTES, capture_incident
 from orderwitness.intake.listener import PATH as WEBHOOK_PATH
 from orderwitness.intake.listener import WebhookServer, is_loopback
 from orderwitness.intake.webhook import (
@@ -74,7 +75,7 @@ from orderwitness.model_smoke import smoke_local_model
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
-from orderwitness.models.incident import IncidentManifest, Workspace
+from orderwitness.models.incident import GitSha, IncidentManifest, RepositoryUrl, Workspace
 from orderwitness.models.signature import FailureSignature
 from orderwitness.probe.confirm import ConfirmationReport, confirm_incident
 from orderwitness.probe.mechanism import MechanismReport, verify_mechanism
@@ -136,6 +137,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_search_parser(commands)
     _add_investigate_parser(commands)
     _add_cancel_parser(commands)
+    _add_capture_parser(commands)
     _add_intake_parser(commands)
     _add_serve_parser(commands)
     _add_status_parser(commands)
@@ -356,6 +358,33 @@ def _add_intake_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
         required=True,
         help="the installations to accept, each with its one repository, as JSON",
     )
+
+
+def _add_capture_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    capture = commands.add_parser(
+        "capture",
+        help="turn a project's own recorded CI run into an incident",
+        description=(
+            "Read the event stream the recorder wrote during a whole serial pytest run, such as a "
+            "red CI job run with --ow-events, and write its first failing test as an incident: "
+            "every test that ran before it, in the order its setup ran, then the victim, with the "
+            "failure's signature (ADR 0033). The repository and revision are given here, never "
+            "read from the stream. A parallel run, a cut-short session, a collection error, a "
+            "failure without a signature or a predecessor that did not pass every phase gives no "
+            "incident and says why. Exit status 0 means an incident was written and 1 means "
+            "there is none. " + _EXIT_HELP
+        ),
+    )
+    capture.add_argument(
+        "--events", type=Path, required=True, help="the recorder's event stream (JSON lines)"
+    )
+    capture.add_argument(
+        "--repository", required=True, help="the project's https URL, such as https://host/o/r"
+    )
+    capture.add_argument(
+        "--revision", required=True, help="the full 40-character commit SHA the run tested"
+    )
+    capture.add_argument("--out", type=Path, required=True, help="where to write the incident")
 
 
 def _add_serve_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -716,6 +745,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "search": _run_search,
         "investigate": _run_investigate,
         "cancel": _run_cancel,
+        "capture": _run_capture,
         "intake": _run_intake,
         "serve": _run_serve,
         "status": _run_status,
@@ -986,6 +1016,41 @@ def _run_intake(args: argparse.Namespace) -> int:
             f"{stored.sha}, run {stored.workflow_run_id} attempt {stored.run_attempt}"
         )
     return EXIT_NEGATIVE if answer.answer is DeliveryAnswer.REFUSED else EXIT_OK
+
+
+def _run_capture(args: argparse.Namespace) -> int:
+    for value, kind, flag in (
+        (args.repository, RepositoryUrl, "--repository"),
+        (args.revision, GitSha, "--revision"),
+    ):
+        try:
+            TypeAdapter(kind).validate_python(value)
+        except ValidationError as error:
+            said = str(error.errors()[0]["msg"]).removeprefix("Value error, ")
+            raise InputError(f"{flag} {value!r}: {said}") from error
+    try:
+        with args.events.open("rb") as stream:
+            raw = stream.read(MAX_CAPTURED_BYTES + 1)
+    except OSError as error:
+        raise InputError(f"cannot read {args.events}: {error.strerror}") from error
+    got = capture_incident(raw, repository=args.repository, revision=args.revision)
+    if got.incident is None:
+        print(f"no incident, {got.code}: {got.reason}")
+    else:
+        print(f"captured: {got.reason}")
+    if got.tests_run:
+        notes = [f"{got.tests_run} {'test' if got.tests_run == 1 else 'tests'} ran"]
+        if got.later_failures:
+            failures = "failure" if got.later_failures == 1 else "failures"
+            notes.append(f"{got.later_failures} later {failures} left out")
+        if got.retried is not None:
+            notes.append(f"{got.retried} ran again, which ended the order")
+        print(f"  {'; '.join(notes)}")
+    if got.incident is None:
+        return EXIT_NEGATIVE
+    args.out.write_text(got.incident.model_dump_json(indent=2) + "\n")
+    print(f"  wrote {args.out} (incident {got.incident.digest()[:12]})")
+    return EXIT_OK
 
 
 def _run_serve(args: argparse.Namespace) -> int:
