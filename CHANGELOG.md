@@ -91,6 +91,11 @@ projects.
   decision's context pack, model request and validation, each tool call and metered replay, phase changes, and the
   verifier's trials. They carry identifiers, digests, codes and timings only. `ow traces` summarizes a file. Adds the
   `opentelemetry-api` and `opentelemetry-sdk` dependencies.
+- `ow work`, a worker that takes recorded deliveries through `ow fetch`, `ow snapshot` and `ow investigate
+  --delivery` in one pass, or one pass every `--every` seconds ([ADR 0040](docs/decisions/0040-delivery-worker.md)).
+  A delivery the profiles do not admit yet is reported once and kept for a later pass, a finished job is not run again
+  by the same worker, and an outage ends the pass rather than the worker. It never publishes or asks a model, and a
+  lock keeps it to one worker per ledger. A container test takes a recorded red run to its claim in one pass.
 - A rollback procedure ([ADR 0039](docs/decisions/0039-rolling-back-a-release.md),
   [guide](docs/operations/rollback.md)), rehearsed from `b079779` back to 0.5.0 and forward again
   ([record](results/rollback/README.md)). 0.5.0 refused the schema 6 ledger in 0.41 s without changing it, made the

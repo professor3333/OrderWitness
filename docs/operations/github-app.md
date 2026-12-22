@@ -179,6 +179,24 @@ and runs the job on the approved image, in the same ledger. If the commit change
 and names the file: build an image from the new file, approve it in the profile, and run it again. Every other option
 of `ow investigate`, such as a model, works as for any job, and the claim goes to the verifier the same way.
 
+### Steps 6 to 8 as deliveries arrive
+
+Instead of running the three commands by hand, leave a worker running beside the listener
+([ADR 0040](../decisions/0040-delivery-worker.md)):
+
+```bash
+uv run ow work --ledger ~/orderwitness/intake.db \
+  --allowlist ~/.config/orderwitness-intake/allowlist.json \
+  --profiles ~/.config/orderwitness-intake/profiles.json \
+  --app-client-id Iv23li… --app-key ~/.config/orderwitness-intake/app.pem --every 60
+```
+
+Every 60 seconds it fetches what was recorded, snapshots each new commit, and runs the job of each delivery your
+profiles admit, through the same code as steps 6 to 8. A delivery waiting for you to approve an image or a new
+dependency file is reported once and taken up on a later pass once you have. The worker never asks a model and never
+publishes: step 9 stays yours. Only one worker runs per ledger; a second exits at once. Without `--every` it makes a
+single pass and exits.
+
 ## 9. Publish a finding as a check
 
 A finding becomes a check only after you accept its bundle and approve the exact check it renders to. First record
@@ -218,3 +236,6 @@ every approval and what was posted.
 
 Ctrl-C stops the listener. Deliveries GitHub sends while it is stopped fail on GitHub's side, and GitHub does not
 send them again by itself; redeliver them from the App's Advanced tab once it runs again.
+
+Ctrl-C, or `SIGTERM`, stops the worker once its current step is done; a second Ctrl-C stops it at once, and a job cut
+short resumes from the ledger when the worker runs again.
