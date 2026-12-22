@@ -86,6 +86,9 @@ schemas. An event that carries a value where only a change flag belongs is rejec
 | A claim replayed against changed source | the candidate is pinned to the tree's digest; a changed tree gets a signed `stale` verdict, and nothing runs | `tests/integration/verifier/test_service.py::test_a_changed_project_is_stale_and_nothing_runs` |
 | The controller signing its own claims | the controller cannot import the verifier's key or signing service | `tests/unit/test_import_boundaries.py` |
 | A published page showing an unchecked verdict | the explorer checks every signature while it builds | `tests/unit/test_explorer.py::test_a_verdict_whose_signature_does_not_check_stops_the_build` |
+| A forged webhook delivery | the HMAC-SHA256 of the raw body is checked in constant time before it is parsed, and nothing unsigned or oversized is stored ([ADR 0031](decisions/0031-webhook-intake.md)) | `tests/unit/intake/test_webhook.py::test_a_delivery_that_fails_its_headers_or_signature_is_refused_and_not_stored`, `::test_an_oversized_body_is_refused_before_its_signature_is_computed` |
+| A replayed or duplicated delivery | each signed delivery is stored with its answer before it is given; the same ID gets the same answer, with another body it is a conflict, and a run attempt is recorded once | `tests/unit/intake/test_webhook.py::test_a_redelivery_gets_the_first_answer_even_after_the_allowlist_changed`, `::test_a_known_delivery_id_with_another_body_is_a_conflict_and_changes_nothing`, `tests/unit/ledger/test_deliveries.py` |
+| A fork's run or another repository's delivery | an installation is allowlisted for one repository, by ID; a run whose head is in another repository is refused | `tests/unit/intake/test_webhook.py::test_a_signed_delivery_intake_does_not_accept_is_refused_and_stored` |
 | A downloaded archive escaping its folder | `make reproduce` refuses archives with escaping paths and insecure URLs | `tests/unit/test_reproduce.py::test_archives_that_escape_or_insecure_urls_are_refused` |
 
 ## Spend and crashes
@@ -99,6 +102,7 @@ commits from jobs whose lease had expired while the host slept. They were rerun 
 ## Not built, so not covered
 
 These parts of the design don't exist yet, so neither do their threats or tests:
-- GitHub App webhooks (HMAC checks, duplicate deliveries, force-pushes);
+- the webhook listener itself, and force-pushes (intake checks and stores deliveries, but nothing listens for them
+  yet);
 - a published check, and approvals bound to a report;
 - a hosted model provider, which would need explicit consent to share source.

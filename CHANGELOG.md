@@ -34,11 +34,19 @@ projects.
   lines of an issued span after checking its file. Links, generated paths, secret-looking names and changed files are
   refused before anything is paid. No job offers the tools to a model yet.
 
+- `ow intake` judges one GitHub webhook delivery as the listener will ([ADR 0031](docs/decisions/0031-webhook-intake.md),
+  [#151]). The body's size and its `X-Hub-Signature-256` are checked before it is parsed, and nothing that fails them
+  is stored. A signed delivery is then judged against an allowlist of installations, one repository each: only a
+  completed, failed `workflow_run` of that repository, with its head in it and a full SHA, is recorded. A fork's run is
+  refused. Every signed answer is stored in the ledger before it is given, so a redelivery gets the same answer, a
+  known ID with another body is a conflict, and a run attempt is recorded once. Nothing runs because of a delivery
+  yet.
+
 ### Changed
 
-- The ledger's schema is version 2: it adds a table of cancellation requests. A version 1 ledger opens by having the
-  table added, and earlier builds refuse a version 2 ledger. Policy 6's 24 jobs replay exactly from copies of their
-  version 1 ledgers.
+- The ledger's schema is version 3. Version 2 adds a table of cancellation requests, and version 3 a table of webhook
+  deliveries. An older ledger opens by having the tables added, and earlier builds refuse a newer one. Policy 6's 24
+  jobs replay exactly from copies of their version 1 ledgers.
 
 ### Fixed
 
@@ -508,3 +516,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#144]: https://github.com/professor3333/OrderWitness/issues/144
 [#146]: https://github.com/professor3333/OrderWitness/issues/146
 [#149]: https://github.com/professor3333/OrderWitness/issues/149
+[#151]: https://github.com/professor3333/OrderWitness/issues/151

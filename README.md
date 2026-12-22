@@ -216,6 +216,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow status` | Reads a job ledger without changing it, even while a job runs: every run's phase and spending, or one run's lease, spending against every limit, attempts, what is in flight and how it closed; `--events` adds its event log | the ledger was read | |
 | `ow backup` | Copies a job ledger, with SQLite's backup API so the copy is consistent while a job runs, and the receipts beside it into a new directory; every receipt and frozen claim the ledger committed must be there with its digest | a whole backup | |
 | `ow restore` | Rebuilds a ledger from a backup at a new path, after checking every file against its manifest, then cancels each run that could still spend, so the copy never pays again for steps the original may have taken | every run settled | a run waits for a lease recorded in the backup |
+| `ow intake` | Judges one GitHub webhook delivery, given as its raw body and headers, as the listener will: the size and `X-Hub-Signature-256` before parsing, then the installation allowlist, the event, a failed run, a fork and the SHA; a signed answer is stored in the ledger before it is given, and the same delivery gets the same answer | recorded or ignored | refused |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow existing-tool` | Runs the pinned detect-test-pollution on the captured order, in the same container boundary, for the paired comparison | it named a polluter | it did not, or it was not run |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
@@ -363,7 +364,9 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
 - [x] Backup and restore of a job ledger and its receipts ([ADR 0028](docs/decisions/0028-ledger-backup-and-restore.md))
-- [ ] GitHub check and webhook intake (milestone 6)
+- [ ] GitHub check and webhook intake (milestone 6): deliveries are verified, allowlisted and stored with their answer
+  (`ow intake`, [ADR 0031](docs/decisions/0031-webhook-intake.md)); the listener, fetching the incident and the
+  check remain
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
@@ -383,7 +386,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
-| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; GitHub check and webhook intake planned |
+| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries verified and stored (ADR 0031); the listener and the GitHub check planned |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
@@ -514,6 +517,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0027](docs/decisions/0027-cancelling-a-job.md) | Cancel a job by a request in the ledger: its next step is refused, and its run closes as cancelled |
 | [0028](docs/decisions/0028-ledger-backup-and-restore.md) | Back up a ledger with SQLite's backup API and its receipts; a restore cancels every run that could still spend |
 | [0029](docs/decisions/0029-code-index.md) | Index a tree's Python definitions and their literal facts with `ast`, for `locate` and `read` |
+| [0031](docs/decisions/0031-webhook-intake.md) | Webhook intake: check size and signature before parsing, then store every signed delivery with its answer |
 </details>
 
 ## Limitations
