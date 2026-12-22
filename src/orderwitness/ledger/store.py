@@ -54,6 +54,8 @@ from orderwitness.ledger.records import (
     PublicationState,
     RunPhase,
     RunState,
+    Snapshot,
+    SnapshotCode,
     canonical_json,
     digest,
     shape_error,
@@ -509,6 +511,97 @@ class Ledger:
             (installation, delivery_id),
         ).fetchone()
         return None if row is None else _delivery(row)
+
+    # Snapshots of a captured delivery's commit (ADR 0036) --------------------
+
+    def record_snapshot(self, snapshot: Snapshot) -> Snapshot:
+        """Append one attempt to snapshot a commit's source, numbered and timed by the ledger.
+
+        A commit whose snapshot is settled, by an attempt that was not a refusal, takes no
+        more attempts. The commit must be one a captured delivery of the installation names.
+        """
+        with self._write() as db:
+            named = db.execute(
+                "SELECT 1 FROM deliveries JOIN fetches USING (installation, delivery_id)"
+                " WHERE installation = ? AND repository_id = ? AND sha = ? AND fetches.code = ?",
+                (snapshot.installation, snapshot.repository_id, snapshot.sha, FetchCode.CAPTURED),
+            ).fetchone()
+            if named is None:
+                raise LedgerError(
+                    f"commit {snapshot.sha[:12]} of repository {snapshot.repository_id} is not"
+                    f" named by a captured delivery of installation {snapshot.installation}"
+                )
+            latest = self._snapshot(db, snapshot.repository_id, snapshot.sha)
+            if latest is not None and latest.code is not SnapshotCode.REFUSED:
+                raise LedgerError(
+                    f"commit {snapshot.sha[:12]} of repository {snapshot.repository_id} is"
+                    f" settled: {latest.code}"
+                )
+            stored = snapshot.model_copy(
+                update={
+                    "sequence": 1 + db.execute("SELECT count(*) FROM snapshots").fetchone()[0],
+                    "attempted_ms": self._clock(),
+                }
+            )
+            db.execute(
+                "INSERT INTO snapshots (sequence, repository_id, sha, installation, attempted_ms,"
+                " code, reason, status, tree_sha256, files) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    stored.sequence,
+                    snapshot.repository_id,
+                    snapshot.sha,
+                    snapshot.installation,
+                    stored.attempted_ms,
+                    snapshot.code.value,
+                    snapshot.reason,
+                    snapshot.status,
+                    snapshot.tree_sha256,
+                    snapshot.files,
+                ),
+            )
+            return stored
+
+    def snapshots(self) -> tuple[Snapshot, ...]:
+        """Every attempt to snapshot a commit, in the order made."""
+        if self._reading is not None and self._reading < 6:
+            return ()
+        rows = self._db.execute("SELECT * FROM snapshots ORDER BY sequence")
+        return tuple(_snapshot(row) for row in rows)
+
+    def snapshot(self, repository_id: int, sha: str) -> Snapshot | None:
+        """The latest attempt to snapshot one commit, if any."""
+        return self._snapshot(self._db, repository_id, sha)
+
+    def unsnapshotted(self) -> tuple[Delivery, ...]:
+        """For each commit a captured delivery names and no settled snapshot covers, the first
+        such delivery, in the order received. A commit whose latest attempt was refused is here.
+        """
+        captured = {
+            (fetch.installation, fetch.delivery_id)
+            for fetch in self.fetches()
+            if fetch.code is FetchCode.CAPTURED
+        }
+        found: dict[tuple[int, str], Delivery] = {}
+        for delivery in self.deliveries():
+            if (delivery.installation, delivery.delivery_id) not in captured:
+                continue
+            if delivery.repository_id is None or delivery.sha is None:
+                continue
+            commit = (delivery.repository_id, delivery.sha)
+            latest = self.snapshot(*commit)
+            if latest is None or latest.code is SnapshotCode.REFUSED:
+                found.setdefault(commit, delivery)
+        return tuple(found.values())
+
+    def _snapshot(self, db: sqlite3.Connection, repository_id: int, sha: str) -> Snapshot | None:
+        if self._reading is not None and self._reading < 6:
+            return None
+        row = db.execute(
+            "SELECT * FROM snapshots WHERE repository_id = ? AND sha = ?"
+            " ORDER BY sequence DESC LIMIT 1",
+            (repository_id, sha),
+        ).fetchone()
+        return None if row is None else _snapshot(row)
 
     # Approvals and publications (ADR 0035) -----------------------------------
 
@@ -1035,6 +1128,21 @@ def _fetch(row: sqlite3.Row) -> Fetch:
         status=row["status"],
         stream_sha256=row["stream_sha256"],
         incident_digest=row["incident_digest"],
+    )
+
+
+def _snapshot(row: sqlite3.Row) -> Snapshot:
+    return Snapshot(
+        sequence=row["sequence"],
+        repository_id=row["repository_id"],
+        sha=row["sha"],
+        installation=row["installation"],
+        attempted_ms=row["attempted_ms"],
+        code=SnapshotCode(row["code"]),
+        reason=row["reason"],
+        status=row["status"],
+        tree_sha256=row["tree_sha256"],
+        files=row["files"],
     )
 
 

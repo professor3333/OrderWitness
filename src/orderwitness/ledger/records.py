@@ -277,6 +277,41 @@ class Fetch(StrictModel):
         return self
 
 
+class SnapshotCode(StrEnum):
+    """What one attempt to snapshot a commit's source gave (ADR 0036)."""
+
+    SNAPSHOTTED = "snapshotted"
+    WRONG_COMMIT = "wrong_commit"
+    TOO_LARGE = "too_large"
+    BAD_ARCHIVE = "bad_archive"
+    REFUSED = "refused"
+
+
+class Snapshot(StrictModel):
+    """One attempt to snapshot the source of a captured delivery's commit."""
+
+    sequence: int = Field(ge=1)
+    repository_id: int = Field(ge=1)
+    sha: str = Field(pattern=r"^[0-9a-f]{40}$")
+    installation: int = Field(ge=1)
+    attempted_ms: int = Field(ge=0)
+    code: SnapshotCode
+    reason: str = Field(min_length=1, max_length=DELIVERY_REASON_MAX)
+    status: int | None = Field(default=None, ge=100, le=599)
+    """GitHub's status code, for a refusal."""
+    tree_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    files: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _tree_matches_the_code(self) -> Self:
+        snapshotted = self.code is SnapshotCode.SNAPSHOTTED
+        if (self.tree_sha256 is None) == snapshotted or (self.files is None) == snapshotted:
+            raise ValueError("a snapshot has a tree digest and file count exactly when it was made")
+        if (self.status is None) != (self.code is not SnapshotCode.REFUSED):
+            raise ValueError("a snapshot has a status code exactly when GitHub refused it")
+        return self
+
+
 REPOSITORY_NAME_PATTERN = r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$"
 COMMIT_PATTERN = r"^[0-9a-f]{40}$"
 APPROVER_MAX = 200

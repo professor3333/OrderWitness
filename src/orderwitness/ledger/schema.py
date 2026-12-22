@@ -24,15 +24,16 @@ from orderwitness.ledger.records import (
     IntakeCode,
     PublicationState,
     RunPhase,
+    SnapshotCode,
 )
 from orderwitness.models.enums import Verdict
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 """Stored in SQLite's ``user_version``.
 
 Version 2 added cancellation requests (ADR 0027), version 3 webhook deliveries (ADR 0031),
-version 4 fetches of a delivery's stream (ADR 0034), and version 5 approvals and publications of
-advisory checks (ADR 0035).
+version 4 fetches of a delivery's stream (ADR 0034), version 5 approvals and publications of
+advisory checks (ADR 0035), and version 6 snapshots of a captured delivery's commit (ADR 0036).
 """
 
 
@@ -74,6 +75,8 @@ def _runs() -> str:
 
 
 def _abort(name: str, when: str, message: str) -> str:
+    if "'" in message:
+        raise ValueError(f"a trigger message is an SQL string and cannot hold a quote: {message}")
     return f"CREATE TRIGGER {name} {when}\nBEGIN SELECT RAISE(ABORT, '{message}'); END"
 
 
@@ -310,11 +313,43 @@ PUBLICATION_RULES = [
     ),
 ]
 
+SNAPSHOTS = f"""CREATE TABLE snapshots (
+  sequence INTEGER PRIMARY KEY,
+  repository_id INTEGER NOT NULL CHECK (repository_id >= 1),
+  sha TEXT NOT NULL CHECK (length(sha) = 40),
+  installation INTEGER NOT NULL CHECK (installation >= 1),
+  attempted_ms INTEGER NOT NULL CHECK (attempted_ms >= 0),
+  code TEXT NOT NULL CHECK ({_one_of("code", list(SnapshotCode))}),
+  reason TEXT NOT NULL CHECK (length(reason) BETWEEN 1 AND {DELIVERY_REASON_MAX}),
+  status INTEGER CHECK (status IS NULL OR status BETWEEN 100 AND 599),
+  tree_sha256 TEXT CHECK (tree_sha256 IS NULL OR length(tree_sha256) = 64),
+  files INTEGER CHECK (files IS NULL OR files >= 0),
+  CHECK ((tree_sha256 IS NOT NULL) = (code = 'snapshotted')),
+  CHECK ((files IS NOT NULL) = (code = 'snapshotted')),
+  CHECK ((status IS NOT NULL) = (code = 'refused'))
+) STRICT"""
+
+SNAPSHOT_RULES = [
+    _abort(
+        "snapshots_are_never_updated", "BEFORE UPDATE ON snapshots", "snapshots are never changed"
+    ),
+    _abort(
+        "snapshots_are_never_deleted", "BEFORE DELETE ON snapshots", "snapshots are never deleted"
+    ),
+    _abort(
+        "only_a_refusal_is_tried_again",
+        "BEFORE INSERT ON snapshots WHEN EXISTS (SELECT 1 FROM snapshots"
+        " WHERE repository_id = NEW.repository_id AND sha = NEW.sha AND code <> 'refused')",
+        "a commit is settled once an attempt to snapshot it is not a refusal",
+    ),
+]
+
 ADDED: dict[int, list[str]] = {
     2: [CANCELLATIONS, *CANCELLATION_TRIGGERS],
     3: [DELIVERIES, *DELIVERY_RULES],
     4: [FETCHES, *FETCH_RULES],
     5: [APPROVALS, PUBLICATIONS, *PUBLICATION_RULES],
+    6: [SNAPSHOTS, *SNAPSHOT_RULES],
 }
 """What each version after the first adds to the one before it. Nothing is ever rebuilt."""
 

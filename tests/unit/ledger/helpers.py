@@ -13,6 +13,7 @@ ADDED_TABLES = {
     3: ("deliveries",),
     4: ("fetches",),
     5: ("publications", "approvals"),
+    6: ("snapshots",),
 }
 """The tables each schema version after the first added, in an order they can be dropped in;
 dropping a table takes its triggers too."""
