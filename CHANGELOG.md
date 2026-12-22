@@ -60,6 +60,13 @@ projects.
   read from the stream. A parallel run (`missing_worker_order`), a cut-short session, a collection error, a failure
   without a signature or a predecessor that did not pass every phase gives a reason and no incident. A
   [guide](docs/operations/recording-ci.md) shows a project's CI job with the recorder pinned by SHA-256.
+- `ow fetch` downloads and captures the stream each recorded delivery's run kept
+  ([ADR 0034](docs/decisions/0034-fetching-a-recorded-stream.md)). As a GitHub App, it asks for a token limited to the
+  delivery's repository and Actions read, requires exactly one unexpired `orderwitness-events` artifact of the
+  delivery's run, repository and commit, follows GitHub's redirect without the token, and opens the archive in
+  memory, at most 32 MiB. The ledger (schema 4) records each fetch once with its reason; the stream and incident are
+  kept beside it by SHA-256, and `ow backup` checks and copies them. An outage records nothing, so fetching again
+  retries. `ow status --deliveries` shows each recorded delivery's fetch.
 
 ### Changed
 

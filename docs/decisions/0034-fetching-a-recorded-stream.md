@@ -57,7 +57,9 @@ named by their SHA-256, and the ledger records the delivery, the codes, the reas
 | `bad_archive` | Not a zip holding exactly `ow-events.jsonl` |
 | `refused` | GitHub refused the token or a request (401, 403, 404, 410), with the status |
 
-A transport failure (no connection, a timeout, a 5xx) records nothing, so a later `ow fetch` tries that delivery again.
+A transport failure (no connection, a timeout, a 5xx or a 429) records nothing, so a later `ow fetch` tries that
+delivery again. A delivery whose installation the allowlist no longer approves for its repository is skipped, and
+nothing is recorded or asked of GitHub for it.
 
 ## Alternatives considered
 

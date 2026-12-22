@@ -1,9 +1,10 @@
 # Receiving webhook deliveries from a GitHub App
 
 `ow serve` receives GitHub's deliveries, checks each one and stores the answer in a job ledger
-([ADR 0031](../decisions/0031-webhook-intake.md), [ADR 0032](../decisions/0032-webhook-listener.md)). Nothing runs
-because of a delivery yet: intake records which failed workflow run of which commit was reported, and that is all.
-This guide sets it up once, for one repository you own.
+([ADR 0031](../decisions/0031-webhook-intake.md), [ADR 0032](../decisions/0032-webhook-listener.md)). `ow fetch` then
+downloads the stream each recorded run kept and captures its incident
+([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md)). Nothing runs because of a delivery yet. This guide sets
+it up once, for one repository you own.
 
 ## 1. Create a private GitHub App
 
@@ -20,13 +21,22 @@ On GitHub, go to Settings › Developer settings › GitHub Apps › New GitHub 
   ```
 
   Paste the same value into the App's settings. `ow serve` refuses a secret file that anyone else may read.
-- **Permissions:** Actions, read-only, so that a later step can fetch the failed run's incident. Nothing else.
+- **Permissions:** Actions, read-only, so that `ow fetch` can download the failed run's stream. Nothing else.
   OrderWitness never needs write access to code, pull requests or branches.
 - **Events:** Workflow run only.
 - **Where can this App be installed:** only on this account. A public App could be installed by anyone, and every
   delivery from their installations would be stored as refused.
 
-Create it, then install it (Install App) on **one** repository: the one whose CI runs the recorder.
+Create it, then install it (Install App) on **one** repository: the one whose CI runs the recorder
+([recording a project's CI run](recording-ci.md) shows the job).
+
+For `ow fetch`, note the **Client ID** on the App's General page, and under "Private keys" choose "Generate a private
+key". Keep the downloaded file beside the secret, readable by you only:
+
+```bash
+mv ~/Downloads/YOUR-APP.*.private-key.pem ~/.config/orderwitness-intake/app.pem
+chmod 600 ~/.config/orderwitness-intake/app.pem
+```
 
 ## 2. Write the allowlist
 
@@ -78,6 +88,36 @@ delivery 0b7c…: recorded (202): run 123456 failed
 The App's Advanced tab shows each delivery and the status the listener gave it. Redelivering one from there gets the
 same answer, marked `as first answered`, and stores nothing new. `ow status --ledger ~/orderwitness/intake.db
 --deliveries` lists every stored delivery with its answer, without changing the ledger.
+
+## 6. Fetch a recorded run's stream
+
+```bash
+uv run ow fetch --ledger ~/orderwitness/intake.db \
+  --allowlist ~/.config/orderwitness-intake/allowlist.json \
+  --app-client-id YOUR_CLIENT_ID --app-key ~/.config/orderwitness-intake/app.pem
+```
+
+For each recorded delivery not fetched yet, it asks GitHub for a token limited to that repository and Actions read,
+downloads the run's `orderwitness-events` artifact and captures it as `ow capture` does. It prints one line per
+delivery; a captured incident is written beside the ledger, in `intake.db.incidents/`, under its digest:
+
+```text
+delivery 0b7c…: captured: tests/test_config.py::test_default failed in call with builtins.AssertionError at tests/test_config.py:7, after 41 tests
+  incident /Users/you/orderwitness/intake.db.incidents/5e1f….json
+```
+
+Each delivery is fetched once; `--delivery ID` shows the outcome again. If GitHub cannot be reached, the command
+stops with exit status 3 and records nothing for that delivery, so running it again tries again. A captured incident
+still needs a recipe and an approved image before `ow confirm` can replay it.
+
+| Fetch | When |
+|:--|:--|
+| captured | The stream gave an incident |
+| an `ow capture` reason | The stream was downloaded but gave no incident, such as `missing_worker_order` for a parallel run |
+| no_artifact, ambiguous | The run kept no unexpired `orderwitness-events` artifact, or more than one |
+| wrong_run | The artifact names another run, repository or commit than the delivery |
+| too_large, bad_archive | The artifact or its file is over 32 MiB, or the archive does not hold exactly `ow-events.jsonl` |
+| refused | GitHub refused the token or a request, with its status: check the App's permission and installation |
 
 ## What each answer means
 
