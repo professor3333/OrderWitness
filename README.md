@@ -213,6 +213,8 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
 | `ow investigate` | Runs one incident as a ledger job: the references, a ranked search, one observing replay of the pair, then restores of what the polluter changed, chosen by the fixed policy or, when given, a pinned local model; `--replay` shows a finished job from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
 | `ow cancel` | Records a request to cancel a ledger run: its job stops before the next replay or model call, freezes nothing and closes the run as cancelled. A run no worker holds is closed at once, with what it left open settled | the run is closed as cancelled | a worker still holds it, and will close it |
+| `ow backup` | Copies a job ledger, with SQLite's backup API so the copy is consistent while a job runs, and the receipts beside it into a new directory; every receipt and frozen claim the ledger committed must be there with its digest | a whole backup | |
+| `ow restore` | Rebuilds a ledger from a backup at a new path, after checking every file against its manifest, then cancels each run that could still spend, so the copy never pays again for steps the original may have taken | every run settled | a run waits for a lease recorded in the backup |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
 | `ow existing-tool` | Runs the pinned detect-test-pollution on the captured order, in the same container boundary, for the paired comparison | it named a polluter | it did not, or it was not run |
 | `ow verify` | Five arms ×3: alone, pair, restore, sham, transfer. Unsigned, for exploration | mechanism supported | order witness only or inconclusive |
@@ -283,7 +285,8 @@ flowchart LR
    verdict. Anyone can check it with the public key alone, using `ow check`.
 
 `ow investigate` runs steps 1 to 4 as one **job**. Every replay is paid for in a SQLite ledger that reserves its worst
-case first, so a crashed job resumes instead of paying twice, and `ow cancel` stops one before its next paid step. The
+case first, so a crashed job resumes instead of paying twice, and `ow cancel` stops one before its next paid step.
+`ow backup` and `ow restore` copy a ledger with its receipts, and a restored copy never pays twice either. The
 fixed policy decides each step. A pinned local model is asked only when the polluter changed several values. Neither can
 accept its own claim.
 
@@ -356,7 +359,8 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 - [ ] A code index for `locate` and `read`
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
-- [ ] GitHub check, webhook intake, backup and restore (milestone 6)
+- [x] Backup and restore of a job ledger and its receipts ([ADR 0028](docs/decisions/0028-ledger-backup-and-restore.md))
+- [ ] GitHub check and webhook intake (milestone 6)
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
@@ -376,7 +380,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
-| ⬜ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | planned |
+| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore done (ADR 0028); GitHub check and webhook intake planned |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
@@ -505,6 +509,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0024](docs/decisions/0024-claim-only-what-was-rescued.md) | Job policy 6: offer a model a mechanism claim only for a handle whose restore rescued the victim |
 | [0025](docs/decisions/0025-comparison-arms.md) | The arms of the paired comparison: what each one gets, and what it may use |
 | [0027](docs/decisions/0027-cancelling-a-job.md) | Cancel a job by a request in the ledger: its next step is refused, and its run closes as cancelled |
+| [0028](docs/decisions/0028-ledger-backup-and-restore.md) | Back up a ledger with SQLite's backup API and its receipts; a restore cancels every run that could still spend |
 </details>
 
 ## Limitations

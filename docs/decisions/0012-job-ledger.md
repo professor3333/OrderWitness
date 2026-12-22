@@ -122,3 +122,7 @@ conflict. A duplicated submission or webhook delivery therefore maps to one run.
   `reserve()` refuses it, so its job stops before its next paid step and closes the run as cancelled. The request is
   a row in a new append-only table, which is added to a version 1 ledger when it opens
   ([ADR 0027](0027-cancelling-a-job.md)).
+- **2026-12-22: backup and restore.** `ow backup` copies a ledger with SQLite's online backup API, then the stores
+  beside it, and checks every committed receipt against its digest. `ow restore` writes only to a new path and cancels
+  each run that could still spend, because the original may have paid for steps after the backup
+  ([ADR 0028](0028-ledger-backup-and-restore.md)).

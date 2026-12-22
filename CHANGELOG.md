@@ -17,6 +17,12 @@ projects.
   a request in the ledger, and the run reserves nothing more. The job stops before its next replay or model call,
   freezes nothing and closes the run as cancelled, keeping every receipt. A run that no worker holds is closed at
   once, and what it left open is settled as resuming settles it.
+- `ow backup --ledger PATH --to DIR` and `ow restore DIR --ledger PATH`
+  ([ADR 0028](docs/decisions/0028-ledger-backup-and-restore.md), [#144]). A backup copies the database with SQLite's
+  online backup API, so it is consistent while a job runs, then the receipts, decisions and frozen claims beside it. It
+  checks that each one the ledger committed is there with its digest, and writes a manifest of every file's SHA-256
+  last. A restore never overwrites and refuses a changed, missing or extra file. It then cancels every run that could
+  still spend, because the original may have paid for steps after the backup.
 
 ### Changed
 
@@ -474,3 +480,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#135]: https://github.com/professor3333/OrderWitness/issues/135
 [#138]: https://github.com/professor3333/OrderWitness/issues/138
 [#142]: https://github.com/professor3333/OrderWitness/issues/142
+[#144]: https://github.com/professor3333/OrderWitness/issues/144
