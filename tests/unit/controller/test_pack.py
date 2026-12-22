@@ -1,5 +1,6 @@
 """The context pack renders the same facts the same way, and fits a measured budget."""
 
+import hashlib
 import json
 from dataclasses import replace
 
@@ -7,6 +8,7 @@ import pytest
 
 from orderwitness.controller.pack import (
     MAX_SUSPECTS,
+    SOURCE_TOKENS,
     JobFacts,
     StateOption,
     Suspect,
@@ -18,7 +20,7 @@ from orderwitness.controller.pack import (
 from orderwitness.controller.steps import Actor, Step
 from orderwitness.models.enums import Phase, ProbeResult
 from orderwitness.models.handle import StateHandle
-from orderwitness.prompts import SYSTEM, TASK, load
+from orderwitness.prompts import READING_SYSTEM, READING_TASK, SYSTEM, TASK, load
 from orderwitness.providers.base import Message, Role
 from orderwitness.tools.actions import DECISION, Tool
 from orderwitness.tools.observe import Observed
@@ -74,6 +76,8 @@ def test_the_prompts_are_versioned_files_with_stable_digests() -> None:
     assert (system.name, task.name) == ("system/v3", "task/v2")
     assert (V1_SYSTEM.sha256[:12], V1_TASK.sha256[:12]) == ("220d411a5465", "43f0144fc1a3")
     assert (load("system/v2").sha256[:12], task.sha256[:12]) == ("c8cc38b10cf7", "02d703f1df15")
+    reading = load(READING_SYSTEM).sha256[:12], load(READING_TASK).sha256[:12]
+    assert reading == ("dd962de50096", "63c59a51305c")
     assert system.sha256 == load(SYSTEM).sha256
     assert "$victim" in task.text
     with pytest.raises(ValueError, match="kind/version"):
@@ -248,3 +252,84 @@ def test_the_v2_task_names_the_witnessed_pair_and_the_handles_its_polluter_write
     assert "H1 = env:OW_STATE, written by test 2\n" in text
     assert "H3 = env:OW_DECOY, written by tests 1, 2 (restored in step 2; not again)" in text
     assert "H2 = env:OW_OTHER" not in text
+
+
+READING = load(READING_SYSTEM), load(READING_TASK)
+POLICY_6_PACK = "cfba4edb78f2fa50eb70b8057c656ba1d27b22a0a858f1c33eff4f0a3d3795eb"
+"""A policy 6 pack, as the code before reads rendered it."""
+SOURCE_LINE = "    OW_READ_MARKER = 'the code itself'"
+
+
+def read_step(
+    number: int, *, offset: int = 0, lines: int = 3, following: int | None = None
+) -> Step:
+    decision = DECISION.validate_json(
+        json.dumps(
+            {
+                "action": "read",
+                "args": {"span_id": "S1", "offset": offset, "lines": lines},
+                "prediction": "the victim reads OW_STATE",
+            }
+        )
+    )
+    shown = [f"{10 + offset + n}| {SOURCE_LINE} {n}" for n in range(lines)]
+    answer = {
+        "blob": "0" * 12,
+        "lines": shown,
+        "next_offset": following,
+        "path": "tests/test_x.py",
+        "qualname": "test_victim",
+        "span": "S1",
+    }
+    output = json.dumps(answer, sort_keys=True, separators=(",", ":"))
+    return Step(
+        number=number,
+        actor=Actor.MODEL,
+        decision=decision,
+        result=ToolResult(tool=Tool.READ, dispatched=True, output=output),
+    )
+
+
+def test_a_read_step_names_its_span_and_lines_and_never_the_source() -> None:
+    step = read_step(3)
+    line = describe(step)
+    assert line.endswith("-> S1: lines 10-12 of tests/test_x.py test_victim")
+    assert "OW_READ_MARKER" not in line
+    assert report(step) == line
+
+
+def test_only_the_newest_read_is_shown_under_source() -> None:
+    system, task = READING
+    older = read_step(2)
+    newer = read_step(5, offset=3, lines=2, following=5)
+    text = pack(FACTS, [probe_step(1), older, newer], system=system, task=task)[1].content
+    source = text.split("DATA, the newest read's lines, numbered as in the file:\n", 1)[1]
+    assert source.startswith("step 5, S1: lines 13-14 of tests/test_x.py test_victim\n")
+    assert f"13| {SOURCE_LINE} 0\n14| {SOURCE_LINE} 1\n" in source
+    assert "(read S1 from offset 5 on)" in source
+    assert f"10| {SOURCE_LINE}" not in text
+    assert "2. model:" in text
+
+
+def test_before_any_read_the_source_section_says_so() -> None:
+    system, task = READING
+    text = pack(FACTS, [probe_step(1)], system=system, task=task)[1].content
+    assert "numbered as in the file:\nnone read yet\n" in text
+
+
+def test_a_long_read_is_cut_at_a_line_and_says_where_to_read_on() -> None:
+    system, task = READING
+    step = read_step(4, offset=2, lines=100)
+    text = pack(FACTS, [step], system=system, task=task)[1].content
+    source = text.split("numbered as in the file:\n", 1)[1].split("\n\nBUDGET", 1)[0]
+    shown = [line for line in source.splitlines() if "| " in line]
+    assert 0 < len(shown) < 100
+    assert source.endswith(f"(read S1 from offset {2 + len(shown)} on)")
+    assert len(source.encode()) <= SOURCE_TOKENS * 3
+
+
+def test_a_policy_6_pack_is_the_one_it_was_before_reads() -> None:
+    steps = [probe_step(1), probe_step(2), probe_step(3, actor=Actor.POLICY)]
+    text = "\n".join(m.content for m in pack(FACTS, steps))
+    assert "none read yet" not in text
+    assert hashlib.sha256(text.encode()).hexdigest() == POLICY_6_PACK
