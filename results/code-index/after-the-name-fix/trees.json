@@ -1,0 +1,705 @@
+{
+  "trees": [
+    {
+      "recipe": "PyJsonFriendly",
+      "incidents": [
+        "PyJsonFriendly-test-01"
+      ],
+      "tree": "463c6ff74b72af8ad1941992a01e9e2cc076fdb9c824c50b7e0c6a4e84b056a8",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0094,
+      "files": 8,
+      "unsupported": [],
+      "definitions": 23,
+      "by_kind": {
+        "test": 8,
+        "fixture": 0,
+        "setup": 0,
+        "class": 7,
+        "function": 8
+      }
+    },
+    {
+      "recipe": "anonapi",
+      "incidents": [
+        "anonapi-factory-sequence"
+      ],
+      "tree": "9ed521265a17b8ba41b346f79a013b09a54c5e4dda732a679f073d4b0b493507",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.1802,
+      "files": 61,
+      "unsupported": [],
+      "definitions": 548,
+      "by_kind": {
+        "test": 111,
+        "fixture": 37,
+        "setup": 0,
+        "class": 120,
+        "function": 280
+      }
+    },
+    {
+      "recipe": "authnzerver",
+      "incidents": [
+        "authnzerver-create-user"
+      ],
+      "tree": "60b06b573b25ee526f322557b6bc052bc4efa72652afff3b5ace3f0baa1a1711",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.5522,
+      "files": 75,
+      "unsupported": [
+        {
+          "path": "authnzerver/actions/apikey.py",
+          "note": "its path looks like a secret"
+        },
+        {
+          "path": "authnzerver/actions/apikey_nosession.py",
+          "note": "its path looks like a secret"
+        },
+        {
+          "path": "authnzerver/tests/test_apikey_nosession.py",
+          "note": "its path looks like a secret"
+        }
+      ],
+      "definitions": 494,
+      "by_kind": {
+        "test": 81,
+        "fixture": 1,
+        "setup": 0,
+        "class": 63,
+        "function": 349
+      }
+    },
+    {
+      "recipe": "chuda",
+      "incidents": [
+        "chuda-verbose"
+      ],
+      "tree": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.053,
+      "files": 24,
+      "unsupported": [],
+      "definitions": 182,
+      "by_kind": {
+        "test": 28,
+        "fixture": 0,
+        "setup": 0,
+        "class": 47,
+        "function": 107
+      }
+    },
+    {
+      "recipe": "clashogram",
+      "incidents": [
+        "clashogram-lang"
+      ],
+      "tree": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0418,
+      "files": 3,
+      "unsupported": [],
+      "definitions": 169,
+      "by_kind": {
+        "test": 42,
+        "fixture": 0,
+        "setup": 6,
+        "class": 18,
+        "function": 103
+      }
+    },
+    {
+      "recipe": "coinbase-commerce-python",
+      "incidents": [
+        "coinbase-commerce-python-resource-map"
+      ],
+      "tree": "b5a10b24714a0359cd31ae15880f075f102129fc0eca6da61179c0ba326dc7cd",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0713,
+      "files": 46,
+      "unsupported": [],
+      "definitions": 227,
+      "by_kind": {
+        "test": 79,
+        "fixture": 0,
+        "setup": 0,
+        "class": 61,
+        "function": 87
+      }
+    },
+    {
+      "recipe": "config-better",
+      "incidents": [
+        "config-better-xdg-cache"
+      ],
+      "tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0164,
+      "files": 4,
+      "unsupported": [],
+      "definitions": 51,
+      "by_kind": {
+        "test": 22,
+        "fixture": 0,
+        "setup": 7,
+        "class": 8,
+        "function": 14
+      }
+    },
+    {
+      "recipe": "cornice.ext.swagger",
+      "incidents": [
+        "cornice.ext.swagger-spec"
+      ],
+      "tree": "81f5a6945916a87fe96da22215b8c46cc23773de9f2e7f3743512bef404e0af0",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0831,
+      "files": 21,
+      "unsupported": [],
+      "definitions": 353,
+      "by_kind": {
+        "test": 105,
+        "fixture": 0,
+        "setup": 13,
+        "class": 119,
+        "function": 116
+      }
+    },
+    {
+      "recipe": "crom",
+      "incidents": [
+        "crom-auto-id"
+      ],
+      "tree": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.1502,
+      "files": 28,
+      "unsupported": [
+        {
+          "path": "examples/example.py",
+          "note": "does not parse under this Python"
+        },
+        {
+          "path": "examples/json-to-lod.py",
+          "note": "does not parse under this Python"
+        },
+        {
+          "path": "examples/knoedler-to-lod.py",
+          "note": "does not parse under this Python"
+        },
+        {
+          "path": "examples/sales-to-lod.py",
+          "note": "does not parse under this Python"
+        },
+        {
+          "path": "utils/old/merge_inverses.py",
+          "note": "does not parse under this Python"
+        }
+      ],
+      "definitions": 215,
+      "by_kind": {
+        "test": 84,
+        "fixture": 0,
+        "setup": 9,
+        "class": 29,
+        "function": 93
+      }
+    },
+    {
+      "recipe": "django-hug",
+      "incidents": [
+        "django-hug-camelcase"
+      ],
+      "tree": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0516,
+      "files": 32,
+      "unsupported": [],
+      "definitions": 168,
+      "by_kind": {
+        "test": 27,
+        "fixture": 2,
+        "setup": 0,
+        "class": 26,
+        "function": 113
+      }
+    },
+    {
+      "recipe": "easypy",
+      "incidents": [
+        "easypy-multiexception"
+      ],
+      "tree": "3d08b38937b880a25b2240d53c29a06e364015b3a0bc4b25b85e66986d61fc39",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.3999,
+      "files": 64,
+      "unsupported": [],
+      "definitions": 1495,
+      "by_kind": {
+        "test": 171,
+        "fixture": 4,
+        "setup": 0,
+        "class": 245,
+        "function": 1075
+      }
+    },
+    {
+      "recipe": "engfmt",
+      "incidents": [
+        "engfmt-constants"
+      ],
+      "tree": "93a8a5d452f7c8bb9751b551639c07b96418b01e0a074a988cce002ca8d631d3",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.028,
+      "files": 8,
+      "unsupported": [],
+      "definitions": 44,
+      "by_kind": {
+        "test": 6,
+        "fixture": 0,
+        "setup": 0,
+        "class": 3,
+        "function": 35
+      }
+    },
+    {
+      "recipe": "epsagon-python",
+      "incidents": [
+        "epsagon-python-disable"
+      ],
+      "tree": "2f7612da537e4c1c3186c25e2b2ea5573f86548d599d4b05e6ce86af75d788b3",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.2632,
+      "files": 107,
+      "unsupported": [],
+      "definitions": 684,
+      "by_kind": {
+        "test": 112,
+        "fixture": 6,
+        "setup": 0,
+        "class": 107,
+        "function": 459
+      }
+    },
+    {
+      "recipe": "fissa",
+      "incidents": [
+        "fissa-lowmemory"
+      ],
+      "tree": "1448cce46634aee65b81801a0b5dd3b7654904fac3c2fabf801ccd3fe549d99a",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.1922,
+      "files": 26,
+      "unsupported": [],
+      "definitions": 208,
+      "by_kind": {
+        "test": 110,
+        "fixture": 0,
+        "setup": 6,
+        "class": 15,
+        "function": 77
+      }
+    },
+    {
+      "recipe": "identixone-python",
+      "incidents": [
+        "identixone-environ",
+        "identixone-token",
+        "identixone-version"
+      ],
+      "tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0663,
+      "files": 48,
+      "unsupported": [],
+      "definitions": 213,
+      "by_kind": {
+        "test": 65,
+        "fixture": 0,
+        "setup": 1,
+        "class": 30,
+        "function": 117
+      }
+    },
+    {
+      "recipe": "knack",
+      "incidents": [
+        "knack-parser-error"
+      ],
+      "tree": "109d8e8627bfe40eee0e67b002787dcd076c3cee76f2ec3d83af8efc244ead0e",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.2807,
+      "files": 50,
+      "unsupported": [],
+      "definitions": 769,
+      "by_kind": {
+        "test": 232,
+        "fixture": 0,
+        "setup": 20,
+        "class": 115,
+        "function": 402
+      }
+    },
+    {
+      "recipe": "l293d",
+      "incidents": [
+        "l293d-force-selection"
+      ],
+      "tree": "08a6ce9064fd4665d37b5fa88183e4f308bda5d14238d8c6d75339424e47fb51",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0244,
+      "files": 6,
+      "unsupported": [],
+      "definitions": 40,
+      "by_kind": {
+        "test": 9,
+        "fixture": 0,
+        "setup": 0,
+        "class": 6,
+        "function": 25
+      }
+    },
+    {
+      "recipe": "limitediterables",
+      "incidents": [
+        "limitediterables-sleep"
+      ],
+      "tree": "579af5ab4470ef9d1bbb158375fcebc2c34e8a2b266c77281b49f4983af1ef85",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0059,
+      "files": 5,
+      "unsupported": [],
+      "definitions": 8,
+      "by_kind": {
+        "test": 4,
+        "fixture": 0,
+        "setup": 0,
+        "class": 1,
+        "function": 3
+      }
+    },
+    {
+      "recipe": "ljson",
+      "incidents": [
+        "ljson-delete"
+      ],
+      "tree": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.1092,
+      "files": 21,
+      "unsupported": [],
+      "definitions": 250,
+      "by_kind": {
+        "test": 33,
+        "fixture": 0,
+        "setup": 0,
+        "class": 16,
+        "function": 201
+      }
+    },
+    {
+      "recipe": "logx",
+      "incidents": [
+        "logx-plain-output"
+      ],
+      "tree": "16b6208d8121b304772bbb2b63144575a400a5df5e042b8fcc80151d0296b508",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0169,
+      "files": 9,
+      "unsupported": [],
+      "definitions": 37,
+      "by_kind": {
+        "test": 7,
+        "fixture": 0,
+        "setup": 0,
+        "class": 2,
+        "function": 28
+      }
+    },
+    {
+      "recipe": "metcli",
+      "incidents": [
+        "metcli-met-request"
+      ],
+      "tree": "f90907a1c0e3e995d10f1fcfd21d7265a7496b91d4996869079e98b260dadf03",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0065,
+      "files": 5,
+      "unsupported": [],
+      "definitions": 9,
+      "by_kind": {
+        "test": 3,
+        "fixture": 0,
+        "setup": 0,
+        "class": 0,
+        "function": 6
+      }
+    },
+    {
+      "recipe": "multiindex",
+      "incidents": [
+        "multiindex-session-fixture"
+      ],
+      "tree": "2549955ae0bb368816bdd2dce8d4083b0b2a34692776a84a9a7cb78cc259fdb9",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0169,
+      "files": 9,
+      "unsupported": [],
+      "definitions": 81,
+      "by_kind": {
+        "test": 8,
+        "fixture": 4,
+        "setup": 0,
+        "class": 18,
+        "function": 51
+      }
+    },
+    {
+      "recipe": "myr-base",
+      "incidents": [
+        "myr-base-shared-task"
+      ],
+      "tree": "8404faa7b2d169885fecd122903077eda57a3bfff7d7a75c4f56796b5baafcf4",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0064,
+      "files": 6,
+      "unsupported": [],
+      "definitions": 14,
+      "by_kind": {
+        "test": 4,
+        "fixture": 0,
+        "setup": 0,
+        "class": 3,
+        "function": 7
+      }
+    },
+    {
+      "recipe": "parse_it",
+      "incidents": [
+        "parse_it-envvar"
+      ],
+      "tree": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0693,
+      "files": 20,
+      "unsupported": [],
+      "definitions": 152,
+      "by_kind": {
+        "test": 123,
+        "fixture": 0,
+        "setup": 0,
+        "class": 2,
+        "function": 27
+      }
+    },
+    {
+      "recipe": "policyuniverse",
+      "incidents": [
+        "policyuniverse-expand"
+      ],
+      "tree": "11addaabcce601e6a7ac91fd6ef7caba2429a0e63ac6e5f37a3e7b88231a1602",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0575,
+      "files": 19,
+      "unsupported": [],
+      "definitions": 136,
+      "by_kind": {
+        "test": 31,
+        "fixture": 0,
+        "setup": 2,
+        "class": 13,
+        "function": 90
+      }
+    },
+    {
+      "recipe": "pyMeterBus",
+      "incidents": [
+        "pyMeterBus-debug"
+      ],
+      "tree": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.1603,
+      "files": 43,
+      "unsupported": [],
+      "definitions": 586,
+      "by_kind": {
+        "test": 210,
+        "fixture": 0,
+        "setup": 17,
+        "class": 53,
+        "function": 306
+      }
+    },
+    {
+      "recipe": "pydbvolve",
+      "incidents": [
+        "pydbvolve-load-config"
+      ],
+      "tree": "29486ec354d63094b298962543e7d77d23ef6a9b5067e602139cc7c674dc4796",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0943,
+      "files": 8,
+      "unsupported": [],
+      "definitions": 160,
+      "by_kind": {
+        "test": 64,
+        "fixture": 0,
+        "setup": 0,
+        "class": 5,
+        "function": 91
+      }
+    },
+    {
+      "recipe": "scikit-hep",
+      "incidents": [
+        "scikit-hep-numpydataset"
+      ],
+      "tree": "72e713fe618d057ccc5b02bfe18ba08db9a46dd7c9ec801326593be497663c0d",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.2237,
+      "files": 42,
+      "unsupported": [],
+      "definitions": 450,
+      "by_kind": {
+        "test": 56,
+        "fixture": 2,
+        "setup": 0,
+        "class": 30,
+        "function": 362
+      }
+    },
+    {
+      "recipe": "sporco",
+      "incidents": [
+        "sporco-plot"
+      ],
+      "tree": "9ffe239cb3b177ffc915e3da7e6a129377ffccfec2a81c6a507742d09b608201",
+      "same_tree_as_jobs": true,
+      "build_seconds": 1.0356,
+      "files": 180,
+      "unsupported": [],
+      "definitions": 1974,
+      "by_kind": {
+        "test": 546,
+        "fixture": 0,
+        "setup": 58,
+        "class": 212,
+        "function": 1158
+      }
+    },
+    {
+      "recipe": "sqs-polling",
+      "incidents": [
+        "sqs-polling-session"
+      ],
+      "tree": "bf880920bf5955f25dd8095b98c3194a804d0dc735a637139599fac7d5f6dfc9",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.012,
+      "files": 9,
+      "unsupported": [],
+      "definitions": 22,
+      "by_kind": {
+        "test": 9,
+        "fixture": 0,
+        "setup": 0,
+        "class": 1,
+        "function": 12
+      }
+    },
+    {
+      "recipe": "terrascan",
+      "incidents": [
+        "terrascan-failures"
+      ],
+      "tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.1061,
+      "files": 9,
+      "unsupported": [],
+      "definitions": 170,
+      "by_kind": {
+        "test": 3,
+        "fixture": 0,
+        "setup": 0,
+        "class": 7,
+        "function": 160
+      }
+    },
+    {
+      "recipe": "tokendito",
+      "incidents": [
+        "tokendito-settings"
+      ],
+      "tree": "0990157aa26c577584b6b2a9d2477da2f7fd71e3fb90575888792aa2f46635a7",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0602,
+      "files": 14,
+      "unsupported": [],
+      "definitions": 87,
+      "by_kind": {
+        "test": 23,
+        "fixture": 5,
+        "setup": 0,
+        "class": 0,
+        "function": 59
+      }
+    },
+    {
+      "recipe": "vcdriver",
+      "incidents": [
+        "vcdriver-config"
+      ],
+      "tree": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0779,
+      "files": 14,
+      "unsupported": [],
+      "definitions": 174,
+      "by_kind": {
+        "test": 82,
+        "fixture": 3,
+        "setup": 0,
+        "class": 13,
+        "function": 76
+      }
+    },
+    {
+      "recipe": "wcraas_common",
+      "incidents": [
+        "wcraas_common-env"
+      ],
+      "tree": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.0167,
+      "files": 8,
+      "unsupported": [],
+      "definitions": 36,
+      "by_kind": {
+        "test": 7,
+        "fixture": 0,
+        "setup": 0,
+        "class": 4,
+        "function": 25
+      }
+    },
+    {
+      "recipe": "webssh",
+      "incidents": [
+        "webssh-maxconn"
+      ],
+      "tree": "446a9ac0af26bb267a5d9111f67c2a300e21170707c4b8647a3a9625b9fd10f6",
+      "same_tree_as_jobs": true,
+      "build_seconds": 0.124,
+      "files": 19,
+      "unsupported": [],
+      "definitions": 240,
+      "by_kind": {
+        "test": 89,
+        "fixture": 0,
+        "setup": 4,
+        "class": 33,
+        "function": 114
+      }
+    }
+  ]
+}

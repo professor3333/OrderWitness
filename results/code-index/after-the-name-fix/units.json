@@ -1,0 +1,1071 @@
+{
+  "summary": {
+    "declared": "results/code-index/DECLARED.md at 46b9abf",
+    "code_commit": "94a64e03878601711025587164e361558ed4c22a",
+    "index_version": 1,
+    "python": "3.12.6",
+    "machine": "arm64",
+    "started": "2026-12-22T03:44:14Z",
+    "load_before": "9:29  up 4 days, 22:53, 1 user, load averages: 4.85 5.34 4.73",
+    "load_after": "9:29  up 4 days, 22:53, 1 user, load averages: 4.70 5.30 4.72",
+    "units": 11,
+    "units_measured": 11,
+    "left_out": [],
+    "index_hits_at_5": 5,
+    "text_hits_at_5": 3
+  },
+  "units": [
+    {
+      "incident": "chuda-verbose",
+      "handle": "attr:chuda.utils:DEFAULT_LOGGER_CONFIG",
+      "polluter": "tests/test_app.py::test_verbose[argv0]",
+      "query": "DEFAULT_LOGGER_CONFIG",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "tests/test_app.py",
+          "name": "test_verbose",
+          "lines": [
+            61,
+            65
+          ]
+        }
+      ],
+      "index": {
+        "matches": 0,
+        "all_hits_at": [],
+        "top": [],
+        "first_hit": null
+      },
+      "text": {
+        "matches": 2,
+        "all_hits_at": [],
+        "top": [
+          {
+            "path": "chuda/app.py",
+            "qualname": "App",
+            "kind": "class",
+            "lines": [
+              12,
+              264
+            ],
+            "hit": false
+          },
+          {
+            "path": "chuda/app.py",
+            "qualname": "App.__init_logging",
+            "kind": "function",
+            "lines": [
+              140,
+              162
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      }
+    },
+    {
+      "incident": "clashogram-lang",
+      "handle": "env:LANG",
+      "polluter": "test_everything.py::MessageFactoryTestCase::test_format_time_fa",
+      "query": "LANG",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "test_everything.py",
+          "name": "test_format_time_fa",
+          "lines": [
+            223,
+            226
+          ]
+        },
+        {
+          "role": "setup",
+          "path": "test_everything.py",
+          "name": "setUp",
+          "lines": [
+            202,
+            204
+          ]
+        }
+      ],
+      "index": {
+        "matches": 4,
+        "all_hits_at": [
+          1
+        ],
+        "top": [
+          {
+            "path": "test_everything.py",
+            "qualname": "MessageFactoryTestCase.test_format_time_fa",
+            "kind": "test",
+            "lines": [
+              223,
+              226
+            ],
+            "edge": "writes env LANG",
+            "hit": true
+          },
+          {
+            "path": "test_everything.py",
+            "qualname": "MessageFactoryTestCase._setlocale",
+            "kind": "function",
+            "lines": [
+              206,
+              210
+            ],
+            "edge": "writes env LANGUAGE",
+            "hit": false
+          },
+          {
+            "path": "test_everything.py",
+            "qualname": "MessageFactoryTestCase.test_format_time_default",
+            "kind": "test",
+            "lines": [
+              218,
+              221
+            ],
+            "edge": "writes env LANGUAGE",
+            "hit": false
+          },
+          {
+            "path": "test_everything.py",
+            "qualname": "MessageFactoryTestCase.test_format_time_fa_IR",
+            "kind": "test",
+            "lines": [
+              228,
+              231
+            ],
+            "edge": "writes env LANGUAGE",
+            "hit": false
+          }
+        ],
+        "first_hit": 1
+      },
+      "text": {
+        "matches": 7,
+        "all_hits_at": [
+          6
+        ],
+        "top": [
+          {
+            "path": "clashogram/_clashogram.py",
+            "qualname": "MessageFactory",
+            "kind": "class",
+            "lines": [
+              428,
+              609
+            ],
+            "hit": false
+          },
+          {
+            "path": "clashogram/_clashogram.py",
+            "qualname": "MessageFactory.format_time",
+            "kind": "function",
+            "lines": [
+              579,
+              590
+            ],
+            "hit": false
+          },
+          {
+            "path": "test_everything.py",
+            "qualname": "MessageFactoryTestCase",
+            "kind": "class",
+            "lines": [
+              201,
+              236
+            ],
+            "hit": false
+          },
+          {
+            "path": "test_everything.py",
+            "qualname": "MessageFactoryTestCase._setlocale",
+            "kind": "function",
+            "lines": [
+              206,
+              210
+            ],
+            "hit": false
+          },
+          {
+            "path": "test_everything.py",
+            "qualname": "MessageFactoryTestCase.test_format_time_default",
+            "kind": "test",
+            "lines": [
+              218,
+              221
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      }
+    },
+    {
+      "incident": "config-better-xdg-cache",
+      "handle": "env:XDG_CACHE_HOME",
+      "polluter": "tests/test___init__.py::TestXDG::test_xdg_data",
+      "query": "XDG_CACHE_HOME",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "tests/test___init__.py",
+          "name": "test_xdg_data",
+          "lines": [
+            194,
+            196
+          ]
+        },
+        {
+          "role": "setup",
+          "path": "tests/test___init__.py",
+          "name": "setUpClass",
+          "lines": [
+            178,
+            186
+          ]
+        }
+      ],
+      "index": {
+        "matches": 3,
+        "all_hits_at": [
+          3
+        ],
+        "top": [
+          {
+            "path": "tests/test___init__.py",
+            "qualname": "TestMakedirs.setUpClass",
+            "kind": "setup",
+            "lines": [
+              11,
+              26
+            ],
+            "edge": "writes env XDG_CACHE_HOME",
+            "hit": false
+          },
+          {
+            "path": "tests/test___init__.py",
+            "qualname": "TestRmdirs.setUpClass",
+            "kind": "setup",
+            "lines": [
+              42,
+              58
+            ],
+            "edge": "writes env XDG_CACHE_HOME",
+            "hit": false
+          },
+          {
+            "path": "tests/test___init__.py",
+            "qualname": "TestXDG.setUpClass",
+            "kind": "setup",
+            "lines": [
+              177,
+              186
+            ],
+            "edge": "writes env XDG_CACHE_HOME",
+            "hit": true
+          }
+        ],
+        "first_hit": 3
+      },
+      "text": {
+        "matches": 9,
+        "all_hits_at": [
+          9
+        ],
+        "top": [
+          {
+            "path": "configbetter/__init__.py",
+            "qualname": "Config",
+            "kind": "class",
+            "lines": [
+              14,
+              163
+            ],
+            "hit": false
+          },
+          {
+            "path": "configbetter/__init__.py",
+            "qualname": "Config.__init__",
+            "kind": "function",
+            "lines": [
+              19,
+              45
+            ],
+            "hit": false
+          },
+          {
+            "path": "configbetter/__init__.py",
+            "qualname": "Config.cache",
+            "kind": "function",
+            "lines": [
+              103,
+              129
+            ],
+            "hit": false
+          },
+          {
+            "path": "tests/test___init__.py",
+            "qualname": "TestMakedirs",
+            "kind": "class",
+            "lines": [
+              10,
+              39
+            ],
+            "hit": false
+          },
+          {
+            "path": "tests/test___init__.py",
+            "qualname": "TestMakedirs.setUpClass",
+            "kind": "setup",
+            "lines": [
+              11,
+              26
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      }
+    },
+    {
+      "incident": "crom-auto-id",
+      "handle": "attr:cromulent.model:factory.auto_id_type",
+      "polluter": "tests/test_model.py::TestAutoIdentifiers::test_bad_autoid",
+      "query": "factory.auto_id_type",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "tests/test_model.py",
+          "name": "test_bad_autoid",
+          "lines": [
+            278,
+            282
+          ]
+        }
+      ],
+      "index": {
+        "matches": 6,
+        "all_hits_at": [
+          2
+        ],
+        "top": [
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestFactorySerialization.test_collapse_json",
+            "kind": "test",
+            "lines": [
+              190,
+              199
+            ],
+            "edge": "writes attribute model.factory.auto_id_type",
+            "hit": false
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestAutoIdentifiers.test_bad_autoid",
+            "kind": "test",
+            "lines": [
+              278,
+              282
+            ],
+            "edge": "writes attribute model.factory.auto_id_type",
+            "hit": true
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestAutoIdentifiers.test_int",
+            "kind": "test",
+            "lines": [
+              284,
+              289
+            ],
+            "edge": "writes attribute model.factory.auto_id_type",
+            "hit": false
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestAutoIdentifiers.test_int_per_type",
+            "kind": "test",
+            "lines": [
+              291,
+              298
+            ],
+            "edge": "writes attribute model.factory.auto_id_type",
+            "hit": false
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestAutoIdentifiers.test_int_per_segment",
+            "kind": "test",
+            "lines": [
+              300,
+              309
+            ],
+            "edge": "writes attribute model.factory.auto_id_type",
+            "hit": false
+          }
+        ],
+        "first_hit": 2
+      },
+      "text": {
+        "matches": 8,
+        "all_hits_at": [
+          4
+        ],
+        "top": [
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestFactorySerialization",
+            "kind": "class",
+            "lines": [
+              60,
+              232
+            ],
+            "hit": false
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestFactorySerialization.test_collapse_json",
+            "kind": "test",
+            "lines": [
+              190,
+              199
+            ],
+            "hit": false
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestAutoIdentifiers",
+            "kind": "class",
+            "lines": [
+              276,
+              354
+            ],
+            "hit": false
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestAutoIdentifiers.test_bad_autoid",
+            "kind": "test",
+            "lines": [
+              278,
+              282
+            ],
+            "hit": true
+          },
+          {
+            "path": "tests/test_model.py",
+            "qualname": "TestAutoIdentifiers.test_int",
+            "kind": "test",
+            "lines": [
+              284,
+              289
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": 4
+      }
+    },
+    {
+      "incident": "django-hug-camelcase",
+      "handle": "attr:djhug.settings:Settings._Settings__shared_state",
+      "polluter": "tests/test_settings.py::test_camelcased_response_data_ok",
+      "query": "Settings._Settings__shared_state",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "tests/test_settings.py",
+          "name": "test_camelcased_response_data_ok",
+          "lines": [
+            45,
+            49
+          ]
+        }
+      ],
+      "index": {
+        "matches": 0,
+        "all_hits_at": [],
+        "top": [],
+        "first_hit": null
+      },
+      "text": {
+        "matches": 0,
+        "all_hits_at": [],
+        "top": [],
+        "first_hit": null
+      }
+    },
+    {
+      "incident": "engfmt-constants",
+      "handle": "attr:engfmt:Spacer",
+      "polluter": "test_text_processing.py::test_text_processing",
+      "query": "Spacer",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "test_text_processing.py",
+          "name": "test_text_processing",
+          "lines": [
+            22,
+            28
+          ]
+        }
+      ],
+      "index": {
+        "matches": 1,
+        "all_hits_at": [],
+        "top": [
+          {
+            "path": "engfmt.py",
+            "qualname": "set_preferences",
+            "kind": "function",
+            "lines": [
+              250,
+              310
+            ],
+            "edge": "writes attribute Spacer",
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      },
+      "text": {
+        "matches": 8,
+        "all_hits_at": [
+          8
+        ],
+        "top": [
+          {
+            "path": "engfmt.py",
+            "qualname": "_combine",
+            "kind": "function",
+            "lines": [
+              220,
+              238
+            ],
+            "hit": false
+          },
+          {
+            "path": "engfmt.py",
+            "qualname": "set_preferences",
+            "kind": "function",
+            "lines": [
+              250,
+              310
+            ],
+            "hit": false
+          },
+          {
+            "path": "engfmt.py",
+            "qualname": "Quantity",
+            "kind": "class",
+            "lines": [
+              313,
+              587
+            ],
+            "hit": false
+          },
+          {
+            "path": "engfmt.py",
+            "qualname": "Quantity.to_str",
+            "kind": "function",
+            "lines": [
+              430,
+              434
+            ],
+            "hit": false
+          },
+          {
+            "path": "engfmt.py",
+            "qualname": "Quantity.to_eng",
+            "kind": "function",
+            "lines": [
+              436,
+              492
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      }
+    },
+    {
+      "incident": "identixone-version",
+      "handle": "env:IDENTIXONE_VERSION",
+      "polluter": "tests/api/test_api_client.py::TestAPIClient::test_version_get_from_environ",
+      "query": "IDENTIXONE_VERSION",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "tests/api/test_api_client.py",
+          "name": "test_version_get_from_environ",
+          "lines": [
+            32,
+            35
+          ]
+        }
+      ],
+      "index": {
+        "matches": 1,
+        "all_hits_at": [
+          1
+        ],
+        "top": [
+          {
+            "path": "tests/api/test_api_client.py",
+            "qualname": "TestAPIClient.test_version_get_from_environ",
+            "kind": "test",
+            "lines": [
+              32,
+              35
+            ],
+            "edge": "writes env IDENTIXONE_VERSION",
+            "hit": true
+          }
+        ],
+        "first_hit": 1
+      },
+      "text": {
+        "matches": 2,
+        "all_hits_at": [
+          2
+        ],
+        "top": [
+          {
+            "path": "tests/api/test_api_client.py",
+            "qualname": "TestAPIClient",
+            "kind": "class",
+            "lines": [
+              9,
+              49
+            ],
+            "hit": false
+          },
+          {
+            "path": "tests/api/test_api_client.py",
+            "qualname": "TestAPIClient.test_version_get_from_environ",
+            "kind": "test",
+            "lines": [
+              32,
+              35
+            ],
+            "hit": true
+          }
+        ],
+        "first_hit": 2
+      }
+    },
+    {
+      "incident": "parse_it-envvar",
+      "handle": "env:TEST_ENV",
+      "polluter": "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+      "query": "TEST_ENV",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "test/test_prase_it.py",
+          "name": "test_envvar_defined_false_upper_case",
+          "lines": [
+            773,
+            776
+          ]
+        }
+      ],
+      "index": {
+        "matches": 18,
+        "all_hits_at": [
+          3
+        ],
+        "top": [
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvar_defined_true",
+            "kind": "test",
+            "lines": [
+              759,
+              762
+            ],
+            "edge": "writes env TEST_ENV",
+            "hit": false
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvar_defined_true_upper_case",
+            "kind": "test",
+            "lines": [
+              768,
+              771
+            ],
+            "edge": "writes env TEST_ENV",
+            "hit": false
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvar_defined_false_upper_case",
+            "kind": "test",
+            "lines": [
+              773,
+              776
+            ],
+            "edge": "writes env TEST_ENV",
+            "hit": true
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvars_string",
+            "kind": "test",
+            "lines": [
+              46,
+              49
+            ],
+            "edge": "writes env TEST_ENVVAR",
+            "hit": false
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvars_string_forced_uppercase",
+            "kind": "test",
+            "lines": [
+              51,
+              54
+            ],
+            "edge": "writes env TEST_ENVVAR_UPPERCASE",
+            "hit": false
+          }
+        ],
+        "first_hit": 3
+      },
+      "text": {
+        "matches": 33,
+        "all_hits_at": [
+          19
+        ],
+        "top": [
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests",
+            "kind": "class",
+            "lines": [
+              32,
+              1395
+            ],
+            "hit": false
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvars_empty",
+            "kind": "test",
+            "lines": [
+              42,
+              44
+            ],
+            "hit": false
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvars_string",
+            "kind": "test",
+            "lines": [
+              46,
+              49
+            ],
+            "hit": false
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvars_string_forced_uppercase",
+            "kind": "test",
+            "lines": [
+              51,
+              54
+            ],
+            "hit": false
+          },
+          {
+            "path": "test/test_prase_it.py",
+            "qualname": "BaseTests.test_envvars_string_forced_lowercase",
+            "kind": "test",
+            "lines": [
+              56,
+              59
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      }
+    },
+    {
+      "incident": "policyuniverse-expand",
+      "handle": "attr:policyuniverse.tests.test_expander_minimizer:EXPANDED_POLICY_1",
+      "polluter": "policyuniverse/tests/test_expander_minimizer.py::TestMethods::test_expand_minimize_over_policies_1",
+      "query": "EXPANDED_POLICY_1",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "policyuniverse/tests/test_expander_minimizer.py",
+          "name": "test_expand_minimize_over_policies_1",
+          "lines": [
+            183,
+            187
+          ]
+        }
+      ],
+      "index": {
+        "matches": 0,
+        "all_hits_at": [],
+        "top": [],
+        "first_hit": null
+      },
+      "text": {
+        "matches": 3,
+        "all_hits_at": [
+          3
+        ],
+        "top": [
+          {
+            "path": "policyuniverse/tests/test_expander_minimizer.py",
+            "qualname": "TestMethods",
+            "kind": "class",
+            "lines": [
+              150,
+              233
+            ],
+            "hit": false
+          },
+          {
+            "path": "policyuniverse/tests/test_expander_minimizer.py",
+            "qualname": "TestMethods.test_expand_1",
+            "kind": "test",
+            "lines": [
+              151,
+              173
+            ],
+            "hit": false
+          },
+          {
+            "path": "policyuniverse/tests/test_expander_minimizer.py",
+            "qualname": "TestMethods.test_expand_minimize_over_policies_1",
+            "kind": "test",
+            "lines": [
+              183,
+              187
+            ],
+            "hit": true
+          }
+        ],
+        "first_hit": 3
+      }
+    },
+    {
+      "incident": "pyMeterBus-debug",
+      "handle": "attr:meterbus.globals:g.debug",
+      "polluter": "tests/test_globals.py::TestSequenceFunctions::test_debug_set_true",
+      "query": "g.debug",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "tests/test_globals.py",
+          "name": "test_debug_set_true",
+          "lines": [
+            21,
+            23
+          ]
+        },
+        {
+          "role": "setup",
+          "path": "tests/test_globals.py",
+          "name": "setUp",
+          "lines": [
+            15,
+            16
+          ]
+        }
+      ],
+      "index": {
+        "matches": 1,
+        "all_hits_at": [],
+        "top": [
+          {
+            "path": "meterbus/__init__.py",
+            "qualname": "debug",
+            "kind": "function",
+            "lines": [
+              72,
+              73
+            ],
+            "edge": "writes attribute g.debug",
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      },
+      "text": {
+        "matches": 9,
+        "all_hits_at": [
+          9
+        ],
+        "top": [
+          {
+            "path": "meterbus/__init__.py",
+            "qualname": "debug",
+            "kind": "function",
+            "lines": [
+              72,
+              73
+            ],
+            "hit": false
+          },
+          {
+            "path": "meterbus/serial.py",
+            "qualname": "serial_send",
+            "kind": "function",
+            "lines": [
+              25,
+              40
+            ],
+            "hit": false
+          },
+          {
+            "path": "meterbus/serial.py",
+            "qualname": "recv_frame",
+            "kind": "function",
+            "lines": [
+              129,
+              171
+            ],
+            "hit": false
+          },
+          {
+            "path": "meterbus/serial.py",
+            "qualname": "MBusSerial",
+            "kind": "class",
+            "lines": [
+              174,
+              294
+            ],
+            "hit": false
+          },
+          {
+            "path": "meterbus/serial.py",
+            "qualname": "MBusSerial.serial_send",
+            "kind": "function",
+            "lines": [
+              179,
+              189
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      }
+    },
+    {
+      "incident": "terrascan-failures",
+      "handle": "attr:terrascan.terrascan:jsonOutput",
+      "polluter": "tests/test_terrascan.py::test_fail",
+      "query": "jsonOutput",
+      "same_tree_as_job": true,
+      "read_by_the_static_reading": [
+        {
+          "role": "test",
+          "path": "tests/test_terrascan.py",
+          "name": "test_fail",
+          "lines": [
+            28,
+            37
+          ]
+        }
+      ],
+      "index": {
+        "matches": 1,
+        "all_hits_at": [],
+        "top": [
+          {
+            "path": "terrascan/terrascan.py",
+            "qualname": "terrascan",
+            "kind": "function",
+            "lines": [
+              901,
+              1039
+            ],
+            "edge": "writes attribute jsonOutput",
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      },
+      "text": {
+        "matches": 5,
+        "all_hits_at": [],
+        "top": [
+          {
+            "path": "terrascan/embedded/terraform_validate/terraform_validate.py",
+            "qualname": "PreProcessor",
+            "kind": "class",
+            "lines": [
+              475,
+              1481
+            ],
+            "hit": false
+          },
+          {
+            "path": "terrascan/embedded/terraform_validate/terraform_validate.py",
+            "qualname": "PreProcessor.__init__",
+            "kind": "function",
+            "lines": [
+              493,
+              515
+            ],
+            "hit": false
+          },
+          {
+            "path": "terrascan/embedded/terraform_validate/terraform_validate.py",
+            "qualname": "PreProcessor.add_failure",
+            "kind": "function",
+            "lines": [
+              1428,
+              1436
+            ],
+            "hit": false
+          },
+          {
+            "path": "terrascan/embedded/terraform_validate/terraform_validate.py",
+            "qualname": "PreProcessor.add_error_force",
+            "kind": "function",
+            "lines": [
+              1457,
+              1458
+            ],
+            "hit": false
+          },
+          {
+            "path": "terrascan/terrascan.py",
+            "qualname": "terrascan",
+            "kind": "function",
+            "lines": [
+              901,
+              1039
+            ],
+            "hit": false
+          }
+        ],
+        "first_hit": null
+      }
+    }
+  ]
+}

@@ -1135,3 +1135,25 @@ def test_code_index_trees_are_the_trees_the_jobs_ran_on() -> None:
         assert all(jobs[i]["source_tree"] == tree["tree"] for i in tree["incidents"])
     notes = Counter(file["note"] for tree in trees for file in tree["unsupported"])
     assert notes == {"its path looks like a secret": 91, "does not parse under this Python": 5}
+
+
+def test_the_name_fix_left_every_unit_as_measured_and_refuses_three_files() -> None:
+    declared = json.loads((CODE_INDEX / "stage-2" / "units.json").read_text())
+    after = json.loads((CODE_INDEX / "after-the-name-fix" / "units.json").read_text())
+    assert after["summary"]["code_commit"].startswith("94a64e0")
+    assert [(u["index"], u["text"]) for u in after["units"]] == [
+        (u["index"], u["text"]) for u in declared["units"]
+    ]
+    trees = json.loads((CODE_INDEX / "after-the-name-fix" / "trees.json").read_text())["trees"]
+    refused = [
+        (tree["recipe"], file["path"])
+        for tree in trees
+        for file in tree["unsupported"]
+        if file["note"] == "its path looks like a secret"
+    ]
+    assert refused == [
+        ("authnzerver", "authnzerver/actions/apikey.py"),
+        ("authnzerver", "authnzerver/actions/apikey_nosession.py"),
+        ("authnzerver", "authnzerver/tests/test_apikey_nosession.py"),
+    ]
+    assert sum(tree["definitions"] for tree in trees) == 10_469

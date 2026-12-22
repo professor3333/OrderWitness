@@ -53,6 +53,16 @@ about 4 and files most likely already in the operating system's cache.
   coinbase-commerce-python (2) and easypy (1). None of the 11 units' read sets was in a refused file. The rule is
   changed after this measurement, and the change is recorded in ADR 0029.
 
+## After the name fix
+
+[ACTUAL RESULT, not declared] The same script, run again at `94a64e0`, where secret-looking paths are judged by their
+words ([ADR 0029's amendment](../../docs/decisions/0029-code-index.md)). Every unit's result was unchanged: 5 hits for
+the index and 3 for the text search, at the same ranks. The trees now have 10,469 definitions instead of 9,932, and 8
+files with no entries instead of 96: crom's 5 that do not parse, and 3 of authnzerver's still refused by name
+(`actions/apikey.py`, `actions/apikey_nosession.py` and the latter's test). Those three hold code about API keys, not
+keys; the rule errs toward refusing them. No parser warning was printed. The records are in
+[`after-the-name-fix/`](after-the-name-fix/).
+
 ## Seen, not declared
 
 - For engfmt, pyMeterBus and terrascan, the index's only writer result is the library function that makes the write
