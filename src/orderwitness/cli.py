@@ -12,6 +12,7 @@ from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from pydantic import TypeAdapter, ValidationError
 
 from orderwitness import __version__
@@ -53,7 +54,12 @@ from orderwitness.existing_tool import (
 )
 from orderwitness.intake.capture import MAX_CAPTURED_BYTES, capture_incident
 from orderwitness.intake.fetch import SkippedError, Stores, fetch_delivery
-from orderwitness.intake.github import GitHubApp, GitHubUnavailableError, load_app_key
+from orderwitness.intake.github import (
+    GitHubApp,
+    GitHubRefusedError,
+    GitHubUnavailableError,
+    load_app_key,
+)
 from orderwitness.intake.listener import PATH as WEBHOOK_PATH
 from orderwitness.intake.listener import WebhookServer, is_loopback
 from orderwitness.intake.webhook import (
@@ -107,6 +113,10 @@ from orderwitness.providers.base import Provider
 from orderwitness.providers.llama_server import LlamaServer, ServerMismatchError, ServerStartError
 from orderwitness.providers.pins import PINS, QWEN_CODER_1_5B, WeightsError
 from orderwitness.providers.recorded import RecordedOnly
+from orderwitness.publish.check import CheckError
+from orderwitness.publish.publisher import PublishError
+from orderwitness.publish.publisher import approve as approve_check
+from orderwitness.publish.publisher import publish as publish_check
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRunner
 from orderwitness.sandbox.sweep import MIN_AGE_S as SWEEP_MIN_AGE_S
 from orderwitness.sandbox.sweep import SHORTEST_AGE_S as SWEEP_SHORTEST_AGE_S
@@ -148,6 +158,8 @@ def build_parser() -> argparse.ArgumentParser:
     _add_cancel_parser(commands)
     _add_capture_parser(commands)
     _add_fetch_parser(commands)
+    _add_approve_check_parser(commands)
+    _add_publish_check_parser(commands)
     _add_intake_parser(commands)
     _add_serve_parser(commands)
     _add_status_parser(commands)
@@ -436,6 +448,73 @@ def _add_fetch_parser(commands: argparse._SubParsersAction[argparse.ArgumentPars
     )
     fetch.add_argument(
         "--delivery", help="fetch only this delivery ID; one fetched before shows its outcome"
+    )
+
+
+def _add_approve_check_parser(
+    commands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
+    approve = commands.add_parser(
+        "approve-check",
+        help="approve posting a bundle's advisory check, for a limited time",
+        description=(
+            "Render the check a signed bundle would post to the commit it describes, print it, "
+            "and record in the ledger your approval of exactly that check, by its digest, for "
+            "at most 7 days (ADR 0035). Only a bundle whose decision in force is accepted can be "
+            "approved, and a later approval of the same check replaces the earlier one. Nothing "
+            "is sent to GitHub. " + _EXIT_HELP
+        ),
+    )
+    approve.add_argument("bundle", type=Path, help="bundle directory")
+    approve.add_argument(
+        "--public-key", type=Path, required=True, help="the verifier key the verdict must carry"
+    )
+    approve.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    approve.add_argument("--approver", required=True, help="who approves, as it will be recorded")
+    approve.add_argument(
+        "--hours",
+        type=int,
+        default=24,
+        choices=range(1, 169),
+        metavar="1-168",
+        help="how long the approval lasts (default 24)",
+    )
+
+
+def _add_publish_check_parser(
+    commands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
+    publish = commands.add_parser(
+        "publish-check",
+        help="post a bundle's approved advisory check to GitHub, once",
+        description=(
+            "Render the bundle's check again and post it to the commit it describes as the "
+            "project's GitHub App, completed and always neutral, with a token limited to the "
+            "allowlisted repository and checks: write (ADR 0035). It needs the owner's accepted "
+            "decision and an approval of exactly this check in force. The ledger records the "
+            "publication before GitHub is asked; if an earlier attempt's answer was lost, the "
+            "commit's checks are searched first, so a check is never posted twice. Exit status "
+            "1 means nothing was published and why, 2 that the input was rejected, and 3 that "
+            "GitHub could not be reached."
+        ),
+    )
+    publish.add_argument("bundle", type=Path, help="bundle directory")
+    publish.add_argument(
+        "--public-key", type=Path, required=True, help="the verifier key the verdict must carry"
+    )
+    publish.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    publish.add_argument(
+        "--allowlist",
+        type=Path,
+        required=True,
+        help="the installations to accept, each with its one repository, as JSON",
+    )
+    publish.add_argument("--app-client-id", required=True, help="the GitHub App's client ID")
+    publish.add_argument(
+        "--app-key",
+        type=Path,
+        required=True,
+        help="the App's private key (PEM), in a file only its owner may read (chmod 600)",
     )
 
 
@@ -799,6 +878,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "cancel": _run_cancel,
         "capture": _run_capture,
         "fetch": _run_fetch,
+        "approve-check": _run_approve_check,
+        "publish-check": _run_publish_check,
         "intake": _run_intake,
         "serve": _run_serve,
         "status": _run_status,
@@ -1147,6 +1228,68 @@ def _run_fetch(args: argparse.Namespace) -> int:
             print(f"delivery {delivery.delivery_id}: {fetched.code}: {fetched.reason}")
             if fetched.incident_digest is not None:
                 print(f"  incident {stores.incident(fetched.incident_digest)}")
+    return EXIT_OK
+
+
+def _trusted_key(path: Path) -> Ed25519PublicKey:
+    try:
+        return load_public_key(path.read_bytes())
+    except OSError as error:
+        raise InputError(f"cannot read public key: {error}") from error
+    except ValueError as error:
+        raise InputError(f"not an Ed25519 public key: {path}") from error
+
+
+def _run_approve_check(args: argparse.Namespace) -> int:
+    trusted = _trusted_key(args.public_key)
+    with _open_ledger(args.ledger) as ledger:
+        try:
+            approval, check = approve_check(
+                ledger,
+                args.bundle,
+                trusted,
+                approver=args.approver,
+                lasts_ms=args.hours * 3_600_000,
+            )
+        except BundleError as error:
+            raise InputError(f"bundle rejected: {error}") from error
+        except ValidationError as error:
+            raise InputError(describe(error)) from error
+        except (CheckError, PublishError) as error:
+            print(f"not approved: {error}")
+            return EXIT_NEGATIVE
+    print(f"check for {check.repository} at {check.sha[:12]}: {check.title}")
+    print(f"  digest {check.digest()}")
+    print("  what will be posted, with the conclusion neutral:")
+    for line in check.summary.splitlines():
+        print(f"  | {line}")
+    print(f"approved by {approval.approver} until {_utc(approval.expires_ms)}")
+    return EXIT_OK
+
+
+def _run_publish_check(args: argparse.Namespace) -> int:
+    trusted = _trusted_key(args.public_key)
+    try:
+        allowlist = Allowlist.load(args.allowlist)
+        app = GitHubApp(args.app_client_id, load_app_key(args.app_key))
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    with _open_ledger(args.ledger) as ledger:
+        try:
+            publication, check, outcome = publish_check(
+                ledger, args.bundle, trusted, app=app, allowlist=allowlist
+            )
+        except BundleError as error:
+            raise InputError(f"bundle rejected: {error}") from error
+        except (CheckError, PublishError, GitHubRefusedError, LedgerError) as error:
+            print(f"not published: {error}")
+            return EXIT_NEGATIVE
+        except GitHubUnavailableError as error:
+            print(f"not published, GitHub is unavailable: {error}")
+            print("  the attempt is recorded; running this again looks for the check first")
+            return EXIT_INFRASTRUCTURE
+    print(f"check for {check.repository} at {check.sha[:12]}: {outcome}: {check.title}")
+    print(f"  {publication.html_url or f'check run {publication.check_run_id}'}")
     return EXIT_OK
 
 
@@ -1585,14 +1728,7 @@ def _run_export(args: argparse.Namespace) -> int:
 
 
 def _load_bundle(manifest: Path, public_key: Path | None) -> tuple[Bundle, str | None]:
-    trusted = None
-    if public_key is not None:
-        try:
-            trusted = load_public_key(public_key.read_bytes())
-        except OSError as error:
-            raise InputError(f"cannot read public key: {error}") from error
-        except ValueError as error:
-            raise InputError(f"not an Ed25519 public key: {public_key}") from error
+    trusted = None if public_key is None else _trusted_key(public_key)
     try:
         bundle = load_bundle(manifest, trusted_key=trusted)
     except BundleError as error:
