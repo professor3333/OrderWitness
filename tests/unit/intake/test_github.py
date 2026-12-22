@@ -17,10 +17,12 @@ from orderwitness.intake.github import (
     API,
     API_VERSION,
     ARTIFACT_NAME,
+    CHECK_NAME,
     GitHubApp,
     GitHubRefusedError,
     GitHubUnavailableError,
     HttpResponse,
+    Scope,
     app_jwt,
     http_transport,
     load_app_key,
@@ -252,3 +254,85 @@ def test_the_transport_follows_nothing_and_reads_only_what_it_may(loopback: str)
 def test_the_transport_fetches_only_https_beyond_loopback() -> None:
     with pytest.raises(ValueError, match="only https URLs"):
         http_transport("GET", "http://example.org/x", {}, None, 9)
+
+
+def check_run(number: int = 8, **changes: Any) -> dict[str, Any]:
+    return {
+        "id": number,
+        "name": CHECK_NAME,
+        "head_sha": SHA,
+        "external_id": "d" * 64,
+        "html_url": f"https://github.com/owner/project/runs/{number}",
+        "conclusion": "neutral",
+    } | changes
+
+
+def test_a_check_token_is_asked_for_one_repository_and_checks_write(
+    key: rsa.RSAPrivateKey,
+) -> None:
+    github, stand_in = app(key, answer(201, {"token": TOKEN}))
+    assert github.installation_token(41, 9001, Scope.CHECKS_WRITE) == TOKEN
+    (sent,) = stand_in.requests
+    assert json.loads(sent.body or b"") == {
+        "permissions": {"checks": "write"},
+        "repository_ids": [9001],
+    }
+
+
+def test_a_check_run_is_always_completed_and_neutral(key: rsa.RSAPrivateKey) -> None:
+    github, stand_in = app(key, answer(201, check_run()))
+    made = github.create_check_run(
+        TOKEN, "owner/project", sha=SHA, external_id="d" * 64, title="t", summary="s"
+    )
+    assert (made.id, made.html_url) == (8, "https://github.com/owner/project/runs/8")
+    (sent,) = stand_in.requests
+    assert (sent.method, sent.url) == ("POST", f"{API}/repos/owner/project/check-runs")
+    assert sent.headers["Authorization"] == f"Bearer {TOKEN}"
+    assert json.loads(sent.body or b"") == {
+        "name": "OrderWitness",
+        "head_sha": SHA,
+        "external_id": "d" * 64,
+        "status": "completed",
+        "conclusion": "neutral",
+        "output": {"title": "t", "summary": "s"},
+    }
+
+
+@pytest.mark.parametrize(
+    "changes", [{"head_sha": "e" * 40}, {"external_id": "other"}, {"name": "Other"}]
+)
+def test_a_created_check_run_that_is_not_the_one_posted_is_refused(
+    key: rsa.RSAPrivateKey, changes: dict[str, Any]
+) -> None:
+    github, _ = app(key, answer(201, check_run(**changes)))
+    with pytest.raises(GitHubRefusedError, match="not the one that was posted"):
+        github.create_check_run(
+            TOKEN, "owner/project", sha=SHA, external_id="d" * 64, title="t", summary="s"
+        )
+
+
+def test_a_summary_over_github_s_limit_is_never_sent(key: rsa.RSAPrivateKey) -> None:
+    github, stand_in = app(key)
+    with pytest.raises(ValueError, match="at most 65535 characters"):
+        github.create_check_run(
+            TOKEN, "owner/project", sha=SHA, external_id="x", title="t", summary="s" * 65_536
+        )
+    assert stand_in.requests == []
+
+
+def test_check_runs_are_listed_by_name_on_the_commit_page_by_page(key: rsa.RSAPrivateKey) -> None:
+    first = {"total_count": 3, "check_runs": [check_run(1), check_run(2, name="Other")]}
+    second = {"total_count": 3, "check_runs": [check_run(3, head_sha="e" * 40)]}
+    github, stand_in = app(key, answer(200, first), answer(200, second))
+    assert [run.id for run in github.check_runs(TOKEN, "owner/project", SHA)] == [1]
+    assert [r.url for r in stand_in.requests] == [
+        f"{API}/repos/owner/project/commits/{SHA}/check-runs"
+        f"?check_name=OrderWitness&filter=all&per_page=100&page={page}"
+        for page in (1, 2)
+    ]
+
+
+def test_check_runs_stop_at_an_empty_page(key: rsa.RSAPrivateKey) -> None:
+    github, stand_in = app(key, answer(200, {"total_count": 5, "check_runs": []}))
+    assert github.check_runs(TOKEN, "owner/project", SHA) == ()
+    assert len(stand_in.requests) == 1

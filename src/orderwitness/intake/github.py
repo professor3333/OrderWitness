@@ -1,10 +1,11 @@
-"""The GitHub App calls a fetch needs, and nothing else (ADR 0034).
+"""The GitHub App calls a fetch and a check need, and nothing else (ADRs 0034, 0035).
 
-An App JWT is signed for each fetch and exchanged for an installation token
-limited to one repository and ``actions: read``. The token lives only in
-memory. Responses are bounded before they are read, redirects are never
-followed with credentials, and every response that names a run is checked by
-the caller against the stored delivery.
+An App JWT is signed for each fetch or publication and exchanged for an
+installation token limited to one repository and the one permission the call
+needs. The token lives only in memory. Responses are bounded before they are
+read, redirects are never followed with credentials, and every response that
+names a run is checked by the caller against what it asked for. A check run is
+always posted completed and ``neutral``: no caller can choose otherwise.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import ssl
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode, urlsplit
@@ -32,6 +34,12 @@ API = "https://api.github.com"
 API_VERSION = "2026-03-10"
 """The REST API version GitHub's documentation gave on 2026-12-22."""
 ARTIFACT_NAME = "orderwitness-events"
+CHECK_NAME = "OrderWitness"
+CHECK_CONCLUSION = "neutral"
+"""Every check this App posts is advisory: it never passes or fails a commit (ADR 0035)."""
+MAX_SUMMARY_CHARS = 65_535
+"""GitHub's documented maximum for a check run's output summary."""
+MAX_CHECK_PAGES = 10
 TIMEOUT_S = 30
 MAX_JSON_BYTES = 1024 * 1024
 JWT_BACKDATE_S = 60
@@ -39,6 +47,18 @@ JWT_BACKDATE_S = 60
 JWT_LIFETIME_S = 9 * 60
 """Under GitHub's 10-minute maximum, counted from now."""
 _CLIENT_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
+
+
+class Scope(StrEnum):
+    """The one permission an installation token is asked for."""
+
+    ACTIONS_READ = "actions:read"
+    CHECKS_WRITE = "checks:write"
+
+    @property
+    def permissions(self) -> dict[str, str]:
+        name, level = self.value.split(":")
+        return {name: level}
 
 
 class GitHubUnavailableError(Exception):
@@ -139,6 +159,19 @@ class _Artifacts(_Lenient):
     artifacts: tuple[Artifact, ...]
 
 
+class CheckRun(_Lenient):
+    id: int = Field(ge=1)
+    name: str
+    head_sha: str = Field(pattern=r"^[0-9a-f]{40}$")
+    external_id: str | None = None
+    html_url: str | None = None
+
+
+class _CheckRuns(_Lenient):
+    total_count: int = Field(ge=0)
+    check_runs: tuple[CheckRun, ...]
+
+
 class _Token(_Lenient):
     token: str = Field(min_length=1, max_length=4096, pattern=r"^[\x21-\x7e]+$")
 
@@ -163,10 +196,12 @@ class GitHubApp:
         self._api = api.rstrip("/")
         self._clock = clock
 
-    def installation_token(self, installation: int, repository_id: int) -> str:
-        """A token for one repository with ``actions: read`` only. Never store or print it."""
+    def installation_token(
+        self, installation: int, repository_id: int, scope: Scope = Scope.ACTIONS_READ
+    ) -> str:
+        """A token for one repository and one permission only. Never store or print it."""
         jwt = app_jwt(self._client_id, self._key, int(self._clock()))
-        body = _json({"repository_ids": [repository_id], "permissions": {"actions": "read"}})
+        body = _json({"repository_ids": [repository_id], "permissions": scope.permissions})
         response = self._call(
             "POST",
             f"/app/installations/{installation}/access_tokens",
@@ -214,6 +249,56 @@ class GitHubApp:
         if archive.status != 200:
             raise GitHubRefusedError(archive.status, "the archive download")
         return archive.body
+
+    def check_runs(self, token: str, repository: str, sha: str) -> tuple[CheckRun, ...]:
+        """Every check run named ``CHECK_NAME`` on the commit, completed or not."""
+        found: list[CheckRun] = []
+        for page in range(1, MAX_CHECK_PAGES + 1):
+            query = urlencode(
+                {"check_name": CHECK_NAME, "filter": "all", "per_page": 100, "page": page}
+            )
+            response = self._call(
+                "GET",
+                f"/repos/{repository}/commits/{sha}/check-runs?{query}",
+                token,
+                "the check run list",
+            )
+            listed = _parse(_CheckRuns, response, "the check run list")
+            found += listed.check_runs
+            if not listed.check_runs or len(found) >= listed.total_count:
+                break
+        return tuple(run for run in found if run.name == CHECK_NAME and run.head_sha == sha)
+
+    def create_check_run(
+        self,
+        token: str,
+        repository: str,
+        *,
+        sha: str,
+        external_id: str,
+        title: str,
+        summary: str,
+    ) -> CheckRun:
+        """Post a completed, neutral check run on the commit and return GitHub's record of it."""
+        if len(summary) > MAX_SUMMARY_CHARS:
+            raise ValueError(f"a check summary is at most {MAX_SUMMARY_CHARS} characters")
+        body = _json(
+            {
+                "name": CHECK_NAME,
+                "head_sha": sha,
+                "external_id": external_id,
+                "status": "completed",
+                "conclusion": CHECK_CONCLUSION,
+                "output": {"title": title, "summary": summary},
+            }
+        )
+        response = self._call(
+            "POST", f"/repos/{repository}/check-runs", token, "the check run", body=body, expect=201
+        )
+        made = _parse(CheckRun, response, "the check run")
+        if (made.name, made.head_sha, made.external_id) != (CHECK_NAME, sha, external_id):
+            raise GitHubRefusedError(201, "the check run (not the one that was posted)")
+        return made
 
     def _call(
         self,

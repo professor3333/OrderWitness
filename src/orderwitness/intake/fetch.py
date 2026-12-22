@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from orderwitness.intake.capture import MAX_CAPTURED_BYTES, capture_incident
-from orderwitness.intake.github import GitHubApp, GitHubRefusedError
+from orderwitness.intake.github import GitHubApp, GitHubRefusedError, Scope
 from orderwitness.intake.webhook import Allowlist
 from orderwitness.ledger.records import (
     DELIVERY_REASON_MAX,
@@ -90,7 +90,9 @@ def fetch_delivery(
         raise ValueError(f"delivery {delivery.delivery_id} recorded no run to fetch")
     repository = approved.repository
     try:
-        token = app.installation_token(delivery.installation, approved.repository_id)
+        token = app.installation_token(
+            delivery.installation, approved.repository_id, Scope.ACTIONS_READ
+        )
         raw = _stream(app, token, repository, delivery)
     except GitHubRefusedError as error:
         return _record(ledger, delivery, FetchCode.REFUSED, str(error), status=error.status)
