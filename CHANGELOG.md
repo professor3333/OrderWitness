@@ -27,6 +27,12 @@ projects.
   lists every run, or shows one run's lease, spending against every limit, reservations, attempts, what is in flight,
   a cancellation request and how it closed. `--events` adds the run's event log, which holds digests and charges but
   no guest output.
+- A code index for the model's `locate` and `read` tools ([ADR 0029](docs/decisions/0029-code-index.md), [#149]). It
+  parses every Python file in the job's tree with `ast`, never importing one, and keeps each definition's blob,
+  qualname, kind, lines and literal facts: environment keys written and read, attributes written and names mentioned.
+  `locate` ranks a literal writer before a definition that only mentions the name; `read` shows at most 100 numbered
+  lines of an issued span after checking its file. Links, generated paths, secret-looking names and changed files are
+  refused before anything is paid. No job offers the tools to a model yet.
 
 ### Changed
 
@@ -496,3 +502,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#142]: https://github.com/professor3333/OrderWitness/issues/142
 [#144]: https://github.com/professor3333/OrderWitness/issues/144
 [#146]: https://github.com/professor3333/OrderWitness/issues/146
+[#149]: https://github.com/professor3333/OrderWitness/issues/149

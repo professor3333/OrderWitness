@@ -90,3 +90,8 @@ The first two handlers are real; locate, read and submit come with the code inde
 
 A model is no longer shown how long a replay took, and `evidence` has no `duration` field. The time differed between two
 fresh runs of the same job and changed some of the 1.5B's choices ([ADR 0022](0022-what-a-job-shows-its-model.md)).
+
+## Amendment, 2026-12-22: locate and read
+
+`locate` and `read` have handlers, over a code index of the job's tree ([ADR 0029](0029-code-index.md)). Like
+`evidence`, each call is one paid read; what it could be refused for is checked before it is paid.
