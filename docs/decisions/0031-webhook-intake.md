@@ -95,3 +95,15 @@ listener returns nothing else about a refusal.
   two deliveries, as they should be, and the same attempt delivered twice is one.
 - Nothing runs because of a delivery yet. Admitting a recorded delivery as a job needs the artifact, a token, and the
   build of the incident from it.
+
+## Amendment, 2026-12-22: events GitHub sends unasked
+
+The first real App, subscribed only to `workflow_run`, also received `installation` (`created`) when it was installed
+and `check_suite` (`requested`) on every push, the second because it holds the Checks permission. This decision had
+answered any event other than `workflow_run` with 400, so GitHub listed each of them as a failed delivery, and an
+`installation` event, which names no single repository, was judged malformed.
+
+A signed delivery of an allowlisted installation for any event other than `workflow_run` is now **ignored** (200) and
+stored, and it is judged before the repository is read. The code keeps its name, `unsupported_event`, so a ledger that
+holds it still opens in 0.6.0; only the status changes, so a redelivery of one stored earlier is now answered 200. A
+delivery from an installation not on the allowlist is still refused (403), and an unsigned one is still never read.

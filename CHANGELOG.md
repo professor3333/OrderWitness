@@ -11,6 +11,14 @@ projects.
 
 ## [Unreleased]
 
+### Fixed
+
+- A signed delivery of an allowlisted installation for an event other than `workflow_run` is ignored (200) and stored,
+  not refused with 400 ([ADR 0031](docs/decisions/0031-webhook-intake.md)). GitHub sends a real App `check_suite` on
+  every push once it has the Checks permission, and `installation` when it is installed, whatever it subscribes to; a
+  400 listed each as a failed delivery, and an `installation` event was judged malformed. A delivery from another
+  installation is still refused.
+
 ### Results
 
 - An eleventh published hosted run reproduced all 16 bundles with `ow 0.6.0` at the commit tagged `v0.6.0`
