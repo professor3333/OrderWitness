@@ -67,6 +67,13 @@ projects.
   memory, at most 32 MiB. The ledger (schema 4) records each fetch once with its reason; the stream and incident are
   kept beside it by SHA-256, and `ow backup` checks and copies them. An outage records nothing, so fetching again
   retries. `ow status --deliveries` shows each recorded delivery's fetch.
+- `ow approve-check` and `ow publish-check` post an accepted finding to its commit as an advisory GitHub check
+  ([ADR 0035](docs/decisions/0035-advisory-check.md)). The check is rendered from a signed bundle checked against a
+  trusted verifier key: the verdict, node IDs, handle, each arm's counts and the bundle's digests. Its conclusion is
+  always `neutral`. The owner approves the exact check by its digest for 1 to 168 hours, and only for a bundle whose
+  decision in force is `accepted`. The ledger (schema 5) records approvals and publications; a publication is
+  recorded before GitHub is asked, and a lost answer is looked up by the check's `external_id` before anything is
+  posted again. `ow status --checks` lists them.
 
 ### Changed
 

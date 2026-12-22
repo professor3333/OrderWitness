@@ -3,8 +3,9 @@
 `ow serve` receives GitHub's deliveries, checks each one and stores the answer in a job ledger
 ([ADR 0031](../decisions/0031-webhook-intake.md), [ADR 0032](../decisions/0032-webhook-listener.md)). `ow fetch` then
 downloads the stream each recorded run kept and captures its incident
-([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md)). Nothing runs because of a delivery yet. This guide sets
-it up once, for one repository you own.
+([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md)), and `ow publish-check` posts a finding you accepted and
+approved to its commit as an advisory, neutral check ([ADR 0035](../decisions/0035-advisory-check.md)). Nothing runs
+because of a delivery yet. This guide sets it up once, for one repository you own.
 
 ## 1. Create a private GitHub App
 
@@ -21,8 +22,10 @@ On GitHub, go to Settings › Developer settings › GitHub Apps › New GitHub 
   ```
 
   Paste the same value into the App's settings. `ow serve` refuses a secret file that anyone else may read.
-- **Permissions:** Actions, read-only, so that `ow fetch` can download the failed run's stream. Nothing else.
-  OrderWitness never needs write access to code, pull requests or branches.
+- **Permissions:** Actions, read-only, so that `ow fetch` can download the failed run's stream, and Checks, read and
+  write, so that `ow publish-check` can post an advisory check. Nothing else. Each token OrderWitness asks for is
+  limited to one repository and the one permission its call needs. OrderWitness never needs write access to code,
+  pull requests or branches.
 - **Events:** Workflow run only.
 - **Where can this App be installed:** only on this account. A public App could be installed by anyone, and every
   delivery from their installations would be stored as refused.
@@ -118,6 +121,33 @@ still needs a recipe and an approved image before `ow confirm` can replay it.
 | wrong_run | The artifact names another run, repository or commit than the delivery |
 | too_large, bad_archive | The artifact or its file is over 32 MiB, or the archive does not hold exactly `ow-events.jsonl` |
 | refused | GitHub refused the token or a request, with its status: check the App's permission and installation |
+
+## 7. Publish a finding as a check
+
+A finding becomes a check only after you accept its bundle and approve the exact check it renders to. First record
+your decision, then approve:
+
+```bash
+uv run ow review BUNDLE --decision accepted --reason "reproduced locally"
+uv run ow approve-check BUNDLE --public-key verifier.pub --ledger ~/orderwitness/intake.db \
+  --approver "your name" --hours 24
+```
+
+`approve-check` prints the check (its title, digest and every line of its summary) and records your approval of that
+digest for 1 to 168 hours. The check is rendered from the signed verdict alone, so the same bundle always gives the
+same check. Approving again replaces the earlier approval, so a shorter one ends it sooner. Then post it:
+
+```bash
+uv run ow publish-check BUNDLE --public-key verifier.pub --ledger ~/orderwitness/intake.db \
+  --allowlist ~/.config/orderwitness-intake/allowlist.json \
+  --app-client-id YOUR_CLIENT_ID --app-key ~/.config/orderwitness-intake/app.pem
+```
+
+The check appears on the commit the verdict names, and only there. Its conclusion is always neutral, so it never
+passes or fails the commit. It is posted once: running `publish-check` again says `already published`. If GitHub's
+answer is lost, the command stops with exit status 3. Running it again first looks for the check on the commit and
+records it as `found` instead of posting a second one. `ow status --ledger ~/orderwitness/intake.db --checks` lists
+every approval and what was posted.
 
 ## What each answer means
 

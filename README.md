@@ -213,11 +213,13 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
 | `ow investigate` | Runs one incident as a ledger job: the references, a ranked search, one observing replay of the pair, then restores of what the polluter changed, chosen by the fixed policy or, when given, a pinned local model; `--replay` shows a finished job from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
 | `ow cancel` | Records a request to cancel a ledger run: its job stops before the next replay or model call, freezes nothing and closes the run as cancelled. A run no worker holds is closed at once, with what it left open settled | the run is closed as cancelled | a worker still holds it, and will close it |
-| `ow status` | Reads a job ledger without changing it, even while a job runs: every run's phase and spending, or one run's lease, spending against every limit, attempts, what is in flight and how it closed; `--events` adds its event log, and `--deliveries` lists the stored webhook deliveries with their answers and fetches | the ledger was read | |
+| `ow status` | Reads a job ledger without changing it, even while a job runs: every run's phase and spending, or one run's lease, spending against every limit, attempts, what is in flight and how it closed; `--events` adds its event log, and `--deliveries` lists the stored webhook deliveries with their answers and fetches, and `--checks` the approved checks and what was posted | the ledger was read | |
 | `ow backup` | Copies a job ledger, with SQLite's backup API so the copy is consistent while a job runs, and the receipts beside it into a new directory; every receipt and frozen claim the ledger committed must be there with its digest | a whole backup | |
 | `ow restore` | Rebuilds a ledger from a backup at a new path, after checking every file against its manifest, then cancels each run that could still spend, so the copy never pays again for steps the original may have taken | every run settled | a run waits for a lease recorded in the backup |
 | `ow capture` | Turns a project's own recorded CI run into an incident: the run's first failing test, every test that ran before it and the failure's signature, with the repository and commit given on the command line ([guide](docs/operations/recording-ci.md)) | an incident was written | no incident, and why |
 | `ow fetch` | Fetches the stream each recorded delivery's run kept, as a GitHub App with Actions read: a token for that one repository, exactly one `orderwitness-events` artifact of the delivery's run, repository and commit, bounded and opened in memory, then captured as `ow capture` does; the outcome is recorded once ([guide](docs/operations/github-app.md#6-fetch-a-recorded-runs-stream)) | every recorded delivery fetched | GitHub could not be reached (exit 3), nothing recorded |
+| `ow approve-check` | Prints the advisory check a signed bundle would post to the commit it describes, and records the owner's approval of exactly that check, by its digest, for 1 to 168 hours; only an accepted finding can be approved ([guide](docs/operations/github-app.md#7-publish-a-finding-as-a-check)) | approved | not approved, and why |
+| `ow publish-check` | Posts an approved check once, as the project's GitHub App, completed and always neutral, with a token limited to the allowlisted repository and checks: write; the ledger records it before GitHub is asked, and a lost answer is looked up before posting again | posted, found or already published | not published, and why; GitHub unreachable (exit 3) |
 | `ow intake` | Judges one GitHub webhook delivery, given as its raw body and headers, as the listener will: the size and `X-Hub-Signature-256` before parsing, then the installation allowlist, the event, a failed run, a fork and the SHA; a signed answer is stored in the ledger before it is given, and the same delivery gets the same answer | recorded or ignored | refused |
 | `ow serve` | Listens for GitHub webhook deliveries on a loopback address, one request at a time, and judges each as `ow intake` does; the response is the status code alone, and each answer is printed as one line ([guide](docs/operations/github-app.md)) | stopped with Ctrl-C | |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
@@ -373,8 +375,10 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   (`ow intake`, [ADR 0031](docs/decisions/0031-webhook-intake.md)) and received by a loopback listener (`ow serve`,
   [ADR 0032](docs/decisions/0032-webhook-listener.md)). A project's own recorded CI run becomes an incident with
   `ow capture` ([ADR 0033](docs/decisions/0033-captured-incidents.md)), and `ow fetch` downloads a recorded
-  delivery's stream as a GitHub App and captures it ([ADR 0034](docs/decisions/0034-fetching-a-recorded-stream.md));
-  running a captured incident as a job and the check remain
+  delivery's stream as a GitHub App and captures it ([ADR 0034](docs/decisions/0034-fetching-a-recorded-stream.md)).
+  An accepted finding is posted to its commit as an advisory, neutral check, once and only with the owner's approval
+  (`ow approve-check`, `ow publish-check`, [ADR 0035](docs/decisions/0035-advisory-check.md)). Running a captured
+  incident as a job, and a demonstration on an owned repository, remain
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
@@ -394,7 +398,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
-| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); the GitHub check planned |
+| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035) |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
@@ -532,6 +536,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0032](docs/decisions/0032-webhook-listener.md) | The webhook listener binds a loopback address only and serves one bounded request at a time |
 | [0033](docs/decisions/0033-captured-incidents.md) | A recorded CI run gives at most one incident: its first failure, with every test before it, and nothing relaxed to keep one |
 | [0034](docs/decisions/0034-fetching-a-recorded-stream.md) | Fetch a recorded run's stream with a token for one repository and Actions read, checked against the delivery, bounded, and never followed with credentials |
+| [0035](docs/decisions/0035-advisory-check.md) | A check is always neutral, rendered from a signed bundle, approved by its digest for at most 7 days, and posted once |
 </details>
 
 ## Limitations
