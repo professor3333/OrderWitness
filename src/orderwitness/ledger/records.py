@@ -277,6 +277,68 @@ class Fetch(StrictModel):
         return self
 
 
+REPOSITORY_NAME_PATTERN = r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$"
+COMMIT_PATTERN = r"^[0-9a-f]{40}$"
+APPROVER_MAX = 200
+MAX_APPROVAL_MS = 7 * 24 * 3600 * 1000
+"""An approval to publish lasts at most 7 days (ADR 0035)."""
+
+
+class Approval(StrictModel):
+    """The owner's approval to post one exact check on one commit, until it expires."""
+
+    sequence: int = Field(ge=1)
+    """Given by the ledger, in the order approvals were recorded."""
+    check_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
+    repository: str = Field(pattern=REPOSITORY_NAME_PATTERN)
+    sha: str = Field(pattern=COMMIT_PATTERN)
+    approver: str = Field(min_length=1, max_length=APPROVER_MAX, pattern=r"^[^\x00-\x1f\x7f]+$")
+    approved_ms: int = Field(ge=0)
+    expires_ms: int
+
+    @model_validator(mode="after")
+    def _lasts_at_most_a_week(self) -> Self:
+        if not self.approved_ms < self.expires_ms <= self.approved_ms + MAX_APPROVAL_MS:
+            raise ValueError("an approval expires after it is given and within 7 days")
+        return self
+
+    def in_force(self, now_ms: int) -> bool:
+        return self.approved_ms <= now_ms < self.expires_ms
+
+
+class PublicationState(StrEnum):
+    DISPATCHED = "dispatched"
+    """Recorded before the request was sent: GitHub may or may not have the check."""
+    PUBLISHED = "published"
+    """GitHub has the check; it is never posted again."""
+
+
+class Publication(StrictModel):
+    """One check posted, or about to be posted, to GitHub."""
+
+    check_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
+    repository: str = Field(pattern=REPOSITORY_NAME_PATTERN)
+    repository_id: int = Field(ge=1)
+    sha: str = Field(pattern=COMMIT_PATTERN)
+    state: PublicationState
+    dispatched_ms: int = Field(ge=0)
+    approval: int | None = Field(default=None, ge=1)
+    """The approval in force when it was recorded as published."""
+    check_run_id: int | None = Field(default=None, ge=1)
+    html_url: str | None = Field(default=None, max_length=500, pattern=r"^https://")
+    published_ms: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def _published_with_its_run(self) -> Self:
+        recorded = (self.approval, self.check_run_id, self.published_ms)
+        published = self.state is PublicationState.PUBLISHED
+        if published != all(field is not None for field in recorded):
+            raise ValueError("a published check has its approval, run ID and time, and only then")
+        if self.html_url is not None and not published:
+            raise ValueError("only a published check has a URL")
+        return self
+
+
 class Lease(StrictModel):
     """A worker's claim on a run. Only the holder of the run's current fence may write."""
 

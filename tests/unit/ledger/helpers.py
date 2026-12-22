@@ -8,14 +8,21 @@ from orderwitness.ledger.schema import SCHEMA_VERSION
 
 START_MS = 1_800_000_000_000
 
-ADDED_TABLES = {2: "cancellations", 3: "deliveries", 4: "fetches"}
-"""The table each schema version after the first added: dropping it takes its triggers too."""
+ADDED_TABLES = {
+    2: ("cancellations",),
+    3: ("deliveries",),
+    4: ("fetches",),
+    5: ("publications", "approvals"),
+}
+"""The tables each schema version after the first added, in an order they can be dropped in;
+dropping a table takes its triggers too."""
 
 
 def as_version(db: sqlite3.Connection, version: int) -> None:
     """Make a current ledger the ledger an older build made, by taking away what came later."""
     for later in range(SCHEMA_VERSION, version, -1):
-        db.execute(f"DROP TABLE {ADDED_TABLES[later]}")
+        for table in ADDED_TABLES[later]:
+            db.execute(f"DROP TABLE {table}")
     db.execute(f"PRAGMA user_version = {version}")
 
 

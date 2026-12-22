@@ -12,22 +12,27 @@ from enum import StrEnum
 
 from orderwitness.ledger.budget import DIMENSIONS
 from orderwitness.ledger.records import (
+    APPROVER_MAX,
     CANCEL_REASON_MAX,
     DELIVERY_REASON_MAX,
+    MAX_APPROVAL_MS,
     UNSTORED,
     AttemptKind,
     AttemptState,
     EventKind,
     FetchCode,
     IntakeCode,
+    PublicationState,
     RunPhase,
 )
 from orderwitness.models.enums import Verdict
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 """Stored in SQLite's ``user_version``.
 
-Version 2 added cancellation requests (ADR 0027), and version 3 webhook deliveries (ADR 0031).
+Version 2 added cancellation requests (ADR 0027), version 3 webhook deliveries (ADR 0031),
+version 4 fetches of a delivery's stream (ADR 0034), and version 5 approvals and publications of
+advisory checks (ADR 0035).
 """
 
 
@@ -256,10 +261,60 @@ FETCH_RULES = [
     _abort("fetches_are_never_deleted", "BEFORE DELETE ON fetches", "fetches are never deleted"),
 ]
 
+APPROVALS = f"""CREATE TABLE approvals (
+  sequence INTEGER PRIMARY KEY,
+  check_digest TEXT NOT NULL CHECK (length(check_digest) = 64),
+  repository TEXT NOT NULL CHECK (length(repository) BETWEEN 3 AND 140),
+  sha TEXT NOT NULL CHECK (length(sha) = 40),
+  approver TEXT NOT NULL CHECK (length(approver) BETWEEN 1 AND {APPROVER_MAX}),
+  approved_ms INTEGER NOT NULL CHECK (approved_ms >= 0),
+  expires_ms INTEGER NOT NULL,
+  CHECK (expires_ms > approved_ms AND expires_ms <= approved_ms + {MAX_APPROVAL_MS})
+) STRICT"""
+
+PUBLICATIONS = f"""CREATE TABLE publications (
+  check_digest TEXT PRIMARY KEY CHECK (length(check_digest) = 64),
+  repository TEXT NOT NULL,
+  repository_id INTEGER NOT NULL CHECK (repository_id >= 1),
+  sha TEXT NOT NULL CHECK (length(sha) = 40),
+  state TEXT NOT NULL CHECK ({_one_of("state", list(PublicationState))}),
+  dispatched_ms INTEGER NOT NULL CHECK (dispatched_ms >= 0),
+  approval INTEGER REFERENCES approvals (sequence),
+  check_run_id INTEGER CHECK (check_run_id IS NULL OR check_run_id >= 1),
+  html_url TEXT,
+  published_ms INTEGER,
+  CHECK ((state = 'published') = (approval IS NOT NULL AND check_run_id IS NOT NULL
+    AND published_ms IS NOT NULL)),
+  CHECK (html_url IS NULL OR state = 'published')
+) STRICT"""
+
+PUBLICATION_RULES = [
+    _abort(
+        "approvals_are_never_updated", "BEFORE UPDATE ON approvals", "approvals are never changed"
+    ),
+    _abort(
+        "approvals_are_never_deleted", "BEFORE DELETE ON approvals", "approvals are never deleted"
+    ),
+    _abort(
+        "publications_are_never_deleted",
+        "BEFORE DELETE ON publications",
+        "publications are never deleted",
+    ),
+    _abort(
+        "publications_only_become_published",
+        "BEFORE UPDATE ON publications WHEN NOT (OLD.state = 'dispatched'"
+        " AND NEW.state = 'published' AND NEW.check_digest IS OLD.check_digest"
+        " AND NEW.repository IS OLD.repository AND NEW.repository_id IS OLD.repository_id"
+        " AND NEW.sha IS OLD.sha AND NEW.dispatched_ms IS OLD.dispatched_ms)",
+        "a publication only moves from dispatched to published",
+    ),
+]
+
 ADDED: dict[int, list[str]] = {
     2: [CANCELLATIONS, *CANCELLATION_TRIGGERS],
     3: [DELIVERIES, *DELIVERY_RULES],
     4: [FETCHES, *FETCH_RULES],
+    5: [APPROVALS, PUBLICATIONS, *PUBLICATION_RULES],
 }
 """What each version after the first adds to the one before it. Nothing is ever rebuilt."""
 

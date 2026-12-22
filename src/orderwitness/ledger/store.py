@@ -38,6 +38,7 @@ from orderwitness.ledger.records import (
     CLOSING_VERDICTS,
     RESERVING_PHASES,
     Admission,
+    Approval,
     Attempt,
     AttemptKind,
     AttemptState,
@@ -49,6 +50,8 @@ from orderwitness.ledger.records import (
     IntakeCode,
     Lease,
     LedgerEvent,
+    Publication,
+    PublicationState,
     RunPhase,
     RunState,
     canonical_json,
@@ -507,6 +510,169 @@ class Ledger:
         ).fetchone()
         return None if row is None else _delivery(row)
 
+    # Approvals and publications (ADR 0035) -----------------------------------
+
+    def approve_check(
+        self, *, check_digest: str, repository: str, sha: str, approver: str, lasts_ms: int
+    ) -> Approval:
+        """Record the owner's approval to post one exact check, from now for ``lasts_ms``."""
+        with self._write() as db:
+            now = self._clock()
+            approval = Approval(
+                sequence=1 + db.execute("SELECT count(*) FROM approvals").fetchone()[0],
+                check_digest=check_digest,
+                repository=repository,
+                sha=sha,
+                approver=approver,
+                approved_ms=now,
+                expires_ms=now + lasts_ms,
+            )
+            db.execute(
+                "INSERT INTO approvals (sequence, check_digest, repository, sha, approver,"
+                " approved_ms, expires_ms) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (
+                    approval.sequence,
+                    approval.check_digest,
+                    approval.repository,
+                    approval.sha,
+                    approval.approver,
+                    approval.approved_ms,
+                    approval.expires_ms,
+                ),
+            )
+            return approval
+
+    def approvals(self) -> tuple[Approval, ...]:
+        """Every approval, in the order given."""
+        if self._reading is not None and self._reading < 5:
+            return ()
+        rows = self._db.execute("SELECT * FROM approvals ORDER BY sequence")
+        return tuple(_approval(row) for row in rows)
+
+    def approval_in_force(self, check_digest: str) -> Approval | None:
+        """The latest approval of exactly this check, if it has not expired.
+
+        A later approval supersedes the earlier ones, so a shorter one ends approval sooner.
+        """
+        return self._approval_in_force(self._db, check_digest)
+
+    def dispatch_publication(
+        self, *, check_digest: str, repository: str, repository_id: int, sha: str
+    ) -> Publication:
+        """Record that a check is about to be posted, before the request is sent.
+
+        A check already recorded keeps its record: a dispatched one may already be on GitHub,
+        and a published one is never posted again. An approval of exactly this check, for
+        this repository and commit, must be in force.
+        """
+        with self._write() as db:
+            self._approved(db, check_digest, repository, sha)
+            found = self._publication(db, check_digest)
+            if found is not None:
+                return found
+            publication = Publication(
+                check_digest=check_digest,
+                repository=repository,
+                repository_id=repository_id,
+                sha=sha,
+                state=PublicationState.DISPATCHED,
+                dispatched_ms=self._clock(),
+            )
+            db.execute(
+                "INSERT INTO publications (check_digest, repository, repository_id, sha, state,"
+                " dispatched_ms) VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    publication.check_digest,
+                    publication.repository,
+                    publication.repository_id,
+                    publication.sha,
+                    publication.state.value,
+                    publication.dispatched_ms,
+                ),
+            )
+            return publication
+
+    def record_published(
+        self, check_digest: str, *, check_run_id: int, html_url: str | None
+    ) -> Publication:
+        """Record that GitHub has the dispatched check, under the approval now in force.
+
+        A check already recorded as published keeps its first record.
+        """
+        with self._write() as db:
+            found = self._publication(db, check_digest)
+            if found is None:
+                raise LedgerError(f"check {check_digest[:12]} was never dispatched")
+            if found.state is PublicationState.PUBLISHED:
+                return found
+            approval = self._approved(db, check_digest, found.repository, found.sha)
+            published = Publication(
+                **{
+                    **found.model_dump(),
+                    "state": PublicationState.PUBLISHED,
+                    "approval": approval.sequence,
+                    "check_run_id": check_run_id,
+                    "html_url": html_url,
+                    "published_ms": self._clock(),
+                }
+            )
+            db.execute(
+                "UPDATE publications SET state = ?, approval = ?, check_run_id = ?, html_url = ?,"
+                " published_ms = ? WHERE check_digest = ?",
+                (
+                    published.state.value,
+                    published.approval,
+                    published.check_run_id,
+                    published.html_url,
+                    published.published_ms,
+                    check_digest,
+                ),
+            )
+            return published
+
+    def publication(self, check_digest: str) -> Publication | None:
+        return self._publication(self._db, check_digest)
+
+    def publications(self) -> tuple[Publication, ...]:
+        """Every publication, in the order dispatched."""
+        if self._reading is not None and self._reading < 5:
+            return ()
+        rows = self._db.execute("SELECT * FROM publications ORDER BY dispatched_ms, rowid")
+        return tuple(_publication(row) for row in rows)
+
+    def _approved(
+        self, db: sqlite3.Connection, check_digest: str, repository: str, sha: str
+    ) -> Approval:
+        approval = self._approval_in_force(db, check_digest)
+        if approval is None:
+            raise LedgerError(f"no approval of check {check_digest[:12]} is in force")
+        if (approval.repository, approval.sha) != (repository, sha):
+            raise LedgerError(
+                f"check {check_digest[:12]} was approved for {approval.repository} at"
+                f" {approval.sha[:12]}, not {repository} at {sha[:12]}"
+            )
+        return approval
+
+    def _approval_in_force(self, db: sqlite3.Connection, check_digest: str) -> Approval | None:
+        if self._reading is not None and self._reading < 5:
+            return None
+        row = db.execute(
+            "SELECT * FROM approvals WHERE check_digest = ? ORDER BY sequence DESC LIMIT 1",
+            (check_digest,),
+        ).fetchone()
+        if row is None:
+            return None
+        latest = _approval(row)
+        return latest if latest.in_force(self._clock()) else None
+
+    def _publication(self, db: sqlite3.Connection, check_digest: str) -> Publication | None:
+        if self._reading is not None and self._reading < 5:
+            return None
+        row = db.execute(
+            "SELECT * FROM publications WHERE check_digest = ?", (check_digest,)
+        ).fetchone()
+        return None if row is None else _publication(row)
+
     # Attempts ----------------------------------------------------------------
 
     def reserve(
@@ -869,6 +1035,33 @@ def _fetch(row: sqlite3.Row) -> Fetch:
         status=row["status"],
         stream_sha256=row["stream_sha256"],
         incident_digest=row["incident_digest"],
+    )
+
+
+def _approval(row: sqlite3.Row) -> Approval:
+    return Approval(
+        sequence=row["sequence"],
+        check_digest=row["check_digest"],
+        repository=row["repository"],
+        sha=row["sha"],
+        approver=row["approver"],
+        approved_ms=row["approved_ms"],
+        expires_ms=row["expires_ms"],
+    )
+
+
+def _publication(row: sqlite3.Row) -> Publication:
+    return Publication(
+        check_digest=row["check_digest"],
+        repository=row["repository"],
+        repository_id=row["repository_id"],
+        sha=row["sha"],
+        state=PublicationState(row["state"]),
+        dispatched_ms=row["dispatched_ms"],
+        approval=row["approval"],
+        check_run_id=row["check_run_id"],
+        html_url=row["html_url"],
+        published_ms=row["published_ms"],
     )
 
 
