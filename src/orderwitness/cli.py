@@ -42,9 +42,12 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
+from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
+from orderwitness.ledger.decisions import DecisionStore
 from orderwitness.ledger.errors import LedgerError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
-from orderwitness.ledger.records import digest
+from orderwitness.ledger.records import CANCEL_REASON_MAX, digest
+from orderwitness.ledger.resume import ReceiptLookup, any_receipt
 from orderwitness.ledger.store import Ledger
 from orderwitness.model_smoke import describe as describe_smoke
 from orderwitness.model_smoke import smoke_local_model
@@ -93,6 +96,10 @@ _CHOOSE_ISOLATION = (
 
 AnyRunner = ContainerRunner | LocalRunner
 
+CANCEL_REASON = "requested with ow cancel"
+CANCEL_TTL_MS = 60_000
+"""How long ow cancel holds a run it closes itself; it needs only a moment."""
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -108,6 +115,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_confirm_parser(commands)
     _add_search_parser(commands)
     _add_investigate_parser(commands)
+    _add_cancel_parser(commands)
     _add_witness_parser(commands)
     _add_existing_tool_parser(commands)
     _add_verify_parser(commands)
@@ -288,6 +296,31 @@ def _add_investigate_parser(
         help="for a mechanism claim, write the candidate the independent verifier takes",
     )
     investigate.add_argument("--json", type=Path, help="also write the full report to this file")
+
+
+def _add_cancel_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    cancel = commands.add_parser(
+        "cancel",
+        help="stop a job: nothing more is reserved for it, and its run closes as cancelled",
+        description=(
+            "Record a request in the ledger to cancel a run. The worker running its job stops "
+            "before its next replay or model call, freezes nothing and closes the run as "
+            "cancelled; the step it is in ends within its own time limit. If no worker holds the "
+            "run, because it died, never started or finished its search, the run is closed here: "
+            "what it left reserved is released, and what it left dispatched is committed from "
+            "its receipt or charged in full. Every receipt and event stays. Exit status 0 means "
+            "the run is closed as cancelled and 1 means a worker still holds it and will close "
+            "it. " + _EXIT_HELP
+        ),
+    )
+    cancel.add_argument("run", metavar="RUN", help="the run's id, as ow investigate printed it")
+    cancel.add_argument("--ledger", type=Path, required=True, help="the job ledger with the run")
+    cancel.add_argument(
+        "--reason",
+        default=CANCEL_REASON,
+        help=f"why, kept with the request; at most {CANCEL_REASON_MAX} characters "
+        f"(default: {CANCEL_REASON!r})",
+    )
 
 
 def _add_witness_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -519,6 +552,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "confirm": _run_confirm,
         "search": _run_search,
         "investigate": _run_investigate,
+        "cancel": _run_cancel,
         "witness": _run_witness,
         "existing-tool": _run_existing_tool,
         "verify": _run_verify,
@@ -756,6 +790,68 @@ def _investigate_next(
         f"  ow-verifier verify --candidate {args.candidate} --project {args.project}"
         " --out verdict.json",
     ]
+
+
+def _run_cancel(args: argparse.Namespace) -> int:
+    if not args.ledger.is_file():
+        raise InputError(f"no ledger at {args.ledger}")
+    reason = args.reason.strip()
+    if not reason or len(reason) > CANCEL_REASON_MAX:
+        raise InputError(f"--reason must be 1 to {CANCEL_REASON_MAX} characters")
+    with _open_ledger(args.ledger) as ledger:
+        report = cancel(
+            ledger,
+            args.run,
+            reason=reason,
+            find_receipt=_stored_receipts(args.ledger),
+            ttl_ms=CANCEL_TTL_MS,
+        )
+    for line in _cancel_lines(report, args.ledger):
+        print(line)
+    if report.outcome is CancelOutcome.WAITING or report.verdict is not Verdict.CANCELLED:
+        return EXIT_NEGATIVE
+    return EXIT_OK
+
+
+def _stored_receipts(ledger: Path) -> ReceiptLookup:
+    """The receipts a job or search kept beside this ledger, without creating their stores."""
+    lookups: list[ReceiptLookup] = []
+    receipts, decisions = Path(f"{ledger}.receipts"), Path(f"{ledger}.decisions")
+    if receipts.is_dir():
+        lookups.append(ReceiptStore(receipts).find)
+    if decisions.is_dir():
+        lookups.append(DecisionStore(decisions).find)
+    return any_receipt(*lookups)
+
+
+def _cancel_lines(report: CancelReport, ledger: Path) -> list[str]:
+    request = report.request
+    asked = f"cancellation requested {_utc(request.requested_ms)}: {request.reason}"
+    if report.outcome is CancelOutcome.WAITING:
+        until = "" if report.held_until_ms is None else f" until {_utc(report.held_until_ms)}"
+        return [
+            f"run {report.run_id}: {asked}",
+            f"  {report.held_by} holds the run{until}; it stops before its next paid step"
+            " and closes the run as cancelled",
+            "next: if that worker is no longer running, close the run once its lease ends with",
+            f"  ow cancel --ledger {ledger} {report.run_id}",
+        ]
+    verdict = "unknown" if report.verdict is None else report.verdict.value
+    if report.outcome is CancelOutcome.ALREADY_CLOSED:
+        return [f"run {report.run_id} was already closed as {verdict}; {asked}"]
+    lines = [f"run {report.run_id} closed as {verdict}; {asked}"]
+    settled = report.settled
+    if settled is not None:
+        lines.append(
+            f"  left open: {len(settled.released)} reserved, released;"
+            f" {len(settled.committed)} dispatched, committed from receipts;"
+            f" {len(settled.lost)} dispatched, charged in full"
+        )
+    return lines
+
+
+def _utc(ms: int) -> str:
+    return datetime.fromtimestamp(ms / 1000, UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 def _run_witness(args: argparse.Namespace) -> int:
