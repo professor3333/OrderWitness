@@ -1,0 +1,460 @@
+{
+ "attempts": [
+  {
+   "action_digest": "2850749bb9ecedc15a81c33d37cccecb6ba7f5b9aea08d1d4f3efa621c57bbb1",
+   "actual": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   },
+   "dispatched_ms": 1797907618101,
+   "fence": 1,
+   "key": "rbfd142da472e30b2/probe/0/2850749bb9ecedc1",
+   "kind": "probe",
+   "receipt_digest": "dd67e8822320c3eecd2fbc454b68e847381a6567c8eb62eb6d5779a60cae5dcb",
+   "reserved_ms": 1797907618101,
+   "run_id": "rbfd142da472e30b2",
+   "settled_ms": 1797907619121,
+   "state": "committed",
+   "worst": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   }
+  },
+  {
+   "action_digest": "a6f449c3b6e2b5cb8158feaeefee3392ba4a2e9dc6a3fbd5cd1ab21cbdf29cd6",
+   "actual": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   },
+   "dispatched_ms": 1797907619122,
+   "fence": 1,
+   "key": "rbfd142da472e30b2/probe/1/a6f449c3b6e2b5cb",
+   "kind": "probe",
+   "receipt_digest": "76413c75c5a79ac239e44ddf8fc02d269aefd1eb32276d6e21148152c5118917",
+   "reserved_ms": 1797907619122,
+   "run_id": "rbfd142da472e30b2",
+   "settled_ms": 1797907619967,
+   "state": "committed",
+   "worst": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   }
+  },
+  {
+   "action_digest": "4d8ca0d449c91c72cf8ed0b83c2602b6dcd79735ded54e99ceda15c44d5de9a6",
+   "actual": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   },
+   "dispatched_ms": 1797907619968,
+   "fence": 1,
+   "key": "rbfd142da472e30b2/probe/2/4d8ca0d449c91c72",
+   "kind": "probe",
+   "receipt_digest": "e10726d219b5fe3d903d7ae60840916d1468ada31f549276636a360a2ffdffde",
+   "reserved_ms": 1797907619968,
+   "run_id": "rbfd142da472e30b2",
+   "settled_ms": 1797907620802,
+   "state": "committed",
+   "worst": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   }
+  },
+  {
+   "action_digest": "f77ca073354441cb6a544dac3cdcaaf44132182517113ebf72d1eef9aabff55c",
+   "actual": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   },
+   "dispatched_ms": 1797907620804,
+   "fence": 1,
+   "key": "rbfd142da472e30b2/probe/3/f77ca073354441cb",
+   "kind": "probe",
+   "receipt_digest": null,
+   "reserved_ms": 1797907620804,
+   "run_id": "rbfd142da472e30b2",
+   "settled_ms": 1797907922809,
+   "state": "lost",
+   "worst": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   }
+  }
+ ],
+ "cancellation": [
+  {
+   "fence": 1,
+   "reason": "demonstration: cancel the job of a worker that died",
+   "requested_ms": 1797907621285,
+   "run_id": "rbfd142da472e30b2"
+  }
+ ],
+ "events": [
+  {
+   "at_ms": 1797907618098,
+   "attempt_key": null,
+   "fence": 0,
+   "kind": "admitted",
+   "payload": {
+    "deadline_ms": 1797908818098,
+    "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+    "job_key": "6fbb771256ed9d918cadf9371a7b56dea4bc50f2d70b21a326ab4e3e1b4157e3",
+    "limits": {
+     "api_microusd": 150000,
+     "decisions": 12,
+     "executions": 24,
+     "input_tokens": 32000,
+     "output_tokens": 3000,
+     "tool_calls": 48
+    },
+    "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+    "search_deadline_ms": 1797908518098,
+    "source_sha": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+    "task_hash": "92ceff88e62f80c33078c06b555c5b8c9a5b594c8213641c471e198df9ff531c",
+    "tenant": "local"
+   },
+   "payload_digest": "70d04f96f3b1a9b4e1e96a13bd82dc0908c7cfa35181d65afd772c139483e5ad",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 1
+  },
+  {
+   "at_ms": 1797907618099,
+   "attempt_key": null,
+   "fence": 1,
+   "kind": "lease_claimed",
+   "payload": {
+    "previous_owner": null,
+    "until_ms": 1797907918099,
+    "worker": "ow-investigate"
+   },
+   "payload_digest": "be0e57693eb9d8c48398e66bd1a6db177300234b879c0283bb9ff631dacc6257",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 2
+  },
+  {
+   "at_ms": 1797907618099,
+   "attempt_key": null,
+   "fence": 1,
+   "kind": "phase_changed",
+   "payload": {
+    "from": "queued",
+    "to": "preparing"
+   },
+   "payload_digest": "b74bca56602fdd6cd2b6834c6ab4f6b39773e2e31bd196cfd14525237da178bd",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 3
+  },
+  {
+   "at_ms": 1797907618100,
+   "attempt_key": null,
+   "fence": 1,
+   "kind": "phase_changed",
+   "payload": {
+    "from": "preparing",
+    "to": "exploring"
+   },
+   "payload_digest": "bd33c9c61162543bdf68a295d671ce203cefc872675ad728729cdbeb1c1eb4a2",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 4
+  },
+  {
+   "at_ms": 1797907618101,
+   "attempt_key": "rbfd142da472e30b2/probe/0/2850749bb9ecedc1",
+   "fence": 1,
+   "kind": "reserved",
+   "payload": {
+    "action_digest": "2850749bb9ecedc15a81c33d37cccecb6ba7f5b9aea08d1d4f3efa621c57bbb1",
+    "kind": "probe",
+    "worst": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "adc2a04cc2d160017b7ee052cdbd239535f2f9b39c56d43b4f5a6fc40b62e400",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 5
+  },
+  {
+   "at_ms": 1797907618101,
+   "attempt_key": "rbfd142da472e30b2/probe/0/2850749bb9ecedc1",
+   "fence": 1,
+   "kind": "dispatched",
+   "payload": {},
+   "payload_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 6
+  },
+  {
+   "at_ms": 1797907619121,
+   "attempt_key": "rbfd142da472e30b2/probe/0/2850749bb9ecedc1",
+   "fence": 1,
+   "kind": "committed",
+   "payload": {
+    "actual": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    },
+    "receipt_digest": "dd67e8822320c3eecd2fbc454b68e847381a6567c8eb62eb6d5779a60cae5dcb"
+   },
+   "payload_digest": "581e48972217c88c00b1b7bf0e85cbdef3ad5c2abdd858643b62f695736e32c3",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 7
+  },
+  {
+   "at_ms": 1797907619122,
+   "attempt_key": "rbfd142da472e30b2/probe/1/a6f449c3b6e2b5cb",
+   "fence": 1,
+   "kind": "reserved",
+   "payload": {
+    "action_digest": "a6f449c3b6e2b5cb8158feaeefee3392ba4a2e9dc6a3fbd5cd1ab21cbdf29cd6",
+    "kind": "probe",
+    "worst": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "7e5bf23d14d7218138ef6a93289062f39c8e2a12fa058cf5c1b8996db65b7e79",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 8
+  },
+  {
+   "at_ms": 1797907619122,
+   "attempt_key": "rbfd142da472e30b2/probe/1/a6f449c3b6e2b5cb",
+   "fence": 1,
+   "kind": "dispatched",
+   "payload": {},
+   "payload_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 9
+  },
+  {
+   "at_ms": 1797907619967,
+   "attempt_key": "rbfd142da472e30b2/probe/1/a6f449c3b6e2b5cb",
+   "fence": 1,
+   "kind": "committed",
+   "payload": {
+    "actual": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    },
+    "receipt_digest": "76413c75c5a79ac239e44ddf8fc02d269aefd1eb32276d6e21148152c5118917"
+   },
+   "payload_digest": "239883a1b4fa9d9b25837d74e599759476e637a845a5d37e5ca16fc36d08f61a",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 10
+  },
+  {
+   "at_ms": 1797907619968,
+   "attempt_key": "rbfd142da472e30b2/probe/2/4d8ca0d449c91c72",
+   "fence": 1,
+   "kind": "reserved",
+   "payload": {
+    "action_digest": "4d8ca0d449c91c72cf8ed0b83c2602b6dcd79735ded54e99ceda15c44d5de9a6",
+    "kind": "probe",
+    "worst": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "17f2aea1b98e041da48758c1aa916f1625c60f2324a38e6192e492a3f5097476",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 11
+  },
+  {
+   "at_ms": 1797907619969,
+   "attempt_key": "rbfd142da472e30b2/probe/2/4d8ca0d449c91c72",
+   "fence": 1,
+   "kind": "dispatched",
+   "payload": {},
+   "payload_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 12
+  },
+  {
+   "at_ms": 1797907620803,
+   "attempt_key": "rbfd142da472e30b2/probe/2/4d8ca0d449c91c72",
+   "fence": 1,
+   "kind": "committed",
+   "payload": {
+    "actual": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    },
+    "receipt_digest": "e10726d219b5fe3d903d7ae60840916d1468ada31f549276636a360a2ffdffde"
+   },
+   "payload_digest": "358232b4aa0d82e9de154232d3df3d280bcd7b8ab92b439dc8cc1e5253ee731c",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 13
+  },
+  {
+   "at_ms": 1797907620804,
+   "attempt_key": "rbfd142da472e30b2/probe/3/f77ca073354441cb",
+   "fence": 1,
+   "kind": "reserved",
+   "payload": {
+    "action_digest": "f77ca073354441cb6a544dac3cdcaaf44132182517113ebf72d1eef9aabff55c",
+    "kind": "probe",
+    "worst": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "7544b42ddd0c2809df6355c8bce4b367d31c0eb1fb0dfae204156fbaa573088c",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 14
+  },
+  {
+   "at_ms": 1797907620804,
+   "attempt_key": "rbfd142da472e30b2/probe/3/f77ca073354441cb",
+   "fence": 1,
+   "kind": "dispatched",
+   "payload": {},
+   "payload_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 15
+  },
+  {
+   "at_ms": 1797907922808,
+   "attempt_key": null,
+   "fence": 2,
+   "kind": "lease_claimed",
+   "payload": {
+    "previous_owner": "ow-investigate",
+    "until_ms": 1797907982808,
+    "worker": "ow-cancel"
+   },
+   "payload_digest": "f4a05822f32b189a008959d010c32bdc872cb9279510b8183a41fb76fed09b75",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 16
+  },
+  {
+   "at_ms": 1797907922809,
+   "attempt_key": "rbfd142da472e30b2/probe/3/f77ca073354441cb",
+   "fence": 2,
+   "kind": "lost",
+   "payload": {
+    "charged": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "f9e84aec97c53f3125e7f3cb78cfb0abb5ce6045bce640667d5222690b77862a",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 17
+  },
+  {
+   "at_ms": 1797907922810,
+   "attempt_key": null,
+   "fence": 2,
+   "kind": "closed",
+   "payload": {
+    "from": "exploring",
+    "reason": "cancellation requested at 1797907621285: demonstration: cancel the job of a worker that died",
+    "verdict": "cancelled"
+   },
+   "payload_digest": "87d3d425445f74e35a06b11c193b0abd42bec937ddd3524a8f8c8190f5c86768",
+   "run_id": "rbfd142da472e30b2",
+   "seq": 18
+  }
+ ],
+ "run": {
+  "admitted_ms": 1797907618098,
+  "deadline_ms": 1797908818098,
+  "fence": 2,
+  "id": "rbfd142da472e30b2",
+  "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+  "job_key": "6fbb771256ed9d918cadf9371a7b56dea4bc50f2d70b21a326ab4e3e1b4157e3",
+  "lease_owner": null,
+  "lease_until_ms": null,
+  "limit_api_microusd": 150000,
+  "limit_decisions": 12,
+  "limit_executions": 24,
+  "limit_input_tokens": 32000,
+  "limit_output_tokens": 3000,
+  "limit_tool_calls": 48,
+  "phase": "closed",
+  "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+  "reserved_api_microusd": 0,
+  "reserved_decisions": 0,
+  "reserved_executions": 0,
+  "reserved_input_tokens": 0,
+  "reserved_output_tokens": 0,
+  "reserved_tool_calls": 0,
+  "search_deadline_ms": 1797908518098,
+  "source_sha": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+  "spent_api_microusd": 0,
+  "spent_decisions": 0,
+  "spent_executions": 4,
+  "spent_input_tokens": 0,
+  "spent_output_tokens": 0,
+  "spent_tool_calls": 4,
+  "task_hash": "92ceff88e62f80c33078c06b555c5b8c9a5b594c8213641c471e198df9ff531c",
+  "tenant": "local",
+  "verdict": "cancelled"
+ },
+ "schema_version": 2
+}

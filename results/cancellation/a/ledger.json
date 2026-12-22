@@ -1,0 +1,368 @@
+{
+ "attempts": [
+  {
+   "action_digest": "2850749bb9ecedc15a81c33d37cccecb6ba7f5b9aea08d1d4f3efa621c57bbb1",
+   "actual": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   },
+   "dispatched_ms": 1797907613771,
+   "fence": 1,
+   "key": "r4ca5391b5932b690/probe/0/2850749bb9ecedc1",
+   "kind": "probe",
+   "receipt_digest": "5d00cefa274d61398865573713b14145e2d9af101dfc332057bd4660181d531d",
+   "reserved_ms": 1797907613771,
+   "run_id": "r4ca5391b5932b690",
+   "settled_ms": 1797907614904,
+   "state": "committed",
+   "worst": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   }
+  },
+  {
+   "action_digest": "a6f449c3b6e2b5cb8158feaeefee3392ba4a2e9dc6a3fbd5cd1ab21cbdf29cd6",
+   "actual": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   },
+   "dispatched_ms": 1797907614906,
+   "fence": 1,
+   "key": "r4ca5391b5932b690/probe/1/a6f449c3b6e2b5cb",
+   "kind": "probe",
+   "receipt_digest": "001fcdb5edbbf9ef84505264d3380e4c2eaa23169f1ffd26693e114d7771f082",
+   "reserved_ms": 1797907614906,
+   "run_id": "r4ca5391b5932b690",
+   "settled_ms": 1797907616189,
+   "state": "committed",
+   "worst": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   }
+  },
+  {
+   "action_digest": "4d8ca0d449c91c72cf8ed0b83c2602b6dcd79735ded54e99ceda15c44d5de9a6",
+   "actual": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   },
+   "dispatched_ms": 1797907616191,
+   "fence": 1,
+   "key": "r4ca5391b5932b690/probe/2/4d8ca0d449c91c72",
+   "kind": "probe",
+   "receipt_digest": "cd45dcb387413c44283c5c5aa37b7d359ac0b3170cf3b05ae8f0d02cdb14835b",
+   "reserved_ms": 1797907616191,
+   "run_id": "r4ca5391b5932b690",
+   "settled_ms": 1797907617136,
+   "state": "committed",
+   "worst": {
+    "api_microusd": 0,
+    "decisions": 0,
+    "executions": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "tool_calls": 1
+   }
+  }
+ ],
+ "cancellation": [
+  {
+   "fence": 1,
+   "reason": "demonstration: cancel a running job",
+   "requested_ms": 1797907616651,
+   "run_id": "r4ca5391b5932b690"
+  }
+ ],
+ "events": [
+  {
+   "at_ms": 1797907613769,
+   "attempt_key": null,
+   "fence": 0,
+   "kind": "admitted",
+   "payload": {
+    "deadline_ms": 1797908813769,
+    "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+    "job_key": "6fbb771256ed9d918cadf9371a7b56dea4bc50f2d70b21a326ab4e3e1b4157e3",
+    "limits": {
+     "api_microusd": 150000,
+     "decisions": 12,
+     "executions": 24,
+     "input_tokens": 32000,
+     "output_tokens": 3000,
+     "tool_calls": 48
+    },
+    "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+    "search_deadline_ms": 1797908513769,
+    "source_sha": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+    "task_hash": "92ceff88e62f80c33078c06b555c5b8c9a5b594c8213641c471e198df9ff531c",
+    "tenant": "local"
+   },
+   "payload_digest": "b406d2d8539809ad5f69744f2070749740f6246b7312dd6f15947bbcd29994b5",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 1
+  },
+  {
+   "at_ms": 1797907613769,
+   "attempt_key": null,
+   "fence": 1,
+   "kind": "lease_claimed",
+   "payload": {
+    "previous_owner": null,
+    "until_ms": 1797907913769,
+    "worker": "ow-investigate"
+   },
+   "payload_digest": "f15d20580f0e2be44b6b455da4e3c527bed8b248f6e0e4c3abbdb7abe1d0bf4a",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 2
+  },
+  {
+   "at_ms": 1797907613769,
+   "attempt_key": null,
+   "fence": 1,
+   "kind": "phase_changed",
+   "payload": {
+    "from": "queued",
+    "to": "preparing"
+   },
+   "payload_digest": "b74bca56602fdd6cd2b6834c6ab4f6b39773e2e31bd196cfd14525237da178bd",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 3
+  },
+  {
+   "at_ms": 1797907613770,
+   "attempt_key": null,
+   "fence": 1,
+   "kind": "phase_changed",
+   "payload": {
+    "from": "preparing",
+    "to": "exploring"
+   },
+   "payload_digest": "bd33c9c61162543bdf68a295d671ce203cefc872675ad728729cdbeb1c1eb4a2",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 4
+  },
+  {
+   "at_ms": 1797907613771,
+   "attempt_key": "r4ca5391b5932b690/probe/0/2850749bb9ecedc1",
+   "fence": 1,
+   "kind": "reserved",
+   "payload": {
+    "action_digest": "2850749bb9ecedc15a81c33d37cccecb6ba7f5b9aea08d1d4f3efa621c57bbb1",
+    "kind": "probe",
+    "worst": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "adc2a04cc2d160017b7ee052cdbd239535f2f9b39c56d43b4f5a6fc40b62e400",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 5
+  },
+  {
+   "at_ms": 1797907613771,
+   "attempt_key": "r4ca5391b5932b690/probe/0/2850749bb9ecedc1",
+   "fence": 1,
+   "kind": "dispatched",
+   "payload": {},
+   "payload_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 6
+  },
+  {
+   "at_ms": 1797907614904,
+   "attempt_key": "r4ca5391b5932b690/probe/0/2850749bb9ecedc1",
+   "fence": 1,
+   "kind": "committed",
+   "payload": {
+    "actual": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    },
+    "receipt_digest": "5d00cefa274d61398865573713b14145e2d9af101dfc332057bd4660181d531d"
+   },
+   "payload_digest": "89b3b137261f91905e80b84b7ac5ca3525d1eb580db4f070ddbf14d109afaaf9",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 7
+  },
+  {
+   "at_ms": 1797907614906,
+   "attempt_key": "r4ca5391b5932b690/probe/1/a6f449c3b6e2b5cb",
+   "fence": 1,
+   "kind": "reserved",
+   "payload": {
+    "action_digest": "a6f449c3b6e2b5cb8158feaeefee3392ba4a2e9dc6a3fbd5cd1ab21cbdf29cd6",
+    "kind": "probe",
+    "worst": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "7e5bf23d14d7218138ef6a93289062f39c8e2a12fa058cf5c1b8996db65b7e79",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 8
+  },
+  {
+   "at_ms": 1797907614906,
+   "attempt_key": "r4ca5391b5932b690/probe/1/a6f449c3b6e2b5cb",
+   "fence": 1,
+   "kind": "dispatched",
+   "payload": {},
+   "payload_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 9
+  },
+  {
+   "at_ms": 1797907616190,
+   "attempt_key": "r4ca5391b5932b690/probe/1/a6f449c3b6e2b5cb",
+   "fence": 1,
+   "kind": "committed",
+   "payload": {
+    "actual": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    },
+    "receipt_digest": "001fcdb5edbbf9ef84505264d3380e4c2eaa23169f1ffd26693e114d7771f082"
+   },
+   "payload_digest": "40cf1b5cd5a621a8dc5053066cf0e56bab0ea4683613b04667642c9c57d3363c",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 10
+  },
+  {
+   "at_ms": 1797907616191,
+   "attempt_key": "r4ca5391b5932b690/probe/2/4d8ca0d449c91c72",
+   "fence": 1,
+   "kind": "reserved",
+   "payload": {
+    "action_digest": "4d8ca0d449c91c72cf8ed0b83c2602b6dcd79735ded54e99ceda15c44d5de9a6",
+    "kind": "probe",
+    "worst": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    }
+   },
+   "payload_digest": "17f2aea1b98e041da48758c1aa916f1625c60f2324a38e6192e492a3f5097476",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 11
+  },
+  {
+   "at_ms": 1797907616191,
+   "attempt_key": "r4ca5391b5932b690/probe/2/4d8ca0d449c91c72",
+   "fence": 1,
+   "kind": "dispatched",
+   "payload": {},
+   "payload_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 12
+  },
+  {
+   "at_ms": 1797907617136,
+   "attempt_key": "r4ca5391b5932b690/probe/2/4d8ca0d449c91c72",
+   "fence": 1,
+   "kind": "committed",
+   "payload": {
+    "actual": {
+     "api_microusd": 0,
+     "decisions": 0,
+     "executions": 1,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "tool_calls": 1
+    },
+    "receipt_digest": "cd45dcb387413c44283c5c5aa37b7d359ac0b3170cf3b05ae8f0d02cdb14835b"
+   },
+   "payload_digest": "c048ed077c874863a214a1d942fc13a9b0f42719fc539d74a3fa7952aa9913ff",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 13
+  },
+  {
+   "at_ms": 1797907617137,
+   "attempt_key": null,
+   "fence": 1,
+   "kind": "closed",
+   "payload": {
+    "from": "exploring",
+    "reason": "cancellation requested at 1797907616651: demonstration: cancel a running job",
+    "verdict": "cancelled"
+   },
+   "payload_digest": "eeb3c53aaccd66f3670e0ccd767be0bff378b226b54853436595998df7ddd888",
+   "run_id": "r4ca5391b5932b690",
+   "seq": 14
+  }
+ ],
+ "run": {
+  "admitted_ms": 1797907613769,
+  "deadline_ms": 1797908813769,
+  "fence": 1,
+  "id": "r4ca5391b5932b690",
+  "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+  "job_key": "6fbb771256ed9d918cadf9371a7b56dea4bc50f2d70b21a326ab4e3e1b4157e3",
+  "lease_owner": null,
+  "lease_until_ms": null,
+  "limit_api_microusd": 150000,
+  "limit_decisions": 12,
+  "limit_executions": 24,
+  "limit_input_tokens": 32000,
+  "limit_output_tokens": 3000,
+  "limit_tool_calls": 48,
+  "phase": "closed",
+  "policy_hash": "ad30da5531f0e1e24ce172d8b791ec15c3e448a39169926d3b137c9d1f5e2189",
+  "reserved_api_microusd": 0,
+  "reserved_decisions": 0,
+  "reserved_executions": 0,
+  "reserved_input_tokens": 0,
+  "reserved_output_tokens": 0,
+  "reserved_tool_calls": 0,
+  "search_deadline_ms": 1797908513769,
+  "source_sha": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+  "spent_api_microusd": 0,
+  "spent_decisions": 0,
+  "spent_executions": 3,
+  "spent_input_tokens": 0,
+  "spent_output_tokens": 0,
+  "spent_tool_calls": 3,
+  "task_hash": "92ceff88e62f80c33078c06b555c5b8c9a5b594c8213641c471e198df9ff531c",
+  "tenant": "local",
+  "verdict": "cancelled"
+ },
+ "schema_version": 2
+}

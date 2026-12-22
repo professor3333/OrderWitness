@@ -1,0 +1,17 @@
+2026-12-22T02:46:49.675+00:00 host: System-wide memory free percentage: 29%; load { 20.06 13.26 8.70 }
+2026-12-22T02:46:53.408+00:00 warm-up collect exit=0
+2026-12-22T02:46:53.425+00:00 A: worker started
+2026-12-22T02:46:56.345+00:00 A: 2 replays committed; cancelling r4ca5391b5932b690
+2026-12-22T02:46:56.706+00:00 A: ow cancel exit=1
+2026-12-22T02:46:57.191+00:00 A: worker exit=1
+2026-12-22T02:46:57.439+00:00 A: ow cancel again exit=0
+2026-12-22T02:46:57.847+00:00 A: replay exit=1
+2026-12-22T02:46:57.867+00:00 B: worker started
+2026-12-22T02:47:00.959+00:00 B: worker killed (exit=137) with 3 committed and 1 in flight
+2026-12-22T02:47:01.322+00:00 B: ow cancel exit=1
+2026-12-22T02:47:01.374+00:00 B: waiting 301 s for the dead worker's lease to end
+2026-12-22T02:52:02.889+00:00 B: ow cancel after the lease exit=0
+2026-12-22T02:52:03.617+00:00 B: replay exit=1
+2026-12-22T02:52:03.943+00:00 B: sweep exit=1
+2026-12-22T02:52:05.180+00:00 B: sweep --remove exit=0
+2026-12-22T02:52:05.222+00:00 done

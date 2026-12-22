@@ -1,0 +1,2 @@
+run rbfd142da472e30b2 closed as cancelled; cancellation requested 2026-12-22 02:47:01 UTC: demonstration: cancel the job of a worker that died
+  left open: 0 reserved, released; 0 dispatched, committed from receipts; 1 dispatched, charged in full

@@ -26,6 +26,9 @@ projects.
 
 ### Results
 
+- Cancellation on a real incident, in containers ([results](results/cancellation/README.md)). A live job stopped before
+  its next replay and closed its own run. The run of a worker killed during a replay was closed by `ow cancel` once the
+  lease ended, and the replay in flight was charged in full.
 - A tenth published hosted run reproduced all 16 bundles at the commit tagged `v0.5.0`
   ([record](results/reproduction/2026-12-21-github-hosted.json)). The workflow's first scheduled run, on a Monday, also
   reproduced all 16, nine hours after its slot; as the policy says, it stays a workflow artifact.

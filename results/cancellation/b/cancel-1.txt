@@ -1,0 +1,4 @@
+run rbfd142da472e30b2: cancellation requested 2026-12-22 02:47:01 UTC: demonstration: cancel the job of a worker that died
+  ow-investigate holds the run until 2026-12-22 02:52:00 UTC; it stops before its next paid step and closes the run as cancelled
+next: if that worker is no longer running, close the run once its lease ends with
+  ow cancel --ledger data/interim/cancellation/demo/b/ledger.db rbfd142da472e30b2

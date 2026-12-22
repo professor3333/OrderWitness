@@ -991,3 +991,57 @@ def test_policy_6_offered_a_claim_only_for_a_handle_already_rescued() -> None:
                 rescued |= {step["handle"]} if step["result"] == "pass" else set()
             elif step["handle"] is not None:
                 assert step["handle"] in rescued
+
+
+CANCELLATION = REPO / "results" / "cancellation"
+
+
+def _cancelled_run(case: str) -> tuple[dict[str, Any], dict[str, Any], JobReport]:
+    audit = json.loads((CANCELLATION / case / "ledger.json").read_text())
+    (request,) = audit["cancellation"]
+    replay = JobReport.model_validate_json((CANCELLATION / case / "replay.json").read_text())
+    assert audit["schema_version"] == 2
+    assert audit["run"]["verdict"] == Verdict.CANCELLED.value
+    closing = audit["events"][-1]
+    assert closing["kind"] == "closed"
+    assert closing["payload"]["reason"] == (
+        f"cancellation requested at {request['requested_ms']}: {request['reason']}"
+    )
+    reserved = [event["at_ms"] for event in audit["events"] if event["kind"] == "reserved"]
+    assert reserved
+    assert all(at < request["requested_ms"] for at in reserved)
+    assert (replay.stop, replay.verdict, replay.submission) == (
+        LoopStop.CANCELLED,
+        Verdict.CANCELLED,
+        None,
+    )
+    assert (replay.probes_paid, replay.decisions_paid) == (0, 0)
+    return audit, request, replay
+
+
+def test_a_cancelled_live_job_stopped_before_its_next_replay_and_closed_its_own_run() -> None:
+    audit, request, replay = _cancelled_run("a")
+    report = JobReport.model_validate_json((CANCELLATION / "a" / "report.json").read_text())
+    assert (report.stop, report.verdict, report.submission) == (
+        LoopStop.CANCELLED,
+        Verdict.CANCELLED,
+        None,
+    )
+    assert {attempt["state"] for attempt in audit["attempts"]} == {"committed"}
+    assert report.probes_paid == len(audit["attempts"]) == replay.probes_reused
+    assert replay.steps == report.steps
+    # The worker the request was meant for closed the run, under the fence it was recorded at.
+    assert audit["events"][-1]["fence"] == request["fence"]
+
+
+def test_ow_cancel_closed_the_run_of_a_killed_worker_once_its_lease_ended() -> None:
+    audit, request, replay = _cancelled_run("b")
+    states = [attempt["state"] for attempt in audit["attempts"]]
+    assert states == ["committed"] * 3 + ["lost"]
+    lost = audit["attempts"][-1]
+    assert lost["actual"] == lost["worst"]
+    claims = [event for event in audit["events"] if event["kind"] == "lease_claimed"]
+    assert [claim["payload"]["worker"] for claim in claims] == ["ow-investigate", "ow-cancel"]
+    assert claims[-1]["at_ms"] >= claims[0]["payload"]["until_ms"]
+    assert audit["events"][-1]["fence"] == claims[-1]["fence"] == request["fence"] + 1
+    assert replay.probes_reused == 3
