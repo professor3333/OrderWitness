@@ -48,7 +48,7 @@ STATUS: Mapping[IntakeCode, int] = {
     IntakeCode.MALFORMED: 400,
     IntakeCode.NOT_ALLOWED: 403,
     IntakeCode.WRONG_REPOSITORY: 403,
-    IntakeCode.UNSUPPORTED_EVENT: 400,
+    IntakeCode.UNSUPPORTED_EVENT: 200,
     IntakeCode.FORK: 403,
     IntakeCode.BAD_SHA: 400,
     IntakeCode.CONFLICT: 409,
@@ -221,6 +221,11 @@ def _judge_payload(
     approved = allowlist.approved(installation)
     if approved is None:
         return IntakeCode.NOT_ALLOWED, f"installation {installation} is not on the allowlist", {}
+    if event != "workflow_run":
+        # GitHub sends an App some events it never subscribed to: check_suite to any App with Checks
+        # permission, installation events to every App. They are judged before the repository,
+        # which an installation event does not name, and ignored rather than marked failed.
+        return IntakeCode.UNSUPPORTED_EVENT, f"intake takes only workflow_run, not {event}", {}
     repository = _integer(payload, "repository", "id")
     if repository != approved.repository_id:
         return (
@@ -228,8 +233,6 @@ def _judge_payload(
             f"installation {installation} may report only on {approved.repository}",
             {"repository_id": repository},
         )
-    if event != "workflow_run":
-        return IntakeCode.UNSUPPORTED_EVENT, f"intake does not accept {event} events", {}
     run = payload.get("workflow_run")
     if not isinstance(run, dict):
         raise _MalformedError("the body has no workflow_run object")

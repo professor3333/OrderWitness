@@ -170,7 +170,14 @@ class IntakeCode(StrEnum):
         return DeliveryAnswer.REFUSED
 
 
-_IGNORING = frozenset({IntakeCode.PING, IntakeCode.NOT_A_FAILURE, IntakeCode.ALREADY_RECORDED})
+_IGNORING = frozenset(
+    {
+        IntakeCode.PING,
+        IntakeCode.NOT_A_FAILURE,
+        IntakeCode.ALREADY_RECORDED,
+        IntakeCode.UNSUPPORTED_EVENT,
+    }
+)
 
 UNSTORED = frozenset(
     {

@@ -231,8 +231,8 @@ every approval and what was posted.
 | Answer | Status | When |
 |:--|:--|:--|
 | recorded | 202 | A completed, failed `workflow_run` of the approved repository, with its head in that repository |
-| ignored | 200 | A `ping`, a run that did not fail, or a run attempt another delivery already recorded |
-| refused | 400, 401, 403, 409, 413 | A bad signature (401, not stored), an installation or repository not on the allowlist, a fork's run (403), another event or a malformed body (400), a known delivery ID with another body (409), or a body over 1 MiB (413, not read) |
+| ignored | 200 | A `ping`, a run that did not fail, a run attempt another delivery already recorded, or another event of an approved installation, such as the `check_suite` and `installation` events GitHub sends an App unasked |
+| refused | 400, 401, 403, 409, 413 | A bad signature (401, not stored), an installation or repository not on the allowlist, a fork's run (403), a malformed body (400), a known delivery ID with another body (409), or a body over 1 MiB (413, not read) |
 
 ## Stopping
 

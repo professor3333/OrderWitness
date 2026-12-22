@@ -217,11 +217,48 @@ def test_a_ping_is_ignored_and_stored_only_when_it_names_an_installation(
 
 
 @pytest.mark.parametrize(
+    ("event", "body"),
+    [
+        # As GitHub sent them to a real App that subscribed only to workflow_run.
+        (
+            "check_suite",
+            {
+                "action": "requested",
+                "installation": {"id": INSTALLATION},
+                "repository": {"id": REPOSITORY},
+            },
+        ),
+        (
+            "installation",
+            {"action": "created", "installation": {"id": INSTALLATION}, "repositories": []},
+        ),
+        ("push", payload()),
+    ],
+)
+def test_an_event_github_sends_unasked_is_ignored_and_stored(
+    ledger: Ledger, secret: bytes, event: str, body: dict[str, Any]
+) -> None:
+    answer = send(ledger, secret, body, event=event)
+    assert (answer.code, answer.status) == (IntakeCode.UNSUPPORTED_EVENT, 200)
+    assert answer.code.answer is DeliveryAnswer.IGNORED
+    assert answer.delivery is not None
+    assert answer.delivery.reason == f"intake takes only workflow_run, not {event}"
+    assert [d.event for d in ledger.deliveries()] == [event]
+
+
+def test_an_unasked_event_from_another_installation_is_still_refused(
+    ledger: Ledger, secret: bytes
+) -> None:
+    body = {"action": "requested", "installation": {"id": 5}, "repository": {"id": REPOSITORY}}
+    answer = send(ledger, secret, body, event="check_suite")
+    assert (answer.code, answer.status) == (IntakeCode.NOT_ALLOWED, 403)
+
+
+@pytest.mark.parametrize(
     ("body", "event", "code", "status"),
     [
         (payload(installation={"id": 5}), "workflow_run", IntakeCode.NOT_ALLOWED, 403),
         (payload(repository={"id": FORK}), "workflow_run", IntakeCode.WRONG_REPOSITORY, 403),
-        (payload(), "push", IntakeCode.UNSUPPORTED_EVENT, 400),
         (payload(run={"head_repository": {"id": FORK}}), "workflow_run", IntakeCode.FORK, 403),
         (
             payload(run={"repository": {"id": FORK}}),
