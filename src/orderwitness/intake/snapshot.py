@@ -51,6 +51,16 @@ def snapshot_root(ledger: Path) -> Path:
     return Path(f"{ledger}.snapshots")
 
 
+def missing_trees(ledger: Ledger, root: Path) -> tuple[Snapshot, ...]:
+    """Each commit's latest snapshot that holds a tree no longer in the store under ``root``."""
+    latest = {(s.repository_id, s.sha): s for s in ledger.snapshots()}
+    return tuple(
+        s
+        for s in latest.values()
+        if s.tree_sha256 is not None and not (root / s.tree_sha256).is_dir()
+    )
+
+
 class ArchiveError(Exception):
     """The archive is not one this commit's snapshot may be made from."""
 

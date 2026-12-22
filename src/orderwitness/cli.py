@@ -66,6 +66,7 @@ from orderwitness.intake.listener import PATH as WEBHOOK_PATH
 from orderwitness.intake.listener import WebhookServer, is_loopback
 from orderwitness.intake.snapshot import (
     ArchiveError,
+    missing_trees,
     restore_tree,
     snapshot_commit,
     snapshot_root,
@@ -1401,12 +1402,7 @@ def _run_snapshot(args: argparse.Namespace) -> int:
             print(f"{commit}: {made.code}: {made.reason}")
             if made.tree_sha256 is not None:
                 print(f"  tree {root / made.tree_sha256}")
-        latest = {(s.repository_id, s.sha): s for s in ledger.snapshots()}
-        missing = [
-            s
-            for s in latest.values()
-            if s.tree_sha256 is not None and not (root / s.tree_sha256).is_dir()
-        ]
+        missing = missing_trees(ledger, root)
         for recorded in missing:
             commit = f"commit {recorded.sha[:12]} of repository {recorded.repository_id}"
             try:
