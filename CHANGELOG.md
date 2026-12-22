@@ -34,6 +34,12 @@ projects.
   table added, and earlier builds refuse a version 2 ledger. Policy 6's 24 jobs replay exactly from copies of their
   version 1 ledgers.
 
+### Fixed
+
+- The README's isolation table said no container outlives its run. A run killed outright, by `SIGKILL` or by the host
+  for memory, leaves its container behind, as one did in the cancellation demonstration; `ow sweep` finds it. ADR 0002
+  records the gap.
+
 ### Results
 
 - Backup and restore on real ledgers ([results](results/ledger-backup/README.md)). Policy 6's three ledgers were backed

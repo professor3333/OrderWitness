@@ -312,7 +312,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, seccomp | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2` |
 | Resources | 2 CPUs · 1.5 GiB without swap · 128 processes | cgroup `cpu.max`, `memory.max`, `memory.swap.max`, `pids.max` |
 | Host data | explicit environment only, no extra mounts | host canary variable absent; symlinks to a host file unreadable; engine socket absent |
-| Cleanup | killed by name on timeout, always removed | no container outlives its run |
+| Cleanup | killed by name on timeout and removed by the run; what a run killed outright leaves is found by `ow sweep` | no container outlives a run that ends normally, timed out or not |
 
 > [!WARNING]
 > The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.

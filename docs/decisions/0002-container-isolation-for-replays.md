@@ -68,3 +68,10 @@ pin every flag of the `docker create` command line.
   timeout clock starts, and times only `docker start --attach`. The same twelve runs leave nothing behind. A
   container that never starts and writes no events is reported as an infrastructure error. `--rm` is gone: the
   runner removes every container itself, after reading whether it started.
+- **2026-12-22: a run killed outright leaves its container.** The runner removes each container it creates in a
+  `finally` block, which never runs in a controller killed by `SIGKILL` or stopped by the host for memory. Its
+  container stays, in whatever state the kill found it: the job killed during a replay in the cancellation
+  demonstration left one that was created but never started ([results](../../results/cancellation/README.md)).
+  `ow sweep` lists the containers under the run label that are older than any run still going could own, an hour by
+  default and never under a minute, and `--remove` removes them; it removed that one. A younger leftover cannot be
+  told from a live run's container, so it waits. Nothing sweeps on its own: a run does not sweep before it starts.
