@@ -14,6 +14,7 @@ from orderwitness.ledger.budget import Charge
 from orderwitness.ledger.records import (
     Attempt,
     AttemptState,
+    DeliveryAnswer,
     EventKind,
     LedgerEvent,
     RunPhase,
@@ -44,6 +45,29 @@ def overview(ledger: Ledger) -> list[str]:
             f" {run.limits.executions} replays and {run.spent.decisions} of"
             f" {run.limits.decisions} decisions spent; admitted {utc(run.admitted_ms)}"
         )
+    return lines
+
+
+def delivery_lines(ledger: Ledger) -> list[str]:
+    """One line per stored webhook delivery, in the order received (ADR 0031)."""
+    deliveries = ledger.deliveries()
+    if not deliveries:
+        return ["no deliveries"]
+    counts = Counter(delivery.answer for delivery in deliveries)
+    tally = ", ".join(f"{counts[answer]} {answer}" for answer in DeliveryAnswer if counts[answer])
+    noun = "delivery" if len(deliveries) == 1 else "deliveries"
+    lines = [f"{len(deliveries)} {noun}: {tally}"]
+    for delivery in deliveries:
+        said = delivery.answer.value
+        if delivery.code.value != said:
+            said += f", {delivery.code}"
+        line = (
+            f"  {utc(delivery.received_ms)}  installation {delivery.installation}  "
+            f"{delivery.delivery_id}  {delivery.event}: {said}: {delivery.reason}"
+        )
+        if delivery.sha is not None:
+            line += f" (repository {delivery.repository_id}, commit {delivery.sha[:12]})"
+        lines.append(line)
     return lines
 
 

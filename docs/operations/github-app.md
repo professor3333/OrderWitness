@@ -76,7 +76,8 @@ delivery 0b7c…: recorded (202): run 123456 failed
 ```
 
 The App's Advanced tab shows each delivery and the status the listener gave it. Redelivering one from there gets the
-same answer, marked `as first answered`, and stores nothing new.
+same answer, marked `as first answered`, and stores nothing new. `ow status --ledger ~/orderwitness/intake.db
+--deliveries` lists every stored delivery with its answer, without changing the ledger.
 
 ## What each answer means
 

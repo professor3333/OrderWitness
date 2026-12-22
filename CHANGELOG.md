@@ -45,7 +45,7 @@ projects.
   address only, so exposing it takes a forwarder the owner chooses, and serves `POST /webhook` one request at a time.
   A request is bounded before its body is read: a length is required and at most 1 MiB, and a stalled connection is
   closed after 10 seconds. The response is the status code alone. A [guide](docs/operations/github-app.md) sets up a
-  private App for one repository.
+  private App for one repository. `ow status --deliveries` lists the stored deliveries with their answers.
 
 ### Changed
 

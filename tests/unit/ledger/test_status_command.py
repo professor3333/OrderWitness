@@ -50,6 +50,17 @@ def test_ow_status_changes_nothing(tmp_path: Path, capsys: pytest.CaptureFixture
     assert sorted(p.name for p in tmp_path.iterdir()) == ["ledger.db"]
 
 
+def test_ow_status_lists_the_stored_deliveries(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "ledger.db"
+    a_ledger(path, wall_clock(ago_ms=600_000))
+    assert main(["status", "--ledger", str(path), "--deliveries"]) == 0
+    assert capsys.readouterr().out == "no deliveries\n"
+    assert main(["status", "run-1", "--ledger", str(path), "--deliveries"]) == 2
+    assert "give no run" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(
     ("args", "message"),
     [

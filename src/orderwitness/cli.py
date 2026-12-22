@@ -434,6 +434,11 @@ def _add_status_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
     status.add_argument("run", metavar="RUN", nargs="?", help="a run's id; omit it to list them")
     status.add_argument("--ledger", type=Path, required=True, help="the job ledger to read")
     status.add_argument("--events", action="store_true", help="with a run, add its event log")
+    status.add_argument(
+        "--deliveries",
+        action="store_true",
+        help="list the webhook deliveries the ledger stored, with their answers, instead of runs",
+    )
 
 
 def _add_backup_parsers(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -1042,12 +1047,16 @@ def _run_cancel(args: argparse.Namespace) -> int:
 def _run_status(args: argparse.Namespace) -> int:
     if args.events and args.run is None:
         raise InputError("--events needs a run")
+    if args.deliveries and args.run is not None:
+        raise InputError("--deliveries lists the ledger's deliveries; give no run")
     try:
         reading = Ledger.read(args.ledger)
     except LedgerError as error:
         raise InputError(str(error)) from error
     with reading as ledger:
-        if args.run is None:
+        if args.deliveries:
+            lines = ledger_status.delivery_lines(ledger)
+        elif args.run is None:
             lines = ledger_status.overview(ledger)
         else:
             try:

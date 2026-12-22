@@ -3,11 +3,12 @@
 from pathlib import Path
 
 from orderwitness.ledger.budget import Charge
-from orderwitness.ledger.records import AttemptKind, Lease, RunPhase
-from orderwitness.ledger.status import describe, event_lines, overview, utc
+from orderwitness.ledger.records import AttemptKind, IntakeCode, Lease, RunPhase
+from orderwitness.ledger.status import delivery_lines, describe, event_lines, overview, utc
 from orderwitness.ledger.store import Ledger
 from orderwitness.models.enums import Verdict
 from tests.unit.ledger.helpers import START_MS, FakeClock, admission
+from tests.unit.ledger.test_deliveries import FIRST, SECOND, delivery
 
 TTL = 60_000
 SPENT = Charge(decisions=1, input_tokens=900, output_tokens=40, api_microusd=1_250)
@@ -129,4 +130,21 @@ def test_the_event_log_names_every_charge(ledger_path: Path, clock: FakeClock) -
         "1  dispatched  p-2",
         "1  lost  p-2, charged 1 replay, 1 tool call in full",
         "1  closed  as cancelled: cancelled on request",
+    ]
+
+
+def test_deliveries_are_listed_with_their_answers_in_the_order_received(
+    tmp_path: Path, clock: FakeClock
+) -> None:
+    with Ledger.open(tmp_path / "ledger.db", clock=clock) as ledger:
+        assert delivery_lines(ledger) == ["no deliveries"]
+        ledger.record_delivery(delivery())
+        clock.advance(1_000)
+        ledger.record_delivery(delivery(SECOND, code=IntakeCode.FORK, reason="a fork", sha=None))
+        lines = delivery_lines(ledger)
+    assert lines == [
+        "2 deliveries: 1 recorded, 1 refused",
+        f"  {utc(START_MS)}  installation 7  {FIRST}  workflow_run: recorded: a failed run"
+        f" (repository 11, commit {'c' * 12})",
+        f"  {utc(START_MS + 1_000)}  installation 7  {SECOND}  workflow_run: refused, fork: a fork",
     ]
