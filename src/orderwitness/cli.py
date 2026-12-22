@@ -599,6 +599,11 @@ def _add_status_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
         action="store_true",
         help="list the webhook deliveries the ledger stored, with their answers, instead of runs",
     )
+    status.add_argument(
+        "--checks",
+        action="store_true",
+        help="list the checks approved for publishing and what was posted, instead of runs",
+    )
 
 
 def _add_backup_parsers(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -1354,6 +1359,8 @@ def _run_status(args: argparse.Namespace) -> int:
         raise InputError("--events needs a run")
     if args.deliveries and args.run is not None:
         raise InputError("--deliveries lists the ledger's deliveries; give no run")
+    if args.checks and (args.run is not None or args.deliveries):
+        raise InputError("--checks lists the ledger's approved checks; give no run or --deliveries")
     try:
         reading = Ledger.read(args.ledger)
     except LedgerError as error:
@@ -1361,6 +1368,8 @@ def _run_status(args: argparse.Namespace) -> int:
     with reading as ledger:
         if args.deliveries:
             lines = ledger_status.delivery_lines(ledger)
+        elif args.checks:
+            lines = ledger_status.check_lines(ledger)
         elif args.run is None:
             lines = ledger_status.overview(ledger)
         else:

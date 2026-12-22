@@ -146,3 +146,44 @@ def test_an_outage_while_publishing_stops_with_status_3(
     assert main(publish_argv) == 0
     assert ": found: " in capsys.readouterr().out
     assert len(github.runs) == 1
+
+
+def test_status_lists_each_approved_check_and_what_was_posted(
+    bundle: Bundle,
+    tmp_path: Path,
+    publish_argv: list[str],
+    github: Checks,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    status = ["status", f"--ledger={tmp_path / 'ledger.db'}", "--checks"]
+    assert main(approve_argv(bundle, tmp_path)) == 0
+    assert main(status) == 0
+    capsys.readouterr()
+    assert main(approve_argv(bundle, tmp_path, "--hours=1")) == 0
+    github.lose_answer = True
+    assert main(publish_argv) == 3
+    capsys.readouterr()
+    assert main(status) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == "1 check approved"
+    assert lines[1].endswith(f"owner/project at {'a' * 12}")
+    assert lines[2].endswith("(ended)")
+    assert lines[3].endswith("(in force)")
+    assert lines[4].startswith("    dispatched ")
+    github.lose_answer = False
+    assert main(publish_argv) == 0
+    capsys.readouterr()
+    assert main(status) == 0
+    assert (
+        capsys.readouterr()
+        .out.splitlines()[-1]
+        .endswith(": https://github.com/Owner/Project/runs/1")
+    )
+
+
+def test_status_with_no_check_says_so(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    with Ledger.open(tmp_path / "ledger.db"):
+        pass
+    assert main(["status", f"--ledger={tmp_path / 'ledger.db'}", "--checks"]) == 0
+    assert capsys.readouterr().out == "no checks approved\n"
+    assert main(["status", f"--ledger={tmp_path / 'ledger.db'}", "--checks", "--deliveries"]) == 2

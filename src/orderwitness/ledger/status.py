@@ -80,6 +80,39 @@ def delivery_lines(ledger: Ledger) -> list[str]:
     return lines
 
 
+def check_lines(ledger: Ledger) -> list[str]:
+    """Each check approved for publishing, with its approvals and what was posted (ADR 0035)."""
+    approvals = ledger.approvals()
+    if not approvals:
+        return ["no checks approved"]
+    digests = list(dict.fromkeys(approval.check_digest for approval in approvals))
+    noun = "check" if len(digests) == 1 else "checks"
+    lines = [f"{len(digests)} {noun} approved"]
+    now = ledger.now()
+    for check_digest in digests:
+        given = [a for a in approvals if a.check_digest == check_digest]
+        latest = given[-1]
+        lines.append(f"  check {check_digest[:12]}  {latest.repository} at {latest.sha[:12]}")
+        for approval in given:
+            state = "in force" if approval is latest and approval.in_force(now) else "ended"
+            lines.append(
+                f"    approved {utc(approval.approved_ms)} by {approval.approver}, until"
+                f" {utc(approval.expires_ms)} ({state})"
+            )
+        publication = ledger.publication(check_digest)
+        if publication is None:
+            lines.append("    not published")
+        elif publication.published_ms is None:
+            lines.append(
+                f"    dispatched {utc(publication.dispatched_ms)}, not known to be published:"
+                " publish-check looks for it before posting again"
+            )
+        else:
+            where = publication.html_url or f"check run {publication.check_run_id}"
+            lines.append(f"    published {utc(publication.published_ms)}: {where}")
+    return lines
+
+
 def describe(ledger: Ledger, run_id: str) -> list[str]:
     """Everything the ledger holds about one run, except its event log."""
     run = ledger.run(run_id)
