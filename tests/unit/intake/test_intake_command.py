@@ -67,8 +67,10 @@ def test_a_forged_delivery_is_refused_and_not_stored(
 ) -> None:
     assert main(delivery(tmp_path, files, b"{}", signed=False)) == 1
     out = capsys.readouterr().out
-    assert out.startswith("the delivery: refused, bad_signature (401)")
-    assert "not stored" in out
+    assert out == (
+        "a delivery: refused, bad_signature (401): the signature does not match the body;"
+        " nothing stored\n"
+    )
     with Ledger.read(files["ledger"]) as ledger:
         assert ledger.deliveries() == ()
 

@@ -268,3 +268,15 @@ def _is_id(value: object) -> TypeGuard[int]:
 
 def _unstored(code: IntakeCode, reason: str) -> Answer:
     return Answer(code, reason, None)
+
+
+def describe_answer(answer: Answer) -> str:
+    """One line for the owner: what was answered, never the secret or the body."""
+    stored = answer.delivery
+    named = f"delivery {stored.delivery_id}" if stored is not None else "a delivery"
+    said = answer.answer.value
+    if answer.code.value != said:
+        said += f", {answer.code}"
+    again = ", as first answered" if answer.repeated else ""
+    kept = "" if stored is not None else "; nothing stored"
+    return f"{named}: {said} ({answer.status}){again}: {answer.reason}{kept}"

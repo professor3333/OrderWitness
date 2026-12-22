@@ -48,6 +48,7 @@ from orderwitness.intake.webhook import (
     MAX_BODY_BYTES,
     Allowlist,
     IntakeConfigError,
+    describe_answer,
     load_secret,
     receive,
 )
@@ -935,17 +936,8 @@ def _run_intake(args: argparse.Namespace) -> int:
     with _open_ledger(args.ledger) as ledger:
         answer = receive(ledger, headers, body, secret=secret, allowlist=allowlist)
     stored = answer.delivery
-    named = f"delivery {stored.delivery_id}" if stored is not None else "the delivery"
-    again = ", as first answered" if answer.repeated else ""
-    said = answer.answer.value
-    if answer.code.value != said:
-        said += f", {answer.code}"
-    print(f"{named}: {said} ({answer.status}){again}: {answer.reason}")
-    if stored is None:
-        print(
-            "  not stored: nothing in it can be trusted, or the ledger already holds another body"
-        )
-    elif stored.sha is not None:
+    print(describe_answer(answer))
+    if stored is not None and stored.sha is not None:
         print(
             f"  installation {stored.installation}, repository {stored.repository_id}, commit "
             f"{stored.sha}, run {stored.workflow_run_id} attempt {stored.run_attempt}"
