@@ -23,6 +23,10 @@ projects.
   checks that each one the ledger committed is there with its digest, and writes a manifest of every file's SHA-256
   last. A restore never overwrites and refuses a changed, missing or extra file. It then cancels every run that could
   still spend, because the original may have paid for steps after the backup.
+- `ow status --ledger PATH [RUN] [--events]` ([#146]) reads a ledger without changing it, even while a job runs. It
+  lists every run, or shows one run's lease, spending against every limit, reservations, attempts, what is in flight,
+  a cancellation request and how it closed. `--events` adds the run's event log, which holds digests and charges but
+  no guest output.
 
 ### Changed
 
@@ -485,3 +489,4 @@ The first release: everything from the first commit to the searching job loop (p
 [#138]: https://github.com/professor3333/OrderWitness/issues/138
 [#142]: https://github.com/professor3333/OrderWitness/issues/142
 [#144]: https://github.com/professor3333/OrderWitness/issues/144
+[#146]: https://github.com/professor3333/OrderWitness/issues/146

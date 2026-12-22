@@ -213,6 +213,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
 | `ow investigate` | Runs one incident as a ledger job: the references, a ranked search, one observing replay of the pair, then restores of what the polluter changed, chosen by the fixed policy or, when given, a pinned local model; `--replay` shows a finished job from its ledger with nothing run | a claim frozen for the verifier | closed without a claim |
 | `ow cancel` | Records a request to cancel a ledger run: its job stops before the next replay or model call, freezes nothing and closes the run as cancelled. A run no worker holds is closed at once, with what it left open settled | the run is closed as cancelled | a worker still holds it, and will close it |
+| `ow status` | Reads a job ledger without changing it, even while a job runs: every run's phase and spending, or one run's lease, spending against every limit, attempts, what is in flight and how it closed; `--events` adds its event log | the ledger was read | |
 | `ow backup` | Copies a job ledger, with SQLite's backup API so the copy is consistent while a job runs, and the receipts beside it into a new directory; every receipt and frozen claim the ledger committed must be there with its digest | a whole backup | |
 | `ow restore` | Rebuilds a ledger from a backup at a new path, after checking every file against its manifest, then cancels each run that could still spend, so the copy never pays again for steps the original may have taken | every run settled | a run waits for a lease recorded in the backup |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
@@ -380,7 +381,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
-| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore done (ADR 0028); GitHub check and webhook intake planned |
+| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; GitHub check and webhook intake planned |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
