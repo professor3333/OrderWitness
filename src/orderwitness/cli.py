@@ -32,7 +32,14 @@ from orderwitness.console import (
     describe,
 )
 from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors, victim_names
-from orderwitness.controller.job import JobEnd, JobReport, JobStores, ModelRole, investigate
+from orderwitness.controller.job import (
+    JobEnd,
+    JobReport,
+    JobStores,
+    ModelRole,
+    TreeChangedError,
+    investigate,
+)
 from orderwitness.controller.summary import summarize
 from orderwitness.existing_tool import NAME as TOOL_NAME
 from orderwitness.existing_tool import TIME_LIMIT_S as TOOL_TIME_LIMIT_S
@@ -278,6 +285,14 @@ def _add_investigate_parser(
         help=(
             "which of several handles to restore (default), every replay after the references, "
             "or the whole answer at once, which nothing in the job then tests"
+        ),
+    )
+    investigate.add_argument(
+        "--reads-code",
+        action="store_true",
+        help=(
+            "let the model locate and read the project's code while it chooses which handle to "
+            "restore (policy 7); the code goes only into the model's prompt"
         ),
     )
     investigate.add_argument(
@@ -774,6 +789,8 @@ def _run_investigate(args: argparse.Namespace) -> int:
     role = ModelRole(args.model_decides)
     if args.model is None and role is not ModelRole.HANDLES:
         raise InputError(f"--model-decides {role.value} needs --model")
+    if args.reads_code and (args.model is None or role is not ModelRole.HANDLES):
+        raise InputError("--reads-code needs --model, choosing handles")
     if args.candidate is not None and args.container is None:
         raise InputError("--candidate needs --container: the verifier replays in containers")
     runner = _runner(
@@ -790,21 +807,25 @@ def _run_investigate(args: argparse.Namespace) -> int:
 
     def job(provider: Provider | None) -> JobReport:
         with _open_ledger(args.ledger) as ledger:
-            return investigate(
-                ledger,
-                JobStores.beside(args.ledger),
-                runner,
-                manifest,
-                args.project,
-                source_tree=tree,
-                image=image,
-                ranking=ranking,
-                named=named,
-                provider=provider,
-                strategy=strategy,
-                role=role,
-                replay=args.replay,
-            )
+            try:
+                return investigate(
+                    ledger,
+                    JobStores.beside(args.ledger),
+                    runner,
+                    manifest,
+                    args.project,
+                    source_tree=tree,
+                    image=image,
+                    ranking=ranking,
+                    named=named,
+                    provider=provider,
+                    strategy=strategy,
+                    role=role,
+                    reads_code=args.reads_code,
+                    replay=args.replay,
+                )
+            except TreeChangedError as error:
+                raise InputError(f"the project changed as the job started: {error}") from error
 
     if args.model is None:
         report = job(None)
