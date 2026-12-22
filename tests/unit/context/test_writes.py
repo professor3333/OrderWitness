@@ -1,9 +1,10 @@
+import ast
 import textwrap
 from pathlib import Path
 
 import pytest
 
-from orderwitness.context.writes import SourceReader, StateWrite, WriteKind
+from orderwitness.context.writes import ModuleReading, SourceReader, StateWrite, WriteKind
 
 SOURCE = """
 import os
@@ -262,3 +263,54 @@ def test_unreadable_tests_say_why(
     assert not result.found
     assert result.note is not None
     assert note in result.note
+
+
+READS = """
+import os
+import pkg
+from os import environ
+from os import getenv as lookup
+
+
+def reads():
+    a = os.environ["A"]
+    b = os.environ.get("B", "default")
+    c = os.getenv("C")
+    d = lookup("D")
+    if "E" in os.environ and "F" not in environ:
+        pass
+    g = pkg.os.environ.get("G")
+    os.environ["W"] = "written, not read"
+    computed = os.environ[a]
+    os.environ.get(b)
+
+    def nested():
+        return os.getenv("NESTED")
+
+    return helper("H_KEY", "not an identifier!")
+"""
+
+
+def test_a_module_reading_finds_literal_environment_reads_in_order() -> None:
+    tree = ast.parse(READS)
+    reading = ModuleReading(tree)
+    reads = next(n for n in tree.body if isinstance(n, ast.FunctionDef))
+    assert [(r.key, r.line) for r in reading.env_reads(reads)] == [
+        ("A", 9),
+        ("B", 10),
+        ("C", 11),
+        ("D", 12),
+        ("E", 13),
+        ("F", 13),
+        ("G", 15),
+    ]
+    assert [(w.kind, w.target) for w in reading.writes(reads)] == [(WriteKind.ENV_KEY, "W")]
+    nested = next(n for n in reads.body if isinstance(n, ast.FunctionDef))
+    assert [r.key for r in reading.env_reads(nested)] == ["NESTED"]
+
+
+def test_a_module_reading_lists_the_identifier_like_strings_a_function_mentions() -> None:
+    tree = ast.parse(READS)
+    reads = next(n for n in tree.body if isinstance(n, ast.FunctionDef))
+    names = ("A", "B", "C", "D", "E", "F", "G", "H_KEY", "W", "default")
+    assert ModuleReading(tree).names(reads) == names

@@ -9,6 +9,7 @@ dynamic imports, fixtures and indirect calls are invisible here.
 from __future__ import annotations
 
 import ast
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -23,6 +24,7 @@ _ENV_ITEM_METHODS = frozenset({"setdefault", "pop", "__setitem__", "__delitem__"
 _ENV_BULK_METHODS = frozenset({"update", "clear", "popitem"})
 _ENV_FUNCTIONS = frozenset({"putenv", "unsetenv"})
 _NOT_SHARED = frozenset({"self", "cls"})
+_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,99}")
 
 
 class WriteKind(StrEnum):
@@ -61,6 +63,7 @@ class _Module:
     os_names: frozenset[str]
     environ_names: frozenset[str]
     env_function_names: frozenset[str]
+    getenv_names: frozenset[str]
     imported: frozenset[str]
     globals: frozenset[str]
     functions: dict[str, ast.FunctionDef | ast.AsyncFunctionDef]
@@ -119,8 +122,94 @@ class SourceReader:
         return result
 
 
+@dataclass(frozen=True)
+class EnvRead:
+    key: str
+    line: int
+
+
+class ModuleReading:
+    """The static reading of one parsed module, for any function in it.
+
+    Each function's findings are its own: nested functions and classes are read on their own.
+    """
+
+    def __init__(self, tree: ast.Module) -> None:
+        self._module = _index(tree)
+
+    def writes(self, function: ast.FunctionDef | ast.AsyncFunctionDef) -> tuple[StateWrite, ...]:
+        return tuple(_writes(self._module, function, via=None))
+
+    def env_reads(self, function: ast.FunctionDef | ast.AsyncFunctionDef) -> tuple[EnvRead, ...]:
+        """Environment variables the function reads by a literal name, in source order."""
+        found = (
+            read
+            for statement in _own_statements(function.body)
+            for node in _shallow_walk(statement)
+            if (read := _env_read(self._module, node)) is not None
+        )
+        return tuple(sorted(found, key=lambda read: (read.line, read.key)))
+
+    def names(self, function: ast.FunctionDef | ast.AsyncFunctionDef) -> tuple[str, ...]:
+        """Identifier-like string literals in the function, such as a key passed to a helper."""
+        found = (
+            node.value
+            for statement in _own_statements(function.body)
+            for node in _shallow_walk(statement)
+            if isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and _NAME.fullmatch(node.value)
+        )
+        return tuple(sorted(set(found)))
+
+
+def _own_statements(statements: list[ast.stmt]) -> Iterator[ast.stmt]:
+    for statement in statements:
+        if isinstance(statement, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
+            continue
+        yield statement
+        for body in _child_bodies(statement):
+            yield from _own_statements(body)
+
+
+def _env_read(module: _Module, node: ast.AST) -> EnvRead | None:
+    """``os.environ[K]`` read, ``os.environ.get(K)``, ``os.getenv(K)`` or ``K in os.environ``."""
+    key: ast.expr | None = None
+    if (
+        isinstance(node, ast.Subscript)
+        and isinstance(node.ctx, ast.Load)
+        and _is_environ(module, node.value)
+    ):
+        key = node.slice
+    elif isinstance(node, ast.Call) and node.args:
+        func = node.func
+        if (
+            isinstance(func, ast.Attribute)
+            and func.attr == "get"
+            and _is_environ(module, func.value)
+        ) or _is_getenv(module, func):
+            key = node.args[0]
+    elif (
+        isinstance(node, ast.Compare)
+        and len(node.ops) == 1
+        and isinstance(node.ops[0], ast.In | ast.NotIn)
+        and _is_environ(module, node.comparators[0])
+    ):
+        key = node.left
+    if isinstance(key, ast.Constant) and isinstance(key.value, str):
+        return EnvRead(key=key.value, line=getattr(node, "lineno", 1))
+    return None
+
+
+def _is_getenv(module: _Module, func: ast.expr) -> bool:
+    if isinstance(func, ast.Name):
+        return func.id in module.getenv_names
+    return isinstance(func, ast.Attribute) and func.attr == "getenv" and _is_os(module, func.value)
+
+
 def _index(tree: ast.Module) -> _Module:
     os_names, environ_names, env_functions, imported = set(), set(), set(), set()
+    getenv_names: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -136,6 +225,8 @@ def _index(tree: ast.Module) -> _Module:
                     environ_names.add(bound)
                 if node.module == "os" and alias.name in _ENV_FUNCTIONS:
                     env_functions.add(bound)
+                if node.module == "os" and alias.name == "getenv":
+                    getenv_names.add(bound)
     module_globals = {
         target.id
         for node in tree.body
@@ -148,6 +239,7 @@ def _index(tree: ast.Module) -> _Module:
         os_names=frozenset(os_names),
         environ_names=frozenset(environ_names),
         env_function_names=frozenset(env_functions),
+        getenv_names=frozenset(getenv_names),
         imported=frozenset(imported),
         globals=frozenset(module_globals - imported),
         functions={
@@ -202,6 +294,8 @@ def _method(cls: ast.ClassDef, name: str) -> ast.FunctionDef | ast.AsyncFunction
 
 _MODULE_SETUP = ("setUpModule", "setup_module")
 _CLASS_SETUP = ("setUpClass", "setup_class", "setUp", "setup_method", "setup")
+SETUP_NAMES = frozenset(_MODULE_SETUP + _CLASS_SETUP)
+"""Setup that runs before a test without the test calling it, for modules and classes."""
 
 
 def _implicit_setup(
