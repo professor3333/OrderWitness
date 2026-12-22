@@ -106,6 +106,16 @@ def test_an_order_that_does_not_reproduce_closes_the_job(
         ),
         (["--model-decides=answer"], "--model-decides answer needs --model"),
         (["--model-decides=replays"], "--model-decides replays needs --model"),
+        (["--reads-code"], "--reads-code needs --model, choosing handles"),
+        (
+            [
+                "--reads-code",
+                "--model=qwen2.5-coder-1.5b-instruct",
+                "--weights=model.gguf",
+                "--model-decides=answer",
+            ],
+            "--reads-code needs --model, choosing handles",
+        ),
     ],
 )
 def test_contradictory_options_are_refused_before_anything_runs(
