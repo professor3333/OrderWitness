@@ -54,6 +54,7 @@ class Scope(StrEnum):
 
     ACTIONS_READ = "actions:read"
     CHECKS_WRITE = "checks:write"
+    CONTENTS_READ = "contents:read"
 
     @property
     def permissions(self) -> dict[str, str]:
@@ -237,17 +238,32 @@ class GitHubApp:
             "the artifact download",
             expect=302,
         )
+        return self._follow(response, "the artifact download", limit)
+
+    def tarball(self, token: str, repository: str, sha: str, limit: int) -> bytes:
+        """The commit's gzipped tar archive, at most ``limit + 1`` bytes (ADR 0036).
+
+        As for an artifact, GitHub redirects to another host, which is asked without the token.
+        """
+        if re.fullmatch(r"[0-9a-f]{40}", sha) is None:
+            raise ValueError(f"not a full commit SHA: {sha!r}")
+        response = self._call(
+            "GET", f"/repos/{repository}/tarball/{sha}", token, "the source archive", expect=302
+        )
+        return self._follow(response, "the source archive", limit)
+
+    def _follow(self, response: HttpResponse, what: str, limit: int) -> bytes:
         location = response.headers.get("location", "")
         parts = urlsplit(location)
         if parts.scheme != "https" and not (
             parts.scheme == "http" and is_loopback(parts.hostname or "")
         ):
-            raise GitHubRefusedError(302, "the artifact download (not an https redirect)")
+            raise GitHubRefusedError(302, f"{what} (not an https redirect)")
         archive = self._transport("GET", location, {"User-Agent": "orderwitness"}, None, limit)
         if archive.status >= 500 or archive.status == 429:
             raise GitHubUnavailableError(f"the archive host answered {archive.status}")
         if archive.status != 200:
-            raise GitHubRefusedError(archive.status, "the archive download")
+            raise GitHubRefusedError(archive.status, f"{what} from the archive host")
         return archive.body
 
     def check_runs(self, token: str, repository: str, sha: str) -> tuple[CheckRun, ...]:

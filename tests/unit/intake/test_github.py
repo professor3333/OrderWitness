@@ -190,6 +190,31 @@ def test_a_download_that_is_not_a_clean_redirect_is_refused(
         github.download(TOKEN, "owner/project", 5, 4096)
 
 
+def test_a_commit_archive_is_fetched_from_the_redirect_without_the_token(
+    key: rsa.RSAPrivateKey,
+) -> None:
+    where = "https://codeload.example/owner/project/legacy.tar.gz/" + SHA + "?token=abc"
+    github, stand_in = app(key, answer(302, location=where), answer(200, b"\x1f\x8b archive"))
+    assert github.tarball(TOKEN, "owner/project", SHA, 4096) == b"\x1f\x8b archive"
+    to_github, to_storage = stand_in.requests
+    assert to_github.url == f"{API}/repos/owner/project/tarball/{SHA}"
+    assert to_github.headers["Authorization"] == f"Bearer {TOKEN}"
+    assert to_storage.url == where
+    assert to_storage.headers == {"User-Agent": "orderwitness"}
+    assert to_storage.limit == 4096
+
+
+def test_a_commit_archive_needs_a_full_sha_and_a_clean_redirect(key: rsa.RSAPrivateKey) -> None:
+    github, stand_in = app(key)
+    for ref in ("main", SHA[:12], "../" + SHA[3:]):
+        with pytest.raises(ValueError, match="not a full commit SHA"):
+            github.tarball(TOKEN, "owner/project", ref, 4096)
+    assert stand_in.requests == []
+    github, _ = app(key, answer(302, location="http://codeload.example/x"))
+    with pytest.raises(GitHubRefusedError, match="the source archive"):
+        github.tarball(TOKEN, "owner/project", SHA, 4096)
+
+
 def test_a_client_id_must_look_like_one(key: rsa.RSAPrivateKey) -> None:
     with pytest.raises(IntakeConfigError, match="not an App client ID"):
         GitHubApp("has space", key)
@@ -267,16 +292,21 @@ def check_run(number: int = 8, **changes: Any) -> dict[str, Any]:
     } | changes
 
 
-def test_a_check_token_is_asked_for_one_repository_and_checks_write(
-    key: rsa.RSAPrivateKey,
+@pytest.mark.parametrize(
+    ("scope", "permissions"),
+    [
+        (Scope.ACTIONS_READ, {"actions": "read"}),
+        (Scope.CHECKS_WRITE, {"checks": "write"}),
+        (Scope.CONTENTS_READ, {"contents": "read"}),
+    ],
+)
+def test_each_token_is_asked_for_one_repository_and_one_permission(
+    key: rsa.RSAPrivateKey, scope: Scope, permissions: dict[str, str]
 ) -> None:
     github, stand_in = app(key, answer(201, {"token": TOKEN}))
-    assert github.installation_token(41, 9001, Scope.CHECKS_WRITE) == TOKEN
+    assert github.installation_token(41, 9001, scope) == TOKEN
     (sent,) = stand_in.requests
-    assert json.loads(sent.body or b"") == {
-        "permissions": {"checks": "write"},
-        "repository_ids": [9001],
-    }
+    assert json.loads(sent.body or b"") == {"permissions": permissions, "repository_ids": [9001]}
 
 
 def test_a_check_run_is_always_completed_and_neutral(key: rsa.RSAPrivateKey) -> None:
