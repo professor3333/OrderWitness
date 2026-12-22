@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import itertools
 import os
 import platform
 import re
 import stat
+import warnings
 from collections.abc import Iterable, Iterator
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
@@ -29,7 +31,6 @@ from orderwitness.context.writes import (
     WriteKind,
 )
 from orderwitness.models.base import StrictModel
-from orderwitness.models.incident import looks_like_credential
 from orderwitness.tree import tree_digest
 
 INDEX_VERSION: Literal[1] = 1
@@ -126,7 +127,10 @@ def build_index(root: Path) -> CodeIndex:
         tree: ast.Module | None = None
         if note is None:
             try:
-                tree = ast.parse(data, filename=relative)
+                with warnings.catch_warnings():
+                    # Old projects' invalid escapes are not this tool's to report.
+                    warnings.simplefilter("ignore", SyntaxWarning)
+                    tree = ast.parse(data, filename=relative)
             except (SyntaxError, ValueError):
                 note = "does not parse under this Python"
         files.append(IndexedFile(path=relative, blob=blob, note=note))
@@ -156,9 +160,30 @@ def skipped_directory(name: str) -> bool:
     return name in SKIPPED_DIRECTORIES or name.endswith(".egg-info")
 
 
+_SECRET_WORDS = frozenset(
+    {"secret", "secrets", "credential", "credentials", "password", "passwords", "passwd"}
+    | {"apikey", "privatekey", "accesskey"}
+)
+_SECRET_PAIRS = frozenset(
+    {("private", "key"), ("api", "key"), ("access", "key"), ("access", "token"), ("auth", "token")}
+)
+_WORD = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+")
+
+
 def secret_looking(relative: str) -> bool:
-    """Whether any part of the path is named like a credential (the handle policy's hints)."""
-    return any(looks_like_credential(part.removesuffix(".py")) for part in relative.split("/"))
+    """Whether a part of the path names a store of secrets, word by word.
+
+    ``secrets.py``, ``db_password.py`` and ``privateKey.py`` are; ``auth.py``, ``session.py``
+    and ``tokens.py`` are code. The handle policy's hints match any part of a name, which is
+    right for an environment key that is then never tested, but here would hide whole packages.
+    """
+    for part in relative.split("/"):
+        words = [word.lower() for word in _WORD.findall(part.removesuffix(".py"))]
+        if _SECRET_WORDS.intersection(words) or _SECRET_PAIRS.intersection(
+            itertools.pairwise(words)
+        ):
+            return True
+    return False
 
 
 class SourceRefusedError(Exception):

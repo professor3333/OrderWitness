@@ -57,7 +57,7 @@ exists a model can name tests and state handles but never look at code. The blue
 **`read` shows an issued span's lines, after checking the file.**
 
 - The file is hashed again before it is read. If its digest is not the span's blob, the answer is `STALE`.
-- A path that is not a regular file inside the tree, or that looks like a secret by the credential policy or a
+- A path that is not a regular file inside the tree, or that looks like a secret (see the amendment below) or a
   name such as `.env`, `*.pem` or `*.key`, is `DENIED`. So is a path in a skipped directory.
 - The answer is at most 100 numbered lines from `start + offset`, never past the span's end, with the blob digest and
   the offset to read next when the span goes on. The registry's 8 KiB cap still applies.
@@ -101,3 +101,20 @@ The work stops after stage 2 if the index does not find the writer more often th
 - The facts are static candidates. A write through a library call, a computed key or a dynamic import is invisible,
   as it is to the static reading (ADR 0007), and ADR 0020's observed attributes stay the way to see those.
 - A file the controller's Python cannot parse is not indexed, and the answer says so.
+
+## Amendment, 2026-12-22: secret-looking paths are judged by words
+
+Stage 2 ([results](../../results/code-index/README.md)) found the rule above far too broad. The credential policy's
+hints match any part of a name, which suits an environment key: a denied key is only left untested. For files they
+refused 91 of the 1,051 files in the development trees, among them all 72 of authnzerver's package (`AUTH`) and
+vcdriver's `session.py` (`SESSION`), and hid code a model may need.
+
+A path now looks like a secret only when one of its parts, split into words (at underscores, hyphens, dots and case
+changes), names a store of secrets: `secret`, `credential` or `password` (each also plural), `passwd`, `apikey`,
+`privatekey` or `accesskey`, or the pairs `private key`, `api key`, `access key`, `access token` and `auth token`. So
+`secrets.py`, `db_password.py` and `privateKey.py` are denied, while `auth.py`, `session.py` and `tokens.py` are read
+as the code they are. No name rule can find a secret written into an ordinary module. What stops one from going
+further is the rest of the design: source goes only to the local model, never into results, and a hosted provider
+needs the owner's consent to see source.
+
+The index also stops passing on the parser's `SyntaxWarning`s, such as old projects' invalid escapes.

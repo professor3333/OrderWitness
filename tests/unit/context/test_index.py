@@ -11,6 +11,7 @@ from orderwitness.context.index import (
     SourceRefusedError,
     build_index,
     checked_source,
+    secret_looking,
 )
 
 PACKAGE = """import os
@@ -71,7 +72,8 @@ def project(root: Path) -> Path:
         "pkg/__init__.py": PACKAGE,
         "tests/test_app.py": TESTS,
         "tests/conftest.py": CONFTEST,
-        "tests/fake_token.py": "TOKEN = 'not a real one'\n",
+        "tests/fake_secrets.py": "TOKEN = 'not a real one'\n",
+        "pkg/auth.py": "def login():\n    pass\n",
         "broken.py": "def (:\n",
         "build/generated.py": "def generated():\n    pass\n",
         ".venv/lib/vendored.py": "def vendored():\n    pass\n",
@@ -92,6 +94,7 @@ def test_every_definition_is_indexed_with_its_kind_lines_and_facts(tmp_path: Pat
     assert list(found) == [
         ("pkg/__init__.py", "read_home"),
         ("pkg/__init__.py", "defined"),
+        ("pkg/auth.py", "login"),
         ("tests/conftest.py", "home"),
         ("tests/conftest.py", "clean"),
         ("tests/test_app.py", "TestApp"),
@@ -127,13 +130,14 @@ def test_the_index_lists_each_file_and_why_some_have_no_entries(tmp_path: Path) 
     assert [(f.path, f.note) for f in index.files] == [
         ("broken.py", "does not parse under this Python"),
         ("pkg/__init__.py", None),
+        ("pkg/auth.py", None),
         ("tests/conftest.py", None),
-        ("tests/fake_token.py", "its path looks like a secret"),
+        ("tests/fake_secrets.py", "its path looks like a secret"),
         ("tests/test_app.py", None),
     ]
     blob = hashlib.sha256((root / "tests" / "test_app.py").read_bytes()).hexdigest()
     assert index.files[-1].blob == blob
-    assert [f.path for f in index.unsupported] == ["broken.py", "tests/fake_token.py"]
+    assert [f.path for f in index.unsupported] == ["broken.py", "tests/fake_secrets.py"]
 
 
 def test_the_same_tree_gives_the_same_index(tmp_path: Path) -> None:
@@ -170,7 +174,7 @@ def test_a_checked_source_is_the_blob_the_index_saw(tmp_path: Path) -> None:
         ("linked.py", "goes through a link"),
         ("build/generated.py", "not an indexed source file"),
         ("notes.txt", "not an indexed source file"),
-        ("tests/fake_token.py", "named like a secret"),
+        ("tests/fake_secrets.py", "named like a secret"),
         ("tests", "not an indexed source file"),
     ],
 )
@@ -188,3 +192,48 @@ def test_a_directory_reached_through_a_link_is_denied(tmp_path: Path) -> None:
     blob = hashlib.sha256(PACKAGE.encode()).hexdigest()
     with pytest.raises(SourceRefusedError, match="goes through a link"):
         checked_source(root, "alias/__init__.py", blob)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "secrets.py",
+        "config/secrets/settings.py",
+        "credentials.py",
+        "db_password.py",
+        "privateKey.py",
+        "api_key.py",
+        "APIKey.py",
+        "aws_access_key.py",
+        "auth_token.py",
+    ],
+)
+def test_a_path_naming_a_store_of_secrets_looks_like_one(path: str) -> None:
+    assert secret_looking(path)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "authnzerver/__init__.py",
+        "auth.py",
+        "api/auth/v1/auth.py",
+        "tests/test_auth.py",
+        "vcdriver/session.py",
+        "easypy/tokens.py",
+        "tokendito/helpers.py",
+        "keyboard.py",
+        "passthrough.py",
+    ],
+)
+def test_code_named_after_what_it_handles_does_not(path: str) -> None:
+    assert not secret_looking(path)
+
+
+def test_an_old_file_s_invalid_escapes_are_not_reported(
+    tmp_path: Path, recwarn: pytest.WarningsRecorder
+) -> None:
+    (tmp_path / "old.py").write_text('def pattern():\n    return "\\d+\\s"\n')
+    index = build_index(tmp_path)
+    assert [d.qualname for d in index.definitions] == ["pattern"]
+    assert not [w for w in recwarn if issubclass(w.category, SyntaxWarning)]
