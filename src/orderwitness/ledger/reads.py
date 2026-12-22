@@ -12,7 +12,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from orderwitness.ledger.budget import Charge
-from orderwitness.ledger.durable import ReceiptStoreError
+from orderwitness.ledger.durable import ReceiptStoreError, RecordEndedError
 from orderwitness.ledger.errors import AttemptError, LedgerError
 from orderwitness.ledger.records import (
     OPEN_ATTEMPT_STATES,
@@ -74,7 +74,7 @@ class MeteredReads:
                 raise LedgerError(f"attempt {key} is still {existing.state}; resume the run first")
             attempt += 1
         if self.lease is None:
-            raise ReceiptStoreError(f"read {index} was never committed, and nothing may be spent")
+            raise RecordEndedError(f"read {index} was never committed, and nothing may be spent")
         lease = self.lease = self.ledger.renew(self.lease, ttl_ms=self.ttl_ms)
         self.ledger.reserve(
             lease, key=key, kind=AttemptKind.READ, action_digest=request, worst=Charge.read()

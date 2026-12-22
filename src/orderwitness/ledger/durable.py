@@ -23,6 +23,10 @@ class ReceiptStoreError(LedgerError):
     code = "MISSING_EVIDENCE"
 
 
+class RecordEndedError(ReceiptStoreError):
+    """A replay asked for a step its run's record does not hold, and it may spend nothing."""
+
+
 class DurableStore[T: StrictModel]:
     """One file per attempt, named by the digest of its dispatch key, written durably.
 

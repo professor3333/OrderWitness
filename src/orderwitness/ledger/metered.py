@@ -25,7 +25,7 @@ from typing import Protocol, cast
 
 from orderwitness.context.rank import RankedTest
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget, Charge
-from orderwitness.ledger.durable import DurableStore, ReceiptStoreError
+from orderwitness.ledger.durable import DurableStore, ReceiptStoreError, RecordEndedError
 from orderwitness.ledger.errors import AttemptError, LedgerError
 from orderwitness.ledger.records import (
     OPEN_ATTEMPT_STATES,
@@ -214,7 +214,7 @@ class MeteredRunner:
         if last is not None and self._went_on_without(last):
             raise LostProbeError(f"probe {index} was lost, and the job went on without it")
         if self.lease is None:
-            raise ReceiptStoreError(f"probe {index} was never committed, and nothing may be spent")
+            raise RecordEndedError(f"probe {index} was never committed, and nothing may be spent")
         self.lease = self.ledger.renew(self.lease, ttl_ms=self.ttl_ms)
         receipt = self._paid(self.lease, project, order, intervention, observe, key)
         self.last_key = key

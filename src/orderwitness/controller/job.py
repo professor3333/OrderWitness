@@ -23,7 +23,9 @@ A job is admitted (or found again) in the ledger, then:
    end it.
 4. **End.** An accepted submission is frozen and the run waits for the independent
    verifier. Without one, the witnessed pair is frozen as an order witness; without a pair,
-   the run closes as inconclusive, or unsupported.
+   the run closes as inconclusive, or unsupported. A run with a cancellation request
+   reserves nothing more, so the job stops before its next paid step, freezes nothing and
+   closes the run as cancelled (ADR 0027).
 
 Every step is derived from the incident, the static reading and the receipts committed in
 the ledger, so running a job again replays everything it paid for, at no cost, and goes on
@@ -59,9 +61,10 @@ from orderwitness.controller.steps import OUTAGE, Actor, Step, action_key
 from orderwitness.controller.submit import Nomination, Submission, SubmissionDesk
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget, Charge
 from orderwitness.ledger.decisions import DecisionOutcome, DecisionStore, MeteredDecisions
-from orderwitness.ledger.durable import DurableStore
+from orderwitness.ledger.durable import DurableStore, RecordEndedError
 from orderwitness.ledger.errors import (
     BudgetExceededError,
+    CancelledError,
     DeadlineExceededError,
     LedgerError,
     LedgerIntegrityError,
@@ -175,6 +178,9 @@ class LoopStop(StrEnum):
     It showed nothing, so nothing says whether the failure reproduces."""
     NO_ANSWER = "no_answer"
     """A model with one answer gave none that the job could read, and gets no second."""
+    CANCELLED = "cancelled"
+    """The run has a cancellation request (ADR 0027): it reserved nothing more, froze nothing,
+    and closed as cancelled."""
 
 
 class SubmissionStore(DurableStore[Submission]):
@@ -562,6 +568,13 @@ class Investigation:
                 self._explain(polluter)
         except (BudgetExceededError, DeadlineExceededError):
             self.stop = StopReason.BUDGET
+        except CancelledError:
+            self.stop = LoopStop.CANCELLED
+        except RecordEndedError:
+            # A replay of a cancelled run ends where the request took effect, and only there.
+            if self.lease is not None or self._recorded() is not Verdict.CANCELLED:
+                raise
+            self.stop = LoopStop.CANCELLED
 
     def _references(self) -> bool:
         if self.facts.predecessors > MAX_ORDER:
@@ -767,7 +780,15 @@ class Investigation:
     # The end ------------------------------------------------------------------
 
     def finish(self, *, resumed: bool, policy_hash: str) -> JobReport:
-        """Freeze the claim, or the best pair, or close the run; replays change nothing."""
+        """Freeze the claim, or the best pair, or close the run; replays change nothing.
+
+        A run with a cancellation request freezes nothing: it closes as cancelled, keeping
+        every step it took (ADR 0027).
+        """
+        if self._cancelling():
+            self.stop = LoopStop.CANCELLED
+            closed = self._cancelled()
+            return self._report(resumed, policy_hash, JobEnd.CLOSED, closed, None, None, None)
         decided_by = next(
             (s.actor for s in self.steps if s.result.tool is Tool.SUBMIT and s.result.ok), None
         )
@@ -789,6 +810,22 @@ class Investigation:
         else:
             verdict = self._closed()
             end = JobEnd.CLOSED
+        if end is JobEnd.CLOSED:
+            decided_by = None
+        return self._report(
+            resumed, policy_hash, end, verdict, accepted, self.nominated, decided_by
+        )
+
+    def _report(
+        self,
+        resumed: bool,
+        policy_hash: str,
+        end: JobEnd,
+        verdict: Verdict | None,
+        submission: Submission | None,
+        nomination: Nomination | None,
+        decided_by: Actor | None,
+    ) -> JobReport:
         state = self.ledger.run(self.run_id)
         return JobReport(
             run_id=self.run_id,
@@ -797,9 +834,9 @@ class Investigation:
             model_id=None if self.provider is None else self.provider.model_id,
             end=end,
             references_held=self.references_held,
-            submission=accepted,
-            nomination=self.nominated,
-            decided_by=None if end is JobEnd.CLOSED else decided_by,
+            submission=submission,
+            nomination=nomination,
+            decided_by=decided_by,
             stop=self.stop,
             verdict=verdict,
             steps=tuple(report(step) for step in self.steps),
@@ -810,6 +847,29 @@ class Investigation:
             spent=state.spent,
             limits=state.limits,
         )
+
+    def _recorded(self) -> Verdict | None:
+        return self.ledger.run(self.run_id).verdict
+
+    def _cancelling(self) -> bool:
+        """Whether the run has a request to honour; a replay asks how its run was closed."""
+        if self.stop is LoopStop.CANCELLED:
+            return True
+        if self.lease is None:
+            return self._recorded() is Verdict.CANCELLED
+        return self.ledger.cancellation(self.run_id) is not None
+
+    def _cancelled(self) -> Verdict:
+        """Close the run as cancelled, its closing event naming the request it honours."""
+        if self.lease is None:
+            self._replayed()
+            return Verdict.CANCELLED
+        request = self.ledger.cancellation(self.run_id)
+        if request is None:
+            raise LedgerIntegrityError(f"run {self.run_id} stopped for a request it does not have")
+        lease = self.ledger.renew(self.lease, ttl_ms=LEASE_TTL_MS)
+        self.ledger.conclude(lease, Verdict.CANCELLED, reason=request.closing_reason())
+        return Verdict.CANCELLED
 
     def _replayed(self) -> None:
         """Refuse to report a replay of a job whose record ends before its end."""

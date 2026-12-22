@@ -47,6 +47,11 @@ def _headline(report: JobReport) -> str:
     if report.end is JobEnd.CLOSED or submission is None:
         verdict = "unknown" if report.verdict is None else report.verdict.value
         reason = "" if report.stop is None else f" ({report.stop.value})"
+        if report.stop is LoopStop.CANCELLED:
+            return (
+                "job closed: cancelled on request; it froze nothing, and every step it took"
+                " stays in the ledger"
+            )
         if report.stop is LoopStop.TIMED_OUT:
             reason += ": the replays hit their time limit, so the failure was never checked"
         return f"job closed: {verdict}{reason}"

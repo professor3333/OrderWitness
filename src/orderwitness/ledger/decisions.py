@@ -28,7 +28,7 @@ from typing import Any
 from pydantic import Field
 
 from orderwitness.ledger.budget import Charge
-from orderwitness.ledger.durable import DurableStore, ReceiptStoreError
+from orderwitness.ledger.durable import DurableStore, ReceiptStoreError, RecordEndedError
 from orderwitness.ledger.errors import AttemptError, BudgetExceededError, LedgerError
 from orderwitness.ledger.records import (
     OPEN_ATTEMPT_STATES,
@@ -241,7 +241,7 @@ class MeteredDecisions:
                 raise LedgerError(f"attempt {key} is still {existing.state}; resume the run first")
             attempt += 1
         if self.lease is None:
-            raise ReceiptStoreError(
+            raise RecordEndedError(
                 f"decision {index} was never committed, and nothing may be spent"
             )
         return _checked(self._paid(self.lease, key, request, messages, schema))
