@@ -27,9 +27,9 @@ def test_ow_backup_then_ow_restore_closes_the_run_its_worker_left(
     assert lines[0].startswith(f"backed up {path} to {tmp_path / 'backup'} as of ")
     assert lines[0].endswith(": 2 runs, 3 attempts, 16 events")
     assert lines[1:] == [
-        "  stored: 2 receipts, 0 decisions, 1 frozen claims;"
+        "  stored: 2 receipts, 0 decisions, 1 frozen claim;"
         " each one the ledger committed has its digest",
-        "  1 runs could still spend; ow restore cancels them in the restored copy",
+        "  1 run could still spend; ow restore cancels it in the restored copy",
     ]
     restored = tmp_path / "restored.db"
     assert main(["restore", str(tmp_path / "backup"), "--ledger", str(restored)]) == 0

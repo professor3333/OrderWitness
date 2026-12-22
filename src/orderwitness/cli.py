@@ -44,7 +44,13 @@ from orderwitness.existing_tool import (
     run_tool,
 )
 from orderwitness.ledger import status as ledger_status
-from orderwitness.ledger.backup import BackupError, backup, restore, stop_unfinished
+from orderwitness.ledger.backup import (
+    BackupError,
+    BackupManifest,
+    backup,
+    restore,
+    stop_unfinished,
+)
 from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
 from orderwitness.ledger.decisions import DecisionStore
 from orderwitness.ledger.errors import LedgerError, UnknownRunError
@@ -919,18 +925,34 @@ def _run_backup(args: argparse.Namespace) -> int:
     stored = Counter(entry.path.split("/")[0] for entry in manifest.files)
     print(
         f"backed up {args.ledger} to {args.to} as of {_utc(manifest.taken_ms)}:"
-        f" {manifest.runs} runs, {manifest.attempts} attempts, {manifest.events} events"
+        f" {_inventory(manifest)}"
     )
     print(
-        f"  stored: {stored['receipts']} receipts, {stored['decisions']} decisions,"
-        f" {stored['submissions']} frozen claims; each one the ledger committed has its digest"
+        f"  stored: {_counted(stored['receipts'], 'receipt')},"
+        f" {_counted(stored['decisions'], 'decision')},"
+        f" {_counted(stored['submissions'], 'frozen claim')};"
+        " each one the ledger committed has its digest"
     )
-    if manifest.still_spending:
+    if spending := len(manifest.still_spending):
         print(
-            f"  {len(manifest.still_spending)} runs could still spend;"
-            " ow restore cancels them in the restored copy"
+            f"  {_counted(spending, 'run')} could still spend; ow restore cancels"
+            f" {'it' if spending == 1 else 'them'} in the restored copy"
         )
     return EXIT_OK
+
+
+def _inventory(manifest: BackupManifest) -> str:
+    return ", ".join(
+        (
+            _counted(manifest.runs, "run"),
+            _counted(manifest.attempts, "attempt"),
+            _counted(manifest.events, "event"),
+        )
+    )
+
+
+def _counted(n: int, noun: str) -> str:
+    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
 
 
 def _run_restore(args: argparse.Namespace) -> int:
@@ -949,7 +971,7 @@ def _run_restore(args: argparse.Namespace) -> int:
         )
     print(
         f"restored {args.ledger} from {args.backup}, a backup as of {_utc(manifest.taken_ms)}:"
-        f" {manifest.runs} runs, {manifest.attempts} attempts, {manifest.events} events"
+        f" {_inventory(manifest)}"
     )
     if not reports:
         print("  no run could still spend; every run is as the backup holds it")
