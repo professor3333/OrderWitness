@@ -7,10 +7,12 @@ import pytest
 from orderwitness.cli import main
 from orderwitness.controller.job import JobEnd, JobReport
 from orderwitness.controller.steps import Actor
+from orderwitness.telemetry.export import CONTROLLER
 from orderwitness.tools.actions import ClaimLevel, StopReason
 from tests.conftest import GuestInterpreter
 from tests.integration.probe.test_search_cli import write_incident
 from tests.integration.projects import POLLUTER, UNRELATED, VICTIM
+from tests.unit.telemetry.test_export import read, values
 
 
 def investigate_args(
@@ -56,6 +58,26 @@ def test_a_clear_env_key_polluter_is_claimed_by_the_fixed_policy_with_no_model(
     replayed = capsys.readouterr().out
     assert "(run before; replayed from its receipts)" in replayed
     assert "probes: 0 paid, 5 from the record" in replayed
+
+
+def test_a_traced_job_writes_its_spans_with_no_model_span(
+    env_polluter: Path, guest: GuestInterpreter, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    incident = write_incident(tmp_path / "incident.json", [UNRELATED, POLLUTER, VICTIM])
+    trace = tmp_path / "trace.jsonl"
+    args = investigate_args(env_polluter, incident, tmp_path / "ledger.db", guest)
+    assert main([*args, f"--trace={trace}"]) == 0
+    capsys.readouterr()
+    spans = read(trace)
+    assert {span["service"] for span in spans} == {CONTROLLER}
+    names = [span["name"] for span in spans]
+    assert names.count("ow.job") == 1
+    assert names.count("ow.replay") == 5
+    assert names.count("ow.tool") == 6
+    assert "ow.decision" not in names
+    (job,) = [span for span in spans if span["name"] == "ow.job"]
+    assert values(job["attributes"])["ow.end"] == "submitted"
+    assert POLLUTER not in trace.read_text()
 
 
 def test_the_plain_search_reaches_the_same_claim_as_a_job_of_its_own(

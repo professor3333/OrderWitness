@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
 from pydantic import ValidationError
+
+from orderwitness.telemetry.export import TraceFileError, tracing
 
 EXIT_OK = 0
 EXIT_NEGATIVE = 1
@@ -12,6 +18,23 @@ EXIT_INFRASTRUCTURE = 3
 
 class InputError(Exception):
     """The command line or its inputs were rejected; the message says why."""
+
+
+@contextmanager
+def traced(path: Path | None, service: str) -> Iterator[None]:
+    """Trace the command into ``path`` when one is given (ADR 0038), else run it as it is."""
+    if path is None:
+        yield
+        return
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as error:
+        raise InputError(f"the trace file {path} cannot be written: {error.strerror}") from error
+    try:
+        with tracing(path, service):
+            yield
+    except TraceFileError as error:
+        raise InputError(str(error)) from error
 
 
 def describe(error: ValueError) -> str:

@@ -24,11 +24,13 @@ from orderwitness.console import (
     EXIT_USAGE,
     InputError,
     describe,
+    traced,
 )
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import Verdict
 from orderwitness.probe.mechanism import EXPECTED
 from orderwitness.sandbox import ContainerRunnerError, engine_version
+from orderwitness.telemetry.export import VERIFIER
 from orderwitness.verifier.keys import (
     PRIVATE_KEY_FILE,
     PUBLIC_KEY_FILE,
@@ -87,6 +89,12 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--candidate", type=Path, required=True, help="frozen candidate (JSON)")
     verify.add_argument("--project", type=Path, required=True, help="project root to replay")
     verify.add_argument("--out", type=Path, required=True, help="where to write the verdict")
+    verify.add_argument(
+        "--trace",
+        type=Path,
+        metavar="PATH",
+        help="append OpenTelemetry spans of the verification to a local file, as OTLP JSON lines",
+    )
     return parser
 
 
@@ -217,7 +225,8 @@ def _run_verify(args: argparse.Namespace) -> int:
         raise InputError("no verifier key: run 'ow-verifier init' first") from error
     except (PermissionError, ValueError) as error:
         raise InputError(f"unusable verifier key: {error}") from error
-    signed = verify_candidate(candidate, args.project, private_key)
+    with traced(args.trace, VERIFIER):
+        signed = verify_candidate(candidate, args.project, private_key)
     args.out.write_text(signed.model_dump_json(indent=2) + "\n")
     print(summary(signed, args.out))
     return EXIT_OK if signed.statement.verdict is Verdict.MECHANISM_SUPPORTED else EXIT_NEGATIVE

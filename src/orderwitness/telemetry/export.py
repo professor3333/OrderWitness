@@ -89,6 +89,10 @@ _INTERNAL = 1
 _STATUS = {StatusCode.UNSET: 0, StatusCode.OK: 1, StatusCode.ERROR: 2}
 
 
+class TraceFileError(Exception):
+    """The trace file cannot be opened for appending."""
+
+
 class OtlpJsonLines(SpanExporter):
     """Appends each export as one OTLP/JSON line; creates the file readable by its owner only."""
 
@@ -117,6 +121,12 @@ class OtlpJsonLines(SpanExporter):
 @contextmanager
 def tracing(path: Path, service: str) -> Iterator[None]:
     """Trace the block's spans into ``path``, with a provider of its own, never the global one."""
+    try:
+        exporter = OtlpJsonLines(path)
+    except OSError as error:
+        raise TraceFileError(
+            f"the trace file {path} cannot be written: {error.strerror}"
+        ) from error
     provider = TracerProvider(
         sampler=ALWAYS_ON,
         resource=Resource({"service.name": service, "service.version": __version__}),
@@ -132,7 +142,7 @@ def tracing(path: Path, service: str) -> Iterator[None]:
             max_span_attribute_length=MAX_STRING,
         ),
     )
-    provider.add_span_processor(SimpleSpanProcessor(OtlpJsonLines(path)))
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
     token = install(provider.get_tracer(SCOPE, __version__))
     try:
         yield

@@ -3,11 +3,13 @@ from pathlib import Path
 import pytest
 
 from orderwitness.models import Verdict
+from orderwitness.telemetry.export import VERIFIER
 from orderwitness.verifier.cli import main
 from orderwitness.verifier.keys import PRIVATE_KEY_FILE, PUBLIC_KEY_FILE
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
 from tests.integration.verifier.test_service import make_candidate
+from tests.unit.telemetry.test_export import read, values
 
 
 def test_init_creates_a_key_once(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -66,3 +68,26 @@ def test_a_stale_candidate_gets_a_signed_stale_verdict(
     assert "verifier: STALE" in capsys.readouterr().out
     public = load_public_key((key_dir / PUBLIC_KEY_FILE).read_bytes())
     assert check_verdict(out.read_text(), public).statement.verdict is Verdict.STALE
+
+
+def test_a_traced_verify_writes_its_span_and_an_unwritable_trace_is_refused(
+    key_dir: Path, tmp_path: Path, env_polluter: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    stale = make_candidate(env_polluter, "env:OW_FEATURE_FLAG")
+    stale = stale.model_copy(update={"project_tree": "0" * 64})
+    candidate = tmp_path / "candidate.json"
+    candidate.write_text(stale.model_dump_json())
+    out = tmp_path / "verdict.json"
+    args = [f"--key-dir={key_dir}", f"--candidate={candidate}", f"--project={env_polluter}"]
+    (tmp_path / "a-file").write_text("")
+    unwritable = tmp_path / "a-file" / "trace.jsonl"
+    assert main(["verify", *args, f"--out={out}", f"--trace={unwritable}"]) == 2
+    assert f"the trace file {unwritable} cannot be written" in capsys.readouterr().err
+    assert not out.exists()
+
+    trace = tmp_path / "traces" / "verify.jsonl"
+    assert main(["verify", *args, f"--out={out}", f"--trace={trace}"]) == 1
+    (verifying,) = read(trace)
+    assert (verifying["name"], verifying["service"]) == ("ow.verify", VERIFIER)
+    described = values(verifying["attributes"])
+    assert (described["ow.verdict"], described["ow.stale_reasons"]) == ("stale", 1)

@@ -32,6 +32,7 @@ from orderwitness.console import (
     EXIT_USAGE,
     InputError,
     describe,
+    traced,
 )
 from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors, victim_names
 from orderwitness.controller.job import (
@@ -128,6 +129,7 @@ from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRun
 from orderwitness.sandbox.sweep import MIN_AGE_S as SWEEP_MIN_AGE_S
 from orderwitness.sandbox.sweep import SHORTEST_AGE_S as SWEEP_SHORTEST_AGE_S
 from orderwitness.sandbox.sweep import labelled, left_over, remove
+from orderwitness.telemetry.export import CONTROLLER
 from orderwitness.tree import tree_digest
 from orderwitness.verifier.manifest import VerdictRejectedError, check_verdict
 from orderwitness.verifier.signing import key_id, load_public_key
@@ -207,6 +209,15 @@ def _add_isolation_args(parser: argparse.ArgumentParser, *, project: bool = True
         "--unsandboxed-local",
         action="store_true",
         help="run replays on this machine without isolation (trusted projects only)",
+    )
+
+
+def _add_trace_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--trace",
+        type=Path,
+        metavar="PATH",
+        help="append OpenTelemetry spans of this command to a local file, as OTLP JSON lines",
     )
 
 
@@ -319,6 +330,7 @@ def _add_investigate_parser(
             "ledger, on its repository's approved image; needs --profiles"
         ),
     )
+    _add_trace_arg(investigate)
     investigate.add_argument(
         "--profiles",
         type=Path,
@@ -1081,6 +1093,11 @@ def _open_ledger(path: Path) -> Ledger:
 
 
 def _run_investigate(args: argparse.Namespace) -> int:
+    with traced(args.trace, CONTROLLER):
+        return _investigate(args)
+
+
+def _investigate(args: argparse.Namespace) -> int:
     approved_image = _from_delivery(args) if args.delivery is not None else None
     if args.project is None or args.incident is None:
         raise InputError("give --project and --incident, or --delivery with --profiles")
