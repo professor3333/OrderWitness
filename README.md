@@ -233,9 +233,11 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow replay` | Checks a bundle, then re-runs its five arms against the same source tree | verdict reproduced | different verdict, or not the verdict's source tree |
 | `ow review` | Appends the owner's decision to the bundle's log, or shows the log | recorded | |
 | `ow sweep` | Lists the labelled containers left by a run that was killed outright, old enough that no live run owns them; `--remove` removes them | none left | some listed, or a removal refused |
+| `ow traces` | Summarizes a trace file that `--trace` wrote: each span's count, errors and p50/p95 durations, phase changes, and the decisions, tool calls and replays paid, repeated, refused or answered from the record ([guide](docs/operations/tracing.md)) | read | |
 
 Every command exits `2` when input is rejected and `3` when the replay infrastructure fails. Add `--json report.json`
-to keep the full per-trial report. `--unsandboxed-local --python PATH` runs replays on your machine instead, for
+to keep the full per-trial report. `ow investigate` and `ow-verifier verify` take `--trace PATH`, which appends their
+OpenTelemetry spans to a local file ([ADR 0038](docs/decisions/0038-traces.md)). `--unsandboxed-local --python PATH` runs replays on your machine instead, for
 trusted projects only.
 
 </details>
@@ -383,7 +385,9 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
   ([ADR 0036](docs/decisions/0036-commit-snapshots.md)), and `ow investigate --delivery` runs the delivery as a job
   on the image the owner approved for the repository, refusing one the commit's dependencies no longer fit
   ([ADR 0037](docs/decisions/0037-jobs-from-deliveries.md)). A container test runs that whole path, from a recorded
-  red run to a mechanism claim, against GitHub stand-ins. A demonstration on an owned repository remains
+  red run to a mechanism claim, against GitHub stand-ins. `--trace` writes a job's and a verification's
+  OpenTelemetry spans to a local file, holding identifiers, digests, codes and timings but nothing of the project
+  ([ADR 0038](docs/decisions/0038-traces.md)). A demonstration on an owned repository remains
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
@@ -403,7 +407,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
-| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037) |
+| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037); jobs and verifications traced (ADR 0038) |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
@@ -437,7 +441,7 @@ hand ([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
 [reproducing on a second machine](docs/operations/second-machine.md) and
 [running the verifier under its own account](docs/operations/verifier-account.md) and
 [receiving webhook deliveries from a GitHub App](docs/operations/github-app.md) and
-[recording a project's CI run](docs/operations/recording-ci.md).
+[recording a project's CI run](docs/operations/recording-ci.md) and [tracing a job](docs/operations/tracing.md).
 
 </details>
 
@@ -544,6 +548,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0035](docs/decisions/0035-advisory-check.md) | A check is always neutral, rendered from a signed bundle, approved by its digest for at most 7 days, and posted once |
 | [0036](docs/decisions/0036-commit-snapshots.md) | A captured commit's source comes from its archive, checked to be that commit, bounded, unpacked with every entry checked first, and kept read-only under its tree digest |
 | [0037](docs/decisions/0037-jobs-from-deliveries.md) | A captured delivery runs as a job against its commit's snapshot on the image the owner approved for its repository by content ID, refused if the commit changed a dependency file the image was built from |
+| [0038](docs/decisions/0038-traces.md) | `--trace` writes a job's and a verification's OpenTelemetry spans as OTLP JSON lines to a local file, through the command's own tracer provider, with allowlisted attributes holding identifiers, digests, codes and timings only, and exceptions kept by type alone |
 </details>
 
 ## Limitations

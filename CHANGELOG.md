@@ -86,6 +86,11 @@ projects.
   ledger, each checked against its recorded digest. It runs them on the image the owner's profiles file approves for
   the repository, named by content ID with the dependency files it was built from. A commit that changed one of those
   files is refused before any run. A container test runs the whole path from a recorded red run to a mechanism claim.
+- `--trace PATH` on `ow investigate` and `ow-verifier verify` appends OpenTelemetry spans to a local file as OTLP JSON
+  lines ([ADR 0038](docs/decisions/0038-traces.md), [guide](docs/operations/tracing.md)). Spans cover the job, each
+  decision's context pack, model request and validation, each tool call and metered replay, phase changes, and the
+  verifier's trials. They carry identifiers, digests, codes and timings only. `ow traces` summarizes a file. Adds the
+  `opentelemetry-api` and `opentelemetry-sdk` dependencies.
 
 ### Changed
 
