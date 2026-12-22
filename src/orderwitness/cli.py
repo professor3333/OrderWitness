@@ -52,6 +52,8 @@ from orderwitness.existing_tool import (
     run_tool,
 )
 from orderwitness.intake.capture import MAX_CAPTURED_BYTES, capture_incident
+from orderwitness.intake.fetch import SkippedError, Stores, fetch_delivery
+from orderwitness.intake.github import GitHubApp, GitHubUnavailableError, load_app_key
 from orderwitness.intake.listener import PATH as WEBHOOK_PATH
 from orderwitness.intake.listener import WebhookServer, is_loopback
 from orderwitness.intake.webhook import (
@@ -74,7 +76,7 @@ from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
 from orderwitness.ledger.decisions import DecisionStore
 from orderwitness.ledger.errors import LedgerError, UnknownRunError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
-from orderwitness.ledger.records import CANCEL_REASON_MAX, DeliveryAnswer, digest
+from orderwitness.ledger.records import CANCEL_REASON_MAX, DeliveryAnswer, IntakeCode, digest
 from orderwitness.ledger.resume import ReceiptLookup, any_receipt
 from orderwitness.ledger.store import Ledger
 from orderwitness.model_smoke import describe as describe_smoke
@@ -145,6 +147,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_investigate_parser(commands)
     _add_cancel_parser(commands)
     _add_capture_parser(commands)
+    _add_fetch_parser(commands)
     _add_intake_parser(commands)
     _add_serve_parser(commands)
     _add_status_parser(commands)
@@ -400,6 +403,40 @@ def _add_capture_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
         "--revision", required=True, help="the full 40-character commit SHA the run tested"
     )
     capture.add_argument("--out", type=Path, required=True, help="where to write the incident")
+
+
+def _add_fetch_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    fetch = commands.add_parser(
+        "fetch",
+        help="fetch each recorded delivery's stream from GitHub and capture its incident",
+        description=(
+            "For every delivery the ledger recorded and has not fetched, sign an App JWT, ask "
+            "for a token limited to the delivery's repository and actions: read, and download "
+            "the run's one orderwitness-events artifact, checked against the delivery's run, "
+            "repository and commit and bounded in size; then capture it as ow capture does "
+            "(ADR 0034). The stream and any incident are kept beside the ledger and the outcome "
+            "is recorded once. The token is never stored or printed. If GitHub cannot be "
+            "reached, nothing is recorded for that delivery and the command stops with exit "
+            "status 3, so running it again tries again. " + _EXIT_HELP
+        ),
+    )
+    fetch.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    fetch.add_argument(
+        "--allowlist",
+        type=Path,
+        required=True,
+        help="the installations to accept, each with its one repository, as JSON",
+    )
+    fetch.add_argument("--app-client-id", required=True, help="the GitHub App's client ID")
+    fetch.add_argument(
+        "--app-key",
+        type=Path,
+        required=True,
+        help="the App's private key (PEM), in a file only its owner may read (chmod 600)",
+    )
+    fetch.add_argument(
+        "--delivery", help="fetch only this delivery ID; one fetched before shows its outcome"
+    )
 
 
 def _add_serve_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -761,6 +798,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "investigate": _run_investigate,
         "cancel": _run_cancel,
         "capture": _run_capture,
+        "fetch": _run_fetch,
         "intake": _run_intake,
         "serve": _run_serve,
         "status": _run_status,
@@ -1071,6 +1109,44 @@ def _run_capture(args: argparse.Namespace) -> int:
         return EXIT_NEGATIVE
     args.out.write_text(got.incident.model_dump_json(indent=2) + "\n")
     print(f"  wrote {args.out} (incident {got.incident.digest()[:12]})")
+    return EXIT_OK
+
+
+def _run_fetch(args: argparse.Namespace) -> int:
+    try:
+        allowlist = Allowlist.load(args.allowlist)
+        app = GitHubApp(args.app_client_id, load_app_key(args.app_key))
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    stores = Stores.beside(args.ledger)
+    with _open_ledger(args.ledger) as ledger:
+        if args.delivery is None:
+            waiting = ledger.unfetched()
+        else:
+            named = [d for d in ledger.deliveries() if d.delivery_id == args.delivery]
+            recorded = [d for d in named if d.code is IntakeCode.RECORDED]
+            if not recorded:
+                raise InputError(f"the ledger recorded no failed run from delivery {args.delivery}")
+            waiting = tuple(recorded)
+        if not waiting:
+            print("nothing to fetch: every recorded delivery has been fetched")
+            return EXIT_OK
+        for delivery in waiting:
+            try:
+                fetched = fetch_delivery(
+                    ledger, delivery, app=app, allowlist=allowlist, stores=stores
+                )
+            except SkippedError as error:
+                print(f"delivery {delivery.delivery_id}: skipped: {error}")
+                continue
+            except GitHubUnavailableError as error:
+                print(
+                    f"delivery {delivery.delivery_id}: not fetched, GitHub is unavailable: {error}"
+                )
+                return EXIT_INFRASTRUCTURE
+            print(f"delivery {delivery.delivery_id}: {fetched.code}: {fetched.reason}")
+            if fetched.incident_digest is not None:
+                print(f"  incident {stores.incident(fetched.incident_digest)}")
     return EXIT_OK
 
 
