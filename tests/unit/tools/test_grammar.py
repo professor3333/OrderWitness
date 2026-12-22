@@ -269,3 +269,27 @@ def test_no_job_schema_offers_a_model_the_observing_replay() -> None:
         assert "ObserveArgs" not in schema["$defs"]
         assert '"observe"' not in json.dumps(schema)
     assert "ObserveArgs" in decision_schema()["$defs"]
+
+
+def test_a_job_may_lower_how_much_a_locate_or_read_returns() -> None:
+    schema = job_schema(job(), VICTIM, located=8, read_lines=50)
+    defs = schema["$defs"]
+    assert defs["LocateArgs"]["properties"]["limit"]["maximum"] == 8
+    assert defs["ReadArgs"]["properties"]["lines"]["maximum"] == 50
+    general = job_schema(job(), VICTIM)["$defs"]
+    assert general["LocateArgs"]["properties"]["limit"]["maximum"] == 20
+    assert general["ReadArgs"]["properties"]["lines"]["maximum"] == 100
+
+
+def test_a_read_is_offered_only_once_a_span_was_issued() -> None:
+    schema = job_schema(job(spans=0), VICTIM, read_lines=50)
+    assert "read" not in actions(schema)
+    assert "locate" in actions(schema)
+
+
+@pytest.mark.parametrize(("located", "read_lines"), [(0, None), (21, None), (None, 0), (None, 101)])
+def test_a_cap_can_only_be_lowered_within_the_tools_own(
+    located: int | None, read_lines: int | None
+) -> None:
+    with pytest.raises(ValueError, match="may be lowered only within"):
+        job_schema(job(), VICTIM, located=located, read_lines=read_lines)

@@ -88,6 +88,8 @@ def job_schema(
     claimable: Collection[str] | None = None,
     part_only: bool = False,
     explained: bool = False,
+    located: int | None = None,
+    read_lines: int | None = None,
 ) -> dict[str, Any]:
     """The decision schema for one job, admitting only the handles issued to it.
 
@@ -99,7 +101,8 @@ def job_schema(
     default, all of them. With ``part_only``, a pair probe must leave out at least one earlier
     test, for a job that has already run them all. ``explained`` makes a probe's prediction and
     a submission's or stop's reason required and non-empty, written after the action it
-    explains.
+    explains. ``located`` and ``read_lines`` lower the most results a locate may ask for and
+    the most lines a read may.
     """
     tests = handles.issued_tests()
     if victim not in tests:
@@ -147,6 +150,15 @@ def job_schema(
     if part_only and "PairArgs" not in impossible:
         order = definitions["PairArgs"]["properties"]["ordered_ids"]
         order["maxItems"] = min(order["maxItems"], len(predecessors) - 1)
+    for name, field, most in (("LocateArgs", "limit", located), ("ReadArgs", "lines", read_lines)):
+        if most is None or name in impossible:
+            continue
+        bound = definitions[name]["properties"][field]
+        if not bound["minimum"] <= most <= bound["maximum"]:
+            raise ValueError(
+                f"{field} may be lowered only within {bound['minimum']} to {bound['maximum']}"
+            )
+        bound["maximum"] = most
     _drop(schema, impossible)
     if explained:
         _explain(definitions)
