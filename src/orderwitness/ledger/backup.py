@@ -1,0 +1,242 @@
+"""Backing up a ledger (ADR 0028).
+
+A backup is a directory. The database is copied first, in one step, with SQLite's online
+backup API, so the copy is consistent even while a worker writes. The stores beside the
+ledger are copied next: every receipt is on disk before its attempt is committed, so the
+snapshot's receipts are all there by then. The copy is checked, and a manifest is written
+last.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import shutil
+import sqlite3
+from collections.abc import Iterator
+from contextlib import closing
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, ValidationError
+
+from orderwitness.ledger.errors import LedgerError
+from orderwitness.ledger.records import RESERVING_PHASES, AttemptKind, RunPhase, digest
+from orderwitness.ledger.schema import SCHEMA_VERSION
+from orderwitness.ledger.store import Clock, wall_clock_ms
+from orderwitness.models.base import StrictModel
+
+MANIFEST = "MANIFEST.json"
+DATABASE = "ledger.db"
+STORES = ("receipts", "decisions", "submissions")
+"""The stores a job or search keeps beside a ledger at ``PATH``, each as ``PATH.<store>``."""
+STORED_BY_KIND = {AttemptKind.PROBE: "receipts", AttemptKind.DECISION: "decisions"}
+"""The store holding the file a committed attempt names. A read keeps none: its answer comes
+again from the pinned source tree."""
+STILL_SPENDING = frozenset({RunPhase.QUEUED, *RESERVING_PHASES})
+"""The phases from which a run can still reserve something."""
+STORED_NAME = re.compile(r"[0-9a-f]{64}\.json")
+FORMAT: Literal[1] = 1
+
+
+class BackupError(LedgerError):
+    """A backup could not be taken or restored, or a directory is not a whole, unchanged one."""
+
+    code = "BACKUP"
+
+
+class BackedUpFile(StrictModel):
+    path: str = Field(min_length=1)
+    """Relative to the backup directory, with ``/`` between parts."""
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    size: int = Field(ge=0)
+
+
+class BackupManifest(StrictModel):
+    format: Literal[1] = FORMAT
+    taken_ms: int
+    """When the database was copied: the moment the backup stands for."""
+    schema_version: int = Field(ge=1)
+    runs: int = Field(ge=0)
+    attempts: int = Field(ge=0)
+    events: int = Field(ge=0)
+    still_spending: tuple[str, ...]
+    """The runs that could still reserve something when the backup was taken."""
+    files: tuple[BackedUpFile, ...]
+
+
+def backup(ledger: Path, to: Path, *, clock: Clock = wall_clock_ms) -> BackupManifest:
+    """Copy the ledger at ``ledger`` and its stores into the new directory ``to``."""
+    if not ledger.is_file():
+        raise BackupError(f"no ledger at {ledger}")
+    if to.exists() or to.is_symlink():
+        raise BackupError(f"{to} already exists; a backup never overwrites")
+    to.parent.mkdir(parents=True, exist_ok=True)
+    partial = to.with_name(f".{to.name}.partial-{os.getpid()}")
+    partial.mkdir()
+    try:
+        taken = clock()
+        _copy_database(ledger, partial / DATABASE)
+        for store in STORES:
+            _copy_store(_store(ledger, store), partial / store)
+        manifest = _checked(partial, taken)
+        _write_durably(partial / MANIFEST, manifest.model_dump_json(indent=1) + "\n")
+        _sync_directory(partial)
+        partial.rename(to)
+        _sync_directory(to.parent)
+    except BaseException:
+        shutil.rmtree(partial, ignore_errors=True)
+        raise
+    return manifest
+
+
+def read_manifest(backup_dir: Path) -> BackupManifest:
+    """The manifest of a whole backup; a directory without one is not a backup."""
+    try:
+        text = (backup_dir / MANIFEST).read_text(encoding="utf-8")
+    except FileNotFoundError as error:
+        raise BackupError(
+            f"{backup_dir} holds no {MANIFEST}, so it is not a whole backup"
+        ) from error
+    try:
+        return BackupManifest.model_validate_json(text)
+    except ValidationError as error:
+        raise BackupError(f"the {MANIFEST} in {backup_dir} does not parse") from error
+
+
+def _store(ledger: Path, store: str) -> Path:
+    return Path(f"{ledger}.{store}")
+
+
+def _copy_database(ledger: Path, target: Path) -> None:
+    """One step of the online backup API, over a connection that may not change the original."""
+    with closing(_read_only(ledger)) as source, closing(sqlite3.connect(target)) as copy:
+        source.backup(copy)
+        # A single file, with no write-ahead log beside it; a restore opens it in WAL mode.
+        copy.execute("PRAGMA journal_mode = DELETE")
+    _sync_file(target)
+
+
+def _copy_store(source: Path, target: Path) -> None:
+    """Copy the stored files; files still being written, and anything else, are not receipts."""
+    if not source.is_dir():
+        return
+    target.mkdir()
+    for entry in sorted(source.iterdir()):
+        if not STORED_NAME.fullmatch(entry.name):
+            continue
+        if entry.is_symlink() or not entry.is_file():
+            raise BackupError(f"{source.name}/{entry.name} is not a regular file")
+        _copy_durably(entry, target / entry.name)
+    _sync_directory(target)
+
+
+def _checked(root: Path, taken: int) -> BackupManifest:
+    """Check the copy, and describe it, before anyone may call it a backup."""
+    _integrity(root / DATABASE)
+    with closing(_read_only(root / DATABASE)) as db:
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if not 1 <= version <= SCHEMA_VERSION:
+            raise BackupError(
+                f"the ledger has schema {version}; this build backs up 1 to {SCHEMA_VERSION}"
+            )
+        committed = db.execute(
+            "SELECT key, kind, receipt_digest FROM attempts WHERE state = 'committed'"
+        )
+        for key, kind, receipt in committed:
+            store = STORED_BY_KIND.get(AttemptKind(kind))
+            if store is not None:
+                _holds(root / store / f"{digest(key)}.json", receipt, what=f"{kind} {key}")
+        froze = db.execute(
+            "SELECT DISTINCT run_id FROM events WHERE kind = 'phase_changed'"
+            " AND json_extract(payload, '$.to') = ?",
+            (RunPhase.VERIFYING.value,),
+        )
+        for (run_id,) in froze:
+            if not (root / "submissions" / f"{digest(run_id)}.json").is_file():
+                raise BackupError(f"run {run_id} froze a claim, and the claim is not stored")
+        spending = tuple(
+            run_id
+            for (run_id, phase) in db.execute("SELECT id, phase FROM runs ORDER BY id")
+            if RunPhase(phase) in STILL_SPENDING
+        )
+        counts = {
+            table: db.execute(query).fetchone()[0]
+            for table, query in (
+                ("runs", "SELECT count(*) FROM runs"),
+                ("attempts", "SELECT count(*) FROM attempts"),
+                ("events", "SELECT count(*) FROM events"),
+            )
+        }
+    return BackupManifest(
+        taken_ms=taken,
+        schema_version=version,
+        runs=counts["runs"],
+        attempts=counts["attempts"],
+        events=counts["events"],
+        still_spending=spending,
+        files=tuple(_describe(root)),
+    )
+
+
+def _holds(path: Path, committed: str, *, what: str) -> None:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError as error:
+        raise BackupError(f"the ledger committed {what}, and its file is not stored") from error
+    if digest(text) != committed:
+        raise BackupError(f"the file stored for {what} is not the one the ledger committed")
+
+
+def _describe(root: Path) -> Iterator[BackedUpFile]:
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise BackupError(f"{path.relative_to(root).as_posix()} is a link, not a file")
+        if not path.is_file() or path == root / MANIFEST:
+            continue
+        data = path.read_bytes()
+        yield BackedUpFile(
+            path=path.relative_to(root).as_posix(),
+            sha256=hashlib.sha256(data).hexdigest(),
+            size=len(data),
+        )
+
+
+def _integrity(database: Path) -> None:
+    with closing(_read_only(database)) as db:
+        answer = [row[0] for row in db.execute("PRAGMA integrity_check")]
+    if answer != ["ok"]:
+        raise BackupError(f"{database.name} fails SQLite's integrity check: {answer[0]}")
+
+
+def _read_only(database: Path) -> sqlite3.Connection:
+    """A connection that may not change the database, and that cleans up as any other does.
+
+    A ``mode=ro`` connection would leave a write-ahead log and its index beside a WAL ledger.
+    """
+    db = sqlite3.connect(f"{database.resolve().as_uri()}?mode=rw", uri=True)
+    db.execute("PRAGMA query_only = ON")
+    return db
+
+
+def _copy_durably(source: Path, target: Path) -> None:
+    shutil.copyfile(source, target)
+    _sync_file(target)
+
+
+def _write_durably(target: Path, text: str) -> None:
+    target.write_text(text, encoding="utf-8")
+    _sync_file(target)
+
+
+def _sync_file(path: Path) -> None:
+    handle = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(handle)
+    finally:
+        os.close(handle)
+
+
+def _sync_directory(path: Path) -> None:
+    _sync_file(path)
