@@ -29,6 +29,12 @@ projects.
   ([record](results/reproduction/2026-12-22-github-hosted.json)), so the release that moved the ledger schema from 1
   to 6 still reproduces every published verdict on a clean machine.
 
+### Changed
+
+- Milestone 2 (runtime and retrieval) is marked done in the README: the job ledger resumes after a crash without paying
+  twice, every span the code index returns resolves to its blob and lines, structure-aware and lexical retrieval were
+  measured on development incidents, and policy 7 measured a model using them.
+
 ### Fixed
 
 - A signed delivery of an allowlisted installation for an event other than `workflow_run` is ignored (200) and stored,
