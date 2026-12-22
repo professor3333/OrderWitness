@@ -130,6 +130,7 @@ from orderwitness.sandbox.sweep import MIN_AGE_S as SWEEP_MIN_AGE_S
 from orderwitness.sandbox.sweep import SHORTEST_AGE_S as SWEEP_SHORTEST_AGE_S
 from orderwitness.sandbox.sweep import labelled, left_over, remove
 from orderwitness.telemetry.export import CONTROLLER
+from orderwitness.telemetry.summary import render, summarize_trace
 from orderwitness.tree import tree_digest
 from orderwitness.verifier.manifest import VerdictRejectedError, check_verdict
 from orderwitness.verifier.signing import key_id, load_public_key
@@ -184,6 +185,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_review_parser(commands)
     _add_model_smoke_parser(commands)
     _add_sweep_parser(commands)
+    _add_traces_parser(commands)
     return parser
 
 
@@ -765,6 +767,22 @@ def _add_existing_tool_parser(
     tool.add_argument("--time-limit", type=float, default=TOOL_TIME_LIMIT_S, help=argparse.SUPPRESS)
 
 
+def _add_traces_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    traces = commands.add_parser(
+        "traces",
+        help="summarize a trace file: each span's count and durations, refusals and reuse",
+        description=(
+            "Reads the OTLP JSON lines that --trace appends (ADR 0038). For each span name it "
+            "gives the count, the errors, and the p50 and p95 durations by nearest rank; then the "
+            "phase changes, the decisions paid, answered from the record or refused, the tool "
+            "calls repeated or not dispatched, and the replays paid or answered from the record. "
+            "A line that cannot be read, such as one cut short by a crash, is counted and left "
+            "out. " + _EXIT_HELP
+        ),
+    )
+    traces.add_argument("trace", type=Path, help="the trace file")
+
+
 def _add_sweep_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     sweep = commands.add_parser(
         "sweep",
@@ -971,6 +989,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "review": _run_review,
         "model-smoke": _run_model_smoke,
         "sweep": _run_sweep,
+        "traces": _run_traces,
     }
     handler = handlers.get(args.command)
     if handler is None:
@@ -1695,6 +1714,17 @@ def _run_witness(args: argparse.Namespace) -> int:
     _write_report(args.json, report)
     print(_witness_summary(report))
     return EXIT_OK if report.established else EXIT_NEGATIVE
+
+
+def _run_traces(args: argparse.Namespace) -> int:
+    try:
+        with args.trace.open(encoding="utf-8", errors="replace") as lines:
+            summary = summarize_trace(lines)
+    except OSError as error:
+        raise InputError(f"cannot read the trace file {args.trace}: {error.strerror}") from error
+    for line in render(summary, str(args.trace)):
+        print(line)
+    return EXIT_OK
 
 
 def _run_sweep(args: argparse.Namespace) -> int:
