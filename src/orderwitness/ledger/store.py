@@ -21,6 +21,7 @@ from orderwitness.ledger.errors import (
     AdmissionConflictError,
     AttemptError,
     BudgetExceededError,
+    CancelledError,
     DeadlineExceededError,
     LeaseHeldError,
     LedgerError,
@@ -39,6 +40,7 @@ from orderwitness.ledger.records import (
     Attempt,
     AttemptKind,
     AttemptState,
+    Cancellation,
     EventKind,
     Lease,
     LedgerEvent,
@@ -109,11 +111,17 @@ class Ledger:
             version = db.execute("PRAGMA user_version").fetchone()[0]
             if version == schema.SCHEMA_VERSION:
                 return
-            if version != 0 or db.execute("SELECT count(*) FROM sqlite_schema").fetchone()[0]:
+            empty = not db.execute("SELECT count(*) FROM sqlite_schema").fetchone()[0]
+            if version == 0 and empty:
+                added = schema.statements()
+            elif 1 <= version < schema.SCHEMA_VERSION:
+                added = schema.upgrade(version)
+            else:
                 raise LedgerError(
                     f"unsupported ledger schema {version}; this build reads {schema.SCHEMA_VERSION}"
+                    " and opens older ledgers from version 1"
                 )
-            for statement in schema.statements():
+            for statement in added:
                 db.execute(statement)
             db.execute(f"PRAGMA user_version = {schema.SCHEMA_VERSION}")
 
@@ -290,6 +298,34 @@ class Ledger:
             )
             return self._state(db, lease.run_id)
 
+    def request_cancel(self, run_id: str, *, reason: str) -> Cancellation:
+        """Ask for the run to stop. Anyone may, without its lease (ADR 0027).
+
+        The request spends nothing and moves no phase; from then on the run reserves
+        nothing, so its worker stops before its next paid step. Asking again returns the
+        first request. A closed run with no request refuses one.
+        """
+        request = Cancellation(run_id=run_id, requested_ms=self._clock(), fence=0, reason=reason)
+        with self._write() as db:
+            row = self._row(db, run_id)
+            found = self._cancellation(db, run_id)
+            if found is not None:
+                return found
+            if row["phase"] == RunPhase.CLOSED:
+                raise RunClosedError(f"run {run_id} is closed as {row['verdict']}")
+            request = request.model_copy(update={"fence": row["fence"]})
+            db.execute(
+                "INSERT INTO cancellations (run_id, requested_ms, fence, reason)"
+                " VALUES (?, ?, ?, ?)",
+                (run_id, request.requested_ms, request.fence, request.reason),
+            )
+            return request
+
+    def cancellation(self, run_id: str) -> Cancellation | None:
+        """The run's cancellation request, if it has one."""
+        self._row(self._db, run_id)
+        return self._cancellation(self._db, run_id)
+
     # Attempts ----------------------------------------------------------------
 
     def reserve(
@@ -320,6 +356,11 @@ class Ledger:
             phase = RunPhase(row["phase"])
             if phase not in RESERVING_PHASES:
                 raise PhaseError(f"nothing is reserved while a run is {phase}")
+            request = self._cancellation(db, lease.run_id)
+            if request is not None:
+                raise CancelledError(
+                    f"run {lease.run_id} has a cancellation request; {request.closing_reason()}"
+                )
             if now >= row["search_deadline_ms"]:
                 raise DeadlineExceededError(
                     "the search deadline has passed; what remains is the verifier's reserve"
@@ -534,6 +575,17 @@ class Ledger:
         ):
             params += [held, returned, spent]
         db.execute(_MOVE, (*params, run_id))
+
+    def _cancellation(self, db: sqlite3.Connection, run_id: str) -> Cancellation | None:
+        row = db.execute("SELECT * FROM cancellations WHERE run_id = ?", (run_id,)).fetchone()
+        if row is None:
+            return None
+        return Cancellation(
+            run_id=row["run_id"],
+            requested_ms=row["requested_ms"],
+            fence=row["fence"],
+            reason=row["reason"],
+        )
 
     def _row(self, db: sqlite3.Connection, run_id: str) -> sqlite3.Row:
         query = db.execute("SELECT * FROM runs WHERE id = ?", (run_id,))

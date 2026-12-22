@@ -55,6 +55,12 @@ class DeadlineExceededError(LedgerError):
     code = "TIMEOUT"
 
 
+class CancelledError(LedgerError):
+    """The run has a cancellation request, so nothing more is reserved for it (ADR 0027)."""
+
+    code = "CANCELLED"
+
+
 class AttemptError(LedgerError):
     """An unknown attempt, one in the wrong state, or a dispatch key reused for another action."""
 

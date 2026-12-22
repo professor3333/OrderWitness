@@ -107,6 +107,24 @@ class RunState(StrictModel):
         return self.limits - self.spent - self.reserved
 
 
+CANCEL_REASON_MAX = 500
+"""The longest reason a cancellation request may give, in characters."""
+
+
+class Cancellation(StrictModel):
+    """A request to stop a run, which anyone may record without its lease (ADR 0027)."""
+
+    run_id: str
+    requested_ms: int
+    fence: int
+    """The run's fence when the request was recorded: which worker it was meant to stop."""
+    reason: str = Field(min_length=1, max_length=CANCEL_REASON_MAX)
+
+    def closing_reason(self) -> str:
+        """What the run's closing event says, so the event names the request it honoured."""
+        return f"cancellation requested at {self.requested_ms}: {self.reason}"
+
+
 class Lease(StrictModel):
     """A worker's claim on a run. Only the holder of the run's current fence may write."""
 

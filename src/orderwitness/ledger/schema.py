@@ -11,11 +11,17 @@ from collections.abc import Iterable
 from enum import StrEnum
 
 from orderwitness.ledger.budget import DIMENSIONS
-from orderwitness.ledger.records import AttemptKind, AttemptState, EventKind, RunPhase
+from orderwitness.ledger.records import (
+    CANCEL_REASON_MAX,
+    AttemptKind,
+    AttemptState,
+    EventKind,
+    RunPhase,
+)
 from orderwitness.models.enums import Verdict
 
-SCHEMA_VERSION = 1
-"""Stored in SQLite's ``user_version``."""
+SCHEMA_VERSION = 2
+"""Stored in SQLite's ``user_version``. Version 2 added cancellation requests (ADR 0027)."""
 
 
 def _one_of(column: str, values: Iterable[StrEnum]) -> str:
@@ -164,6 +170,44 @@ EVENT_TRIGGERS = [
 ]
 
 
-def statements() -> list[str]:
-    """Every statement that creates an empty ledger, in order."""
-    return [_runs(), *_run_triggers(), ATTEMPTS, *ATTEMPT_TRIGGERS, EVENTS, *EVENT_TRIGGERS]
+CANCELLATIONS = f"""CREATE TABLE cancellations (
+  run_id TEXT PRIMARY KEY REFERENCES runs(id),
+  requested_ms INTEGER NOT NULL,
+  fence INTEGER NOT NULL CHECK (fence >= 0),
+  reason TEXT NOT NULL CHECK (length(reason) BETWEEN 1 AND {CANCEL_REASON_MAX})
+) STRICT"""
+
+CANCELLATION_TRIGGERS = [
+    _abort(
+        "cancellations_of_open_runs_only",
+        "BEFORE INSERT ON cancellations WHEN "
+        "(SELECT phase FROM runs WHERE id = NEW.run_id) = 'closed'",
+        "a closed run cannot be cancelled",
+    ),
+    _abort(
+        "cancellations_are_never_updated",
+        "BEFORE UPDATE ON cancellations",
+        "a cancellation request is never changed",
+    ),
+    _abort(
+        "cancellations_are_never_deleted",
+        "BEFORE DELETE ON cancellations",
+        "a cancellation request is never deleted",
+    ),
+]
+
+ADDED: dict[int, list[str]] = {2: [CANCELLATIONS, *CANCELLATION_TRIGGERS]}
+"""What each version after the first adds to the one before it. Nothing is ever rebuilt."""
+
+
+def statements(version: int = SCHEMA_VERSION) -> list[str]:
+    """Every statement that creates an empty ledger at ``version``, in order."""
+    if not 1 <= version <= SCHEMA_VERSION:
+        raise ValueError(f"no ledger schema {version}")
+    first = [_runs(), *_run_triggers(), ATTEMPTS, *ATTEMPT_TRIGGERS, EVENTS, *EVENT_TRIGGERS]
+    return first + upgrade(1, to=version)
+
+
+def upgrade(version: int, *, to: int = SCHEMA_VERSION) -> list[str]:
+    """The statements that bring a ledger at ``version`` to ``to``: additions only."""
+    return [statement for added in range(version + 1, to + 1) for statement in ADDED[added]]
