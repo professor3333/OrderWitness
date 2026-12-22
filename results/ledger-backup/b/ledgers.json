@@ -1,0 +1,50 @@
+{
+ "original": {
+  "run_id": "rb7e2c67dd49bf3e1",
+  "phase": "verifying",
+  "verdict": null,
+  "spent": {
+   "executions": 11,
+   "tool_calls": 11
+  },
+  "attempts": [
+   "committed",
+   "committed",
+   "committed",
+   "committed",
+   "committed",
+   "committed",
+   "committed",
+   "committed",
+   "committed",
+   "committed",
+   "committed"
+  ],
+  "workers": [
+   "ow-investigate"
+  ],
+  "cancellation": []
+ },
+ "restored": {
+  "run_id": "rb7e2c67dd49bf3e1",
+  "phase": "closed",
+  "verdict": "cancelled",
+  "spent": {
+   "executions": 4,
+   "tool_calls": 4
+  },
+  "attempts": [
+   "committed",
+   "committed",
+   "committed",
+   "lost"
+  ],
+  "workers": [
+   "ow-investigate",
+   "ow-investigate"
+  ],
+  "cancellation": [
+   "restored from a backup taken at 2026-12-22T03:08:55+00:00; what this run did after it is unknown"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+2026-12-22T03:08:42.760+00:00 host: System-wide memory free percentage: 38%; load { 3.28 4.69 6.59 }
+2026-12-22T03:08:43.330+00:00 A fixed: ow backup exit=0
+2026-12-22T03:08:43.360+00:00 A fixed: the original ledger file is unchanged
+2026-12-22T03:08:43.605+00:00 A fixed: ow restore exit=0
+2026-12-22T03:08:43.912+00:00 A 1.5b: ow backup exit=0
+2026-12-22T03:08:43.943+00:00 A 1.5b: the original ledger file is unchanged
+2026-12-22T03:08:44.199+00:00 A 1.5b: ow restore exit=0
+2026-12-22T03:08:44.496+00:00 A 7b: ow backup exit=0
+2026-12-22T03:08:44.526+00:00 A 7b: the original ledger file is unchanged
+2026-12-22T03:08:44.790+00:00 A 7b: ow restore exit=0
+2026-12-22T03:08:49.416+00:00 A: 24 replays from the restored ledgers
+2026-12-22T03:08:49.476+00:00 A: compare exit=0
+2026-12-22T03:08:52.176+00:00 B: warm-up collect exit=0
+2026-12-22T03:08:52.307+00:00 B: worker started
+2026-12-22T03:08:55.890+00:00 B: ow backup exit=0 while the worker runs, with 3 replays committed
+2026-12-22T03:09:02.382+00:00 B: worker exit=0 (the job ran on in the original ledger)
+2026-12-22T03:09:02.715+00:00 B: ow restore exit=1
+2026-12-22T03:09:03.067+00:00 B: ow investigate on the restored copy exit=1
+2026-12-22T03:09:03.348+00:00 B: replay of the original exit=0
+2026-12-22T03:09:03.365+00:00 done

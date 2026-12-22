@@ -32,6 +32,10 @@ projects.
 
 ### Results
 
+- Backup and restore on real ledgers ([results](results/ledger-backup/README.md)). Policy 6's three ledgers were backed
+  up and restored, and their 24 jobs replay identically from the copies, paying for nothing. A backup taken while a
+  job ran held three committed replays and a fourth in flight; the job went on to 11 in the original. Run again on the
+  restored copy, the job closed as cancelled instead of paying for the replays the original ran after the backup.
 - Cancellation on a real incident, in containers ([results](results/cancellation/README.md)). A live job stopped before
   its next replay and closed its own run. The run of a worker killed during a replay was closed by `ow cancel` once the
   lease ended, and the replay in flight was charged in full.

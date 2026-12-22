@@ -1,0 +1,9 @@
+job closed: cancelled on request; it froze nothing, and every step it took stays in the ledger
+  run:      rb7e2c67dd49bf3e1 (run before; replayed from its receipts)
+  model:    none; the fixed policy only
+  steps:
+    1. policy: {"action":"probe","args":{"recipe":"alone","victim_id":13}} predicting "the victim passes alone" -> {"actual_order":[13],"event":"E1","outcome":"pass","unexpected_nodes":0} (659 ms)
+    2. policy: {"action":"probe","args":{"ordered_ids":[0,1,2,3,4,5,6,7,8,9,10,11,12],"recipe":"pair","victim_id":13}} predicting "the victim fails after the captured order, as in the incident" -> {"actual_order":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"event":"E2","exception_type":"builtins.AssertionError","failure_phase":"call","outcome":"target_fail","unexpected_nodes":0} (535 ms)
+    3. policy: {"action":"probe","args":{"ordered_ids":[0,1,3,4,5,6,8,9,10,11],"recipe":"pair","victim_id":13}} predicting "the victim fails after these 10 earlier tests" -> {"actual_order":[0,1,3,4,5,6,8,9,10,11,13],"event":"E3","outcome":"pass","unexpected_nodes":0} (478 ms)
+  decisions: 0 paid, 0 from the record; probes: 0 paid, 3 from the record
+  spent:    4 of 24 replays, 0 of 12 decisions, 0 of 32000 input and 0 of 3000 output tokens

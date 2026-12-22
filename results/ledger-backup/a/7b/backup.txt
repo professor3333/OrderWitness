@@ -1,0 +1,2 @@
+backed up data/interim/job-policy-6/7b/ledger.db to data/interim/ledger-backup/demo/a/7b/backup as of 2026-12-22 03:08:44 UTC: 8 runs, 118 attempts, 395 events
+  stored: 81 receipts, 35 decisions, 7 frozen claims; each one the ledger committed has its digest

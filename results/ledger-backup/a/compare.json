@@ -1,0 +1,247 @@
+{
+ "jobs": 24,
+ "identical": 24,
+ "problems": [],
+ "rows": [
+  {
+   "arm": "fixed",
+   "incident": "chuda-verbose",
+   "same": true,
+   "paid": 0,
+   "reused": 10,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "fixed",
+   "incident": "config-better-xdg-cache",
+   "same": true,
+   "paid": 0,
+   "reused": 11,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "fixed",
+   "incident": "epsagon-python-disable",
+   "same": true,
+   "paid": 0,
+   "reused": 14,
+   "end": "submitted",
+   "stop": "inseparable",
+   "verdict": null
+  },
+  {
+   "arm": "fixed",
+   "incident": "ljson-delete",
+   "same": true,
+   "paid": 0,
+   "reused": 10,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "fixed",
+   "incident": "terrascan-failures",
+   "same": true,
+   "paid": 0,
+   "reused": 7,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "fixed",
+   "incident": "vcdriver-config",
+   "same": true,
+   "paid": 0,
+   "reused": 9,
+   "end": "submitted",
+   "stop": "inseparable",
+   "verdict": null
+  },
+  {
+   "arm": "fixed",
+   "incident": "wcraas_common-env",
+   "same": true,
+   "paid": 0,
+   "reused": 7,
+   "end": "submitted",
+   "stop": "inseparable",
+   "verdict": null
+  },
+  {
+   "arm": "fixed",
+   "incident": "webssh-maxconn",
+   "same": true,
+   "paid": 0,
+   "reused": 12,
+   "end": "submitted",
+   "stop": "inseparable",
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "chuda-verbose",
+   "same": true,
+   "paid": 0,
+   "reused": 11,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "config-better-xdg-cache",
+   "same": true,
+   "paid": 0,
+   "reused": 13,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "epsagon-python-disable",
+   "same": true,
+   "paid": 0,
+   "reused": 12,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "ljson-delete",
+   "same": true,
+   "paid": 0,
+   "reused": 12,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "terrascan-failures",
+   "same": true,
+   "paid": 0,
+   "reused": 6,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "vcdriver-config",
+   "same": true,
+   "paid": 0,
+   "reused": 10,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "wcraas_common-env",
+   "same": true,
+   "paid": 0,
+   "reused": 7,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "1.5b",
+   "incident": "webssh-maxconn",
+   "same": true,
+   "paid": 0,
+   "reused": 9,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "7b",
+   "incident": "chuda-verbose",
+   "same": true,
+   "paid": 0,
+   "reused": 13,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "7b",
+   "incident": "config-better-xdg-cache",
+   "same": true,
+   "paid": 0,
+   "reused": 17,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "7b",
+   "incident": "epsagon-python-disable",
+   "same": true,
+   "paid": 0,
+   "reused": 20,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "7b",
+   "incident": "ljson-delete",
+   "same": true,
+   "paid": 0,
+   "reused": 23,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "7b",
+   "incident": "terrascan-failures",
+   "same": true,
+   "paid": 0,
+   "reused": 10,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "7b",
+   "incident": "vcdriver-config",
+   "same": true,
+   "paid": 0,
+   "reused": 3,
+   "end": "closed",
+   "stop": "timed_out",
+   "verdict": "inconclusive"
+  },
+  {
+   "arm": "7b",
+   "incident": "wcraas_common-env",
+   "same": true,
+   "paid": 0,
+   "reused": 11,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  },
+  {
+   "arm": "7b",
+   "incident": "webssh-maxconn",
+   "same": true,
+   "paid": 0,
+   "reused": 19,
+   "end": "submitted",
+   "stop": null,
+   "verdict": null
+  }
+ ]
+}

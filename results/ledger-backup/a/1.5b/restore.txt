@@ -1,0 +1,2 @@
+restored data/interim/ledger-backup/demo/a/1.5b/restored/ledger.db from data/interim/ledger-backup/demo/a/1.5b/backup, a backup as of 2026-12-22 03:08:43 UTC: 8 runs, 80 attempts, 280 events
+  no run could still spend; every run is as the backup holds it

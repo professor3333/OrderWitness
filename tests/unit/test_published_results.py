@@ -1045,3 +1045,46 @@ def test_ow_cancel_closed_the_run_of_a_killed_worker_once_its_lease_ended() -> N
     assert claims[-1]["at_ms"] >= claims[0]["payload"]["until_ms"]
     assert audit["events"][-1]["fence"] == claims[-1]["fence"] == request["fence"] + 1
     assert replay.probes_reused == 3
+
+
+LEDGER_BACKUP = REPO / "results" / "ledger-backup"
+
+
+def test_policy_6_jobs_replay_identically_from_restored_backups() -> None:
+    compare = json.loads((LEDGER_BACKUP / "a" / "compare.json").read_text())
+    jobs = json.loads((REPO / "results" / "job-loop-policy6" / "jobs.json").read_text())["jobs"]
+    assert {(row["arm"], row["incident"]) for row in compare["rows"]} == {
+        (job["arm"], job["incident"]) for job in jobs
+    }
+    assert (compare["jobs"], compare["identical"], compare["problems"]) == (24, 24, [])
+    assert all(row["same"] and row["paid"] == 0 for row in compare["rows"])
+    timeline = (LEDGER_BACKUP / "timeline.txt").read_text()
+    for arm in ("fixed", "1.5b", "7b"):
+        assert f"A {arm}: the original ledger file is unchanged" in timeline
+        restored = (LEDGER_BACKUP / "a" / arm / "restore.txt").read_text().splitlines()
+        assert restored[-1] == "  no run could still spend; every run is as the backup holds it"
+
+
+def test_a_restored_copy_never_paid_for_what_the_original_did_after_its_backup() -> None:
+    ledgers = json.loads((LEDGER_BACKUP / "b" / "ledgers.json").read_text())
+    original, restored = ledgers["original"], ledgers["restored"]
+    report = JobReport.model_validate_json((LEDGER_BACKUP / "b" / "report.json").read_text())
+    again = JobReport.model_validate_json((LEDGER_BACKUP / "b" / "again.json").read_text())
+    assert original["run_id"] == restored["run_id"] == report.run_id == again.run_id
+    assert (original["phase"], restored["phase"], restored["verdict"]) == (
+        "verifying",
+        "closed",
+        Verdict.CANCELLED.value,
+    )
+    assert original["attempts"] == ["committed"] * report.probes_paid
+    assert restored["attempts"] == ["committed"] * 3 + ["lost"]
+    assert restored["spent"]["executions"] == 4 < original["spent"]["executions"]
+    assert (again.stop, again.verdict, again.probes_paid, again.probes_reused) == (
+        LoopStop.CANCELLED,
+        Verdict.CANCELLED,
+        0,
+        3,
+    )
+    (reason,) = restored["cancellation"]
+    assert reason.startswith("restored from a backup taken at ")
+    assert original["cancellation"] == []
