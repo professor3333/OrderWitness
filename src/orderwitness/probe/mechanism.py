@@ -36,6 +36,7 @@ from orderwitness.probe.classify import InvalidReason, Observation, classify
 from orderwitness.probe.witness import TRIALS_PER_ARM, Recipe, Trial, unanimous
 from orderwitness.sandbox.intervention import HandleState, Intervention
 from orderwitness.sandbox.receipt import RunReceipt
+from orderwitness.telemetry.spans import span
 
 EXPECTED: dict[Recipe, ProbeResult] = {
     Recipe.ALONE: ProbeResult.PASS,
@@ -114,16 +115,27 @@ def verify_mechanism(
         raise ValueError("the sham's placebo key cannot be the handle under test")
     schedule = mechanism_schedule(seed, trials_per_arm)
     arm = _Arms(runner, project, polluter, victim, target, handle)
-    trials = tuple(arm.run(index, recipe) for index, recipe in enumerate(schedule))
-    return MechanismReport(
-        polluter=polluter,
-        victim=victim,
-        target=target,
-        handle=handle,
-        seed=seed,
-        trials_per_arm=trials_per_arm,
-        trials=trials,
-    )
+    with span("ow.verification", {"ow.seed": seed, "ow.trials": len(schedule)}) as traced:
+        trials = tuple(_traced_trial(arm, index, recipe) for index, recipe in enumerate(schedule))
+        report = MechanismReport(
+            polluter=polluter,
+            victim=victim,
+            target=target,
+            handle=handle,
+            seed=seed,
+            trials_per_arm=trials_per_arm,
+            trials=trials,
+        )
+        traced.set_attribute("ow.verdict", report.verdict.value)
+        return report
+
+
+def _traced_trial(arm: _Arms, index: int, recipe: Recipe) -> Trial:
+    with span("ow.trial", {"ow.trial": index, "ow.arm": recipe.value}) as traced:
+        trial = arm.run(index, recipe)
+        traced.set_attribute("ow.outcome", trial.observation.result.value)
+        traced.set_attribute("ow.wall_ms", trial.wall_ms)
+        return trial
 
 
 class _Arms:

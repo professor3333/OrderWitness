@@ -21,6 +21,7 @@ from orderwitness.models.enums import Verdict
 from orderwitness.models.incident import Workspace
 from orderwitness.probe.mechanism import MechanismReport, MechanismRunner, verify_mechanism
 from orderwitness.sandbox.container import ContainerRunner
+from orderwitness.telemetry.spans import span
 from orderwitness.tree import tree_digest
 from orderwitness.verifier.manifest import (
     SignedVerdict,
@@ -55,6 +56,23 @@ def verify_candidate(
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> SignedVerdict:
     """Return a signed verdict. A project that no longer matches the candidate is stale."""
+    with span("ow.verify", {"ow.candidate_digest": candidate.digest()}) as traced:
+        signed = _verify(candidate, project, private_key, runner_factory, seed, now)
+        statement = signed.statement
+        traced.set_attribute("ow.verdict", statement.verdict.value)
+        traced.set_attribute("ow.stale_reasons", len(statement.stale_reasons))
+        traced.set_attribute("ow.verifier_key_id", statement.verifier.key_id)
+        return signed
+
+
+def _verify(
+    candidate: Candidate,
+    project: Path,
+    private_key: Ed25519PrivateKey,
+    runner_factory: RunnerFactory,
+    seed: int | None,
+    now: Callable[[], datetime],
+) -> SignedVerdict:
     before = tree_digest(project).sha256
     after: str | None = None
     report: MechanismReport | None = None
