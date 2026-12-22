@@ -23,6 +23,7 @@ from orderwitness.ledger.errors import (
     BudgetExceededError,
     CancelledError,
     DeadlineExceededError,
+    DeliveryConflictError,
     LeaseHeldError,
     LedgerError,
     LedgerIntegrityError,
@@ -41,7 +42,9 @@ from orderwitness.ledger.records import (
     AttemptKind,
     AttemptState,
     Cancellation,
+    Delivery,
     EventKind,
+    IntakeCode,
     Lease,
     LedgerEvent,
     RunPhase,
@@ -106,7 +109,8 @@ class Ledger:
         """Open an existing ledger only to read it: nothing is created, upgraded or written.
 
         The connection may not change the database, so a worker can go on writing while it is
-        read. A version 1 ledger is read as it is; it has no cancellation requests.
+        read. An older ledger is read as it is: version 1 has no cancellation requests, and
+        versions 1 and 2 have no deliveries.
         """
         if not path.is_file():
             raise LedgerError(f"{path} is not a ledger: there is no such file")
@@ -358,6 +362,83 @@ class Ledger:
         """The run's cancellation request, if it has one."""
         self._row(self._db, run_id)
         return self._cancellation(self._db, run_id)
+
+    # Deliveries --------------------------------------------------------------
+
+    def record_delivery(self, delivery: Delivery) -> tuple[Delivery, bool]:
+        """Store a signed delivery with its answer, before the answer is given (ADR 0031).
+
+        Returns the stored delivery and whether it is new. A delivery ID stored before gets
+        its first answer back and nothing is written; with another body it is a conflict. A
+        recording of a run attempt another delivery recorded is stored as already recorded,
+        naming that delivery. The ledger's clock stamps the time it was received.
+        """
+        with self._write() as db:
+            found = self._delivery(db, delivery.installation, delivery.delivery_id)
+            if found is not None:
+                if found.body_sha256 != delivery.body_sha256:
+                    raise DeliveryConflictError(
+                        f"delivery {delivery.delivery_id} was received before with another body"
+                    )
+                return found, False
+            stored = delivery.model_copy(update={"received_ms": self._clock()})
+            if stored.code is IntakeCode.RECORDED:
+                first = db.execute(
+                    "SELECT delivery_id FROM deliveries WHERE code = 'recorded'"
+                    " AND repository_id = ? AND workflow_run_id = ? AND run_attempt = ?",
+                    (stored.repository_id, stored.workflow_run_id, stored.run_attempt),
+                ).fetchone()
+                if first is not None:
+                    stored = stored.model_copy(
+                        update={
+                            "code": IntakeCode.ALREADY_RECORDED,
+                            "reason": (
+                                f"run {stored.workflow_run_id} attempt {stored.run_attempt} was"
+                                f" recorded from delivery {first['delivery_id']}"
+                            ),
+                        }
+                    )
+            db.execute(
+                "INSERT INTO deliveries (installation, delivery_id, received_ms, event,"
+                " body_sha256, code, reason, repository_id, sha, workflow_run_id, run_attempt)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    stored.installation,
+                    stored.delivery_id,
+                    stored.received_ms,
+                    stored.event,
+                    stored.body_sha256,
+                    stored.code.value,
+                    stored.reason,
+                    stored.repository_id,
+                    stored.sha,
+                    stored.workflow_run_id,
+                    stored.run_attempt,
+                ),
+            )
+            return stored, True
+
+    def delivery(self, installation: int, delivery_id: str) -> Delivery | None:
+        """The stored answer to one delivery, if it was stored."""
+        return self._delivery(self._db, installation, delivery_id)
+
+    def deliveries(self) -> tuple[Delivery, ...]:
+        """Every stored delivery, in the order received."""
+        if self._reading is not None and self._reading < 3:
+            return ()
+        rows = self._db.execute("SELECT * FROM deliveries ORDER BY received_ms, rowid")
+        return tuple(_delivery(row) for row in rows)
+
+    def _delivery(
+        self, db: sqlite3.Connection, installation: int, delivery_id: str
+    ) -> Delivery | None:
+        if self._reading is not None and self._reading < 3:
+            return None
+        row = db.execute(
+            "SELECT * FROM deliveries WHERE installation = ? AND delivery_id = ?",
+            (installation, delivery_id),
+        ).fetchone()
+        return None if row is None else _delivery(row)
 
     # Attempts ----------------------------------------------------------------
 
@@ -708,4 +789,20 @@ def _attempt(row: sqlite3.Row) -> Attempt:
         reserved_ms=row["reserved_ms"],
         dispatched_ms=row["dispatched_ms"],
         settled_ms=row["settled_ms"],
+    )
+
+
+def _delivery(row: sqlite3.Row) -> Delivery:
+    return Delivery(
+        installation=row["installation"],
+        delivery_id=row["delivery_id"],
+        received_ms=row["received_ms"],
+        event=row["event"],
+        body_sha256=row["body_sha256"],
+        code=IntakeCode(row["code"]),
+        reason=row["reason"],
+        repository_id=row["repository_id"],
+        sha=row["sha"],
+        workflow_run_id=row["workflow_run_id"],
+        run_attempt=row["run_attempt"],
     )

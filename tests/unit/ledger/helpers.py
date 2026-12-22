@@ -1,9 +1,22 @@
 """Shared builders for the ledger tests."""
 
+import sqlite3
+
 from orderwitness.ledger.budget import Budget, Charge
 from orderwitness.ledger.records import Admission
+from orderwitness.ledger.schema import SCHEMA_VERSION
 
 START_MS = 1_800_000_000_000
+
+ADDED_TABLES = {2: "cancellations", 3: "deliveries"}
+"""The table each schema version after the first added: dropping it takes its triggers too."""
+
+
+def as_version(db: sqlite3.Connection, version: int) -> None:
+    """Make a current ledger the ledger an older build made, by taking away what came later."""
+    for later in range(SCHEMA_VERSION, version, -1):
+        db.execute(f"DROP TABLE {ADDED_TABLES[later]}")
+    db.execute(f"PRAGMA user_version = {version}")
 
 
 class FakeClock:

@@ -5,9 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 from enum import StrEnum
-from typing import Any
+from typing import Any, Self
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget, Charge
 from orderwitness.models.base import StrictModel
@@ -123,6 +123,98 @@ class Cancellation(StrictModel):
     def closing_reason(self) -> str:
         """What the run's closing event says, so the event names the request it honoured."""
         return f"cancellation requested at {self.requested_ms}: {self.reason}"
+
+
+DELIVERY_REASON_MAX = 300
+"""The longest reason an intake answer may give, in characters."""
+
+DELIVERY_ID_PATTERN = (
+    r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+)
+"""A delivery ID is the GUID GitHub sends in ``X-GitHub-Delivery``, and keeps on redelivery."""
+
+
+class DeliveryAnswer(StrEnum):
+    """How intake answered a webhook delivery (ADR 0031)."""
+
+    RECORDED = "recorded"
+    IGNORED = "ignored"
+    REFUSED = "refused"
+
+
+class IntakeCode(StrEnum):
+    """Why intake answered a delivery as it did. The answer follows from the code."""
+
+    RECORDED = "recorded"
+    PING = "ping"
+    NOT_A_FAILURE = "not_a_failure"
+    ALREADY_RECORDED = "already_recorded"
+    TOO_LARGE = "too_large"
+    MISSING_HEADER = "missing_header"
+    BAD_DELIVERY_ID = "bad_delivery_id"
+    BAD_SIGNATURE = "bad_signature"
+    MALFORMED = "malformed"
+    NOT_ALLOWED = "not_allowed"
+    WRONG_REPOSITORY = "wrong_repository"
+    UNSUPPORTED_EVENT = "unsupported_event"
+    FORK = "fork"
+    BAD_SHA = "bad_sha"
+    CONFLICT = "conflict"
+
+    @property
+    def answer(self) -> DeliveryAnswer:
+        if self is IntakeCode.RECORDED:
+            return DeliveryAnswer.RECORDED
+        if self in _IGNORING:
+            return DeliveryAnswer.IGNORED
+        return DeliveryAnswer.REFUSED
+
+
+_IGNORING = frozenset({IntakeCode.PING, IntakeCode.NOT_A_FAILURE, IntakeCode.ALREADY_RECORDED})
+
+UNSTORED = frozenset(
+    {
+        IntakeCode.TOO_LARGE,
+        IntakeCode.MISSING_HEADER,
+        IntakeCode.BAD_DELIVERY_ID,
+        IntakeCode.BAD_SIGNATURE,
+        IntakeCode.CONFLICT,
+    }
+)
+"""Answers given before a delivery is stored, or instead of storing it: never in the ledger."""
+
+
+class Delivery(StrictModel):
+    """A signed webhook delivery and the answer intake gave it (ADR 0031).
+
+    The ledger keeps the body's digest, never the body. A recorded delivery names the
+    failed workflow run attempt it reports, on one commit of one repository.
+    """
+
+    installation: int = Field(ge=1)
+    delivery_id: str = Field(pattern=DELIVERY_ID_PATTERN)
+    received_ms: int = Field(ge=0)
+    event: str = Field(min_length=1, max_length=64)
+    body_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    code: IntakeCode
+    reason: str = Field(min_length=1, max_length=DELIVERY_REASON_MAX)
+    repository_id: int | None = Field(default=None, ge=1)
+    sha: str | None = Field(default=None, pattern=r"^[0-9a-f]{40}$")
+    workflow_run_id: int | None = Field(default=None, ge=1)
+    run_attempt: int | None = Field(default=None, ge=1)
+
+    @property
+    def answer(self) -> DeliveryAnswer:
+        return self.code.answer
+
+    @model_validator(mode="after")
+    def _a_recording_names_its_run(self) -> Self:
+        if self.code in UNSTORED:
+            raise ValueError(f"a {self.code} answer is never stored")
+        named = (self.repository_id, self.sha, self.workflow_run_id, self.run_attempt)
+        if self.code is IntakeCode.RECORDED and None in named:
+            raise ValueError("a recorded delivery names its repository, commit, run and attempt")
+        return self
 
 
 class Lease(StrictModel):

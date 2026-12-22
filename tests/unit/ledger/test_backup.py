@@ -22,10 +22,11 @@ from orderwitness.ledger.budget import Charge
 from orderwitness.ledger.cancel import CancelOutcome
 from orderwitness.ledger.durable import DurableStore
 from orderwitness.ledger.records import AttemptKind, AttemptState, Lease, RunPhase
+from orderwitness.ledger.schema import SCHEMA_VERSION
 from orderwitness.ledger.store import Ledger
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import Verdict
-from tests.unit.ledger.helpers import START_MS, FakeClock, admission
+from tests.unit.ledger.helpers import START_MS, FakeClock, admission, as_version
 from tests.unit.ledger.test_resume import TTL, no_receipts
 
 REPLAYS = 150
@@ -73,7 +74,7 @@ def test_a_backup_holds_the_database_the_stores_and_a_manifest(
     done, open_ = a_ledger(path, clock)
     manifest = backup(path, tmp_path / "backup", clock=clock)
     assert manifest == read_manifest(tmp_path / "backup")
-    assert (manifest.taken_ms, manifest.schema_version) == (START_MS, 2)
+    assert (manifest.taken_ms, manifest.schema_version) == (START_MS, SCHEMA_VERSION)
     assert (manifest.runs, manifest.attempts) == (2, 3)
     assert manifest.still_spending == (open_,)
     paths = [entry.path for entry in manifest.files]
@@ -356,16 +357,12 @@ def test_a_version_1_ledger_is_backed_up_as_it_is_and_upgraded_on_restore(
     path = tmp_path / "ledger.db"
     a_ledger(path, clock)
     with sqlite3.connect(path) as db:
-        db.execute("DROP TRIGGER cancellations_of_open_runs_only")
-        db.execute("DROP TRIGGER cancellations_are_never_updated")
-        db.execute("DROP TRIGGER cancellations_are_never_deleted")
-        db.execute("DROP TABLE cancellations")
-        db.execute("PRAGMA user_version = 1")
+        as_version(db, 1)
     manifest = backup(path, tmp_path / "backup", clock=clock)
     assert manifest.schema_version == 1
     restore(tmp_path / "backup", tmp_path / "restored.db")
     with sqlite3.connect(tmp_path / "restored.db") as db:
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert db.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
 
 
 def test_the_manifest_names_no_path_outside_the_backup(tmp_path: Path, clock: FakeClock) -> None:

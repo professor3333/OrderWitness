@@ -77,3 +77,9 @@ class LedgerIntegrityError(LedgerError):
     """The database itself refused the write: a constraint or trigger fired."""
 
     code = "INTEGRITY"
+
+
+class DeliveryConflictError(LedgerError):
+    """A delivery ID already stored arrived again with another body (ADR 0031)."""
+
+    code = "CONFLICT"

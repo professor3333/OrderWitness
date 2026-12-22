@@ -9,7 +9,7 @@ from orderwitness.ledger import schema
 from orderwitness.ledger.errors import LedgerError
 from orderwitness.ledger.records import RunPhase
 from orderwitness.ledger.store import Ledger
-from tests.unit.ledger.helpers import FakeClock, admission
+from tests.unit.ledger.helpers import FakeClock, admission, as_version
 from tests.unit.ledger.test_store import raw
 
 
@@ -73,12 +73,12 @@ def test_a_version_1_ledger_is_read_without_being_upgraded(
 ) -> None:
     run_id = a_run(ledger_path, clock)
     db = raw(ledger_path)
-    db.execute("DROP TABLE cancellations")
-    db.execute("PRAGMA user_version = 1")
+    as_version(db, 1)
     db.close()
     with Ledger.read(ledger_path, clock=clock) as reading:
         assert reading.run(run_id).phase is RunPhase.PREPARING
         assert reading.cancellation(run_id) is None
+        assert reading.deliveries() == ()
     assert raw(ledger_path).execute("PRAGMA user_version").fetchone()[0] == 1
 
 

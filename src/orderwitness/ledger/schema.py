@@ -13,15 +13,21 @@ from enum import StrEnum
 from orderwitness.ledger.budget import DIMENSIONS
 from orderwitness.ledger.records import (
     CANCEL_REASON_MAX,
+    DELIVERY_REASON_MAX,
+    UNSTORED,
     AttemptKind,
     AttemptState,
     EventKind,
+    IntakeCode,
     RunPhase,
 )
 from orderwitness.models.enums import Verdict
 
-SCHEMA_VERSION = 2
-"""Stored in SQLite's ``user_version``. Version 2 added cancellation requests (ADR 0027)."""
+SCHEMA_VERSION = 3
+"""Stored in SQLite's ``user_version``.
+
+Version 2 added cancellation requests (ADR 0027), and version 3 webhook deliveries (ADR 0031).
+"""
 
 
 def _one_of(column: str, values: Iterable[StrEnum]) -> str:
@@ -196,7 +202,44 @@ CANCELLATION_TRIGGERS = [
     ),
 ]
 
-ADDED: dict[int, list[str]] = {2: [CANCELLATIONS, *CANCELLATION_TRIGGERS]}
+_STORED_CODES = [code for code in IntakeCode if code not in UNSTORED]
+
+DELIVERIES = f"""CREATE TABLE deliveries (
+  installation INTEGER NOT NULL CHECK (installation >= 1),
+  delivery_id TEXT NOT NULL CHECK (length(delivery_id) = 36),
+  received_ms INTEGER NOT NULL CHECK (received_ms >= 0),
+  event TEXT NOT NULL CHECK (length(event) BETWEEN 1 AND 64),
+  body_sha256 TEXT NOT NULL CHECK (length(body_sha256) = 64),
+  code TEXT NOT NULL CHECK ({_one_of("code", _STORED_CODES)}),
+  reason TEXT NOT NULL CHECK (length(reason) BETWEEN 1 AND {DELIVERY_REASON_MAX}),
+  repository_id INTEGER CHECK (repository_id IS NULL OR repository_id >= 1),
+  sha TEXT CHECK (sha IS NULL OR length(sha) = 40),
+  workflow_run_id INTEGER CHECK (workflow_run_id IS NULL OR workflow_run_id >= 1),
+  run_attempt INTEGER CHECK (run_attempt IS NULL OR run_attempt >= 1),
+  PRIMARY KEY (installation, delivery_id),
+  CHECK (code <> 'recorded' OR (repository_id IS NOT NULL AND sha IS NOT NULL
+    AND workflow_run_id IS NOT NULL AND run_attempt IS NOT NULL))
+) STRICT"""
+
+DELIVERY_RULES = [
+    "CREATE UNIQUE INDEX one_recording_per_run_attempt"
+    " ON deliveries (repository_id, workflow_run_id, run_attempt) WHERE code = 'recorded'",
+    _abort(
+        "deliveries_are_never_updated",
+        "BEFORE UPDATE ON deliveries",
+        "delivery answers are never changed",
+    ),
+    _abort(
+        "deliveries_are_never_deleted",
+        "BEFORE DELETE ON deliveries",
+        "delivery answers are never deleted",
+    ),
+]
+
+ADDED: dict[int, list[str]] = {
+    2: [CANCELLATIONS, *CANCELLATION_TRIGGERS],
+    3: [DELIVERIES, *DELIVERY_RULES],
+}
 """What each version after the first adds to the one before it. Nothing is ever rebuilt."""
 
 

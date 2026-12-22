@@ -11,7 +11,7 @@ from orderwitness.ledger.errors import CancelledError, RunClosedError, UnknownRu
 from orderwitness.ledger.records import AttemptKind, AttemptState, EventKind, RunPhase, digest
 from orderwitness.ledger.store import Ledger
 from orderwitness.models.enums import Verdict
-from tests.unit.ledger.helpers import FakeClock, admission
+from tests.unit.ledger.helpers import FakeClock, admission, as_version
 from tests.unit.ledger.test_store import raw
 
 TTL = 30_000
@@ -183,8 +183,7 @@ def test_a_version_1_ledger_opens_keeps_everything_and_can_take_a_request(
         probe(ledger, run_id, "probe-0")
         before = (ledger.run(run_id), ledger.attempts(run_id), ledger.events(run_id))
     db = raw(ledger_path)
-    db.execute("DROP TABLE cancellations")
-    db.execute("PRAGMA user_version = 1")
+    as_version(db, 1)
     tables = "SELECT type, name, sql FROM sqlite_schema WHERE sql IS NOT NULL ORDER BY name"
     as_made = sorted(db.execute(tables).fetchall())
     fresh = sqlite3.connect(":memory:")
@@ -202,5 +201,5 @@ def test_a_version_1_ledger_opens_keeps_everything_and_can_take_a_request(
 def test_schema_statements_exist_only_for_known_versions() -> None:
     with pytest.raises(ValueError, match="no ledger schema 0"):
         schema.statements(0)
-    with pytest.raises(ValueError, match="no ledger schema 3"):
+    with pytest.raises(ValueError, match=f"no ledger schema {schema.SCHEMA_VERSION + 1}"):
         schema.statements(schema.SCHEMA_VERSION + 1)
