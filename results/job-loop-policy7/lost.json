@@ -1,0 +1,12 @@
+{
+  "lost": [
+    {
+      "incident": "webssh-maxconn",
+      "ledger": "1.5b-reads",
+      "exit": 2,
+      "wall_s": 613,
+      "started": "2026-12-22T06:49:11Z",
+      "said": "ow investigate: the ledger refused: the lease of ow-investigate expired at 1797922457550 [STALE]"
+    }
+  ]
+}

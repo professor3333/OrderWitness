@@ -28,7 +28,7 @@ from orderwitness.probe.confirm import ConfirmationReport
 from orderwitness.probe.mechanism import MechanismReport
 from orderwitness.probe.search import SearchReport, Strategy
 from orderwitness.probe.witness import Recipe, WitnessReport
-from orderwitness.prompts import SYSTEM, TASK, load
+from orderwitness.prompts import READING_SYSTEM, READING_TASK, SYSTEM, TASK, load
 from orderwitness.providers.pins import PINS
 from orderwitness.publish.check import load_check
 from orderwitness.tools.actions import StopReason
@@ -293,6 +293,7 @@ JOB_LOOP_POLICY4_HELDOUT = REPO / "results" / "job-loop-policy4-heldout"
 JOB_LOOP_MODELS = REPO / "results" / "job-loop-models"
 JOB_LOOP_POLICY5 = REPO / "results" / "job-loop-policy5"
 JOB_LOOP_POLICY6 = REPO / "results" / "job-loop-policy6"
+JOB_LOOP_POLICY7 = REPO / "results" / "job-loop-policy7"
 JOB_LOOP_PLAIN = REPO / "results" / "job-loop-plain"
 EXISTING_TOOL_DEV = REPO / "results" / "existing-tool-dev"
 JOB_RESULTS = {
@@ -319,6 +320,7 @@ JOB_RESULTS = {
         {"fixed": 0, "1.5b": 15, "7b": 35},
     ),
     JOB_LOOP_PLAIN: ({"fixed": (12, 25, 0), "plain": (12, 25, 0)}, {"fixed": 0, "plain": 0}),
+    JOB_LOOP_POLICY7: ({"1.5b-reads": (0, 8, 0)}, {"1.5b-reads": 14}),
 }
 SEARCHING = [JOB_LOOP_SEARCH, JOB_LOOP_POLICY3, JOB_LOOP_HELDOUT, JOB_LOOP_POLICY4]
 """The runs whose policy searches for the polluter first."""
@@ -1288,3 +1290,56 @@ def test_the_app_demonstration_names_no_local_path_and_records_the_failed_run() 
         d for d in deliveries if (d["event"], d["action"]) == ("workflow_run", "completed")
     ]
     assert [d["status_code"] for d in completed] == [202]
+
+
+def test_policy_7_against_its_declaration() -> None:
+    """DECLARED.md: no verified mechanism, code tools used on 4 or more jobs, at most 73 replays."""
+    declared = (JOB_LOOP_POLICY7 / "DECLARED.md").read_text(encoding="utf-8")
+    record = json.loads((JOB_LOOP_POLICY7 / "jobs.json").read_text())
+    assert record["code_commit"] == "1899bd2cb7dfa8d64f4198176425af013a3aea2d"
+    assert record["withheld"] == 0
+    jobs = {job["incident"]: job for job in record["jobs"]}
+    before = {job["incident"]: job for job in _jobs(JOB_LOOP_POLICY6) if job["arm"] == "1.5b"}
+    assert set(jobs) == set(before)
+    assert all(f"`{incident}`" in declared for incident in jobs)
+    prompts = load(READING_SYSTEM), load(READING_TASK)
+    reports = {}
+    for incident, job in jobs.items():
+        assert job["arm"] == "1.5b-reads"
+        assert job["policy_hash"] == job_policy(
+            job["model"], DEFAULT_BUDGET, *prompts, reads_code=True
+        )
+        old = before[incident]
+        assert (job["image"], job["source_tree"]) == (old["image"], old["source_tree"])
+        reports[incident] = _job_report(JOB_LOOP_POLICY7, "1.5b-reads", incident)
+    # 1. No verified mechanism: the 1.5B claimed none, and rescued no victim to be offered one.
+    for report in reports.values():
+        assert report.submission is not None
+        assert report.submission.claim_level.value == "order_witness"
+        restores = [step for step in report.steps if '"recipe":"restore"' in step]
+        assert not [step for step in restores if '"outcome":"pass"' in step]
+    # 2. It located or read on 4 of the 8 jobs.
+    used = {incident for incident, job in jobs.items() if job["locates"] or job["reads"]}
+    assert used == {
+        "config-better-xdg-cache",
+        "terrascan-failures",
+        "wcraas_common-env",
+        "webssh-maxconn",
+    }
+    assert sum(job["reads"] for job in jobs.values()) == 1
+    # 3. 59 replays, under the declared 73 and policy 6's 65: one restore, where policy 6 made 7.
+    assert sum(report.probes_paid for report in reports.values()) == 59
+    assert sum(_job_report(JOB_LOOP_POLICY6, "1.5b", i).probes_paid for i in jobs) == 65
+    assert sum(job["restores"] for job in jobs.values()) == 1
+
+
+def test_the_policy_7_job_lost_to_sleep_is_reported_with_its_rerun() -> None:
+    lost = json.loads((JOB_LOOP_POLICY7 / "lost.json").read_text())["lost"]
+    assert [(entry["incident"], entry["ledger"], entry["exit"]) for entry in lost] == [
+        ("webssh-maxconn", "1.5b-reads", 2)
+    ]
+    assert lost[0]["said"].endswith("[STALE]")
+    rerun = [job for job in _jobs(JOB_LOOP_POLICY7) if job["ledger"] != "1.5b-reads"]
+    assert [(job["incident"], job["ledger"]) for job in rerun] == [
+        ("webssh-maxconn", "1.5b-reads-rerun")
+    ]

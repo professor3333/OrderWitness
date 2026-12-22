@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-22",
+  "code_commit": "1899bd2cb7dfa8d64f4198176425af013a3aea2d",
+  "prompts": {
+    "system/v4": "dd962de50096f8f75b7f4a998dd470c26c1f8a14c77cf770c41aaf5e89c64755",
+    "task/v3": "63c59a51305cd432b227e85e9598e3323c2b32208fcdf7f5ecc3c82d4df64371"
+  },
+  "host": [
+    "start 2026-12-22T06:30:00Z swap total = 10240.00M  used = 8863.88M  free = 1376.12M  (encrypted) power AC Power 71%",
+    "end 2026-12-22T06:59:24Z swap total = 11264.00M  used = 10228.25M  free = 1035.75M  (encrypted) power AC Power 88%",
+    "start 2026-12-22T15:23:32Z swap total = 9216.00M  used = 8374.62M  free = 841.38M  (encrypted) power AC Power 2%",
+    "end 2026-12-22T15:24:21Z swap total = 10240.00M  used = 9129.06M  free = 1110.94M  (encrypted) power AC Power 3%"
+  ],
+  "withheld": 0,
+  "jobs": [
+    {
+      "arm": "1.5b-reads",
+      "incident": "wcraas_common-env",
+      "ledger": "1.5b-reads",
+      "exit": 0,
+      "wall_s": 42,
+      "started": "2026-12-22T06:45:47Z",
+      "load_before": 39.85,
+      "load_after": 28.99,
+      "run_id": "r982d2c55af2aa340",
+      "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+      "source_tree": "a9f79298e2a6407bf2ba99a8c07b7008f081af347cfd1f80044d0e4c91550a84",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 1,
+      "reads": 1,
+      "restores": 0,
+      "withheld": 0,
+      "decision_ms": [
+        3544,
+        3377,
+        4757
+      ],
+      "requests": [
+        "9723b3e0e9dce2ca184d40e39ee77929ba3c2dcb436dbbfc0eec3616a9363509",
+        "ecc5974f6aa96f954dd7e787da62235aa88408777ef50edc9b45aa1bb74ee74d",
+        "5312b66449bd69dae6b89e15ceb7cae7d57bd90fd81512c0a9b4d177343e3bc1"
+      ],
+      "replies": [
+        "268988b3bcf58f0999652afd700855ee7aa3899e4fa9a6e85d2dd907de6ce6b8",
+        "f5af2953a35a08f1f7a1f6d8be3fc95e5096ae02049641f955364642696ef666",
+        "3c9742a44f83337ca7637b4f4bb1e2a3ff30065fce72739454b5d62ad11a6ee2"
+      ]
+    },
+    {
+      "arm": "1.5b-reads",
+      "incident": "ljson-delete",
+      "ledger": "1.5b-reads",
+      "exit": 0,
+      "wall_s": 32,
+      "started": "2026-12-22T06:46:32Z",
+      "load_before": 28.03,
+      "load_after": 21.76,
+      "run_id": "r4dbff959502cf1c9",
+      "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+      "source_tree": "0240a436c80890d5521e20c847ebfea309cd81692945848bda9c43ecdd887411",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 0,
+      "reads": 0,
+      "restores": 0,
+      "withheld": 0,
+      "decision_ms": [
+        5960
+      ],
+      "requests": [
+        "8873b3b6212ef0224ee9604217bf95b847957839c1edfc08faad95170888c3bb"
+      ],
+      "replies": [
+        "2fb1db54d2ec1e63a37e694cb98b3b86b7c140b2ed72e98870dbd909935f7446"
+      ]
+    },
+    {
+      "arm": "1.5b-reads",
+      "incident": "vcdriver-config",
+      "ledger": "1.5b-reads",
+      "exit": 0,
+      "wall_s": 24,
+      "started": "2026-12-22T06:47:07Z",
+      "load_before": 20.58,
+      "load_after": 15.26,
+      "run_id": "r83cf4e6a3ce3efe2",
+      "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0",
+      "source_tree": "033c017928284c98ca1b6df622d390b6421b198f6844a4fa65a634d3b12ace0a",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 0,
+      "reads": 0,
+      "restores": 0,
+      "withheld": 0,
+      "decision_ms": [
+        5408
+      ],
+      "requests": [
+        "6c7c10a21b682ea0a89fa2674efd939ca21a104c993248955655ec936b9257d6"
+      ],
+      "replies": [
+        "bde1c10a987284d1052d2c886812d01e8ed54bf46aa2a2a3f2678dafaaf54d50"
+      ]
+    },
+    {
+      "arm": "1.5b-reads",
+      "incident": "config-better-xdg-cache",
+      "ledger": "1.5b-reads",
+      "exit": 0,
+      "wall_s": 23,
+      "started": "2026-12-22T06:47:33Z",
+      "load_before": 15.26,
+      "load_after": 11.83,
+      "run_id": "r88e8d8b43e46bd64",
+      "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+      "source_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 1,
+      "reads": 0,
+      "restores": 0,
+      "withheld": 0,
+      "decision_ms": [
+        4516,
+        5987
+      ],
+      "requests": [
+        "4793a33d42f3300e1d023515fdf3b16c3cd5b6865cf26efb238441e72c348cc9",
+        "a31246fc3a69ce5b8e54b4e9729d8b21a5dc7ed2eeb0bbc984773a3daa35fc18"
+      ],
+      "replies": [
+        "c244135a2608e161e16c05b9d149329ce7a0fd878fdbd7c697a77d0022648725",
+        "cdd36e9191992ecf1bf7b7f9c8809c69d8f4f52745a78e1494c90925746194a5"
+      ]
+    },
+    {
+      "arm": "1.5b-reads",
+      "incident": "chuda-verbose",
+      "ledger": "1.5b-reads",
+      "exit": 0,
+      "wall_s": 16,
+      "started": "2026-12-22T06:47:58Z",
+      "load_before": 11.83,
+      "load_after": 11.9,
+      "run_id": "r9cc0f2adf4083121",
+      "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+      "source_tree": "ba5ec6b2c27189f8e769b32f417348786de9e463ab23800f5582b7a65c1240db",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 0,
+      "reads": 0,
+      "restores": 0,
+      "withheld": 0,
+      "decision_ms": [
+        5961
+      ],
+      "requests": [
+        "4161078a56224a5dd5bb3f149b6f11539ede30b32cd6b494b13029fc46b47eb0"
+      ],
+      "replies": [
+        "b8b85900f714fba0e828063533daeb0c2642973373a99741e9c0d482fdc705e0"
+      ]
+    },
+    {
+      "arm": "1.5b-reads",
+      "incident": "epsagon-python-disable",
+      "ledger": "1.5b-reads",
+      "exit": 0,
+      "wall_s": 29,
+      "started": "2026-12-22T06:48:17Z",
+      "load_before": 11.27,
+      "load_after": 9.54,
+      "run_id": "rb8b6584618571373",
+      "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+      "source_tree": "2f7612da537e4c1c3186c25e2b2ea5573f86548d599d4b05e6ce86af75d788b3",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 0,
+      "reads": 0,
+      "restores": 0,
+      "withheld": 0,
+      "decision_ms": [
+        5902
+      ],
+      "requests": [
+        "0324f0cf3618f105cfe8516a52edab2984d2a4116fab167cf8b5be5fe06a20b1"
+      ],
+      "replies": [
+        "ffb1cfc8eb7ed57bad1d4e4a9344eadf13e1fb733affc9c1e53a98ffc8f1cdb4"
+      ]
+    },
+    {
+      "arm": "1.5b-reads",
+      "incident": "terrascan-failures",
+      "ledger": "1.5b-reads",
+      "exit": 0,
+      "wall_s": 20,
+      "started": "2026-12-22T06:48:48Z",
+      "load_before": 9.54,
+      "load_after": 7.97,
+      "run_id": "r2a6c7697e3cec3d1",
+      "image": "sha256:b3d81bfa3449c3179bd9ecd7639f0673412ed205c8cfe24beb619e08698564bd",
+      "source_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 1,
+      "reads": 0,
+      "restores": 0,
+      "withheld": 0,
+      "decision_ms": [
+        3421,
+        4804
+      ],
+      "requests": [
+        "135c278fb9c522a79442782f06ececb5c69bbbf2049571898bc906a66685da4c",
+        "4169cb6e78e7f2067db11fb24cce3a1414d9857ab143a846db3f7ab44ecdb6ee"
+      ],
+      "replies": [
+        "53549bf8c5166ed08b8ddedcb8847d369211499b5af4f5b610c112b2b34c3ca2",
+        "e4f57d1e7c853f0a5eb6913063cb9bd67656e2d89702ec823f2e4556da22ad38"
+      ]
+    },
+    {
+      "arm": "1.5b-reads",
+      "incident": "webssh-maxconn",
+      "ledger": "1.5b-reads-rerun",
+      "exit": 0,
+      "wall_s": 44,
+      "started": "2026-12-22T15:23:37Z",
+      "load_before": 6.67,
+      "load_after": 9.2,
+      "run_id": "r16e773a1936a27c1",
+      "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+      "source_tree": "446a9ac0af26bb267a5d9111f67c2a300e21170707c4b8647a3a9625b9fd10f6",
+      "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+      "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+      "locates": 1,
+      "reads": 0,
+      "restores": 1,
+      "withheld": 0,
+      "decision_ms": [
+        6597,
+        8111,
+        10900
+      ],
+      "requests": [
+        "ef835e736b1ac08b9f181aa233362ca77faf89335e35c83304bc505dc7eb765e",
+        "d6b70047132ec3c7a50a70823f6ca656224ab7ab6ac77453921fc7f6bd6093f4",
+        "e4bc6a836120f6403819e66718f7cc38fb7afd07ca6f3368d77e15b0eaa16533"
+      ],
+      "replies": [
+        "e2b280863a8e69b5ab9cd873d628f77be455ca8c56b6606949bed61043759525",
+        "76e891f0f2cfb452a950c8d85e14c169386d77fb5192ce0645fdcbba15c84faf",
+        "1d74a0778255abac216290c926e46bd04e4860ee9af09d5b626fd2a03eec4653"
+      ]
+    }
+  ]
+}

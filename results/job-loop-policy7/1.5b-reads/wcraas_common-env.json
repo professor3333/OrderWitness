@@ -1,0 +1,51 @@
+{
+  "run_id": "r982d2c55af2aa340",
+  "resumed": false,
+  "policy_hash": "b61bb9e3f34ac3b39e907e79415ac2c0cc1eba14549850d5c726a2aec4244ef4",
+  "model_id": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+  "end": "submitted",
+  "references_held": true,
+  "submission": {
+    "schema_version": 1,
+    "run_id": "r982d2c55af2aa340",
+    "claim_level": "order_witness",
+    "polluter": "tests/test_wcraas_common.py::test_custom_env_load",
+    "victim": "tests/test_wcraas_common.py::test_default_env_load",
+    "handle": null,
+    "witness": "r982d2c55af2aa340/probe/2/4d41130870820101",
+    "rescue": null
+  },
+  "nomination": null,
+  "decided_by": "model",
+  "stop": null,
+  "verdict": null,
+  "steps": [
+    "1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":6}} predicting \"the victim passes alone\" -> {\"actual_order\":[6],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (6353 ms)",
+    "2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5],\"recipe\":\"pair\",\"victim_id\":6}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (2383 ms)",
+    "3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[5],\"recipe\":\"pair\",\"victim_id\":6}} predicting \"the victim fails after test 5 alone\" -> {\"actual_order\":[5,6],\"event\":\"E3\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (2342 ms)",
+    "4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[5],\"recipe\":\"observe\",\"victim_id\":6}} predicting \"the victim fails after test 5 again, while it is observed\" -> {\"actual_order\":[5,6],\"changed\":[],\"event\":\"E4\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3403 ms)",
+    "5. model: {\"action\":\"locate\",\"args\":{\"kind\":\"writer\",\"limit\":1,\"query\":\"env:COTTONTAIL_HOST\"}} -> {\"results\":[{\"edge\":\"writes env COTTONTAIL_HOST\",\"kind\":\"test\",\"lines\":[25,34],\"path\":\"tests/test_wcraas_common.py\",\"qualname\":\"test_custom_env_load\",\"span\":\"S1\",\"tests\":[5]}],\"truncated\":false}",
+    "6. model: {\"action\":\"read\",\"args\":{\"lines\":1,\"offset\":0,\"span_id\":\"S1\"}} -> S1: lines 25-25 of tests/test_wcraas_common.py test_custom_env_load",
+    "7. model: {\"action\":\"submit\",\"args\":{\"claim_level\":\"order_witness\",\"evidence_ids\":[\"E3\"],\"polluter\":5,\"span_ids\":[\"S1\"],\"victim\":6}} -> accepted"
+  ],
+  "decisions_paid": 3,
+  "decisions_reused": 0,
+  "probes_paid": 4,
+  "probes_reused": 0,
+  "spent": {
+    "decisions": 3,
+    "executions": 4,
+    "tool_calls": 6,
+    "input_tokens": 3591,
+    "output_tokens": 187,
+    "api_microusd": 0
+  },
+  "limits": {
+    "decisions": 12,
+    "executions": 24,
+    "tool_calls": 48,
+    "input_tokens": 32000,
+    "output_tokens": 3000,
+    "api_microusd": 150000
+  }
+}

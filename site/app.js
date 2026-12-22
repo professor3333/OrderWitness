@@ -21,6 +21,7 @@ const RUN_TEXT = {
   "job-loop-models": "job loop, policy 4, two models",
   "job-loop-policy5": "job loop, policy 5",
   "job-loop-policy6": "job loop, policy 6",
+  "job-loop-policy7": "job loop, policy 7",
   "job-loop-plain": "job loop, plain search check",
 };
 const ARM_TEXT = {
@@ -31,6 +32,7 @@ const ARM_TEXT = {
   "1.5b-2": "with the 1.5B model, second run",
   "1.5b-3": "with the 1.5B model, third run",
   "7b": "with the 7B model",
+  "1.5b-reads": "with the 1.5B model, reading code",
 };
 const STATUS_TEXT = {
   reproduced: "reproduced",
