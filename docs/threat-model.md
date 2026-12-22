@@ -89,6 +89,7 @@ schemas. An event that carries a value where only a change flag belongs is rejec
 | A forged webhook delivery | the HMAC-SHA256 of the raw body is checked in constant time before it is parsed, and nothing unsigned or oversized is stored ([ADR 0031](decisions/0031-webhook-intake.md)) | `tests/unit/intake/test_webhook.py::test_a_delivery_that_fails_its_headers_or_signature_is_refused_and_not_stored`, `::test_an_oversized_body_is_refused_before_its_signature_is_computed` |
 | A replayed or duplicated delivery | each signed delivery is stored with its answer before it is given; the same ID gets the same answer, with another body it is a conflict, and a run attempt is recorded once | `tests/unit/intake/test_webhook.py::test_a_redelivery_gets_the_first_answer_even_after_the_allowlist_changed`, `::test_a_known_delivery_id_with_another_body_is_a_conflict_and_changes_nothing`, `tests/unit/ledger/test_deliveries.py` |
 | A fork's run or another repository's delivery | an installation is allowlisted for one repository, by ID; a run whose head is in another repository is refused | `tests/unit/intake/test_webhook.py::test_a_signed_delivery_intake_does_not_accept_is_refused_and_stored` |
+| A recorded CI stream that is huge, parallel or names another commit | A captured stream is at most 32 MiB and strictly parsed; several sessions in one stream give `missing_worker_order` without trusting it to parse; the repository and commit come from the caller, never the stream ([ADR 0033](decisions/0033-captured-incidents.md)) | `tests/unit/intake/test_capture.py` |
 | A listener exposed to the network, or held by a slow or huge request | `ow serve` binds a loopback address only; a request needs a length of at most 1 MiB, which is checked before the body is read, a stalled connection is closed after 10 seconds, and a repeated intake header is refused ([ADR 0032](decisions/0032-webhook-listener.md)) | `tests/unit/intake/test_listener.py`, `tests/unit/intake/test_serve_command.py::test_an_address_that_is_not_loopback_is_refused_before_anything_is_read` |
 | A downloaded archive escaping its folder | `make reproduce` refuses archives with escaping paths and insecure URLs | `tests/unit/test_reproduce.py::test_archives_that_escape_or_insecure_urls_are_refused` |
 
@@ -103,7 +104,7 @@ commits from jobs whose lease had expired while the host slept. They were rerun 
 ## Not built, so not covered
 
 These parts of the design don't exist yet, so neither do their threats or tests:
-- force-pushes, and the incident a delivery reports (intake stores which run failed, but nothing fetches its
-  incident or runs it yet);
+- force-pushes, and the stream a delivery's run recorded (intake stores which run failed and `ow capture` turns a
+  downloaded stream into an incident, but nothing fetches the stream or runs the incident yet);
 - a published check, and approvals bound to a report;
 - a hosted model provider, which would need explicit consent to share source.

@@ -216,6 +216,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow status` | Reads a job ledger without changing it, even while a job runs: every run's phase and spending, or one run's lease, spending against every limit, attempts, what is in flight and how it closed; `--events` adds its event log, and `--deliveries` lists the stored webhook deliveries with their answers | the ledger was read | |
 | `ow backup` | Copies a job ledger, with SQLite's backup API so the copy is consistent while a job runs, and the receipts beside it into a new directory; every receipt and frozen claim the ledger committed must be there with its digest | a whole backup | |
 | `ow restore` | Rebuilds a ledger from a backup at a new path, after checking every file against its manifest, then cancels each run that could still spend, so the copy never pays again for steps the original may have taken | every run settled | a run waits for a lease recorded in the backup |
+| `ow capture` | Turns a project's own recorded CI run into an incident: the run's first failing test, every test that ran before it and the failure's signature, with the repository and commit given on the command line ([guide](docs/operations/recording-ci.md)) | an incident was written | no incident, and why |
 | `ow intake` | Judges one GitHub webhook delivery, given as its raw body and headers, as the listener will: the size and `X-Hub-Signature-256` before parsing, then the installation allowlist, the event, a failed run, a fork and the SHA; a signed answer is stored in the ledger before it is given, and the same delivery gets the same answer | recorded or ignored | refused |
 | `ow serve` | Listens for GitHub webhook deliveries on a loopback address, one request at a time, and judges each as `ow intake` does; the response is the status code alone, and each answer is printed as one line ([guide](docs/operations/github-app.md)) | stopped with Ctrl-C | |
 | `ow witness` | Victim alone ×3, then polluter → victim ×3 | order witness established | not established |
@@ -367,7 +368,9 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 - [x] Backup and restore of a job ledger and its receipts ([ADR 0028](docs/decisions/0028-ledger-backup-and-restore.md))
 - [ ] GitHub check and webhook intake (milestone 6): deliveries are verified, allowlisted and stored with their answer
   (`ow intake`, [ADR 0031](docs/decisions/0031-webhook-intake.md)) and received by a loopback listener (`ow serve`,
-  [ADR 0032](docs/decisions/0032-webhook-listener.md)); fetching the incident and the check remain
+  [ADR 0032](docs/decisions/0032-webhook-listener.md)). A project's own recorded CI run becomes an incident with
+  `ow capture` ([ADR 0033](docs/decisions/0033-captured-incidents.md)); fetching a delivery's stream and the check
+  remain
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
@@ -387,7 +390,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
-| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); fetching the incident and the GitHub check planned |
+| 🚧 | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033); fetching a delivery's stream and the GitHub check planned |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
 
 </details>
@@ -420,7 +423,8 @@ bundle with the published verifier key pinned. It exits 0 only if every signed v
 hand ([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
 [reproducing on a second machine](docs/operations/second-machine.md) and
 [running the verifier under its own account](docs/operations/verifier-account.md) and
-[receiving webhook deliveries from a GitHub App](docs/operations/github-app.md).
+[receiving webhook deliveries from a GitHub App](docs/operations/github-app.md) and
+[recording a project's CI run](docs/operations/recording-ci.md).
 
 </details>
 
@@ -521,6 +525,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0029](docs/decisions/0029-code-index.md) | Index a tree's Python definitions and their literal facts with `ast`, for `locate` and `read` |
 | [0031](docs/decisions/0031-webhook-intake.md) | Webhook intake: check size and signature before parsing, then store every signed delivery with its answer |
 | [0032](docs/decisions/0032-webhook-listener.md) | The webhook listener binds a loopback address only and serves one bounded request at a time |
+| [0033](docs/decisions/0033-captured-incidents.md) | A recorded CI run gives at most one incident: its first failure, with every test before it, and nothing relaxed to keep one |
 </details>
 
 ## Limitations

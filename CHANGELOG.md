@@ -46,6 +46,12 @@ projects.
   A request is bounded before its body is read: a length is required and at most 1 MiB, and a stalled connection is
   closed after 10 seconds. The response is the status code alone. A [guide](docs/operations/github-app.md) sets up a
   private App for one repository. `ow status --deliveries` lists the stored deliveries with their answers.
+- `ow capture` turns a project's own recorded CI run into an incident
+  ([ADR 0033](docs/decisions/0033-captured-incidents.md)), the first with provenance `captured`. The victim is the
+  run's first failing test and the order every test that ran before it; the repository and commit are given, never
+  read from the stream. A parallel run (`missing_worker_order`), a cut-short session, a collection error, a failure
+  without a signature or a predecessor that did not pass every phase gives a reason and no incident. A
+  [guide](docs/operations/recording-ci.md) shows a project's CI job with the recorder pinned by SHA-256.
 
 ### Changed
 
