@@ -52,6 +52,7 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
+from orderwitness.intake.admit import AdmissionError, Profiles, admit_delivery
 from orderwitness.intake.capture import MAX_CAPTURED_BYTES, capture_incident
 from orderwitness.intake.fetch import SkippedError, Stores, fetch_delivery
 from orderwitness.intake.github import (
@@ -184,8 +185,13 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _add_isolation_args(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--project", type=Path, required=True, help="project root to replay")
+def _add_isolation_args(parser: argparse.ArgumentParser, *, project: bool = True) -> None:
+    parser.add_argument(
+        "--project",
+        type=Path,
+        required=project,
+        help="project root to replay" + ("" if project else " (not with --delivery)"),
+    )
     parser.add_argument(
         "--python",
         help=(
@@ -296,13 +302,27 @@ def _add_investigate_parser(
             "in the ledger before it starts, so the same job run again resumes. "
             "--model-decides gives the model less or more to decide, for the comparison of the "
             "product with a one-shot model and a general agent. "
+            "With --delivery, a captured delivery in the ledger is run against its commit's "
+            "snapshot on the image --profiles approves for its repository (ADR 0037). "
             "Exit status 0 means a claim was made for the independent verifier and 1 means "
             "the job closed without one. " + _EXIT_HELP
         ),
     )
-    _add_isolation_args(investigate)
+    _add_isolation_args(investigate, project=False)
     investigate.add_argument(
-        "--incident", type=Path, required=True, help="incident manifest (JSON)"
+        "--incident", type=Path, help="incident manifest (JSON); not with --delivery"
+    )
+    investigate.add_argument(
+        "--delivery",
+        help=(
+            "run this captured delivery's incident against its commit's snapshot, both from the "
+            "ledger, on its repository's approved image; needs --profiles"
+        ),
+    )
+    investigate.add_argument(
+        "--profiles",
+        type=Path,
+        help="the images the owner approved, one per repository, as JSON (with --delivery)",
     )
     investigate.add_argument(
         "--ledger",
@@ -1061,6 +1081,9 @@ def _open_ledger(path: Path) -> Ledger:
 
 
 def _run_investigate(args: argparse.Namespace) -> int:
+    approved_image = _from_delivery(args) if args.delivery is not None else None
+    if args.project is None or args.incident is None:
+        raise InputError("give --project and --incident, or --delivery with --profiles")
     manifest = _load_incident(args.incident)
     if args.weights is not None and args.model is None:
         raise InputError("--weights needs --model")
@@ -1083,7 +1106,14 @@ def _run_investigate(args: argparse.Namespace) -> int:
         environment=manifest.runner.environment,
         workspace=manifest.runner.workspace,
     )
-    image = _image_of(runner)
+    try:
+        image = _image_of(runner)
+    except ContainerRunnerError as error:
+        if approved_image is None:
+            raise
+        raise InputError(f"the approved image is not on this machine: {error}") from error
+    if approved_image is not None and image != approved_image:
+        raise InputError(f"the image found is {image}, not the approved {approved_image}")
     tree = tree_digest(args.project).sha256
     ranking = rank_predecessors(args.project, manifest.order)
     named = victim_names(args.project, manifest.victim)
@@ -1131,6 +1161,43 @@ def _run_investigate(args: argparse.Namespace) -> int:
     for line in _investigate_next(args, manifest, report, tree, image):
         print(line)
     return EXIT_NEGATIVE if report.end is JobEnd.CLOSED else EXIT_OK
+
+
+def _from_delivery(args: argparse.Namespace) -> str:
+    """Point the job at a captured delivery's incident, snapshot and approved image (ADR 0037)."""
+    given = [
+        flag
+        for flag, value in (
+            ("--project", args.project),
+            ("--incident", args.incident),
+            ("--container", args.container),
+            ("--unsandboxed-local", args.unsandboxed_local or None),
+        )
+        if value is not None
+    ]
+    if given:
+        raise InputError(f"--delivery replaces {', '.join(given)}")
+    if args.profiles is None:
+        raise InputError("--delivery needs --profiles")
+    try:
+        profiles = Profiles.load(args.profiles)
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    with _open_ledger(args.ledger) as ledger:
+        try:
+            admitted = admit_delivery(ledger, args.ledger, args.delivery, profiles)
+        except AdmissionError as error:
+            raise InputError(f"delivery {args.delivery} is not admitted: {error}") from error
+    args.project, args.incident, args.container = (
+        admitted.project,
+        admitted.incident,
+        admitted.image,
+    )
+    print(
+        f"delivery {args.delivery}: commit {(admitted.delivery.sha or '')[:12]}, tree"
+        f" {admitted.tree_sha256[:16]}, image {admitted.image[:19]}"
+    )
+    return admitted.image
 
 
 def _investigate_next(
