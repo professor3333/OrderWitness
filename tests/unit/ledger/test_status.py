@@ -9,6 +9,7 @@ from orderwitness.ledger.store import Ledger
 from orderwitness.models.enums import Verdict
 from tests.unit.ledger.helpers import START_MS, FakeClock, admission
 from tests.unit.ledger.test_deliveries import FIRST, SECOND, delivery
+from tests.unit.ledger.test_fetches import fetch
 
 TTL = 60_000
 SPENT = Charge(decisions=1, input_tokens=900, output_tokens=40, api_microusd=1_250)
@@ -146,5 +147,17 @@ def test_deliveries_are_listed_with_their_answers_in_the_order_received(
         "2 deliveries: 1 recorded, 1 refused",
         f"  {utc(START_MS)}  installation 7  {FIRST}  workflow_run: recorded: a failed run"
         f" (repository 11, commit {'c' * 12})",
+        "    not fetched yet",
         f"  {utc(START_MS + 1_000)}  installation 7  {SECOND}  workflow_run: refused, fork: a fork",
     ]
+
+
+def test_a_recorded_delivery_shows_what_fetching_it_gave(tmp_path: Path, clock: FakeClock) -> None:
+    with Ledger.open(tmp_path / "ledger.db", clock=clock) as ledger:
+        ledger.record_delivery(delivery())
+        clock.advance(2_000)
+        ledger.record_fetch(fetch())
+        lines = delivery_lines(ledger)
+    assert lines[-1] == (
+        f"    fetched {utc(START_MS + 2_000)}: captured: tests/t.py::test_v failed in call"
+    )

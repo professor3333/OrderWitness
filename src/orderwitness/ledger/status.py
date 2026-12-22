@@ -16,6 +16,7 @@ from orderwitness.ledger.records import (
     AttemptState,
     DeliveryAnswer,
     EventKind,
+    IntakeCode,
     LedgerEvent,
     RunPhase,
     RunState,
@@ -68,6 +69,14 @@ def delivery_lines(ledger: Ledger) -> list[str]:
         if delivery.sha is not None:
             line += f" (repository {delivery.repository_id}, commit {delivery.sha[:12]})"
         lines.append(line)
+        if delivery.code is IntakeCode.RECORDED:
+            fetched = ledger.fetch(delivery.installation, delivery.delivery_id)
+            if fetched is None:
+                lines.append("    not fetched yet")
+            else:
+                lines.append(
+                    f"    fetched {utc(fetched.fetched_ms)}: {fetched.code}: {fetched.reason}"
+                )
     return lines
 
 
