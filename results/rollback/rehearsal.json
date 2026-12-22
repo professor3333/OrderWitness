@@ -1,0 +1,186 @@
+{
+  "commit": "b079779c349ebc086ad2d2f9cc92c76ddac54969",
+  "dirty": false,
+  "previous": "v0.5.0",
+  "started_utc": "2026-12-22T09:00:39Z",
+  "host": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "release": "27.3.0",
+    "load_1m": 4.99,
+    "power": "battery"
+  },
+  "steps": [
+    {
+      "step": "download",
+      "exit": 0,
+      "seconds": 1.68
+    },
+    {
+      "step": "make-environment",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "step": "install",
+      "exit": 0,
+      "seconds": 0.57
+    },
+    {
+      "step": "current-version",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "step": "previous-version",
+      "exit": 0,
+      "seconds": 1.42
+    },
+    {
+      "step": "current-job",
+      "exit": 0,
+      "seconds": 9.81
+    },
+    {
+      "step": "previous-given-the-ledger",
+      "exit": 2,
+      "seconds": 0.41
+    },
+    {
+      "step": "previous-job",
+      "exit": 0,
+      "seconds": 6.4
+    },
+    {
+      "step": "previous-replays-parse_it-claim-TEST_ENV",
+      "exit": 0,
+      "seconds": 16.64
+    },
+    {
+      "step": "previous-replays-parse_it-control-test_env",
+      "exit": 0,
+      "seconds": 18.13
+    },
+    {
+      "step": "previous-replays-config-better-claim-XDG_CACHE_HOME",
+      "exit": 0,
+      "seconds": 18.05
+    },
+    {
+      "step": "current-replays-its-job",
+      "exit": 0,
+      "seconds": 0.49
+    }
+  ],
+  "wheel_sha256": "b83c57e31a889f28b585bb1795ee299bc2878931b669b19c89c981f13f8b2686",
+  "wheel_matches_sha256sums": true,
+  "versions": {
+    "current": "ow 0.5.0",
+    "previous": "ow 0.5.0"
+  },
+  "ledger_after_current_job": {
+    "schema": 6,
+    "runs": 1,
+    "attempts": 5,
+    "files": {
+      "jobs.db": "dd68c71cf4dffbeda60ac7c1b2094847394bef2bb45985961296cc14710c964c"
+    }
+  },
+  "previous_refusal": "ow investigate: the ledger refused: unsupported ledger schema 6; this build reads 1 [LEDGER]",
+  "ledger_after_refusal": {
+    "schema": 6,
+    "runs": 1,
+    "attempts": 5,
+    "files": {
+      "jobs.db": "dd68c71cf4dffbeda60ac7c1b2094847394bef2bb45985961296cc14710c964c"
+    }
+  },
+  "ledger_unchanged_by_refusal": true,
+  "previous_ledger": {
+    "schema": 1,
+    "runs": 1,
+    "attempts": 5,
+    "files": {
+      "previous-jobs.db": "287ec6258a50c102b8b47da675d3e5b8f04a84559ff3214ac94d721aea52243a"
+    }
+  },
+  "claims": {
+    "current": {
+      "claim_level": "mechanism",
+      "polluter": "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+      "victim": "test/test_prase_it.py::BaseTests::test_envvar_defined_false",
+      "handle": {
+        "kind": "env",
+        "name": "TEST_ENV"
+      }
+    },
+    "previous": {
+      "claim_level": "mechanism",
+      "polluter": "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+      "victim": "test/test_prase_it.py::BaseTests::test_envvar_defined_false",
+      "handle": {
+        "kind": "env",
+        "name": "TEST_ENV"
+      }
+    }
+  },
+  "same_claim": true,
+  "previous_replays": {
+    "parse_it-claim-TEST_ENV": {
+      "exit": 0,
+      "status": "reproduced",
+      "signed_verdict": "mechanism_supported",
+      "replayed_verdict": "mechanism_supported",
+      "seed": 356061167,
+      "images": [
+        "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb"
+      ]
+    },
+    "parse_it-control-test_env": {
+      "exit": 0,
+      "status": "reproduced",
+      "signed_verdict": "order_witness_only",
+      "replayed_verdict": "order_witness_only",
+      "seed": 1912046641,
+      "images": [
+        "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb"
+      ]
+    },
+    "config-better-claim-XDG_CACHE_HOME": {
+      "exit": 0,
+      "status": "reproduced",
+      "signed_verdict": "mechanism_supported",
+      "replayed_verdict": "mechanism_supported",
+      "seed": 2094894073,
+      "images": [
+        "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0"
+      ]
+    }
+  },
+  "ledger_after_roll_forward": {
+    "schema": 6,
+    "runs": 1,
+    "attempts": 5,
+    "files": {
+      "jobs.db": "dd68c71cf4dffbeda60ac7c1b2094847394bef2bb45985961296cc14710c964c"
+    }
+  },
+  "roll_forward": {
+    "compared": true,
+    "same_run": true,
+    "same_submission": true,
+    "same_steps": true,
+    "same_end": true,
+    "probes_paid": [
+      5,
+      0
+    ],
+    "probes_reused": [
+      0,
+      5
+    ]
+  },
+  "load_1m_at_end": 6.59,
+  "finished_utc": "2026-12-22T09:01:53Z",
+  "error": null
+}

@@ -1,0 +1,51 @@
+# The rehearsal's commands, in order, as run from $WORKTREE (a clean checkout of
+# b079779c349ebc086ad2d2f9cc92c76ddac54969). $MAIN is the main checkout, whose git-ignored workspaces hold
+# the project sources; $OUT is the run's directory. Each command's exit status and time follow it.
+
+01 download
+   gh release download v0.5.0 -R professor3333/OrderWitness -p orderwitness-0.5.0-py3-none-any.whl -p SHA256SUMS -D $OUT/release
+   exit 0, 1.68 s
+
+02 make-environment
+   uv venv -q --python 3.12 $OUT/previous-venv
+   exit 0, 0.1 s
+
+03 install
+   uv pip install -q --python $OUT/previous-venv/bin/python $OUT/release/orderwitness-0.5.0-py3-none-any.whl
+   exit 0, 0.57 s
+
+04 current-version
+   $WORKTREE/.venv/bin/ow --version
+   exit 0, 0.6 s
+
+05 previous-version
+   $OUT/previous-venv/bin/ow --version
+   exit 0, 1.42 s
+
+06 current-job
+   $WORKTREE/.venv/bin/ow investigate --project=$MAIN/workspaces/parse_it --container=orderwitness-guest:parse_it-886d7de --incident=benchmark/public/parse_it-envvar.json --ledger=$OUT/jobs.db --json=$OUT/current-job.json
+   exit 0, 9.81 s
+
+07 previous-given-the-ledger
+   $OUT/previous-venv/bin/ow investigate --project=$MAIN/workspaces/parse_it --container=orderwitness-guest:parse_it-886d7de --incident=benchmark/public/parse_it-envvar.json --ledger=$OUT/jobs.db
+   exit 2, 0.41 s
+
+08 previous-job
+   $OUT/previous-venv/bin/ow investigate --project=$MAIN/workspaces/parse_it --container=orderwitness-guest:parse_it-886d7de --incident=benchmark/public/parse_it-envvar.json --ledger=$OUT/previous-jobs.db --json=$OUT/previous-job.json
+   exit 0, 6.4 s
+
+09 previous-replays-parse_it-claim-TEST_ENV
+   $OUT/previous-venv/bin/ow replay results/bundles/parse_it-claim-TEST_ENV/manifest.json --project=$MAIN/workspaces/parse_it --public-key=results/signed/verifier.pub --container=orderwitness-guest:parse_it-886d7de --json=$OUT/parse_it-claim-TEST_ENV.replay.json
+   exit 0, 16.64 s
+
+10 previous-replays-parse_it-control-test_env
+   $OUT/previous-venv/bin/ow replay results/bundles/parse_it-control-test_env/manifest.json --project=$MAIN/workspaces/parse_it --public-key=results/signed/verifier.pub --container=orderwitness-guest:parse_it-886d7de --json=$OUT/parse_it-control-test_env.replay.json
+   exit 0, 18.13 s
+
+11 previous-replays-config-better-claim-XDG_CACHE_HOME
+   $OUT/previous-venv/bin/ow replay results/bundles/config-better-claim-XDG_CACHE_HOME/manifest.json --project=$MAIN/workspaces/config-better --public-key=results/signed/verifier.pub --container=orderwitness-guest:config-better-c14638d --json=$OUT/config-better-claim-XDG_CACHE_HOME.replay.json
+   exit 0, 18.05 s
+
+12 current-replays-its-job
+   $WORKTREE/.venv/bin/ow investigate --project=$MAIN/workspaces/parse_it --container=orderwitness-guest:parse_it-886d7de --incident=benchmark/public/parse_it-envvar.json --ledger=$OUT/jobs.db --replay --json=$OUT/forward-job.json
+   exit 0, 0.49 s

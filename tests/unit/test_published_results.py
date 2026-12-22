@@ -1157,3 +1157,86 @@ def test_the_name_fix_left_every_unit_as_measured_and_refuses_three_files() -> N
         ("authnzerver", "authnzerver/tests/test_apikey_nosession.py"),
     ]
     assert sum(tree["definitions"] for tree in trees) == 10_469
+
+
+ROLLBACK = REPO / "results" / "rollback"
+ROLLBACK_BUNDLES = (
+    "parse_it-claim-TEST_ENV",
+    "parse_it-control-test_env",
+    "config-better-claim-XDG_CACHE_HOME",
+)
+
+
+def _rollback_record() -> dict[str, Any]:
+    record: dict[str, Any] = json.loads((ROLLBACK / "rehearsal.json").read_text())
+    return record
+
+
+def test_rollback_rehearsal_ran_at_its_declaration_and_went_back_to_0_5_0() -> None:
+    """ADR 0039, items 1 and 2: the checked 0.5.0 wheel, and this commit's job at schema 6."""
+    record = _rollback_record()
+    assert (record["commit"][:7], record["dirty"], record["previous"], record["error"]) == (
+        "b079779",
+        False,
+        "v0.5.0",
+        None,
+    )
+    exits = {step["step"]: step["exit"] for step in record["steps"]}
+    assert record["wheel_matches_sha256sums"]
+    assert (exits["download"], exits["install"], record["versions"]["previous"]) == (
+        0,
+        0,
+        "ow 0.5.0",
+    )
+    assert exits["current-job"] == 0
+    assert record["ledger_after_current_job"]["schema"] == 6
+    commands = (ROLLBACK / "commands.txt").read_text()
+    assert "/Users/" not in commands
+    assert "/home/" not in commands
+
+
+def test_0_5_0_refused_the_newer_ledger_and_made_the_same_claim_in_a_new_one() -> None:
+    """ADR 0039, items 3 and 4."""
+    record = _rollback_record()
+    exits = {step["step"]: step["exit"] for step in record["steps"]}
+    assert exits["previous-given-the-ledger"] == 2
+    assert "unsupported ledger schema 6; this build reads 1" in record["previous_refusal"]
+    assert record["ledger_after_refusal"] == record["ledger_after_current_job"]
+    assert exits["previous-job"] == 0
+    assert record["previous_ledger"]["schema"] == 1
+    current = json.loads((ROLLBACK / "current-job.json").read_text())
+    previous = json.loads((ROLLBACK / "previous-job.json").read_text())
+    for report in (current, previous):
+        report["submission"] = json.loads(
+            json.dumps(report["submission"]).replace(report["run_id"], "RUN")
+        )
+    assert current["submission"] == previous["submission"]
+    assert current["submission"]["claim_level"] == "mechanism"
+    assert current["submission"]["handle"] == {"kind": "env", "name": "TEST_ENV"}
+    assert current["policy_hash"] == previous["policy_hash"]
+    assert [_untimed(s) for s in current["steps"]] == [_untimed(s) for s in previous["steps"]]
+    assert current["probes_paid"] == previous["probes_paid"] == 5
+
+
+@pytest.mark.parametrize("name", ROLLBACK_BUNDLES)
+def test_0_5_0_replayed_a_published_bundle_to_its_signed_verdict(name: str) -> None:
+    """ADR 0039, item 5: two mechanism claims and a partial verdict."""
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    bundle = load_bundle(REPO / "results" / "bundles" / name / "manifest.json", trusted_key=public)
+    replay = ReplayReport.model_validate_json((ROLLBACK / f"{name}.replay.json").read_text())
+    assert replay.status is ReplayStatus.REPRODUCED
+    assert replay.candidate_digest == bundle.signed.statement.candidate_digest
+    assert replay.signed_verdict is replay.replayed_verdict is bundle.manifest.verdict
+    assert _rollback_record()["previous_replays"][name]["exit"] == 0
+
+
+def test_rolling_forward_replayed_the_job_from_its_ledger_paying_nothing() -> None:
+    """ADR 0039, item 6: the same run, submission and steps; the ledger left byte for byte."""
+    record = _rollback_record()
+    current = JobReport.model_validate_json((ROLLBACK / "current-job.json").read_text())
+    forward = JobReport.model_validate_json((ROLLBACK / "forward-job.json").read_text())
+    assert forward.run_id == current.run_id
+    assert forward.submission == current.submission
+    assert forward.steps == current.steps
+    assert (forward.probes_paid, forward.probes_reused) == (0, current.probes_paid)
+    assert record["ledger_after_roll_forward"] == record["ledger_after_refusal"]

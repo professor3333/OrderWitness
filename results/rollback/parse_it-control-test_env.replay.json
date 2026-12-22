@@ -1,0 +1,382 @@
+{
+  "bundle": "parse_it-control-test_env",
+  "candidate_digest": "b717986c25eb25cdf8406684e466fcfc1b289c5cfb71986a72bc943a10b8faf6",
+  "signed_verdict": "order_witness_only",
+  "status": "reproduced",
+  "project_tree": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec",
+  "replayed_verdict": "order_witness_only",
+  "seed": 1912046641,
+  "images": [
+    "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb"
+  ],
+  "same_image": false,
+  "arms": [
+    {
+      "arm": "alone",
+      "expected": "pass",
+      "signed": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "replayed": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    {
+      "arm": "pair",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    },
+    {
+      "arm": "restore",
+      "expected": "pass",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    },
+    {
+      "arm": "sham",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    },
+    {
+      "arm": "transfer",
+      "expected": "target_fail",
+      "signed": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "replayed": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    }
+  ],
+  "report": {
+    "polluter": "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+    "victim": "test/test_prase_it.py::BaseTests::test_envvar_defined_false",
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "test/test_prase_it.py:766",
+      "message_fingerprint": null
+    },
+    "handle": {
+      "kind": "env",
+      "name": "test_env"
+    },
+    "seed": 1912046641,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 558,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 516,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 2,
+        "recipe": "transfer",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 1034,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 3,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 438,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 4,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 431,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 376,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": null
+      },
+      {
+        "index": 6,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 401,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": null
+      },
+      {
+        "index": 7,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 375,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": null
+      },
+      {
+        "index": 8,
+        "recipe": "transfer",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 1193,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 9,
+        "recipe": "transfer",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 1175,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 10,
+        "recipe": "restore",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 431,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 11,
+        "recipe": "restore",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 785,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 12,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 1147,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      },
+      {
+        "index": 13,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 578,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": null
+      },
+      {
+        "index": 14,
+        "recipe": "restore",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "test/test_prase_it.py:766",
+            "message_fingerprint": "92e2305db90d14d2332410b86d68e493e223c846553885d97e1fda49d37337ee"
+          }
+        },
+        "actual_order": [
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case",
+          "test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+        ],
+        "wall_ms": 626,
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "intervention_changed": false
+      }
+    ]
+  }
+}
