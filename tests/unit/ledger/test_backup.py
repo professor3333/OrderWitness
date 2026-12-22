@@ -1,5 +1,6 @@
 """Backing up a ledger and restoring it (ADR 0028)."""
 
+import hashlib
 import os
 import sqlite3
 import threading
@@ -7,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from orderwitness.intake.fetch import Stores
 from orderwitness.ledger.backup import (
     DATABASE,
     MANIFEST,
@@ -27,6 +29,8 @@ from orderwitness.ledger.store import Ledger
 from orderwitness.models.base import StrictModel
 from orderwitness.models.enums import Verdict
 from tests.unit.ledger.helpers import START_MS, FakeClock, admission, as_version
+from tests.unit.ledger.test_deliveries import FIRST, delivery
+from tests.unit.ledger.test_fetches import fetch
 from tests.unit.ledger.test_resume import TTL, no_receipts
 
 REPLAYS = 150
@@ -372,3 +376,50 @@ def test_the_manifest_names_no_path_outside_the_backup(tmp_path: Path, clock: Fa
     text = (tmp_path / "backup" / MANIFEST).read_text()
     assert str(tmp_path) not in text
     assert BackupManifest.model_validate_json(text).format == 1
+
+
+def a_fetched_ledger(path: Path, clock: FakeClock) -> tuple[Path, Path]:
+    """A recorded delivery whose stream, not even UTF-8, and incident are stored beside it."""
+    stream, incident = b"\xff a stream need not be text\n", b'{"captured":true}'
+    stores = Stores.beside(path)
+    sha_stream, sha_incident = (hashlib.sha256(b).hexdigest() for b in (stream, incident))
+    stores.streams.mkdir()
+    stores.incidents.mkdir()
+    stores.stream(sha_stream).write_bytes(stream)
+    stores.incident(sha_incident).write_bytes(incident)
+    with Ledger.open(path, clock=clock) as ledger:
+        ledger.record_delivery(delivery())
+        ledger.record_fetch(fetch(stream_sha256=sha_stream, incident_digest=sha_incident))
+    return stores.stream(sha_stream), stores.incident(sha_incident)
+
+
+def test_fetched_streams_and_incidents_are_backed_up_and_restored(
+    tmp_path: Path, clock: FakeClock
+) -> None:
+    path = tmp_path / "ledger.db"
+    stream, incident = a_fetched_ledger(path, clock)
+    manifest = backup(path, tmp_path / "backup", clock=clock)
+    assert sorted(entry.path for entry in manifest.files if entry.path != DATABASE) == [
+        f"incidents/{incident.name}",
+        f"streams/{stream.name}",
+    ]
+    restored = tmp_path / "elsewhere" / "restored.db"
+    restore(tmp_path / "backup", restored)
+    again = Stores.beside(restored)
+    assert again.stream(stream.stem).read_bytes() == stream.read_bytes()
+    assert again.incident(incident.stem).read_bytes() == incident.read_bytes()
+    with Ledger.read(restored, clock=clock) as copy:
+        assert len(copy.fetches()) == 1
+
+
+def test_a_fetched_file_missing_or_changed_fails_the_backup(
+    tmp_path: Path, clock: FakeClock
+) -> None:
+    path = tmp_path / "ledger.db"
+    stream, incident = a_fetched_ledger(path, clock)
+    incident.write_bytes(b"{}")
+    with pytest.raises(BackupError, match=f"{FIRST}'s incident is not the one the ledger"):
+        backup(path, tmp_path / "backup", clock=clock)
+    stream.unlink()
+    with pytest.raises(BackupError, match=f"{FIRST}'s stream, and its file is not stored"):
+        backup(path, tmp_path / "backup", clock=clock)

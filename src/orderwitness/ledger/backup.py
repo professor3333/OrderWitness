@@ -33,14 +33,15 @@ from orderwitness.models.base import StrictModel
 
 MANIFEST = "MANIFEST.json"
 DATABASE = "ledger.db"
-STORES = ("receipts", "decisions", "submissions")
+STORES = ("receipts", "decisions", "submissions", "streams", "incidents")
+"""The stores beside a ledger; fetched streams and captured incidents came with schema 4."""
 """The stores a job or search keeps beside a ledger at ``PATH``, each as ``PATH.<store>``."""
 STORED_BY_KIND = {AttemptKind.PROBE: "receipts", AttemptKind.DECISION: "decisions"}
 """The store holding the file a committed attempt names. A read keeps none: its answer comes
 again from the pinned source tree."""
 STILL_SPENDING = frozenset({RunPhase.QUEUED, *RESERVING_PHASES})
 """The phases from which a run can still reserve something."""
-STORED_NAME = re.compile(r"[0-9a-f]{64}\.json")
+STORED_NAME = re.compile(r"[0-9a-f]{64}\.jsonl?")
 FORMAT: Literal[1] = 1
 
 
@@ -216,6 +217,17 @@ def _checked(root: Path, taken: int) -> BackupManifest:
         for (run_id,) in froze:
             if not (root / "submissions" / f"{digest(run_id)}.json").is_file():
                 raise BackupError(f"run {run_id} froze a claim, and the claim is not stored")
+        fetched = (
+            db.execute("SELECT delivery_id, stream_sha256, incident_digest FROM fetches")
+            if version >= 4
+            else ()
+        )
+        for delivery_id, stream, incident in fetched:
+            what = f"the fetch of delivery {delivery_id}"
+            if stream is not None:
+                _holds_bytes(root / "streams" / f"{stream}.jsonl", stream, what=f"{what}'s stream")
+            if incident is not None:
+                _holds(root / "incidents" / f"{incident}.json", incident, what=f"{what}'s incident")
         spending = tuple(
             run_id
             for (run_id, phase) in db.execute("SELECT id, phase FROM runs ORDER BY id")
@@ -238,6 +250,16 @@ def _checked(root: Path, taken: int) -> BackupManifest:
         still_spending=spending,
         files=tuple(_describe(root)),
     )
+
+
+def _holds_bytes(path: Path, committed: str, *, what: str) -> None:
+    """Like ``_holds``, for a file that need not be text, such as a fetched stream."""
+    try:
+        content = path.read_bytes()
+    except FileNotFoundError as error:
+        raise BackupError(f"the ledger recorded {what}, and its file is not stored") from error
+    if hashlib.sha256(content).hexdigest() != committed:
+        raise BackupError(f"the file stored for {what} is not the one the ledger recorded")
 
 
 def _holds(path: Path, committed: str, *, what: str) -> None:
