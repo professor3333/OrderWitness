@@ -42,7 +42,9 @@ from orderwitness.controller.job import (
     JobStores,
     ModelRole,
     TreeChangedError,
+    ended_run,
     investigate,
+    job_identity,
 )
 from orderwitness.controller.summary import summarize
 from orderwitness.existing_tool import NAME as TOOL_NAME
@@ -54,7 +56,7 @@ from orderwitness.existing_tool import (
     module_from_wheel,
     run_tool,
 )
-from orderwitness.intake.admit import AdmissionError, Profiles, admit_delivery
+from orderwitness.intake.admit import AdmissionError, Admitted, Profiles, admit_delivery
 from orderwitness.intake.capture import MAX_CAPTURED_BYTES, capture_incident
 from orderwitness.intake.fetch import SkippedError, Stores, fetch_delivery
 from orderwitness.intake.github import (
@@ -1650,17 +1652,27 @@ def _work_pass(
     with _open_ledger(args.ledger) as ledger:
         waiting = [d for d in waiting_for_a_job(ledger) if d.delivery_id not in finished]
         try:
-            refusals = {
-                d.delivery_id: _not_admitted(ledger, args.ledger, d, profiles) for d in waiting
+            admissions = {
+                d.delivery_id: _admission(ledger, args.ledger, d, profiles) for d in waiting
             }
         except ContainerRunnerError as error:
             print(f"ow work: the container engine failed: {error}", file=sys.stderr)
             return EXIT_INFRASTRUCTURE
+        ended = {
+            delivery_id
+            for delivery_id, admitted in admissions.items()
+            if isinstance(admitted, Admitted) and _ended(ledger, admitted)
+        }
+    if ended:
+        finished.update(ended)
+        print(_ended_before(len(ended)))
     for delivery in waiting:
         if stop:
             break
-        reason = refusals[delivery.delivery_id]
-        if reason is not None:
+        if delivery.delivery_id in ended:
+            continue
+        reason = admissions[delivery.delivery_id]
+        if isinstance(reason, str):
             if reported.get(delivery.delivery_id) != reason:
                 print(f"delivery {delivery.delivery_id}: not admitted yet: {reason}")
                 reported[delivery.delivery_id] = reason
@@ -1682,8 +1694,11 @@ def _work_pass(
     return EXIT_OK
 
 
-def _not_admitted(ledger: Ledger, path: Path, delivery: Delivery, profiles: Profiles) -> str | None:
-    """Why a delivery cannot run as a job yet, checked as ow investigate --delivery would."""
+def _admission(
+    ledger: Ledger, path: Path, delivery: Delivery, profiles: Profiles
+) -> Admitted | str:
+    """The delivery admitted for its job, or why it cannot run as one yet, as ow investigate
+    --delivery would check."""
     try:
         admitted = admit_delivery(ledger, path, delivery.delivery_id, profiles)
     except AdmissionError as error:
@@ -1691,7 +1706,22 @@ def _not_admitted(ledger: Ledger, path: Path, delivery: Delivery, profiles: Prof
     found = ContainerRunner(image=admitted.image).image_id()
     if found != admitted.image:
         return f"the approved image {admitted.image[:19]} is not on this machine"
-    return None
+    return admitted
+
+
+def _ended(ledger: Ledger, admitted: Admitted) -> bool:
+    """Whether the job ow investigate --delivery runs for this delivery has ended (#179)."""
+    manifest = _load_incident(admitted.incident)
+    identity = job_identity(manifest, source_tree=admitted.tree_sha256, image=admitted.image)
+    return ended_run(ledger, identity) is not None
+
+
+def _ended_before(count: int) -> str:
+    whose = "1 delivery's job" if count == 1 else f"{count} deliveries' jobs"
+    return (
+        f"{whose} ended before this pass and {'is' if count == 1 else 'are'} not run again;"
+        " ow investigate --delivery ID --profiles PROFILES --replay shows one"
+    )
 
 
 def _trusted_key(path: Path) -> Ed25519PublicKey:

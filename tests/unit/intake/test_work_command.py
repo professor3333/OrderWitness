@@ -13,9 +13,14 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 
 from orderwitness import cli
 from orderwitness.cli import main
+from orderwitness.controller.job import job_identity
+from orderwitness.intake.admit import admit_delivery
 from orderwitness.intake.github import GitHubApp, HttpResponse
 from orderwitness.intake.worker import Stop, exclusive
+from orderwitness.ledger.records import RunPhase
 from orderwitness.ledger.store import Ledger
+from orderwitness.models.enums import Verdict
+from orderwitness.models.incident import IncidentManifest
 from orderwitness.sandbox import ContainerRunnerError
 from tests.unit.intake.test_admit import ARCHIVE, IMAGE, profiles
 from tests.unit.intake.test_fetch import SHA, GitHub
@@ -23,7 +28,7 @@ from tests.unit.intake.test_github import write_key
 from tests.unit.intake.test_pull import DeliveryLog, Logged
 from tests.unit.intake.test_snapshot import STORAGE as SOURCE_STORAGE
 from tests.unit.intake.test_snapshot import SourceHost
-from tests.unit.ledger.helpers import FakeClock
+from tests.unit.ledger.helpers import FakeClock, admission
 from tests.unit.ledger.test_deliveries import FIRST, delivery
 
 
@@ -290,6 +295,88 @@ def test_repeated_passes_run_a_job_once_and_report_a_refusal_once(
     assert jobs.given == ([FIRST] if admitted else [])
     refused = [line for line in out if "not admitted yet" in line]
     assert len(refused) == (0 if admitted else 1)
+
+
+ENDED = (
+    "1 delivery's job ended before this pass and is not run again;"
+    " ow investigate --delivery ID --profiles PROFILES --replay shows one"
+)
+
+
+def left_at(ledger_path: Path, phase: RunPhase) -> None:
+    """The run ow investigate --delivery admits for the first delivery, left at ``phase``."""
+    with Ledger.open(ledger_path) as ledger:
+        admitted = admit_delivery(ledger, ledger_path, FIRST, profiles())
+        manifest = IncidentManifest.model_validate_json(admitted.incident.read_bytes())
+        identity = job_identity(manifest, source_tree=admitted.tree_sha256, image=admitted.image)
+        run = ledger.admit(
+            admission(
+                identity.job_key,
+                task_hash=identity.task_hash,
+                source_sha=admitted.tree_sha256,
+                image=admitted.image,
+                policy_hash=identity.policy_hash,
+            )
+        )
+        lease = ledger.claim(run.run_id, "ow-investigate", ttl_ms=60_000)
+        closed = phase is RunPhase.CLOSED
+        path = [RunPhase.PREPARING, RunPhase.EXPLORING]
+        if phase in (RunPhase.VERIFYING, RunPhase.INCONCLUSIVE):
+            path.append(phase)
+        elif closed:
+            path.append(RunPhase.INCONCLUSIVE)
+        for step in path:
+            ledger.advance(lease, step)
+        if closed:
+            ledger.conclude(lease, Verdict.INCONCLUSIVE, reason="the references disagreed")
+        assert ledger.run(run.run_id).phase is phase
+
+
+@pytest.mark.parametrize(
+    ("phase", "ended"),
+    [
+        (RunPhase.VERIFYING, True),
+        (RunPhase.CLOSED, True),
+        (RunPhase.EXPLORING, False),
+        (RunPhase.INCONCLUSIVE, False),
+    ],
+)
+def test_a_new_worker_skips_a_job_that_ended_and_resumes_one_cut_short(
+    argv: list[str],
+    github: Both,
+    engine: Engine,
+    jobs: Jobs,
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    phase: RunPhase,
+    ended: bool,
+) -> None:
+    assert main(argv) == 0
+    capsys.readouterr()
+    left_at(tmp_path / "ledger.db", phase)
+    assert main(argv) == 0
+    out = capsys.readouterr().out
+    assert out == (f"{ENDED}\n" if ended else f"job for delivery {FIRST}\n")
+    assert jobs.given == ([FIRST] if ended else [FIRST, FIRST])
+
+
+def test_a_worker_says_once_which_jobs_ended_before_it(
+    argv: list[str],
+    github: Both,
+    engine: Engine,
+    jobs: Jobs,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    assert main(argv) == 0
+    left_at(tmp_path / "ledger.db", RunPhase.VERIFYING)
+    capsys.readouterr()
+    monkeypatch.setattr(cli, "Stop", ThreePasses)
+    assert main([*argv, "--every=10"]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out[1:] == [ENDED, "ow work: stopped"]
+    assert jobs.given == [FIRST]
 
 
 @dataclass
