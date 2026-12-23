@@ -166,7 +166,11 @@ from inside two of the images the run built.
   detect-test-pollution, named the fixed policy's polluter on all 25 development incidents it could run on
   ([check](../results/existing-tool-dev/README.md)). flakehound, the closest tool, needs Python 3.10 or newer, and the
   whole set runs on 3.6 to 3.8. The [set](../benchmark/locked/README.md) is locked: 24
-  positives and 12 negative controls. No policy has run on it, and the run needs a declaration first.
+  positives and 12 negative controls. No policy has run on it, and the run needs a declaration first. Its analysis
+  exists as code fixed in advance ([ADR 0049](decisions/0049-paired-analysis.md), `ow compare`). Tried on two
+  development runs ([results](../results/paired-analysis/README.md)), it found fixed and plain identical on all 37
+  incidents and the 1.5B below the fixed policy. It also found the 7B's replays a median 24.2 s slower per incident,
+  so the memory problem of [#127](https://github.com/professor3333/OrderWitness/issues/127) would bias the comparison.
 - **Writer recall@5.** Measured once, on development incidents only
   ([results](../results/code-index/README.md)): for 5 of the 11 verified handles, the code index's `locate` put the
   polluter's writer among its first five results, against 3 for a plain text search. The units are handles the fixed

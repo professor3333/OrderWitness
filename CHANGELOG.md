@@ -18,6 +18,11 @@ projects.
   `mechanism_supported`. A claim whose transfer fails is signed `order_witness_only` and replays. A failed prediction
   changes the next probe. Two incidents that do not reproduce close `inconclusive`, and a parallel run gives no
   incident ([#205](https://github.com/professor3333/OrderWitness/issues/205)).
+- `ow compare` compares two arms on the same incidents from a table of outcomes, by an analysis fixed before the
+  locked run ([ADR 0049](docs/decisions/0049-paired-analysis.md)). Seeds are averaged within an incident. The interval
+  is a seeded percentile bootstrap over repositories, and the decision comes from that interval and a declared margin.
+  False claims on controls come with a Clopper-Pearson bound, and cost per supported mechanism is undefined when none
+  is supported. A positive without both arms is refused, never left out.
 
 ### Results
 
@@ -25,6 +30,10 @@ projects.
   `ow doctor` checks found nothing failed, with the canary passing in the Python 3.6 and 3.8 images
   ([record](results/reproduction/2026-12-23-github-hosted-3.json),
   [doctor](results/reproduction/doctor/2026-12-23-github-hosted-3.json)).
+- The paired analysis, tried on two published development runs with a trial margin and seed: fixed and plain agree on
+  all 37 incidents, so the interval is the point 0. The 1.5B's interval lies below 0. The 7B made the fixed policy's
+  three claims, but its replays took a median 24.2 s longer per incident, the memory problem of #127
+  ([results](results/paired-analysis/README.md)).
 
 ## [0.9.0] - 2026-12-23
 
