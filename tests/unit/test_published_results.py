@@ -1292,6 +1292,42 @@ def test_the_app_demonstration_names_no_local_path_and_records_the_failed_run() 
     assert [d["status_code"] for d in completed] == [202]
 
 
+PULL_INTAKE = REPO / "results" / "pull-intake"
+
+
+def test_the_pull_demonstration_took_a_failed_run_from_the_log_to_a_claim() -> None:
+    pulled = (PULL_INTAKE / "pull-1.log").read_text().splitlines()
+    assert pulled[-1].startswith("pulled 4 new deliveries from 12 logged attempts; 6 skipped")
+    work = (PULL_INTAKE / "work-1.log").read_text()
+    assert "pulled 4 new deliveries from 16 logged attempts; 10 skipped" in work
+    assert "(workflow_run): recorded (202): run 51239334831 failed" in work
+    assert "commit c60cc555cc33 of repository 1507148046: snapshotted: 14 files" in work
+    jobs = work.split("job submitted a mechanism claim, by the fixed policy")[1:]
+    assert len(jobs) == 2
+    assert all("handle:   env:DEMO_GREETING_STYLE" in job for job in jobs)
+    assert "probes: 5 paid, 0 from the record" in jobs[1]
+    again = (PULL_INTAKE / "work-2.log").read_text()
+    assert again.startswith("pulled 0 new deliveries from 16 logged attempts; 14 skipped")
+    assert again.count("probes: 0 paid, 5 from the record") == 2
+    assert "probes: 5 paid" not in again
+
+
+def test_every_logged_payload_serialized_back_to_its_signed_bytes() -> None:
+    log = json.loads((PULL_INTAKE / "delivery-log.json").read_text())["attempts"]
+    assert len(log) == 16
+    assert all(a["compact_carries_signature"] and a["guid_is_the_delivery_header"] for a in log)
+    today = [a for a in log if a["delivered_at"].startswith("2026-12-23")]
+    assert {(a["status_code"], a["status"]) for a in today} == {(502, "failed to connect to host")}
+
+
+def test_the_pull_demonstration_names_no_local_path() -> None:
+    for path in PULL_INTAKE.iterdir():
+        text = path.read_text()
+        assert "/Users/" not in text
+        assert "/home/" not in text
+        assert "~/" not in text
+
+
 def test_policy_7_against_its_declaration() -> None:
     """DECLARED.md: no verified mechanism, code tools used on 4 or more jobs, at most 73 replays."""
     declared = (JOB_LOOP_POLICY7 / "DECLARED.md").read_text(encoding="utf-8")

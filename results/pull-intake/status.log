@@ -1,0 +1,17 @@
+12 deliveries: 2 recorded, 10 ignored
+  2026-12-22 14:01:01 UTC  installation 196103427  1db566ce-fe10-11f1-8448-396ef99a2d01  workflow_run: ignored, not_a_failure: the run is requested
+  2026-12-22 14:01:01 UTC  installation 196103427  1d30507e-fe10-11f1-9efd-36c9ed0d8849  check_suite: ignored, unsupported_event: intake does not accept check_suite events
+  2026-12-22 14:01:06 UTC  installation 196103427  202bcc7c-fe10-11f1-91d3-4d865f7a5029  workflow_run: ignored, not_a_failure: the run is in_progress
+  2026-12-22 14:01:23 UTC  installation 196103427  29a6039e-fe10-11f1-842a-08f6a651a196  workflow_run: recorded: run 51076372485 failed (repository 1507148046, commit 9eb3dc466571)
+    fetched 2026-12-22 14:01:54 UTC: captured: tests/test_config.py::test_the_default_style_is_plain failed in call with builtins.AssertionError at tests/test_config.py:5, after 3 tests
+    snapshot 2026-12-22 14:01:56 UTC: snapshotted: 14 files (tree 4ab71b5ac2a88841)
+  2026-12-23 03:36:45 UTC  installation 196103427  7986f73e-fe14-11f1-8f84-4233c13340e6  check_suite: ignored, unsupported_event: intake takes only workflow_run, not check_suite
+  2026-12-23 03:36:46 UTC  installation 196103427  7a407ed4-fe14-11f1-865f-e8566f2e25d2  workflow_run: ignored, not_a_failure: the run is requested
+  2026-12-23 03:36:47 UTC  installation 196103427  7cc24aac-fe14-11f1-989f-c45f3890e25a  workflow_run: ignored, not_a_failure: the run is in_progress
+  2026-12-23 03:36:48 UTC  installation 196103427  8478197a-fe14-11f1-96d2-3dc9becf87b4  workflow_run: ignored, not_a_failure: the run concluded success
+  2026-12-23 03:38:12 UTC  installation 196103427  237e625a-fe82-11f1-90ad-6ef203d6b251  check_suite: ignored, unsupported_event: intake takes only workflow_run, not check_suite
+  2026-12-23 03:38:13 UTC  installation 196103427  2725b548-fe82-11f1-8f0a-eb6319c83329  workflow_run: ignored, not_a_failure: the run is requested
+  2026-12-23 03:38:14 UTC  installation 196103427  2a90f3aa-fe82-11f1-89f7-40d7729ca7bc  workflow_run: ignored, not_a_failure: the run is in_progress
+  2026-12-23 03:38:14 UTC  installation 196103427  30bb2d40-fe82-11f1-951b-9f3ba05b8f39  workflow_run: recorded: run 51239334831 failed (repository 1507148046, commit c60cc555cc33)
+    fetched 2026-12-23 03:38:17 UTC: captured: tests/test_config.py::test_the_default_style_is_plain failed in call with builtins.AssertionError at tests/test_config.py:5, after 3 tests
+    snapshot 2026-12-23 03:38:20 UTC: snapshotted: 14 files (tree 261da6e6774d7705)

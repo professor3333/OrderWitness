@@ -1,0 +1,5 @@
+delivery 7986f73e-fe14-11f1-8f84-4233c13340e6 (check_suite): ignored, unsupported_event (200): intake takes only workflow_run, not check_suite
+delivery 7a407ed4-fe14-11f1-865f-e8566f2e25d2 (workflow_run): ignored, not_a_failure (200): the run is requested
+delivery 7cc24aac-fe14-11f1-989f-c45f3890e25a (workflow_run): ignored, not_a_failure (200): the run is in_progress
+delivery 8478197a-fe14-11f1-96d2-3dc9becf87b4 (workflow_run): ignored, not_a_failure (200): the run concluded success
+pulled 4 new deliveries from 12 logged attempts; 6 skipped (stored before, pings or naming no installation)

@@ -1,0 +1,8 @@
+$RUN/work-trace.jsonl: 2 traces, 24 spans (orderwitness-controller 24)
+span       count  errors    p50 ms    p95 ms
+ow.job         2       0       5.9    7317.6
+ow.replay     10       0       0.6    3067.6
+ow.tool       12       0       0.7    3068.1
+transitions: exploring -> verifying 1, preparing -> exploring 1, queued -> preparing 1
+tool calls: 12, 0 repeated, 0 not dispatched
+replays: 5 paid, 5 from the record

@@ -1,0 +1,4 @@
+backed up $LISTENED to $BACKUP as of 2026-12-23 03:36:32 UTC: 1 run, 5 attempts, 20 events
+  stored: 5 receipts, 0 decisions, 1 frozen claim; each one the ledger committed has its digest
+restored $LEDGER from $BACKUP, a backup as of 2026-12-23 03:36:32 UTC: 1 run, 5 attempts, 20 events
+  no run could still spend; every run is as the backup holds it
