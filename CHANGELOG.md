@@ -23,6 +23,10 @@ projects.
   is a seeded percentile bootstrap over repositories, and the decision comes from that interval and a declared margin.
   False claims on controls come with a Clopper-Pearson bound, and cost per supported mechanism is undefined when none
   is supported. A positive without both arms is refused, never left out.
+- The README opens with a terminal recording of a real run on parse_it: the job names the polluter and the key with no
+  model, the verifier signs `mechanism_supported`, and the bundle replays offline. Waits are shortened, with their real
+  times printed. The recording (`docs/assets/demo-parse-it.cast.json`) is rendered by `docs/assets/render_demo.py`,
+  and a test keeps the SVG equal to that rendering.
 
 ### Results
 

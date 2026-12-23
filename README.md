@@ -29,6 +29,14 @@ as an environment variable or a module-level value, and the green retry threw th
 responsible. Then it runs a controlled experiment to find which shared value made the difference, and has a separate
 verifier sign the result. Every claim is backed by fresh-process trials that anyone can rerun.
 
+<p align="center">
+  <img alt="A terminal running OrderWitness on parse_it. ow investigate names the polluter and env:TEST_ENV with the fixed policy and no model in 5 replays. ow-verifier verify signs mechanism supported, with all five arms 3 of 3. ow export writes a bundle, ow replay reproduces it, and ow investigate --replay shows the job again from its ledger, paying nothing." src="docs/assets/demo-parse-it.svg" width="100%">
+</p>
+
+<sub>A real run on parse_it's recorded incident, recorded on 2026-12-23 with a throwaway verifier key. Each wait is
+shortened, with the real time printed; long lines are cut. The recording and its renderer are in
+[`docs/assets/`](docs/assets/), and a test keeps the picture equal to the rendering of the recording.</sub>
+
 ## Why OrderWitness
 
 Tools that find the polluting test already exist. Which value it changed is the part a maintainer needs to fix the
