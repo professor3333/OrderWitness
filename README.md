@@ -235,6 +235,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 | `ow replay` | Checks a bundle, then re-runs its five arms against the same source tree | verdict reproduced | different verdict, or not the verdict's source tree |
 | `ow review` | Appends the owner's decision to the bundle's log, or shows the log | recorded | |
 | `ow sweep` | Lists the labelled containers left by a run that was killed outright, old enough that no live run owns them; `--remove` removes them | none left | some listed, or a removal refused |
+| `ow purge` | Lists the guest output kept beside a ledger's receipts once its replay settled at least `--days` ago (default 7), by the ledger's own record; `--remove` removes it, and the job still replays | none that old left | some listed, or a removal refused |
 | `ow traces` | Summarizes a trace file that `--trace` wrote: each span's count, errors and p50/p95 durations, phase changes, and the decisions, tool calls and replays paid, repeated, refused or answered from the record ([guide](docs/operations/tracing.md)) | read | |
 
 Every command exits `2` when input is rejected and `3` when the replay infrastructure fails. Add `--json report.json`
@@ -298,7 +299,8 @@ flowchart LR
 
 `ow investigate` runs steps 1 to 4 as one **job**. Every replay is paid for in a SQLite ledger that reserves its worst
 case first, so a crashed job resumes instead of paying twice, and `ow cancel` stops one before its next paid step.
-`ow backup` and `ow restore` copy a ledger with its receipts, and a restored copy never pays twice either. The
+`ow backup` and `ow restore` copy a ledger with its receipts, and a restored copy never pays twice either. What a
+guest printed is kept beside its receipt, outside what the ledger commits, and `ow purge` removes it after a week. The
 fixed policy decides each step. A pinned local model is asked only when the polluter changed several values. Neither can
 accept its own claim.
 
@@ -584,6 +586,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0041](docs/decisions/0041-hostile-fixtures.md) | A synthetic hostile project runs end to end in `tests/security`: a scripted model obeys its injected instructions, every forbidden request is refused, no canary reaches anything shown or published, and the verifier refuses the decoy |
 | [0042](docs/decisions/0042-pulling-deliveries.md) | `ow pull` reads the App's own delivery log with its JWT and gives each new delivery to the listener's intake function, once its compactly re-serialized payload matches the logged signature; `ow work --pull-secret-file` pulls each pass, so nothing listens on the network |
 | [0043](docs/decisions/0043-checks-follow-their-branch.md) | A check is posted only while GitHub shows its commit on a branch it was tested on (its recorded runs' branches, or one the owner names), so a force-push that dropped the commit stops it; a deleted branch counts only through the default branch |
+| [0044](docs/decisions/0044-guest-output-expires.md) | What a guest printed is kept beside its receipt, outside the digest the ledger commits, so `ow purge` can remove it once its replay settled a week ago (by the ledger's clock) and the job still replays; backups leave it out |
 </details>
 
 ## Limitations

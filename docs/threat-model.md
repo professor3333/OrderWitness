@@ -94,7 +94,11 @@ schemas. An event that carries a value where only a change flag belongs is rejec
   `tests/security/test_hostile_code_tools.py`).
 - **Guest output stays in local receipts.** A receipt keeps the tail of the guest's output, which can hold anything a
   test prints: pytest printed the polluted value there when it explained the victim's failed assertion. Receipts stay
-  on the machine that ran them, and no prompt, report, trace or bundle shows them. They have no retention limit yet.
+  on the machine that ran them, and no prompt, report, trace or bundle shows them. A receipt now keeps that output in
+  a file of its own, outside the digest the ledger commits. `ow purge --remove` deletes it once its replay settled
+  seven days ago, by default, and the job still replays. A backup leaves it out
+  ([ADR 0044](decisions/0044-guest-output-expires.md), `tests/unit/ledger/test_purge.py`). Receipts written by 0.7.0
+  or earlier keep their output inside, and `ow purge` only counts them.
 - **Observed attributes are named, never valued.** An attribute of a module or test the job was never issued is
   counted, not named (`tests/unit/tools/test_observe.py::test_tests_this_job_never_issued_are_counted_not_named`).
 

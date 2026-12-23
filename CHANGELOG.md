@@ -13,6 +13,10 @@ projects.
 
 ### Added
 
+- `ow purge --ledger PATH [--days N] [--remove]` lists, and with `--remove` deletes, the guest output kept beside a
+  ledger's receipts once its replay settled at least N days ago (default 7). Age comes from the ledger, not from file
+  times. Outputs of replays still going are left alone, and the job still replays afterwards
+  ([ADR 0044](docs/decisions/0044-guest-output-expires.md)).
 - A case study of a rejected mechanism ([ljson](docs/case-studies/ljson.md)). Restoring a `data` binding rescues the
   victim 3 of 3, and three deciders claimed it as the cause over five days. The verifier signed order witness only for
   both distinct claims: once because the transfer's donor could not capture the binding, once because the transferred
@@ -25,6 +29,9 @@ projects.
 
 ### Changed
 
+- A replay's receipt keeps what the guest printed in a file of its own (`NAME.out`), outside the digest the ledger
+  commits, so the output can be removed without ending the job's replay. Backups leave these files out. The receipt
+  format is unchanged, so 0.7.0 still reads a ledger written now. Receipts written earlier keep their output inside.
 - `ow publish-check` posts a check only while GitHub shows its commit on a branch it was tested on
   ([ADR 0043](docs/decisions/0043-checks-follow-their-branch.md)). The branches are those of the commit's recorded
   workflow runs, or the one named with the new `--branch` option when no delivery recorded the commit. A deleted branch

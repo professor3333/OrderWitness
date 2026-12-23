@@ -94,3 +94,11 @@ ceiling the same way: as a new approved run.
 - A backup holds receipts, which hold guest output and model replies. Like the ledger, it stays local and is never
   published.
 - A restore adds requests and events to the restored ledger. It never changes the backup.
+
+## Amendments
+
+- **2026-12-23: a backup leaves guest output out**
+  ([ADR 0044](0044-guest-output-expires.md)). A receipt now keeps what the guest printed in a file of its own, outside
+  the digest the ledger commits. A backup copies the receipts without those files, so a backup kept for months never
+  keeps raw output alive. A restored ledger replays as before, and its outputs read as purged. Receipts written by
+  0.7.0 or earlier still hold their output inside, and a backup still copies them whole.

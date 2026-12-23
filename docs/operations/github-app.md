@@ -224,6 +224,14 @@ publishes: step 9 stays yours. Only one worker runs per ledger; a second exits a
 every job that ended, saying how many, and resumes any it finds cut short. Without `--every` it makes a single pass
 and exits.
 
+Each replay leaves what the test printed beside its receipt, and that can include the project's values. Remove it once
+it is a week old, for example daily from your own scheduler
+([ADR 0044](../decisions/0044-guest-output-expires.md)):
+
+```bash
+uv run ow purge --ledger ~/orderwitness/intake.db --remove
+```
+
 ## 9. Publish a finding as a check
 
 A finding becomes a check only after you accept its bundle and approve the exact check it renders to. First record
@@ -250,8 +258,9 @@ passes or fails the commit. Just before posting, the command asks GitHub whether
 failed run was tested on. If a force-push has dropped it, nothing is posted, the command says so, and the approval
 stays in force: if the commit returns to the branch, run it again. A branch that has been deleted counts only if the
 commit reached the default branch ([ADR 0043](../decisions/0043-checks-follow-their-branch.md)). A finding that did not
-come from a recorded delivery, such as one from `ow capture`, names its branch with `--branch`. It is posted once: running `publish-check` again says `already published`. If GitHub's
-answer is lost, the command stops with exit status 3. Running it again first looks for the check on the commit and
+come from a recorded delivery, such as one from `ow capture`, names its branch with `--branch`. It is posted once:
+running `publish-check` again says `already published`. If GitHub's answer is lost, the command stops with exit
+status 3. Running it again first looks for the check on the commit and
 records it as `found` instead of posting a second one. `ow status --ledger ~/orderwitness/intake.db --checks` lists
 every approval and what was posted.
 
