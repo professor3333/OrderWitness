@@ -1,12 +1,14 @@
 import dataclasses
 import hashlib
 import io
+import json
 import shutil
 import tarfile
 from pathlib import Path
 
 import pytest
 
+from orderwitness import reproduce as reproduce_module
 from orderwitness.reproduce import (
     Outcome,
     Recipe,
@@ -103,7 +105,10 @@ def test_archives_that_escape_or_insecure_urls_are_refused(recipe: Recipe, tmp_p
         fetch_source(plain_http, tmp_path / "w2")
 
 
-def test_unprepared_sources_are_reported_and_nothing_is_replayed(tmp_path: Path) -> None:
+def test_unprepared_sources_are_reported_and_nothing_is_replayed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(reproduce_module, "engine_version", lambda: "29.8.2")
     repo = tmp_path / "repo"
     shutil.copytree(REPO / "results" / "bundles", repo / "results" / "bundles")
     shutil.copytree(REPO / "results" / "signed", repo / "results" / "signed")
@@ -123,7 +128,8 @@ def test_unprepared_sources_are_reported_and_nothing_is_replayed(tmp_path: Path)
     assert by_status["parse_it-control-test_env"] == "not_prepared"
     assert by_status["identixone-python-claim-IDENTIXONE_VERSION"] == "skipped"
     assert built == []
-    assert (tmp_path / "out" / "summary.json").is_file()
+    summary = json.loads((tmp_path / "out" / "summary.json").read_text())
+    assert summary["machine"]["engine"] == "29.8.2"
     published = [p for p in (REPO / "results" / "bundles").iterdir() if p.is_dir()]
     without_recipe = [p.name for p in published if not p.name.startswith("parse_it")]
     assert all(by_status[name] == "skipped" for name in without_recipe)
