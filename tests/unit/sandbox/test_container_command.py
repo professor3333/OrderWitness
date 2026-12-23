@@ -34,6 +34,7 @@ def engine_flags(argv: list[str]) -> list[str]:
         "--memory-swap=1536m",
         "--cpus=2.0",
         "--tmpfs=/tmp:rw,nosuid,nodev,size=512m",
+        "--ulimit=fsize=536870912",
         "--name=ow-run-test",
         "--label=org.orderwitness.run=1",
     ],
@@ -95,6 +96,7 @@ def test_limits_are_configurable() -> None:
     )
     flags = engine_flags(command(runner))
     assert {"--cpus=1.0", "--memory=512m", "--memory-swap=512m", "--pids-limit=64"} <= set(flags)
+    assert {"--tmpfs=/tmp:rw,nosuid,nodev,size=128m", "--ulimit=fsize=134217728"} <= set(flags)
 
 
 @pytest.mark.parametrize("bad", ["/src/a,b", "/src/line\nbreak"])

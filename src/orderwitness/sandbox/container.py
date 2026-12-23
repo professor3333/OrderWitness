@@ -54,6 +54,8 @@ RUN_LABEL = "org.orderwitness.run"
 PROJECT_DIR = "/workspace/project"
 INPUT_DIR = "/ow/in"
 OUTPUT_DIR = "/ow/out"
+EVENTS_FILE = "events.jsonl"
+STATE_FILE = "state.json"
 GUEST_TMP = "/tmp"  # noqa: S108 - a private, size-limited tmpfs inside the container
 SCRATCH_PROJECT = f"{GUEST_TMP}/project"
 SCRATCH_PROLOGUE = (
@@ -156,9 +158,9 @@ class ContainerRunner:
         }
         with tempfile.TemporaryDirectory(prefix="ow-tool-") as scratch_name:
             scratch = Path(scratch_name).resolve()
-            inputs, outputs = scratch / "in", scratch / "out"
+            inputs = scratch / "in"
             inputs.mkdir()
-            outputs.mkdir()
+            outputs = guest_outputs(scratch, ())
             for filename, content in files.items():
                 (inputs / filename).write_bytes(content)
             command = self._isolated(name, project, inputs, outputs, environment)
@@ -178,6 +180,7 @@ class ContainerRunner:
                 started = self._started(name)
             finally:
                 self._remove(name)
+                outputs.chmod(0o700)
         if not started:
             raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
         return result
@@ -201,19 +204,15 @@ class ContainerRunner:
             shutil.copy2(GUEST_PLUGIN_DIR / f"{PLUGIN_MODULE}.py", inputs / "plugin")
             if requested is not None:
                 (inputs / "order.txt").write_text(order_file_text(requested), encoding="utf-8")
-            outputs = scratch / "out"
-            outputs.mkdir()
-            # The guest user is not the host user on Linux; scratch itself stays private.
-            outputs.chmod(0o777)
+            capture = intervention is not None and intervention.mode == "capture"
+            outputs = guest_outputs(
+                scratch, (EVENTS_FILE, STATE_FILE) if capture else (EVENTS_FILE,)
+            )
             if intervention is not None:
                 # A transfer reads its state from the read-only inputs; a capture writes to outputs.
                 if intervention.state is not None:
                     intervention.state.write(inputs / "state.json")
-                guest_state = (
-                    f"{OUTPUT_DIR}/state.json"
-                    if intervention.mode == "capture"
-                    else f"{INPUT_DIR}/state.json"
-                )
+                guest_state = f"{OUTPUT_DIR}/{STATE_FILE}" if capture else f"{INPUT_DIR}/state.json"
                 spec = json.dumps(intervention.spec(guest_state))
                 (inputs / "intervention.json").write_text(spec, encoding="utf-8")
             if observe is not None:
@@ -245,10 +244,9 @@ class ContainerRunner:
                 started = self._started(name)
             finally:
                 self._remove(name)
-            events, stream_error = read_events(outputs / "events.jsonl")
-            captured = None
-            if intervention is not None and intervention.mode == "capture":
-                captured = HandleState.read(outputs / "state.json")
+                outputs.chmod(0o700)
+            events, stream_error = read_events(outputs / EVENTS_FILE)
+            captured = HandleState.read(outputs / STATE_FILE) if capture else None
 
         if not started and not events:
             raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
@@ -286,7 +284,7 @@ class ContainerRunner:
         argv += pytest_argv(
             self.python,
             rootdir=SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR,
-            events_path=f"{OUTPUT_DIR}/events.jsonl",
+            events_path=f"{OUTPUT_DIR}/{EVENTS_FILE}",
             order_path=None if requested is None else f"{INPUT_DIR}/order.txt",
             paths=collection_paths(requested) if requested is not None else paths,
             disabled_plugins=self.disabled_plugins,
@@ -318,6 +316,7 @@ class ContainerRunner:
             "--network=none",
             "--read-only",
             f"--tmpfs={GUEST_TMP}:rw,nosuid,nodev,size={limits.scratch_mib}m",
+            f"--ulimit=fsize={limits.scratch_mib * 1024 * 1024}",
             f"--mount=type=bind,src={project},dst={PROJECT_DIR},readonly",
             f"--mount=type=bind,src={inputs},dst={INPUT_DIR},readonly",
             f"--mount=type=bind,src={outputs},dst={OUTPUT_DIR}",
@@ -410,3 +409,20 @@ def engine_version(docker: str = "docker", timeout_s: float = 20.0) -> str | Non
     except (OSError, subprocess.TimeoutExpired):
         return None
     return result.stdout.strip() or None
+
+
+def guest_outputs(scratch: Path, names: Sequence[str]) -> Path:
+    """The output directory: the named files, empty and writable, in a directory that is not.
+
+    The guest cannot add a file, and the file size limit caps each of these at the scratch
+    size, so what a run writes to the host is bounded. The guest user is not the host user
+    on Linux, so the files are writable by anyone; the scratch around them stays private.
+    """
+    outputs = scratch / "out"
+    outputs.mkdir()
+    for name in names:
+        path = outputs / name
+        path.touch()
+        path.chmod(0o666)
+    outputs.chmod(0o555)
+    return outputs

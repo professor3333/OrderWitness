@@ -22,6 +22,7 @@ from orderwitness.sandbox import ContainerRunner, LocalRunner, RunReceipt
 PROBES = """
 import os
 import pathlib
+import resource
 import socket
 
 import pytest
@@ -56,6 +57,16 @@ def test_project_source_is_read_only():
 def test_root_filesystem_is_read_only():
     with pytest.raises(OSError):
         pathlib.Path("/usr/local/written_by_probe").write_text("x")
+
+
+def test_the_output_directory_takes_no_new_file():
+    with pytest.raises(PermissionError):
+        pathlib.Path("/ow/out/written_by_probe").write_text("x")
+
+
+def test_no_file_can_grow_past_the_scratch_size():
+    limit = 512 * 1024 * 1024
+    assert resource.getrlimit(resource.RLIMIT_FSIZE) == (limit, limit)
 
 
 def test_scratch_tmp_is_writable():
@@ -173,6 +184,8 @@ def test_negative_control_probes_fail_without_isolation(tmp_path: Path) -> None:
     receipt = LocalRunner(python=Path(sys.executable)).run(project, NODES)
     assert receipt.completed, receipt.output_tail
     assert not passed(receipt, "test_boundary.py::test_project_source_is_read_only")
+    assert not passed(receipt, "test_boundary.py::test_the_output_directory_takes_no_new_file")
+    assert not passed(receipt, "test_boundary.py::test_no_file_can_grow_past_the_scratch_size")
     assert not passed(
         receipt, "test_boundary.py::test_absolute_symlink_to_a_host_file_cannot_be_followed"
     )

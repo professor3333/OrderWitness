@@ -6,11 +6,13 @@ the engine then finished creating a container nobody removed. Creating it first,
 in a separate bounded call, closes that window.
 """
 
+import stat
 import subprocess
 from pathlib import Path
 
 import pytest
 
+from orderwitness.models.handle import StateHandle
 from orderwitness.sandbox import ContainerRunner, ContainerRunnerError
 from orderwitness.sandbox import container as container_module
 from orderwitness.sandbox.process import Execution
@@ -31,6 +33,8 @@ class Engine:
         self.created: tuple[str, ...] = ()
         self.inputs: dict[str, bytes] = {}
         """The files in the read-only inputs while the container ran."""
+        self.outputs: tuple[int, dict[str, tuple[int, int]]] | None = None
+        """The output directory's mode, and each file's mode and size, while the container ran."""
 
     def client(self, *args: str) -> subprocess.CompletedProcess[str]:
         name = args[-1]
@@ -71,6 +75,12 @@ class Engine:
         mount = next(a for a in self.created if a.endswith(",dst=/ow/in,readonly"))
         inputs = Path(mount.split(",")[1].removeprefix("src="))
         self.inputs = {path.name: path.read_bytes() for path in inputs.iterdir() if path.is_file()}
+        mount = next(a for a in self.created if a.endswith(",dst=/ow/out"))
+        outputs = Path(mount.split(",")[1].removeprefix("src="))
+        self.outputs = (
+            stat.S_IMODE(outputs.stat().st_mode),
+            {p.name: (stat.S_IMODE(p.stat().st_mode), p.stat().st_size) for p in outputs.iterdir()},
+        )
         if self.start_fails:
             message = "Error response from daemon: failed to create task"
             return Execution(1, False, 5, message, False)
@@ -201,3 +211,27 @@ def test_a_tool_file_must_have_a_plain_name(
     with pytest.raises(ContainerRunnerError, match="plain file name"):
         use(monkeypatch, engine).run_tool(project, {name: b""}, TOOL, timeout_s=5.0)
     assert engine.calls == []
+
+
+def test_a_guest_may_write_only_to_the_event_file_the_runner_made(
+    monkeypatch: pytest.MonkeyPatch, project: Path
+) -> None:
+    engine = Engine()
+    use(monkeypatch, engine).run(project, ORDER)
+    assert engine.outputs == (0o555, {"events.jsonl": (0o666, 0)})
+
+
+def test_a_capture_may_also_write_the_state_file_the_runner_made(
+    monkeypatch: pytest.MonkeyPatch, project: Path
+) -> None:
+    engine = Engine()
+    use(monkeypatch, engine).capture(project, ORDER, StateHandle(kind="env", name="OW_X"), ORDER[0])
+    assert engine.outputs == (0o555, {"events.jsonl": (0o666, 0), "state.json": (0o666, 0)})
+
+
+def test_a_tool_may_write_nothing_to_the_output_directory(
+    monkeypatch: pytest.MonkeyPatch, project: Path
+) -> None:
+    engine = Engine()
+    use(monkeypatch, engine).run_tool(project, {}, ["python", "-V"], timeout_s=5)
+    assert engine.outputs == (0o555, {})
