@@ -26,6 +26,10 @@ def test_the_shipped_profile_is_the_derivation_of_the_pinned_upstream_file() -> 
     assert seccomp.PROFILE.read_text() == seccomp.render(seccomp.derive(upstream()))
 
 
+def test_the_shipped_profile_is_the_pinned_digest() -> None:
+    assert hashlib.sha256(seccomp.PROFILE.read_bytes()).hexdigest() == seccomp.PROFILE_SHA256
+
+
 def test_exactly_the_denied_syscalls_are_gone_and_the_rest_is_unchanged() -> None:
     shipped = json.loads(seccomp.PROFILE.read_text())
     assert seccomp.allowed(upstream()) - seccomp.allowed(shipped) == set(seccomp.DENIED)

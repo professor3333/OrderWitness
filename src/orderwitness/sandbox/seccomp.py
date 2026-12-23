@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import Any
 
 PROFILE = Path(__file__).resolve().parent / "guest-seccomp.json"
+PROFILE_SHA256 = "8d5819f2cd3a1008dc0c8bd161a05c8a88c45fec8c9324f9521d0e7b307d9dcd"
+"""The shipped profile, so an installed copy that was changed is found (ADR 0048)."""
 UPSTREAM = "moby/moby vendor/github.com/moby/profiles/seccomp/default.json at docker-v29.8.2"
 UPSTREAM_SHA256 = "536529b665dd0972c37bfb569f5d4ac8a53592e7b00752bc39ff063ca9864c74"
 
