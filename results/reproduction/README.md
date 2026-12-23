@@ -2,7 +2,8 @@
 
 Each file is the `summary.json` that `make reproduce` writes ([guide](../../docs/operations/second-machine.md)): the
 machine's operating system, architecture, Python and container engine versions, and every published bundle's
-outcome.
+outcome. From 0.9.0 the hosted run also ends with `ow doctor`, and its checks are filed under the same name in
+[`doctor/`](doctor/) ([ADR 0048](../../docs/decisions/0048-doctor.md)).
 
 | Run | Machine | Bundles reproduced | Independent of the original |
 |:--|:--|:--:|:--|
@@ -20,6 +21,7 @@ outcome.
 | [`2026-12-22-github-hosted.json`](2026-12-22-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-23-github-hosted.json`](2026-12-23-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-23-github-hosted-2.json`](2026-12-23-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-23-github-hosted-3.json`](2026-12-23-github-hosted-3.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -96,6 +98,16 @@ reproduced the same sixteen signed verdicts with `ow 0.8.0`
 tag was pushed and took four minutes. No bundle was added in 0.8.0, so this run checks that the release bounding what a
 guest writes to the host, and expiring kept test output, still reproduces the published ones.
 
+[ACTUAL RESULT, 2026-12-23] A fourteenth published hosted run, at commit `f63f530`, the commit tagged `v0.9.0`,
+reproduced the same sixteen signed verdicts with `ow 0.9.0`
+([run](https://github.com/professor3333/OrderWitness/actions/runs/51315707584)). It was started just after the release
+commit reached `main`, before the tag, and took under five minutes. It is the first published run to end with
+`ow doctor` ([record](doctor/2026-12-23-github-hosted-3.json)): nothing failed, and the canary reported all 13 items as
+the runner sets them inside the identixone-python image (Python 3.6.15) and the parse_it image (Python 3.8.20). Two
+checks warned: the runner's engine runs as root, and the runner has 15.6 GiB of memory, under the blueprint's 16 GiB.
+The run checks that the narrowed seccomp profile, released in 0.9.0, still reproduces the published bundles on a clean
+machine.
+
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
 versions of this page did not mention it. On 2026-12-23, a run on a pull request's branch, at commit `f05be96`,
@@ -104,7 +116,10 @@ reproduced all sixteen before the bounded output directory was merged
 and is not filed; the run at the release commit above includes that change. Another, at commit `3fe5f2e` on the
 seccomp profile's branch, reproduced all sixteen under the narrowed profile
 ([run](https://github.com/professor3333/OrderWitness/actions/runs/51294417615)); its summary is filed with
-[that measurement](../guest-seccomp/README.md), not here.
+[that measurement](../guest-seccomp/README.md), not here. A run on the doctor step's branch, at commit `1188582`,
+reproduced all sixteen and found nothing failed
+([run](https://github.com/professor3333/OrderWitness/actions/runs/51310905099)); it checked the new step before it
+was merged and is not filed.
 
 The workflow also runs every Monday. A scheduled run's summary stays a workflow artifact for 90 days; a record is
 published here when new bundles are published or a version is released. The first scheduled run, on 2026-12-21, started

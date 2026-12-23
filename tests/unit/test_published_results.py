@@ -16,6 +16,7 @@ from orderwitness.bundle.review import Decision, disposition, read_reviews
 from orderwitness.controller.job import JobReport, LoopStop, job_policy
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
+from orderwitness.doctor import Diagnosis, Outcome
 from orderwitness.existing_tool import ToolOutcome, ToolReport
 from orderwitness.ledger.budget import DEFAULT_BUDGET
 from orderwitness.model_smoke import SmokeRecord
@@ -282,6 +283,21 @@ def test_published_reproduction_runs_cover_published_bundles_and_name_no_one() -
                 "https://github.com/professor3333/OrderWitness/actions/runs/"
             )
             assert len(hosted["commit"]) == 40
+
+
+def test_each_published_doctor_record_belongs_to_a_run_and_found_nothing_failed() -> None:
+    """A run's ow doctor checks sit beside its summary, under the same name (ADR 0048)."""
+    runs = REPO / "results" / "reproduction"
+    records = sorted((runs / "doctor").glob("*.json"))
+    assert records
+    for path in records:
+        diagnosis = Diagnosis.model_validate_json(path.read_text())
+        summary = json.loads((runs / path.name).read_text())
+        assert diagnosis.version == summary["orderwitness"]
+        assert not diagnosis.failed
+        boundaries = [c for c in diagnosis.checks if c.name.startswith("boundary in ")]
+        assert len(boundaries) == 2
+        assert {c.outcome for c in boundaries} == {Outcome.OK}
 
 
 JOB_LOOP = REPO / "results" / "job-loop"

@@ -11,6 +11,13 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- A fourteenth published hosted run reproduced all 16 bundles with `ow 0.9.0` at the commit tagged `v0.9.0`, and its
+  `ow doctor` checks found nothing failed, with the canary passing in the Python 3.6 and 3.8 images
+  ([record](results/reproduction/2026-12-23-github-hosted-3.json),
+  [doctor](results/reproduction/doctor/2026-12-23-github-hosted-3.json)).
+
 ## [0.9.0] - 2026-12-23
 
 ### Added
