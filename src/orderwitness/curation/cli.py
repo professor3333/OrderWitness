@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from pydantic import ValidationError
 
@@ -41,6 +44,20 @@ from orderwitness.curation.screening import (
     summary,
 )
 from orderwitness.curation.survey import survey
+from orderwitness.inventory.document import (
+    INVENTORY_NAME,
+    ImageRecipe,
+    InventoryError,
+    Package,
+    inventory_document,
+    packages,
+    properties,
+    render,
+    stale_pins,
+)
+from orderwitness.inventory.osv import OsvError, advisories
+from orderwitness.inventory.reading import read_image
+from orderwitness.inventory.scan import scan_report
 from orderwitness.models.incident import RunnerConfig, Workspace
 from orderwitness.probe.confirm import confirm_incident
 from orderwitness.probe.witness import Recipe
@@ -130,6 +147,32 @@ def build_parser() -> argparse.ArgumentParser:
     report = commands.add_parser("summary", help="screening yield so far")
     report.add_argument("--sample", type=Path, required=True)
     report.add_argument("--ledger", type=Path, required=True)
+
+    listing = commands.add_parser(
+        "inventory",
+        help="read what is installed in recipe images and write each recipe's inventory",
+        description=(
+            "Read each recipe's built image from inside, under the replay boundary, and write "
+            "its CycloneDX inventory beside the recipe. With --check, write nothing and say "
+            "whether each inventory is what the image holds now."
+        ),
+    )
+    listing.add_argument("names", nargs="*", metavar="RECIPE", help="default: every recipe")
+    listing.add_argument("--root", type=Path, default=Path(), help="the repository (default: .)")
+    listing.add_argument("--check", action="store_true", help="compare; write nothing")
+    listing.add_argument("--jobs", type=int, default=1, help="images read at once (default: 1)")
+
+    scan = commands.add_parser(
+        "scan",
+        help="ask OSV about every package in the recipe inventories",
+        description=(
+            "Send the public names and versions of the inventories' packages to OSV and write "
+            "a dated report. Nothing else is sent. A finding informs an image's approval; it "
+            "does not block it."
+        ),
+    )
+    scan.add_argument("--root", type=Path, default=Path(), help="the repository (default: .)")
+    scan.add_argument("--out", type=Path, required=True, help="the report file to write")
     return parser
 
 
@@ -179,6 +222,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "control": _run_control,
         "record": _run_record,
         "summary": _run_summary,
+        "inventory": _run_inventory,
+        "scan": _run_scan,
     }
     handler = handlers.get(args.command)
     if handler is None:
@@ -186,7 +231,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return EXIT_OK
     try:
         return handler(args)
-    except (InputError, DatasetError, LedgerError) as error:
+    except (InputError, DatasetError, LedgerError, InventoryError) as error:
         print(f"ow-curate {args.command}: {error}", file=sys.stderr)
         return EXIT_USAGE
     except ValidationError as error:
@@ -194,6 +239,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return EXIT_USAGE
     except ContainerRunnerError as error:
         print(f"ow-curate {args.command}: container failed: {error}", file=sys.stderr)
+        return EXIT_INFRASTRUCTURE
+    except OsvError as error:
+        print(f"ow-curate {args.command}: {error}", file=sys.stderr)
         return EXIT_INFRASTRUCTURE
 
 
@@ -382,6 +430,93 @@ def _run_summary(args: argparse.Namespace) -> int:
             f"yield: {reproduced} of {counts['screened']} screened repositories reproduced "
             f"at least one recorded pair"
         )
+    return EXIT_OK
+
+
+def _image_recipes(root: Path, names: Sequence[str]) -> list[ImageRecipe]:
+    recipes = root / "recipes"
+    found = sorted(d.name for d in recipes.iterdir() if (d / "source.json").is_file())
+    unknown = sorted(set(names) - set(found))
+    if unknown:
+        raise InputError(f"no such recipe: {', '.join(unknown)}")
+    return [ImageRecipe.load(recipes / name) for name in (names or found)]
+
+
+def _read_inventory(root: Path, recipe: ImageRecipe) -> tuple[ImageRecipe, str | dict[str, Any]]:
+    """The recipe's inventory read from its image now, or why it could not be read."""
+    try:
+        reading = read_image(ContainerRunner(image=recipe.tag))
+    except ContainerRunnerError as error:
+        return recipe, str(error).splitlines()[0]
+    except ValidationError as error:
+        return recipe, f"the image's reading is not an inventory: {describe(error)}"
+    return recipe, inventory_document(recipe, root, reading)
+
+
+def _run_inventory(args: argparse.Namespace) -> int:
+    if args.jobs < 1:
+        raise InputError("--jobs must be at least 1")
+    recipes = _image_recipes(args.root, args.names)
+    failed = differ = 0
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        readings = pool.map(lambda recipe: _read_inventory(args.root, recipe), recipes)
+        for recipe, document in readings:
+            path = args.root / "recipes" / recipe.name / INVENTORY_NAME
+            shown = path.relative_to(args.root) if path.is_relative_to(args.root) else path
+            if isinstance(document, str):
+                failed += 1
+                print(f"{recipe.name}: NOT READ: {document}")
+                continue
+            text = render(document)
+            if args.check:
+                same = path.is_file() and path.read_text() == text
+                differ += not same
+                print(f"{recipe.name}: {'same as' if same else 'DIFFERS from'} {shown}")
+                continue
+            path.write_text(text)
+            print(f"{recipe.name}: wrote {shown} ({_contents(document)})")
+    if failed:
+        print(f"{failed} of {len(recipes)} images could not be read; build them first")
+        return EXIT_INFRASTRUCTURE
+    if differ:
+        print(f"{differ} of {len(recipes)} inventories differ from their images")
+        return EXIT_NEGATIVE
+    return EXIT_OK
+
+
+def _contents(document: dict[str, Any]) -> str:
+    purls = [component["purl"] for component in document["components"]]
+    python = sum(purl.startswith("pkg:pypi/") for purl in purls)
+    platform = properties(document["metadata"])["platform"]
+    return f"{python} Python distributions, {len(purls) - python} Debian packages, {platform}"
+
+
+def _run_scan(args: argparse.Namespace) -> int:
+    inventories: dict[str, list[Package]] = {}
+    for recipe in _image_recipes(args.root, ()):
+        path = args.root / "recipes" / recipe.name / INVENTORY_NAME
+        if not path.is_file():
+            raise InventoryError(f"{recipe.name} has no inventory; run ow-curate inventory")
+        document = json.loads(path.read_text())
+        stale = stale_pins(document, recipe, args.root)
+        if stale:
+            raise InventoryError(f"{recipe.name}'s inventory is stale ({', '.join(stale)})")
+        inventories[recipe.name] = packages(document)
+    asked = sorted({package for found in inventories.values() for package in found})
+    scanned_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(f"asking OSV about {len(asked)} packages from {len(inventories)} inventories")
+    found = advisories(asked)
+    report = scan_report(
+        inventories, found, scanned_at=scanned_at, client=f"orderwitness {__version__}"
+    )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2) + "\n")
+    for ecosystem, counts in report["by_ecosystem"].items():
+        print(
+            f"  {ecosystem}: {counts['affected_packages']} of {counts['packages']} packages "
+            f"have advisories ({counts['advisories']} advisories)"
+        )
+    print(f"wrote {args.out}")
     return EXIT_OK
 
 
