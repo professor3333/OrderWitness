@@ -59,6 +59,7 @@ select = [
 ]
 # Runs under the project's own (possibly old) interpreter: keep Python 3.6 syntax.
 "src/orderwitness/recorder/guest/*.py" = ["UP"]
+"src/orderwitness/inventory/guest/*.py" = ["UP"]
 
 [tool.mypy]
 python_version = "3.12"
