@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "made_ms": 1798020582001,
+  "hours": 720,
+  "now": {
+    "runs": {
+      "verifying": 32
+    },
+    "live_leases": 0,
+    "expired_in_flight": 0,
+    "waiting_for_fetch": 0,
+    "waiting_for_snapshot": 0,
+    "unanswered_publications": 0
+  },
+  "period": {
+    "since_ms": 1795428582001,
+    "deliveries": {},
+    "fetches": {},
+    "snapshots": {},
+    "admitted": 32,
+    "closed": {},
+    "lease_claims": 32,
+    "cancellations": 0,
+    "settled": [
+      {
+        "kind": "decision",
+        "state": "committed",
+        "attempts": 21,
+        "charged": {
+          "decisions": 21,
+          "executions": 0,
+          "tool_calls": 0,
+          "input_tokens": 29114,
+          "output_tokens": 2198,
+          "api_microusd": 0
+        }
+      },
+      {
+        "kind": "probe",
+        "state": "committed",
+        "attempts": 230,
+        "charged": {
+          "decisions": 0,
+          "executions": 230,
+          "tool_calls": 230,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "api_microusd": 0
+        }
+      }
+    ],
+    "replays": [
+      {
+        "image": "sha256:062ea1c5748e9bf9f668cfb056e6168eb768958028e03cdea7b88cbf120ac45c",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 570,
+        "p95_ms": 654
+      },
+      {
+        "image": "sha256:07717812947796ead4ac0dbe617eaaac935509b0706941704206ed05424ae9f5",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 1772,
+        "p95_ms": 1913
+      },
+      {
+        "image": "sha256:445bd67e45df768ad8ddf828ed3d6707b8e608b4f15ccf75d147616aeb0768eb",
+        "replays": 5,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 413,
+        "p95_ms": 733
+      },
+      {
+        "image": "sha256:4afc72108e9a40c759d516eb71e692ea4e1e08c6b935396b317e6172c68304b0",
+        "replays": 8,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 850,
+        "p95_ms": 3116
+      },
+      {
+        "image": "sha256:4c9c60e99c0c21e99e7e178ad9d8dbb0c6c4be2ab7cb00a36c1c8399df79afec",
+        "replays": 6,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 364,
+        "p95_ms": 424
+      },
+      {
+        "image": "sha256:4ea21e3b50ee1059270acdd624bfd5877f3ac488e7c4b12aebf0b52aafaabb88",
+        "replays": 5,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 518,
+        "p95_ms": 670
+      },
+      {
+        "image": "sha256:5549997983d830c72a22e5d776d5f415c13c79a4317ddb26dd89a17f85deb6fd",
+        "replays": 10,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 671,
+        "p95_ms": 788
+      },
+      {
+        "image": "sha256:572ac2cc4fab50a5ce07e8e4acaea049c0b7d6b6b95eb31d92667d887aa0199b",
+        "replays": 8,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 338,
+        "p95_ms": 379
+      },
+      {
+        "image": "sha256:5e05b488c0d84bade60600f4361501665d0b87ad4afba37c8cfb47fc63647a21",
+        "replays": 10,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 554,
+        "p95_ms": 738
+      },
+      {
+        "image": "sha256:72cd9c751c51c02cd0acf65c34b797a7c9dac5d9b228f2f66866bd33d8ffe82e",
+        "replays": 6,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 417,
+        "p95_ms": 507
+      },
+      {
+        "image": "sha256:744b0ce5ff4cb8a89ed45fcd5bf6dced57390d6f8719784235a4a6a4c641483f",
+        "replays": 10,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 360,
+        "p95_ms": 489
+      },
+      {
+        "image": "sha256:7a3604ee0d665c515d74ce70dddd65ec7a1786a4d2433f313098fa06f1fb4b12",
+        "replays": 4,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 406,
+        "p95_ms": 534
+      },
+      {
+        "image": "sha256:80269ad59994a4feb8341670d5c1a2baf10e623788f83d725000ef7078b0f365",
+        "replays": 13,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 338,
+        "p95_ms": 520
+      },
+      {
+        "image": "sha256:853bf376ed74f71947729b2ee25837ef4ac297bcd995b8c0d0d64ac469f9cdf9",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 671,
+        "p95_ms": 737
+      },
+      {
+        "image": "sha256:89f6cbdac9c32b2e5b1511b90804600413231c2e31a544aa9090270851a54e78",
+        "replays": 7,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 635,
+        "p95_ms": 1114
+      },
+      {
+        "image": "sha256:92d8afe02358f4401960e8d50023d9692ebd6f584f86ee52acd2a876cea43c7e",
+        "replays": 7,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 268,
+        "p95_ms": 456
+      },
+      {
+        "image": "sha256:a157fa5dcf17d673322fd42347e2a2688408115a1ca3d8635e99d1a8d36dc7fe",
+        "replays": 10,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 362,
+        "p95_ms": 2767
+      },
+      {
+        "image": "sha256:a34819cf219b2ae688150242e6e03c75608daa65cdcb810509081e6c42f4d0bd",
+        "replays": 4,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 330,
+        "p95_ms": 395
+      },
+      {
+        "image": "sha256:b36ec0ba95a0c6ad9d1696e826f8513a874eba4a3418920786e61a7b1cfadb87",
+        "replays": 6,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 365,
+        "p95_ms": 897
+      },
+      {
+        "image": "sha256:b389ce5d9f1dea82abbb8c9df568fcfcd63bcc23241f61d42427130e87395e9b",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 2199,
+        "p95_ms": 2917
+      },
+      {
+        "image": "sha256:b3d81bfa3449c3179bd9ecd7639f0673412ed205c8cfe24beb619e08698564bd",
+        "replays": 5,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 720,
+        "p95_ms": 761
+      },
+      {
+        "image": "sha256:b64a74ae0b0209c2d396279a41d2bceba5f988133270372ae46f4d67af888524",
+        "replays": 7,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 371,
+        "p95_ms": 766
+      },
+      {
+        "image": "sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0",
+        "replays": 5,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 310,
+        "p95_ms": 525
+      },
+      {
+        "image": "sha256:d58f1669bf8178a5fec4c92dc2e42d7e404f59d4a0c02899b8031ab81d5ce57d",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 481,
+        "p95_ms": 1476
+      },
+      {
+        "image": "sha256:e499ed05ff641da4b323dd6eedcfcdc282cb087b464e0ec270a6ce90a15a5ef6",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 294,
+        "p95_ms": 502
+      },
+      {
+        "image": "sha256:e74b6968f16b410c98f37b75546cbb5c9f2b33093563910164c2ac77ca2c4a0a",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 1179,
+        "p95_ms": 1247
+      },
+      {
+        "image": "sha256:f58e0b83444696953df31848b3512b9313ae47658a02ce039fccd7271c2beac0",
+        "replays": 11,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 296,
+        "p95_ms": 390
+      },
+      {
+        "image": "sha256:f58ec8e263ddd169aa858d9caf9860a3ef5cf4f2f4ec2833086ac22ac88764e6",
+        "replays": 8,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 395,
+        "p95_ms": 489
+      },
+      {
+        "image": "sha256:f7927a970662d8e4d2154b476edb417c5a40acb279f082cbe6d7d51a44f28e27",
+        "replays": 9,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 2867,
+        "p95_ms": 3251
+      },
+      {
+        "image": "sha256:f8f4a2d3d25088bfd2b2bd2886997ad2a1eb78346cfbd065bffa983ef8736ff4",
+        "replays": 3,
+        "timed_out": 0,
+        "unfinished": 0,
+        "p50_ms": 384,
+        "p95_ms": 3453
+      }
+    ],
+    "decisions": [
+      {
+        "model": "qwen2.5-coder-1.5b-instruct-q4_k_m@3f891d6dd06b",
+        "decisions": 21,
+        "outages": 0,
+        "finishes": {
+          "stop": 21
+        },
+        "retries": 0,
+        "input_tokens": 29114,
+        "output_tokens": 2198,
+        "api_microusd": 0,
+        "p50_ms": 5175,
+        "p95_ms": 6372
+      }
+    ],
+    "approvals": 0,
+    "published": 0,
+    "policies": [
+      {
+        "policy_hash": "29874ba16e67567946d6829c5b55fd26239c002a854e8e2d1419ae06dc396073",
+        "admitted": 32,
+        "outcomes": {
+          "verifying": 32
+        }
+      }
+    ]
+  },
+  "previous_replays": 0,
+  "previous_failures": 0,
+  "attention": [],
+  "not_measured": [
+    "CPU time: no receipt records it",
+    "refused model decisions and repeated tool calls: only a trace holds them (ow traces)",
+    "the verifier's disagreement with a job's claim: the verifier records it, not the job ledger",
+    "deliveries refused before they were stored, for their size, headers or signature"
+  ]
+}
