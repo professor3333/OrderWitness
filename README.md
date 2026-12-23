@@ -81,7 +81,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | Job claims the verifier refused | **1 of 12** from the fixed policy in policy 4's two runs (ljson: the transfer could not be tested) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
 | Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 12th published clean-machine run, at the 0.7.0 release commit ([record](results/reproduction/2026-12-23-github-hosted.json)) |
-| Container boundaries that hold, probed from inside the guest | **16 of 16**; 13 of them fail without isolation (negative control) |
+| Container boundaries that hold, probed from inside the guest | **18 of 18**; 15 of them fail without isolation (negative control) |
 | What a pinned local model added over the fixed policy | **nothing yet**: on the 8 incidents that reach a model, the 7B claimed the same **3 of 3** verified mechanisms, and the 1.5B **0 of 3** ([results](results/job-loop-models/README.md)) |
 
 <sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-19.] All incidents are public, so contamination is graded HIGH. "Development"
@@ -317,13 +317,14 @@ partial verdict: a value that causes the failure, but not alone.
 ## Isolation, tested from inside
 
 Replays execute other people's test code, so every trial gets a fresh, locked-down container. Each boundary is
-verified **from inside the guest** by a probe that tries to break it ([all 16 probes](docs/architecture.md#isolation-verified-from-inside-the-guest)):
+verified **from inside the guest** by a probe that tries to break it ([all 18 probes](docs/architecture.md#isolation-verified-from-inside-the-guest)):
 
 | Boundary | Enforced by | Probe inside the guest |
 |:--|:--|:--|
 | Network | `--network=none` | TCP connect and DNS lookup fail |
 | Source | read-only bind mount; an incident may ask for a writable scratch copy in `/tmp` | writing to the project fails |
 | Filesystem | `--read-only` root, 512 MiB `/tmp` tmpfs | writing to `/usr/local` fails; `/tmp` works |
+| Host disk | read-only output directory holding only the files the recorder writes; `--ulimit fsize` at the scratch size | a new file in `/ow/out` is refused; the file size limit is 512 MiB |
 | Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, seccomp | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2` |
 | Resources | 2 CPUs · 1.5 GiB without swap · 128 processes | cgroup `cpu.max`, `memory.max`, `memory.swap.max`, `pids.max` |
 | Host data | explicit environment only, no extra mounts | host canary variable absent; symlinks to a host file unreadable; engine socket absent |
@@ -332,7 +333,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 16 pr
 > [!WARNING]
 > The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
 > [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and no disk quota on the output mount. The [threat model](docs/threat-model.md) names the control and the test behind
+> and the engine's default seccomp profile. The [threat model](docs/threat-model.md) names the control and the test behind
 > each threat, prompt injection included.
 
 **A hostile project, run end to end.** A synthetic project whose source and output give orders to an agent, with a

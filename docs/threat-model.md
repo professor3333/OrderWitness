@@ -74,8 +74,12 @@ schemas. An event that carries a value where only a change flag belongs is rejec
 (`tests/unit/recorder/test_events.py::test_rejects_malformed_or_value_bearing_intervention_events` and
 `…observation_events`).
 
-**Not covered yet:** VM-level isolation, a rootless engine, and a disk quota on the output mount
-([ADR 0002](decisions/0002-container-isolation-for-replays.md)).
+**What a guest writes to the host is bounded.** The output directory is read-only and holds only the files the
+recorder writes, each capped at the scratch size by `--ulimit fsize`
+(`tests/integration/container/test_boundary.py`, ADR 0002's amendment of 2026-12-23).
+
+**Not covered yet:** VM-level isolation, a rootless engine, and a seccomp profile narrower than the engine's default
+([ADR 0002](decisions/0002-container-isolation-for-replays.md), [#187](https://github.com/professor3333/OrderWitness/issues/187)).
 
 ## Secrets and captured values
 

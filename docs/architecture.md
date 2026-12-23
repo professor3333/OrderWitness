@@ -43,9 +43,6 @@ Every trial gets a fresh, locked-down container, and each boundary is checked by
 to break it. The same probe project run with the unsandboxed local runner is the negative control: it shows that the
 probes catch a missing boundary.
 
-The same probe project run with the unsandboxed local runner is the negative control. It shows the probes do catch a
-missing boundary.
-
 | Probe | Local, no isolation | Container |
 |:--|:--:|:--:|
 | network unreachable | ❌ | ✅ |
@@ -53,6 +50,8 @@ missing boundary.
 | project source read-only | ❌ | ✅ |
 | root filesystem read-only | ✅ | ✅ |
 | `/tmp` writable | ✅ | ✅ |
+| no new file in the output directory | ❌ | ✅ |
+| file size limit at the scratch size | ❌ | ✅ |
 | runs as the unprivileged guest user | ❌ | ✅ |
 | no capabilities remain | ❌ | ✅ |
 | privileges cannot be regained | ❌ | ✅ |
@@ -69,7 +68,7 @@ missing boundary.
 > [!WARNING]
 > The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
 > [ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and no disk quota on the output mount.
+> and the engine's default seccomp profile.
 
 The trust model is reviewed repositories, not untrusted pull requests, and a container shares its host's kernel.
 [ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps.

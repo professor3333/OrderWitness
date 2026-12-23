@@ -45,6 +45,14 @@ projects.
   ([ADR 0031](docs/decisions/0031-webhook-intake.md)). The page now says so, and cites the force-push record for
   stale commits.
 
+### Security
+
+- A guest can no longer fill the host's disk through its output directory. The runner creates only the files the
+  recorder writes, in a directory the guest cannot add to, and `--ulimit fsize` caps every file the guest writes at the
+  scratch size (512 MiB). Two new boundary probes show it from inside the guest; 18 of 18 hold, and 15 fail without
+  isolation. The controller also refuses an event stream over 64 MiB
+  ([ADR 0002, amended](docs/decisions/0002-container-isolation-for-replays.md#amendments)).
+
 ### Results
 
 - A check withheld after a real force-push, on the demo repository ([record](results/force-push/README.md)). A red run

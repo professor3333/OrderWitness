@@ -44,7 +44,7 @@ pin every flag of the `docker create` command line.
   - The engine is rootful Docker inside a VM (OrbStack on macOS, the runner VM in CI), not rootless containers.
   - The VM is shared across runs rather than disposable per job, and there is no VM-level kill timer yet.
   - The writable output directory is a host bind mount without a disk quota. The tmpfs is limited, but a test could
-    still write to the output directory until the host disk fills.
+    still write to the output directory until the host disk fills. *(Closed 2026-12-23; see the amendments.)*
   - The seccomp profile is the engine default, not a profile restricted to what pytest needs.
   - Guest images are pinned and locked but not yet scanned or signed.
 
@@ -75,3 +75,16 @@ pin every flag of the `docker create` command line.
   `ow sweep` lists the containers under the run label that are older than any run still going could own, an hour by
   default and never under a minute, and `--remove` removes them; it removed that one. A younger leftover cannot be
   told from a live run's container, so it waits. Nothing sweeps on its own: a run does not sweep before it starts.
+- **2026-12-23: a bounded output directory** ([#186](https://github.com/professor3333/OrderWitness/issues/186)). The
+  gap "the writable output directory is a host bind mount without a disk quota" is closed without a quota.
+  - The runner creates, empty and writable, only the files the recorder writes: `events.jsonl`, and `state.json` for a
+    capture. The directory itself is read-only, so the guest cannot add a file.
+  - `--ulimit fsize` caps every file the guest writes at the scratch size, 512 MiB by default. A run can therefore
+    write at most two such files to the host. Nothing changes in `/tmp`, where no file could outgrow the tmpfs anyway.
+  - A tool run, which writes nothing there, gets an empty read-only directory.
+  - The controller refuses an event stream over 64 MiB instead of reading it into memory, and an empty file counts as
+    no output, as a missing one did.
+  - Two probes show it from inside the guest: a new file in `/ow/out` is refused, and the file size limit is the
+    scratch size. Both fail without isolation, so all 18 probes hold inside and 15 fail outside.
+  - On this engine, writing past the limit was checked by hand: it fails with `EFBIG` and leaves the file at the
+    limit.
