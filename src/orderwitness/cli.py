@@ -15,7 +15,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from pydantic import TypeAdapter, ValidationError
 
-from orderwitness import __version__
+from orderwitness import __version__, doctor
 from orderwitness.bundle.manifest import (
     MANIFEST_FILE,
     Bundle,
@@ -183,6 +183,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command", metavar="COMMAND")
+    _add_doctor_parser(commands)
     _add_collect_parser(commands)
     _add_confirm_parser(commands)
     _add_search_parser(commands)
@@ -896,6 +897,50 @@ def _add_existing_tool_parser(
     tool.add_argument("--time-limit", type=float, default=TOOL_TIME_LIMIT_S, help=argparse.SUPPRESS)
 
 
+def _add_doctor_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    doctor = commands.add_parser(
+        "doctor",
+        help="check that this machine can run jobs, and the replay boundary from inside a guest",
+        description=(
+            "Check this machine before it runs jobs (ADR 0048), and print each check as ok, warn "
+            "or fail. The container engine must answer, apply seccomp and, to pass without a "
+            "warning, run rootless. The guests' seccomp profile must be the one this build ships. "
+            "With --image, a canary runs inside the image under the same flags as every replay "
+            "and reports what the guest gets: its user, capabilities, no_new_privs, seccomp mode, "
+            "a refused process_vm_readv, read-only root and project, a writable /tmp, loopback "
+            "only, no name resolution, and the process and memory limits. With --weights, a "
+            "local model's file must have its pin's size and SHA-256, and llama-server must "
+            "report the pin's build. Less memory or free disk than the blueprint's minimum is a "
+            "warning. Exit status 0 means nothing failed and 1 means something did."
+        ),
+    )
+    doctor.add_argument(
+        "--image",
+        action="append",
+        default=[],
+        metavar="IMAGE",
+        help="run the canary in this image; may be given more than once",
+    )
+    doctor.add_argument(
+        "--weights",
+        type=Path,
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="check a local model's GGUF file against its pin; may be given more than once",
+    )
+    doctor.add_argument(
+        "--llama-server",
+        default="llama-server",
+        metavar="PATH",
+        help="the llama-server binary whose build --weights checks (default: llama-server)",
+    )
+    doctor.add_argument(
+        "--docker", default="docker", help="the docker-compatible CLI (default: docker)"
+    )
+    doctor.add_argument("--json", type=Path, help="also write the checks to this file")
+
+
 def _add_report_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     report = commands.add_parser(
         "report",
@@ -1165,6 +1210,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "intake": _run_intake,
         "serve": _run_serve,
         "status": _run_status,
+        "doctor": _run_doctor,
         "report": _run_report,
         "backup": _run_backup,
         "restore": _run_restore,
@@ -1950,6 +1996,18 @@ def _run_status(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _run_doctor(args: argparse.Namespace) -> int:
+    diagnosis = doctor.diagnose(
+        docker=args.docker,
+        images=args.image,
+        weight_files=args.weights,
+        llama_server=args.llama_server,
+    )
+    print("\n".join(doctor.render(diagnosis)))
+    _write_report(args.json, diagnosis)
+    return EXIT_NEGATIVE if diagnosis.failed else EXIT_OK
+
+
 def _run_report(args: argparse.Namespace) -> int:
     if args.hours < 1:
         raise InputError("--hours must be at least 1")
@@ -2515,7 +2573,8 @@ def _write_report(
     | SearchReport
     | ReplayReport
     | ToolReport
-    | ledger_report.Report,
+    | ledger_report.Report
+    | doctor.Diagnosis,
 ) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")

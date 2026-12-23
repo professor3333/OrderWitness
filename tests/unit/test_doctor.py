@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from orderwitness import doctor
+from orderwitness.cli import main
 from orderwitness.providers.pins import LocalModelPin
 from orderwitness.sandbox import seccomp
 from orderwitness.sandbox.container import ContainerRunnerError
@@ -282,3 +283,15 @@ def test_the_rendered_lines_are_aligned_and_end_with_the_counts() -> None:
     assert lines[0] == "ok    engine           server 29.8.2"
     assert lines[1].startswith("fail  engine seccomp   ")
     assert lines[-1] == f"ow {found.version}: 1 failed, 2 warned"
+
+
+def test_ow_doctor_fails_when_the_engine_cannot_be_started(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = tmp_path / "doctor.json"
+    argv = ["doctor", "--docker", str(tmp_path / "no-docker"), "--image", "img", "--json", str(out)]
+    assert main(argv) == 1
+    found = doctor.Diagnosis.model_validate_json(out.read_text(encoding="utf-8"))
+    assert by_name(found.checks)["engine"].outcome is FAIL
+    assert by_name(found.checks)["boundary in img"].outcome is FAIL
+    assert "fail  engine" in capsys.readouterr().out

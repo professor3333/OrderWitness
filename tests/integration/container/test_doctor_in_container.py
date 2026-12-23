@@ -1,8 +1,11 @@
 """``ow doctor`` on a real engine: the canary sees the boundary from inside a guest (ADR 0048)."""
 
+from pathlib import Path
+
 import pytest
 
 from orderwitness import doctor
+from orderwitness.cli import main
 from orderwitness.sandbox import seccomp
 from tests.integration.container.conftest import DOCKER, REPO
 
@@ -29,3 +32,13 @@ def test_under_the_engines_default_profile_the_canary_fails(
     check = doctor.boundary(guest_image, doctor.run_canary(DOCKER))
     assert check.outcome is doctor.Outcome.FAIL
     assert check.detail == "process_vm_readv is 'read', not 'EPERM'"
+
+
+def test_ow_doctor_passes_on_this_engine(
+    guest_image: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = tmp_path / "doctor.json"
+    assert main(["doctor", "--docker", DOCKER, "--image", guest_image, "--json", str(out)]) == 0
+    found = doctor.Diagnosis.model_validate_json(out.read_text(encoding="utf-8"))
+    assert boundary_in(found, guest_image).outcome is doctor.Outcome.OK
+    assert capsys.readouterr().out.splitlines()[-1].startswith("ow ")
