@@ -4,9 +4,9 @@ Each run gets a fresh container from a locally built image (runs never pull):
 
 * no network, a read-only root filesystem and a size-limited ``/tmp``;
 * the project mounted read-only, the recorder and order file mounted read-only,
-  and one writable directory that receives only the event stream;
-* a fixed unprivileged user, every Linux capability dropped,
-  ``no-new-privileges`` and the engine's default seccomp profile;
+  and an output directory holding only the files the recorder writes, each capped;
+* a fixed unprivileged user, every Linux capability dropped, ``no-new-privileges``
+  and the engine's default seccomp profile less fourteen syscalls (ADR 0046);
 * CPU, memory (no swap) and process-count limits;
 * only explicitly listed environment variables;
 * the container is created before the timed run starts, so on timeout it is
@@ -34,6 +34,7 @@ from pathlib import Path
 from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import check_environment
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
+from orderwitness.sandbox import seccomp
 from orderwitness.sandbox.command import (
     GuestSession,
     collection_paths,
@@ -372,6 +373,7 @@ class ContainerRunner:
             f"--user={GUEST_UID}:{GUEST_UID}",
             "--cap-drop=ALL",
             "--security-opt=no-new-privileges",
+            f"--security-opt=seccomp={seccomp.PROFILE}",
             f"--pids-limit={limits.pids}",
             f"--memory={limits.memory_mib}m",
             f"--memory-swap={limits.memory_mib}m",

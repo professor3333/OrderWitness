@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from orderwitness.sandbox import ContainerLimits, ContainerRunner, ContainerRunnerError
+from orderwitness.sandbox import ContainerLimits, ContainerRunner, ContainerRunnerError, seccomp
 
 PROJECT, INPUTS, OUTPUTS = Path("/src/project"), Path("/scratch/in"), Path("/scratch/out")
 REQUESTED = ("tests/test_a.py::test_p", "tests/test_b.py::test_v")
@@ -27,6 +27,7 @@ def engine_flags(argv: list[str]) -> list[str]:
         "--read-only",
         "--cap-drop=ALL",
         "--security-opt=no-new-privileges",
+        f"--security-opt=seccomp={seccomp.PROFILE}",
         "--user=10001:10001",
         "--init",
         "--pids-limit=128",

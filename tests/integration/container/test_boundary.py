@@ -20,6 +20,8 @@ from orderwitness.models import Outcome
 from orderwitness.sandbox import ContainerRunner, LocalRunner, RunReceipt
 
 PROBES = """
+import ctypes
+import errno
 import os
 import pathlib
 import resource
@@ -90,6 +92,23 @@ def test_privileges_cannot_be_regained():
 
 def test_seccomp_filter_is_active():
     assert _status("Seccomp") == "2"
+
+
+class _IoVec(ctypes.Structure):
+    _fields_ = [("base", ctypes.c_void_p), ("len", ctypes.c_size_t)]
+
+
+def test_process_memory_reads_are_refused():
+    # The engine's default profile allows process_vm_readv on kernels from 4.8; ADR 0046 removes it.
+    libc = ctypes.CDLL(None, use_errno=True)
+    source = ctypes.create_string_buffer(b"probe", 8)
+    target = ctypes.create_string_buffer(8)
+    local = _IoVec(ctypes.cast(target, ctypes.c_void_p), 8)
+    remote = _IoVec(ctypes.cast(source, ctypes.c_void_p), 8)
+    read = libc.process_vm_readv
+    read.restype = ctypes.c_ssize_t
+    assert read(os.getpid(), ctypes.byref(local), 1, ctypes.byref(remote), 1, 0) == -1
+    assert ctypes.get_errno() == errno.EPERM
 
 
 def test_process_limit_is_enforced():
@@ -186,6 +205,7 @@ def test_negative_control_probes_fail_without_isolation(tmp_path: Path) -> None:
     assert not passed(receipt, "test_boundary.py::test_project_source_is_read_only")
     assert not passed(receipt, "test_boundary.py::test_the_output_directory_takes_no_new_file")
     assert not passed(receipt, "test_boundary.py::test_no_file_can_grow_past_the_scratch_size")
+    assert not passed(receipt, "test_boundary.py::test_process_memory_reads_are_refused")
     assert not passed(
         receipt, "test_boundary.py::test_absolute_symlink_to_a_host_file_cannot_be_followed"
     )
