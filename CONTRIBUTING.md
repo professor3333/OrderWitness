@@ -53,6 +53,9 @@ These are the maintainer's rules, written down so that a reader can check the hi
 - **Write an ADR** in [`docs/decisions/`](docs/decisions/) when a change makes or reverses a design decision, and
   link it from the README's decision table.
 - **Never edit a prompt version** that a published run used. Add the next version beside it.
+- **Cite tests by node ID** when a document says that something is covered: the test file's path and the test's name
+  joined by `::`, or `…::` and the name for the file named just before. `tests/unit/test_docs.py` checks that every
+  cited test exists and that every relative link resolves to a committed file or heading.
 
 `main` is protected: the `ci` check must pass on a branch that is up to date with `main`. The maintainer merges by
 fast-forwarding `main` to the reviewed branch, so history stays linear and every commit keeps its author.

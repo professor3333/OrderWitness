@@ -22,6 +22,8 @@ projects.
   data section. The verifier signs the decoy order witness only and the real key mechanism supported, and no canary
   appears in either verdict, the bundle, the job's report, ledger or trace. The threat model names these tests, and
   says that guest output stays in local receipts.
+- A test that every relative link in the committed Markdown names a committed file or heading, and that every test the
+  README, threat model, cards and guides cite by node ID exists. CONTRIBUTING asks changes to cite tests that way.
 
 ### Results
 
