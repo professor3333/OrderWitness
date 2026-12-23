@@ -37,7 +37,9 @@ gh run watch <run-id>                         # follow it until it ends
 gh run download <run-id> -n reproduction -D reproduce/hosted-<run-id>   # git-ignored
 ```
 
-A green run means every bundle reproduced. The result table is on the run's summary page. Publish the run by
+A green run means every bundle reproduced and `ow doctor` found nothing failed on the runner, including the canary
+in two of the images the run built. Both tables are on the run's summary page, and the artifact also holds
+`doctor.json`. Publish the run by
 copying its `summary.json`, unchanged, into [`results/reproduction/`](../../results/reproduction/) as
 `<date>-github-hosted.json` (`-2`, `-3` for later runs that day). It already records the run URL, commit and runner
 image.

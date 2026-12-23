@@ -75,3 +75,11 @@ Nothing else changes. A scheduled run uses the same privileges, runs the same co
 days, and runs only the code already on `main`, never a pull request. Scheduled runs are not committed. A run is still
 published under `results/reproduction/` when the published evidence changes. GitHub disables a public repository's
 scheduled workflows after 60 days without activity.
+
+**2026-12-23: the run ends with `ow doctor`.** The blueprint's deploy check is that `uv sync --frozen` and `ow doctor`
+succeed on a clean install, and the hosted runner is the clean install this project has
+([ADR 0048](0048-doctor.md)). After the replays, `ow doctor` checks the engine and the guests' seccomp profile, and
+runs its canary in two of the images the run built: identixone-python's, the oldest guest Python (3.6), and
+parse_it's. A failed check fails the run. Its table goes on the summary page and `doctor.json` into the artifact,
+which holds only the checks. A unit test requires every image the step names to be one the run builds. A runner that
+runs the engine as root, or has less than the blueprint's 16 GiB of memory, is a warning and does not fail the run.

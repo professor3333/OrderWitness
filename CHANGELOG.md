@@ -30,6 +30,9 @@ projects.
   guest its user, capabilities, seccomp mode, writable paths, network and limits, and each must be what the runner
   sets. With `--weights`, a model's file and the llama-server build must be its pin's
   ([ADR 0048](docs/decisions/0048-doctor.md), [#200](https://github.com/professor3333/OrderWitness/issues/200)).
+- The hosted reproduction ends with `ow doctor`, with the canary in the identixone-python (Python 3.6) and parse_it
+  images it built. A failed check fails the run, and `doctor.json` joins the artifact (ADR 0010's amendment of
+  2026-12-23).
 
 ### Fixed
 
