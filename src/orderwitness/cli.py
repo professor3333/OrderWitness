@@ -90,6 +90,7 @@ from orderwitness.intake.worker import (
     exclusive,
     waiting_for_a_job,
 )
+from orderwitness.ledger import report as ledger_report
 from orderwitness.ledger import status as ledger_status
 from orderwitness.ledger.backup import (
     BackupError,
@@ -197,6 +198,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_intake_parser(commands)
     _add_serve_parser(commands)
     _add_status_parser(commands)
+    _add_report_parser(commands)
     _add_backup_parsers(commands)
     _add_witness_parser(commands)
     _add_existing_tool_parser(commands)
@@ -894,6 +896,36 @@ def _add_existing_tool_parser(
     tool.add_argument("--time-limit", type=float, default=TOOL_TIME_LIMIT_S, help=argparse.SUPPRESS)
 
 
+def _add_report_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    report = commands.add_parser(
+        "report",
+        help="report on a job ledger's last hours and say what needs attention, changing nothing",
+        description=(
+            "Read a job ledger and the receipts beside it without changing them (ADR 0047); a "
+            "worker may go on writing. The runs, the leases and what is in flight are read as "
+            "they stand. Deliveries, fetches, snapshots, runs admitted and closed, lease claims, "
+            "cancellations, attempts settled and what they cost, replays per image, decisions per "
+            "pinned model, checks and runs per policy are counted over the last --hours. Receipts "
+            "are read only for timing, timeouts, completion, image, model, finish reasons, "
+            "retries and tokens, never for a guest's output, a model's text or a node ID. The "
+            "report ends with what needs attention: a lease that ended with attempts in flight, "
+            "an attempt lost, a receipt missing or not the one the ledger committed, a rise in "
+            "replays that timed out or did not finish cleanly, and a check dispatched with no "
+            "answer. Exit status 0 means nothing needs attention and 1 means something does. "
+            + _EXIT_HELP
+        ),
+    )
+    report.add_argument("--ledger", type=Path, required=True, help="the job ledger to read")
+    report.add_argument(
+        "--hours",
+        type=int,
+        default=24,
+        metavar="N",
+        help="the period: the N hours before now (default: 24)",
+    )
+    report.add_argument("--json", type=Path, help="also write the report to this file")
+
+
 def _add_traces_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     traces = commands.add_parser(
         "traces",
@@ -1133,6 +1165,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "intake": _run_intake,
         "serve": _run_serve,
         "status": _run_status,
+        "report": _run_report,
         "backup": _run_backup,
         "restore": _run_restore,
         "witness": _run_witness,
@@ -1917,6 +1950,21 @@ def _run_status(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _run_report(args: argparse.Namespace) -> int:
+    if args.hours < 1:
+        raise InputError("--hours must be at least 1")
+    try:
+        reading = Ledger.read(args.ledger)
+    except LedgerError as error:
+        raise InputError(str(error)) from error
+    with reading as ledger:
+        stores = ledger_report.Stores.beside(args.ledger)
+        report = ledger_report.build(ledger, stores, hours=args.hours)
+    print("\n".join(ledger_report.render(report)))
+    _write_report(args.json, report)
+    return EXIT_NEGATIVE if report.attention else EXIT_OK
+
+
 def _run_backup(args: argparse.Namespace) -> int:
     try:
         manifest = backup(args.ledger, args.to)
@@ -2466,7 +2514,8 @@ def _write_report(
     | MechanismReport
     | SearchReport
     | ReplayReport
-    | ToolReport,
+    | ToolReport
+    | ledger_report.Report,
 ) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
