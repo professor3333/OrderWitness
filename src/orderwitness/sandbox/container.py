@@ -56,6 +56,8 @@ INPUT_DIR = "/ow/in"
 OUTPUT_DIR = "/ow/out"
 EVENTS_FILE = "events.jsonl"
 STATE_FILE = "state.json"
+SCRIPT_FILE = "script.py"
+SCRIPT_OUTPUT = "output.json"
 GUEST_TMP = "/tmp"  # noqa: S108 - a private, size-limited tmpfs inside the container
 SCRATCH_PROJECT = f"{GUEST_TMP}/project"
 SCRATCH_PROLOGUE = (
@@ -184,6 +186,52 @@ class ContainerRunner:
         if not started:
             raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
         return result
+
+    def run_script(self, script: bytes, *, timeout_s: float, max_bytes: int) -> bytes:
+        """Run a standard-library ``script`` in the image and return the one file it writes.
+
+        The script runs as ``python -I SCRIPT OUTPUT`` in the replay boundary, with an empty
+        project directory. ``OUTPUT`` is the only file it can write to the host, and a script
+        that fails, runs too long or writes more than ``max_bytes`` is an error.
+        """
+        self.image_id()
+        name = f"ow-run-{secrets.token_hex(8)}"
+        with tempfile.TemporaryDirectory(prefix="ow-script-") as scratch_name:
+            scratch = Path(scratch_name).resolve()
+            project, inputs = scratch / "project", scratch / "in"
+            project.mkdir()
+            inputs.mkdir()
+            (inputs / SCRIPT_FILE).write_bytes(script)
+            outputs = guest_outputs(scratch, (SCRIPT_OUTPUT,))
+            command = self._isolated(name, project, inputs, outputs, self.environment())
+            command += [
+                "python",
+                "-I",
+                f"{INPUT_DIR}/{SCRIPT_FILE}",
+                f"{OUTPUT_DIR}/{SCRIPT_OUTPUT}",
+            ]
+            started = False
+            try:
+                self._create(command)
+                result = execute(
+                    [self.docker, "start", "--attach", name],
+                    cwd=scratch,
+                    env=os.environ,
+                    timeout_s=timeout_s,
+                    on_timeout=lambda: self._kill(name),
+                )
+                started = self._started(name)
+            finally:
+                self._remove(name)
+                outputs.chmod(0o700)
+            written = outputs / SCRIPT_OUTPUT
+            size = written.stat().st_size
+            if not started or result.timed_out or result.exit_code != 0:
+                ended = "timed out" if result.timed_out else f"exited with {result.exit_code}"
+                raise ContainerRunnerError(f"the script {ended}:\n{result.output_tail}")
+            if size == 0 or size > max_bytes:
+                raise ContainerRunnerError(f"the script wrote {size} bytes, not 1 to {max_bytes}")
+            return written.read_bytes()
 
     def _session(
         self,

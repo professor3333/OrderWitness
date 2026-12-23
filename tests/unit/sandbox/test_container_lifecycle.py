@@ -25,9 +25,18 @@ class Engine:
     """A fake engine that tracks each container's state through client calls."""
 
     def __init__(
-        self, *, create_fails: bool = False, start_fails: bool = False, hangs: bool = False
+        self,
+        *,
+        create_fails: bool = False,
+        start_fails: bool = False,
+        hangs: bool = False,
+        exit_code: int = 1,
+        writes: dict[str, bytes] | None = None,
     ) -> None:
         self.create_fails, self.start_fails, self.hangs = create_fails, start_fails, hangs
+        self.exit_code = exit_code
+        self.writes = writes or {}
+        """What the guest writes to the files the runner made in its output directory."""
         self.states: dict[str, str] = {}
         self.calls: list[str] = []
         self.created: tuple[str, ...] = ()
@@ -90,8 +99,10 @@ class Engine:
             assert callable(on_timeout)
             on_timeout()
             return Execution(None, True, 15_000, "", False)
+        for filename, content in self.writes.items():
+            (outputs / filename).write_bytes(content)
         self.states[name] = "exited"
-        return Execution(1, False, 5, "", False)
+        return Execution(self.exit_code, False, 5, "", False)
 
     @staticmethod
     def _done(
@@ -235,3 +246,34 @@ def test_a_tool_may_write_nothing_to_the_output_directory(
     engine = Engine()
     use(monkeypatch, engine).run_tool(project, {}, ["python", "-V"], timeout_s=5)
     assert engine.outputs == (0o555, {})
+
+
+def test_a_script_runs_alone_in_the_image_and_its_one_file_comes_back(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    engine = Engine(exit_code=0, writes={"output.json": b'{"read": true}\n'})
+    output = use(monkeypatch, engine).run_script(b"print(1)\n", timeout_s=5, max_bytes=100)
+    assert output == b'{"read": true}\n'
+    assert engine.inputs == {"script.py": b"print(1)\n"}
+    assert engine.outputs == (0o555, {"output.json": (0o666, 0)})
+    assert engine.created[-4:] == ("python", "-I", "/ow/in/script.py", "/ow/out/output.json")
+    project = next(a for a in engine.created if ",dst=/workspace/project," in a)
+    assert project.endswith(",readonly")
+    assert engine.calls == ["create", "start", "rm"]
+
+
+@pytest.mark.parametrize(
+    ("engine", "message"),
+    [
+        (Engine(exit_code=2, writes={"output.json": b"{}"}), "the script exited with 2"),
+        (Engine(hangs=True), "the script timed out"),
+        (Engine(exit_code=0), "the script wrote 0 bytes, not 1 to 100"),
+        (Engine(exit_code=0, writes={"output.json": b"x" * 101}), "wrote 101 bytes, not 1 to 100"),
+    ],
+)
+def test_a_script_that_fails_runs_too_long_or_writes_nothing_or_too_much_is_an_error(
+    monkeypatch: pytest.MonkeyPatch, engine: Engine, message: str
+) -> None:
+    with pytest.raises(ContainerRunnerError, match=message):
+        use(monkeypatch, engine).run_script(b"", timeout_s=5, max_bytes=100)
+    assert engine.calls[-1] == "rm"
