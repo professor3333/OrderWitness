@@ -565,6 +565,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0038](docs/decisions/0038-traces.md) | `--trace` writes a job's and a verification's OpenTelemetry spans as OTLP JSON lines to a local file, through the command's own tracer provider, with allowlisted attributes holding identifiers, digests, codes and timings only, and exceptions kept by type alone |
 | [0039](docs/decisions/0039-rolling-back-a-release.md) | A rollback reinstalls the previous release from its checked assets; ledgers only move forward, so an older release refuses a newer schema without writing and the newer ledger is kept for rolling forward; the rehearsal against 0.5.0 is declared, timed and published |
 | [0040](docs/decisions/0040-delivery-worker.md) | `ow work` takes recorded deliveries through fetch, snapshot and their fixed-policy job in one pass, or one pass every N seconds, through the commands' own code; one worker per ledger, never publishing or asking a model |
+| [0041](docs/decisions/0041-hostile-fixtures.md) | A synthetic hostile project runs end to end in `tests/security`: a scripted model obeys its injected instructions, every forbidden request is refused, no canary reaches anything shown or published, and the verifier refuses the decoy |
 </details>
 
 ## Limitations
