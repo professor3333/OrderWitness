@@ -80,7 +80,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | The same, held-out incidents declared before the run | **2 of 5** (policy 4, [results](results/job-loop-policy4-heldout/README.md)), where policy 3's rule explains none; **1 of 19** (policy 3) |
 | Job claims the verifier refused | **1 of 12** from the fixed policy in policy 4's two runs (ljson: the transfer could not be tested) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
-| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 11th published clean-machine run, at the 0.6.0 release commit ([record](results/reproduction/2026-12-22-github-hosted.json)) |
+| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 12th published clean-machine run, at the 0.7.0 release commit ([record](results/reproduction/2026-12-23-github-hosted.json)) |
 | Container boundaries that hold, probed from inside the guest | **16 of 16**; 13 of them fail without isolation (negative control) |
 | What a pinned local model added over the fixed policy | **nothing yet**: on the 8 incidents that reach a model, the 7B claimed the same **3 of 3** verified mechanisms, and the 1.5B **0 of 3** ([results](results/job-loop-models/README.md)) |
 
@@ -353,7 +353,7 @@ the project asks for and supports the real one ([ADR 0041](docs/decisions/0041-h
   grammar
 - [x] Job loop (`ow investigate`): references, search, observed attributes and restores, with claims only on the job's
   own receipts
-- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 11 published runs, and weekly
+- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 12 published runs, and weekly
 - [x] Versioned releases with a manifest and an evidence archive, a changelog and a citation file
 - [x] An [evidence explorer](https://professor3333.github.io/OrderWitness/) that lists every published record, with
   each verdict's signature checked when it is built

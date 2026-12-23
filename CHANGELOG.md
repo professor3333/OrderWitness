@@ -11,6 +11,11 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- A twelfth published hosted run reproduced all 16 bundles with `ow 0.7.0` at the commit tagged `v0.7.0`
+  ([record](results/reproduction/2026-12-23-github-hosted.json)).
+
 ## [0.7.0] - 2026-12-23
 
 ### Added

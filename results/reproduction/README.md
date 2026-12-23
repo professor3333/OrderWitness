@@ -18,6 +18,7 @@ outcome.
 | [`2026-12-19-github-hosted.json`](2026-12-19-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-21-github-hosted.json`](2026-12-21-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-22-github-hosted.json`](2026-12-22-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-23-github-hosted.json`](2026-12-23-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -80,6 +81,13 @@ reproduced the same sixteen signed verdicts with `ow 0.6.0`
 ([run](https://github.com/professor3333/OrderWitness/actions/runs/51026544575)). It was started by hand right after
 the tag, while the release was being published. No bundle was added in 0.6.0, so this run checks that the released
 code, whose ledger schema moved from 1 to 6, still reproduces the published ones.
+
+[ACTUAL RESULT, 2026-12-23] A twelfth published hosted run, at commit `ae22f5c`, the commit tagged `v0.7.0`,
+reproduced the same sixteen signed verdicts with `ow 0.7.0`
+([run](https://github.com/professor3333/OrderWitness/actions/runs/51248419412)). It was started by hand once `main`
+reached that commit, during the release's dry run, and finished four minutes before the tag was pushed. No bundle was
+added in 0.7.0, so this run checks that the release adding pull intake and the new security tier still reproduces the
+published ones.
 
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
