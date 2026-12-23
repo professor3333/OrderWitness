@@ -44,6 +44,8 @@ projects.
   them when run again one at a time, after trials ran out of time on a loaded machine), all 16 bundles reproduced on a
   hosted runner and on this machine, and the locked set's 12 controls kept their kind. No trial failed because of the
   profile.
+- A thirteenth published hosted run reproduced all 16 bundles with `ow 0.8.0` at the commit tagged `v0.8.0`
+  ([record](results/reproduction/2026-12-23-github-hosted-2.json)).
 
 ## [0.8.0] - 2026-12-23
 
