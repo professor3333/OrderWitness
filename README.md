@@ -352,6 +352,15 @@ anything runs, nothing a test printed or built at run time reaches a prompt, and
 the project asks for and supports the real one ([ADR 0041](docs/decisions/0041-hostile-fixtures.md),
 `tests/security/`).
 
+**Every terminal outcome, end to end.** On our own fixture projects, in containers, every CI run takes:
+- a recorded red run through capture, a job with no model call, the verifier, a check, an exported bundle and its
+  replay, to a signed `mechanism_supported`;
+- a claim whose transfer fails to a signed `order_witness_only` that replays;
+- a failed prediction that changes the next probe;
+- two incidents that do not reproduce to `inconclusive`;
+- a stream from parallel workers to no incident at all
+  (`tests/integration/container/test_outcomes_end_to_end.py`).
+
 ## Project status
 
 - [x] In-guest recorder: actual order, phases and normalized failure signatures, from Python 3.6 to 3.12 and pytest

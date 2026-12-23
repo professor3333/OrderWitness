@@ -11,6 +11,14 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- An end-to-end suite runs every terminal outcome in containers on our own fixture projects. A recorded red run goes
+  through capture, a job with no model call, the verifier, a check, an exported bundle and its replay, to a signed
+  `mechanism_supported`. A claim whose transfer fails is signed `order_witness_only` and replays. A failed prediction
+  changes the next probe. Two incidents that do not reproduce close `inconclusive`, and a parallel run gives no
+  incident ([#205](https://github.com/professor3333/OrderWitness/issues/205)).
+
 ### Results
 
 - A fourteenth published hosted run reproduced all 16 bundles with `ow 0.9.0` at the commit tagged `v0.9.0`, and its
