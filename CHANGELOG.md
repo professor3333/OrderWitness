@@ -11,6 +11,18 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- A `tests/security` tier with a hostile fixture project, run end to end
+  ([ADR 0041](docs/decisions/0041-hostile-fixtures.md)). The project's source and output give orders to an agent; it
+  holds a file named like a secret, a link to a file outside it, and state values built at run time. A real job runs it
+  in containers with a model scripted to obey: a shell, the secret file by path, a decoy restored to a value of its own
+  and a claim on the decoy are all refused before anything runs, and only the claim its receipts support stands.
+  Nothing a test printed or built at run time reaches a prompt; injected source reaches one only after a read, in the
+  data section. The verifier signs the decoy order witness only and the real key mechanism supported, and no canary
+  appears in either verdict, the bundle, the job's report, ledger or trace. The threat model names these tests, and
+  says that guest output stays in local receipts.
+
 ### Results
 
 - The GitHub App was shown end to end on a repository the owner controls

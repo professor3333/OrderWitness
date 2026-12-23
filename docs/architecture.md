@@ -127,5 +127,5 @@ benchmark/public/    publishable incident manifests
 examples/            a runnable incident for the bundled fixture project
 results/             measured results, with no third-party source
 docs/                design decisions, case studies, artwork
-tests/               unit, integration, container and guest-compatibility suites
+tests/               unit, integration, container, security and guest-compatibility suites
 ```
