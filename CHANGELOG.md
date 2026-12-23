@@ -29,6 +29,8 @@ projects.
 - [The first scan of the 86 recipe image inventories](results/image-scan/README.md): 680 distinct packages asked about,
   232 with advisories, and advisories in every image, in locked packages and in the base images' `pip`, `setuptools`
   and `wheel`.
+- A thirteenth published hosted run reproduced all 16 bundles with `ow 0.8.0` at the commit tagged `v0.8.0`
+  ([record](results/reproduction/2026-12-23-github-hosted-2.json)).
 
 ## [0.8.0] - 2026-12-23
 

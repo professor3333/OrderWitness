@@ -19,6 +19,7 @@ outcome.
 | [`2026-12-21-github-hosted.json`](2026-12-21-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-22-github-hosted.json`](2026-12-22-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-23-github-hosted.json`](2026-12-23-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-23-github-hosted-2.json`](2026-12-23-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -89,9 +90,18 @@ reached that commit, during the release's dry run, and finished four minutes bef
 added in 0.7.0, so this run checks that the release adding pull intake and the new security tier still reproduces the
 published ones.
 
+[ACTUAL RESULT, 2026-12-23] A thirteenth published hosted run, at commit `d61fc8c`, the commit tagged `v0.8.0`,
+reproduced the same sixteen signed verdicts with `ow 0.8.0`
+([run](https://github.com/professor3333/OrderWitness/actions/runs/51291176181)). It was started by hand just after the
+tag was pushed and took four minutes. No bundle was added in 0.8.0, so this run checks that the release bounding what a
+guest writes to the host, and expiring kept test output, still reproduces the published ones.
+
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
-versions of this page did not mention it.
+versions of this page did not mention it. On 2026-12-23, a run on a pull request's branch, at commit `f05be96`,
+reproduced all sixteen before the bounded output directory was merged
+([run](https://github.com/professor3333/OrderWitness/actions/runs/51285275984)). It checked a change to the runner
+and is not filed; the run at the release commit above includes that change.
 
 The workflow also runs every Monday. A scheduled run's summary stays a workflow artifact for 90 days; a record is
 published here when new bundles are published or a version is released. The first scheduled run, on 2026-12-21, started
