@@ -9,7 +9,15 @@ import pytest
 
 from orderwitness.context.rank import RankedTest
 from orderwitness.context.writes import StateWrite, WriteKind
-from orderwitness.controller.job import JobEnd, JobReport, JobStores, LoopStop, investigate
+from orderwitness.controller.job import (
+    JobEnd,
+    JobReport,
+    JobStores,
+    LoopStop,
+    ended_run,
+    investigate,
+    job_identity,
+)
 from orderwitness.controller.steps import Actor
 from orderwitness.controller.summary import summarize
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget
@@ -561,6 +569,44 @@ def test_a_closed_run_replays_with_no_lease_and_reports_its_recorded_verdict(
     assert (again.verdict, again.steps, again.spent) == (first.verdict, first.steps, first.spent)
     assert not idle.calls
     assert ledger.run(first.run_id).fence == fence
+
+
+def test_the_job_identity_names_the_run_investigate_admits(ledger: Ledger, tmp_path: Path) -> None:
+    identity = job_identity(incident(), source_tree=TREE, image=IMAGE)
+    report = run(ledger, tmp_path, World())
+    state = ledger.run(report.run_id)
+    assert (state.job_key, state.task_hash, state.policy_hash) == (
+        identity.job_key,
+        identity.task_hash,
+        identity.policy_hash,
+    )
+    assert identity.policy_hash == report.policy_hash
+    other = job_identity(incident(), source_tree=TREE, image=IMAGE, model_id="model-a")
+    assert other.job_key != identity.job_key
+    assert ended_run(ledger, other) is None
+
+
+def test_only_a_run_past_exploring_has_ended(ledger: Ledger, tmp_path: Path) -> None:
+    identity = job_identity(incident(), source_tree=TREE, image=IMAGE)
+    assert ended_run(ledger, identity) is None
+    with pytest.raises(WorkerStoppedError):
+        run(ledger, tmp_path, World(stop_at=2))
+    assert ended_run(ledger, identity) is None
+    report = run(ledger, tmp_path, World())
+    ended = ended_run(ledger, identity)
+    assert ended is not None
+    assert (ended.run_id, ended.phase) == (report.run_id, RunPhase.VERIFYING)
+
+
+def test_a_closed_run_has_ended(ledger: Ledger, tmp_path: Path) -> None:
+    report = run(ledger, tmp_path, World(alone_fails=2))
+    ended = ended_run(ledger, job_identity(incident(), source_tree=TREE, image=IMAGE))
+    assert ended is not None
+    assert (ended.run_id, ended.phase, ended.verdict) == (
+        report.run_id,
+        RunPhase.CLOSED,
+        report.verdict,
+    )
 
 
 def test_a_finished_model_job_replays_from_its_ledger_with_no_model_and_no_runner(

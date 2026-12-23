@@ -299,6 +299,63 @@ def job_policy(
     return digest(canonical_json(described))
 
 
+@dataclass(frozen=True)
+class JobIdentity:
+    """What names a job: its task, its policy, and the key the ledger admits its run by."""
+
+    task_hash: str
+    policy_hash: str
+    job_key: str
+
+
+def job_identity(
+    manifest: IncidentManifest,
+    *,
+    source_tree: str,
+    image: str,
+    model_id: str | None = None,
+    budget: Budget = DEFAULT_BUDGET,
+    strategy: Strategy = Strategy.RANKED,
+    role: ModelRole = ModelRole.HANDLES,
+    reads_code: bool = False,
+) -> JobIdentity:
+    """The job ``investigate`` runs for this incident, tree, image and policy.
+
+    The defaults are the fixed policy's, which ``ow investigate`` uses when no model is named.
+    """
+    system, task = _prompts(role, reads_code)
+    policy_hash = job_policy(model_id, budget, system, task, strategy, role, reads_code=reads_code)
+    task_hash = digest(
+        canonical_json(
+            {"incident": manifest.model_dump(mode="json"), "tree": source_tree, "image": image}
+        )
+    )
+    job_key = semantic_job_key(
+        repository=manifest.repository,
+        sha=manifest.revision,
+        incident_digest=task_hash,
+        policy=policy_hash,
+    )
+    return JobIdentity(task_hash=task_hash, policy_hash=policy_hash, job_key=job_key)
+
+
+def ended_run(ledger: Ledger, identity: JobIdentity) -> RunState | None:
+    """The job's run, if it has ended: past exploring, so running the job again only replays it.
+
+    A run still queued, preparing, exploring or inconclusive is not ended: a job cut short there
+    resumes from its ledger.
+    """
+    return next(
+        (r for r in ledger.runs() if r.job_key == identity.job_key and r.phase not in LIVE), None
+    )
+
+
+def _prompts(role: ModelRole, reads_code: bool) -> tuple[Prompt, Prompt]:
+    names = (READING_SYSTEM, READING_TASK) if reads_code else PROMPTS[role]
+    system, task = (load(name) for name in names)
+    return system, task
+
+
 def issue(
     job: str,
     manifest: IncidentManifest,
@@ -407,21 +464,19 @@ def investigate(
             raise TreeChangedError(
                 f"the tree indexed is {index.tree[:12]}, not the job's {source_tree[:12]}"
             )
-    names = (READING_SYSTEM, READING_TASK) if reads_code else PROMPTS[role]
-    system, task = (load(name) for name in names)
+    system, task = _prompts(role, reads_code)
     model_id = None if provider is None else provider.model_id
-    policy_hash = job_policy(model_id, budget, system, task, strategy, role, reads_code=reads_code)
-    task_hash = digest(
-        canonical_json(
-            {"incident": manifest.model_dump(mode="json"), "tree": source_tree, "image": image}
-        )
+    identity = job_identity(
+        manifest,
+        source_tree=source_tree,
+        image=image,
+        model_id=model_id,
+        budget=budget,
+        strategy=strategy,
+        role=role,
+        reads_code=reads_code,
     )
-    job_key = semantic_job_key(
-        repository=manifest.repository,
-        sha=manifest.revision,
-        incident_digest=task_hash,
-        policy=policy_hash,
-    )
+    task_hash, policy_hash, job_key = identity.task_hash, identity.policy_hash, identity.job_key
     described: dict[str, Value] = {
         "ow.job_key": job_key,
         "ow.task_hash": task_hash,
