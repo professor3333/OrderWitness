@@ -11,6 +11,8 @@ projects.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-23
+
 ### Added
 
 - `ow purge --ledger PATH [--days N] [--remove]` lists, and with `--remove` deletes, the guest output kept beside a
@@ -604,7 +606,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.8.0
 [0.7.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.7.0
 [0.6.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.6.0
 [0.5.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.5.0
