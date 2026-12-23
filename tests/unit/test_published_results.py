@@ -17,6 +17,7 @@ from orderwitness.controller.job import JobReport, LoopStop, job_policy
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
 from orderwitness.doctor import Diagnosis, Outcome
+from orderwitness.evaluation import paired
 from orderwitness.existing_tool import ToolOutcome, ToolReport
 from orderwitness.ledger.budget import DEFAULT_BUDGET
 from orderwitness.model_smoke import SmokeRecord
@@ -1484,3 +1485,102 @@ def test_the_policy_7_job_lost_to_sleep_is_reported_with_its_rerun() -> None:
     assert [(job["incident"], job["ledger"]) for job in rerun] == [
         ("webssh-maxconn", "1.5b-reads-rerun")
     ]
+
+
+PAIRED = REPO / "results" / "paired-analysis" / "development"
+PAIRED_TABLES = {"plain-search": "job-loop-plain", "policy-6": "job-loop-policy6"}
+PAIRED_COMPARISONS = {
+    "fixed-against-plain": "plain-search",
+    "7b-against-fixed": "policy-6",
+    "1.5b-against-fixed": "policy-6",
+}
+
+
+def _table(name: str) -> tuple[paired.Outcome, ...]:
+    path = PAIRED / f"{name}.outcomes.json"
+    return paired.Outcomes.model_validate_json(path.read_bytes()).outcomes
+
+
+@pytest.mark.parametrize("table", sorted(PAIRED_TABLES))
+def test_each_development_outcome_rests_on_its_job_and_its_signed_verdict(table: str) -> None:
+    run = REPO / "results" / PAIRED_TABLES[table]
+    rows = {(row.incident, row.arm): row for row in _table(table)}
+    arms = {arm for _, arm in rows}
+    jobs = [
+        job for job in json.loads((run / "jobs.json").read_text())["jobs"] if job["arm"] in arms
+    ]
+    assert sorted(rows) == sorted((job["incident"], job["arm"]) for job in jobs)
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    for job in jobs:
+        row = rows[job["incident"], job["arm"]]
+        report = JobReport.model_validate_json(
+            (run / job["arm"] / f"{job['incident']}.json").read_bytes()
+        )
+        manifest = IncidentManifest.model_validate_json(
+            (REPO / "benchmark" / "public" / f"{job['incident']}.json").read_bytes()
+        )
+        assert row.repository == manifest.repository.rstrip("/")
+        assert (row.kind, row.seed) == (paired.Kind.POSITIVE, 0)
+        assert row.replays == report.spent.executions
+        assert row.decisions == report.spent.decisions
+        durations = [int(m.group(1)) for s in report.steps if (m := re.search(r"\((\d+) ms\)$", s))]
+        assert row.runner_s == pytest.approx(sum(durations) / 1000)
+        submission = report.submission
+        if submission is None:
+            assert (row.claim, row.verdict, row.evidence) == (paired.Claim.NONE, None, None)
+            continue
+        if submission.claim_level.value == "order_witness":
+            assert (row.claim, row.verdict, row.evidence) == (
+                paired.Claim.ORDER_WITNESS,
+                None,
+                None,
+            )
+            continue
+        assert row.claim is paired.Claim.MECHANISM
+        assert row.evidence is not None
+        verdict = REPO / row.evidence
+        candidate = Candidate.model_validate_json(
+            verdict.with_name(verdict.name.replace(".verdict.json", ".candidate.json")).read_bytes()
+        )
+        statement = check_verdict(verdict.read_text(), public, candidate=candidate).statement
+        assert statement.verdict is row.verdict
+        assert (candidate.polluter, candidate.incident.victim) == (
+            submission.polluter,
+            submission.victim,
+        )
+        assert candidate.handle == submission.handle
+        assert (candidate.image, candidate.project_tree) == (job["image"], job["source_tree"])
+        assert candidate.incident.repository.rstrip("/") == row.repository
+
+
+@pytest.mark.parametrize("name", sorted(PAIRED_COMPARISONS))
+def test_each_published_comparison_is_what_ow_compare_gives_for_its_table(name: str) -> None:
+    published = paired.Comparison.model_validate_json((PAIRED / f"{name}.json").read_bytes())
+    again = paired.compare(
+        _table(PAIRED_COMPARISONS[name]),
+        treatment=published.treatment,
+        control=published.control,
+        margin=published.margin,
+        seed=published.seed,
+        resamples=published.resamples,
+        confidence=published.confidence,
+    )
+    assert again == published
+    assert (published.margin, published.seed, published.resamples) == (0.1, 20261223, 10_000)
+
+
+def test_the_development_comparisons_say_what_the_runs_reported() -> None:
+    def load(name: str) -> paired.Comparison:
+        return paired.Comparison.model_validate_json((PAIRED / f"{name}.json").read_bytes())
+
+    plain = load("fixed-against-plain")
+    assert (plain.positives, plain.repositories) == (37, 35)
+    assert [arm.supported for arm in plain.arms] == [11, 11]
+    assert [arm.replays for arm in plain.arms] == [283, 326]
+    assert plain.decision is paired.Decision.NO_WORTHWHILE_BENEFIT
+    large, small = load("7b-against-fixed"), load("1.5b-against-fixed")
+    assert [arm.supported for arm in large.arms] == [3, 3]
+    assert large.runner_s_interval.lower > 0
+    assert small.difference == pytest.approx(-3 / 8)
+    assert small.interval.upper < 0
+    assert small.arms[0].replays_per_success is None

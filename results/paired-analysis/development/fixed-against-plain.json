@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "treatment": "fixed",
+  "control": "plain",
+  "margin": 0.1,
+  "seed": 20261223,
+  "resamples": 10000,
+  "confidence": 0.95,
+  "positives": 37,
+  "repositories": 35,
+  "controls": 0,
+  "arms": [
+    {
+      "arm": "fixed",
+      "supported": 11.0,
+      "rate": 0.2972972972972973,
+      "attempts": 37,
+      "refused": 1,
+      "witnesses": 25,
+      "no_claim": 0,
+      "replays": 283,
+      "runner_s": 277.114,
+      "api_microusd": 0,
+      "replays_per_success": 25.727272727272727,
+      "runner_s_per_success": 25.192181818181815,
+      "microusd_per_success": 0.0,
+      "control_claims": 0,
+      "control_supported": 0,
+      "control_claims_upper": null
+    },
+    {
+      "arm": "plain",
+      "supported": 11.0,
+      "rate": 0.2972972972972973,
+      "attempts": 37,
+      "refused": 1,
+      "witnesses": 25,
+      "no_claim": 0,
+      "replays": 326,
+      "runner_s": 262.523,
+      "api_microusd": 0,
+      "replays_per_success": 29.636363636363637,
+      "runner_s_per_success": 23.865727272727273,
+      "microusd_per_success": 0.0,
+      "control_claims": 0,
+      "control_supported": 0,
+      "control_claims_upper": null
+    }
+  ],
+  "difference": 0.0,
+  "interval": {
+    "lower": 0.0,
+    "upper": 0.0
+  },
+  "decision": "no_worthwhile_benefit",
+  "discordant": {
+    "treatment_higher": 0,
+    "control_higher": 0,
+    "both_supported": 11,
+    "neither_supported": 26,
+    "tied_partial": 0
+  },
+  "by_repository": [
+    {
+      "repository": "https://github.com/Cornices/cornice.ext.swagger",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/Netflix-Skunkworks/policyuniverse",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/Osirium/vcdriver",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/Poogles/limitediterables",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/Teamworksapp/pydbvolve",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/Varkal/chuda",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/Vnet-as/myr-base",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/WCraaS/wcraas_common",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/bwohlberg/sporco",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/cesar-rodriguez/terrascan",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/coinbase/coinbase-commerce-python",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/daknuett/ljson",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/djrobstep/logx",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/dowjones/tokendito",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/epsagon/epsagon-python",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/ganehag/pyMeterBus",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/huashengdun/webssh",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/identixone/identixone-python",
+      "incidents": 3,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/jamesevickery/l293d",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/jounderwood/django-hug",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/kade-robertson/config-better",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/kenkundert/engfmt",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/maboualidev/PyJsonFriendly",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/mehdisadeghi/clashogram",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/microsoft/knack",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/naorlivne/parse_it",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/ohke/sqs-polling",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/ozzywalsh/metcli",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/rochefort-lab/fissa",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/scikit-hep/scikit-hep",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/sjoerdk/anonapi",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/sushobhit27/multiindex",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/thegetty/crom",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/waqasbhatti/authnzerver",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/weka-io/easypy",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    }
+  ],
+  "leave_one_out": [
+    {
+      "repository": "https://github.com/Cornices/cornice.ext.swagger",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/Netflix-Skunkworks/policyuniverse",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/Osirium/vcdriver",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/Poogles/limitediterables",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/Teamworksapp/pydbvolve",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/Varkal/chuda",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/Vnet-as/myr-base",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/WCraaS/wcraas_common",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/bwohlberg/sporco",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/cesar-rodriguez/terrascan",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/coinbase/coinbase-commerce-python",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/daknuett/ljson",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/djrobstep/logx",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/dowjones/tokendito",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/epsagon/epsagon-python",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/ganehag/pyMeterBus",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/huashengdun/webssh",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/identixone/identixone-python",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/jamesevickery/l293d",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/jounderwood/django-hug",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/kade-robertson/config-better",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/kenkundert/engfmt",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/maboualidev/PyJsonFriendly",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/mehdisadeghi/clashogram",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/microsoft/knack",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/naorlivne/parse_it",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/ohke/sqs-polling",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/ozzywalsh/metcli",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/rochefort-lab/fissa",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/scikit-hep/scikit-hep",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/sjoerdk/anonapi",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/sushobhit27/multiindex",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/thegetty/crom",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/waqasbhatti/authnzerver",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/weka-io/easypy",
+      "estimate": 0.0
+    }
+  ],
+  "replays_median_difference": 0.0,
+  "replays_interval": {
+    "lower": -1.0,
+    "upper": 0.0
+  },
+  "runner_s_median_difference": 0.04300000000000015,
+  "runner_s_interval": {
+    "lower": -0.3979999999999997,
+    "upper": 0.35700000000000287
+  }
+}

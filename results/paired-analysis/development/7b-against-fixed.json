@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "treatment": "7b",
+  "control": "fixed",
+  "margin": 0.1,
+  "seed": 20261223,
+  "resamples": 10000,
+  "confidence": 0.95,
+  "positives": 8,
+  "repositories": 8,
+  "controls": 0,
+  "arms": [
+    {
+      "arm": "7b",
+      "supported": 3.0,
+      "rate": 0.375,
+      "attempts": 8,
+      "refused": 1,
+      "witnesses": 3,
+      "no_claim": 1,
+      "replays": 82,
+      "runner_s": 319.782,
+      "api_microusd": 0,
+      "replays_per_success": 27.333333333333332,
+      "runner_s_per_success": 106.594,
+      "microusd_per_success": 0.0,
+      "control_claims": 0,
+      "control_supported": 0,
+      "control_claims_upper": null
+    },
+    {
+      "arm": "fixed",
+      "supported": 3.0,
+      "rate": 0.375,
+      "attempts": 8,
+      "refused": 1,
+      "witnesses": 4,
+      "no_claim": 0,
+      "replays": 80,
+      "runner_s": 74.922,
+      "api_microusd": 0,
+      "replays_per_success": 26.666666666666668,
+      "runner_s_per_success": 24.974,
+      "microusd_per_success": 0.0,
+      "control_claims": 0,
+      "control_supported": 0,
+      "control_claims_upper": null
+    }
+  ],
+  "difference": 0.0,
+  "interval": {
+    "lower": 0.0,
+    "upper": 0.0
+  },
+  "decision": "no_worthwhile_benefit",
+  "discordant": {
+    "treatment_higher": 0,
+    "control_higher": 0,
+    "both_supported": 3,
+    "neither_supported": 5,
+    "tied_partial": 0
+  },
+  "by_repository": [
+    {
+      "repository": "https://github.com/Osirium/vcdriver",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/Varkal/chuda",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/WCraaS/wcraas_common",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/cesar-rodriguez/terrascan",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    },
+    {
+      "repository": "https://github.com/daknuett/ljson",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/epsagon/epsagon-python",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/huashengdun/webssh",
+      "incidents": 1,
+      "treatment": 0.0,
+      "control": 0.0
+    },
+    {
+      "repository": "https://github.com/kade-robertson/config-better",
+      "incidents": 1,
+      "treatment": 1.0,
+      "control": 1.0
+    }
+  ],
+  "leave_one_out": [
+    {
+      "repository": "https://github.com/Osirium/vcdriver",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/Varkal/chuda",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/WCraaS/wcraas_common",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/cesar-rodriguez/terrascan",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/daknuett/ljson",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/epsagon/epsagon-python",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/huashengdun/webssh",
+      "estimate": 0.0
+    },
+    {
+      "repository": "https://github.com/kade-robertson/config-better",
+      "estimate": 0.0
+    }
+  ],
+  "replays_median_difference": 0.0,
+  "replays_interval": {
+    "lower": 0.0,
+    "upper": 2.0
+  },
+  "runner_s_median_difference": 24.186,
+  "runner_s_interval": {
+    "lower": 16.893,
+    "upper": 49.31699999999999
+  }
+}
