@@ -147,7 +147,7 @@ def describe(ledger: Ledger, run_id: str) -> list[str]:
         f" deadline {utc(run.deadline_ms)}",
         f"  lease:     {_lease(ledger, run)}",
         f"  spent:     {_of(run.spent, run.limits)}",
-        f"  reserved:  {_charge(run.reserved) or 'nothing'}",
+        f"  reserved:  {charge_text(run.reserved) or 'nothing'}",
         f"  attempts:  {_attempts(attempts)}",
     ]
     for attempt in attempts:
@@ -155,7 +155,7 @@ def describe(ledger: Ledger, run_id: str) -> list[str]:
             when = attempt.dispatched_ms or attempt.reserved_ms
             lines.append(
                 f"  in flight: {attempt.kind.value} {attempt.key}, {attempt.state.value}"
-                f" {utc(when)}, worst case {_charge(attempt.worst)}"
+                f" {utc(when)}, worst case {charge_text(attempt.worst)}"
             )
     request = ledger.cancellation(run_id)
     if request is not None:
@@ -217,11 +217,12 @@ def _of(used: Charge, limits: Charge) -> str:
         f"{getattr(used, field)} of {getattr(limits, field)} {plural}"
         for field, _, plural in _UNITS
     ]
-    parts.append(f"{_dollars(used.api_microusd)} of {_dollars(limits.api_microusd)}")
+    parts.append(f"{dollars(used.api_microusd)} of {dollars(limits.api_microusd)}")
     return ", ".join(parts)
 
 
-def _charge(charge: Charge | dict[str, int]) -> str:
+def charge_text(charge: Charge | dict[str, int]) -> str:
+    """A charge in words, leaving out every dimension it does not use; empty for nothing."""
     values = charge if isinstance(charge, dict) else charge.model_dump()
     parts = [
         f"{values[field]} {one if values[field] == 1 else plural}"
@@ -229,11 +230,12 @@ def _charge(charge: Charge | dict[str, int]) -> str:
         if values.get(field)
     ]
     if values.get("api_microusd"):
-        parts.append(_dollars(values["api_microusd"]))
+        parts.append(dollars(values["api_microusd"]))
     return ", ".join(parts)
 
 
-def _dollars(microusd: int) -> str:
+def dollars(microusd: int) -> str:
+    """Micro-dollars as dollars: cents when that is exact, else every digit."""
     if microusd % 10_000 == 0:
         return f"${microusd / 1_000_000:.2f}"
     return f"${microusd / 1_000_000:.6f}"
@@ -251,17 +253,17 @@ def _event(event: LedgerEvent) -> str:
         case EventKind.PHASE_CHANGED:
             detail = f"{data['from']} -> {data['to']}"
         case EventKind.RESERVED:
-            detail = f"{data['kind']} {event.attempt_key}, worst case {_charge(data['worst'])}"
+            detail = f"{data['kind']} {event.attempt_key}, worst case {charge_text(data['worst'])}"
         case EventKind.COMMITTED:
-            cost = _charge(data["actual"]) or "nothing"
+            cost = charge_text(data["actual"]) or "nothing"
             receipt = data.get("receipt_digest")
             detail = f"{event.attempt_key}, cost {cost}"
             if receipt:
                 detail += f", receipt {receipt[:12]}"
         case EventKind.RELEASED:
-            detail = f"{event.attempt_key}, returned {_charge(data['returned'])}"
+            detail = f"{event.attempt_key}, returned {charge_text(data['returned'])}"
         case EventKind.LOST:
-            detail = f"{event.attempt_key}, charged {_charge(data['charged'])} in full"
+            detail = f"{event.attempt_key}, charged {charge_text(data['charged'])} in full"
         case EventKind.CLOSED:
             detail = f"as {data['verdict']}: {data['reason']}"
     return f"{event.seq:>4}  {at}  fence {event.fence}  {event.kind.value}  {detail}".rstrip()
