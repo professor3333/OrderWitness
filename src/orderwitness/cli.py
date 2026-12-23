@@ -679,9 +679,11 @@ def _add_publish_check_parser(
             "allowlisted repository and checks: write (ADR 0035). It needs the owner's accepted "
             "decision and an approval of exactly this check in force. The ledger records the "
             "publication before GitHub is asked; if an earlier attempt's answer was lost, the "
-            "commit's checks are searched first, so a check is never posted twice. Exit status "
-            "1 means nothing was published and why, 2 that the input was rejected, and 3 that "
-            "GitHub could not be reached."
+            "commit's checks are searched first, so a check is never posted twice. It is posted "
+            "only while GitHub shows its commit on a branch it was tested on, so a force-push "
+            "that dropped the commit stops it (ADR 0043). Exit status 1 means nothing was "
+            "published and why, 2 that the input was rejected, and 3 that GitHub could not be "
+            "reached."
         ),
     )
     publish.add_argument("bundle", type=Path, help="bundle directory")
@@ -694,6 +696,13 @@ def _add_publish_check_parser(
         type=Path,
         required=True,
         help="the installations to accept, each with its one repository, as JSON",
+    )
+    publish.add_argument(
+        "--branch",
+        help=(
+            "the branch the commit was tested on, for a finding no recorded delivery names; "
+            "the commit must still be on it"
+        ),
     )
     publish.add_argument("--app-client-id", required=True, help="the GitHub App's client ID")
     publish.add_argument(
@@ -1769,8 +1778,8 @@ def _run_publish_check(args: argparse.Namespace) -> int:
         raise InputError(str(error)) from error
     with _open_ledger(args.ledger) as ledger:
         try:
-            publication, check, outcome = publish_check(
-                ledger, args.bundle, trusted, app=app, allowlist=allowlist
+            publication, check, outcome, place = publish_check(
+                ledger, args.bundle, trusted, app=app, allowlist=allowlist, branch=args.branch
             )
         except BundleError as error:
             raise InputError(f"bundle rejected: {error}") from error
@@ -1782,6 +1791,8 @@ def _run_publish_check(args: argparse.Namespace) -> int:
             print("  the attempt is recorded; running this again looks for the check first")
             return EXIT_INFRASTRUCTURE
     print(f"check for {check.repository} at {check.sha[:12]}: {outcome}: {check.title}")
+    if place is not None:
+        print(f"  the commit is {place}")
     print(f"  {publication.html_url or f'check run {publication.check_run_id}'}")
     return EXIT_OK
 

@@ -15,7 +15,7 @@ from orderwitness.intake.github import GitHubApp
 from orderwitness.ledger.store import Ledger
 from tests.unit.intake.test_github import write_key
 from tests.unit.publish.helpers import github_bundle
-from tests.unit.publish.test_publisher import Checks
+from tests.unit.publish.test_publisher import DROPPED, Checks
 from tests.unit.verdicts import Keys, make_keys
 
 
@@ -65,6 +65,7 @@ def publish_argv(bundle: Bundle, tmp_path: Path, app_key: rsa.RSAPrivateKey) -> 
         f"--allowlist={allowlist}",
         "--app-client-id=Iv23liExample",
         f"--app-key={write_key(tmp_path / 'app.pem', app_key)}",
+        "--branch=main",
     ]
 
 
@@ -123,12 +124,46 @@ def test_publishing_posts_an_approved_check_once(
     assert main(approve_argv(bundle, tmp_path)) == 0
     capsys.readouterr()
     assert main(publish_argv) == 0
-    first, url = capsys.readouterr().out.splitlines()
+    first, place, url = capsys.readouterr().out.splitlines()
     assert first.endswith(": posted: Mechanism supported: env:FEATURE_FLAG")
+    assert place == "  the commit is on branch main"
     assert url == "  https://github.com/Owner/Project/runs/1"
     assert main(publish_argv) == 0
     assert ": already published: " in capsys.readouterr().out
     assert len(github.posts()) == 1
+
+
+def test_a_commit_its_branch_dropped_is_not_published(
+    bundle: Bundle,
+    tmp_path: Path,
+    publish_argv: list[str],
+    github: Checks,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert main(approve_argv(bundle, tmp_path)) == 0
+    capsys.readouterr()
+    github.branches = {"main": DROPPED}
+    assert main(publish_argv) == 1
+    assert capsys.readouterr().out == (
+        f"not published: commit {'a' * 12} is no longer on branch main (GitHub compares it as "
+        "diverged, 2 ahead). A check is posted only while its commit is on a branch it was "
+        "tested on (ADR 0043)\n"
+    )
+    assert github.posts() == []
+
+
+def test_without_a_delivery_or_a_branch_nothing_is_asked_of_github(
+    bundle: Bundle,
+    tmp_path: Path,
+    publish_argv: list[str],
+    github: Checks,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert main(approve_argv(bundle, tmp_path)) == 0
+    capsys.readouterr()
+    assert main([arg for arg in publish_argv if not arg.startswith("--branch")]) == 1
+    assert "name it with --branch" in capsys.readouterr().out
+    assert github.asked == []
 
 
 def test_an_outage_while_publishing_stops_with_status_3(
