@@ -1,0 +1,8 @@
+froze candidate 6619fa3280674b68
+  polluter: tests/test_wcraas_common.py::test_custom_env_load
+  victim:   tests/test_wcraas_common.py::test_default_env_load
+  handle:   env:COTTONTAIL_HOST
+  tree:     a9f79298e2a6407b
+  image:    sha256:d1d786ba1d18f127e9778514ed17e83958a638cec6cc3cb5ba0005dd5d6a0cd0
+next: have the independent verifier replay and sign it:
+  ow-verifier verify --candidate $RUN/wcraas_common-env.candidate.json --project workspaces/wcraas_common --out verdict.json

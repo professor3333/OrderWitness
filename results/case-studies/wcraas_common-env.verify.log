@@ -1,0 +1,13 @@
+verifier: ORDER WITNESS ONLY
+  candidate: 6619fa3280674b68
+  polluter:  tests/test_wcraas_common.py::test_custom_env_load
+  victim:    tests/test_wcraas_common.py::test_default_env_load
+  handle:    env:COTTONTAIL_HOST
+  schedule seed 1301522932, chosen by the verifier:
+    alone    3/3 pass
+    pair     3/3 target_fail
+    restore  0/3 pass
+    sham     3/3 target_fail
+    transfer 3/3 target_fail
+  signed by key 4f921ebf728ca770 as uid 501
+  wrote $RUN/wcraas_common-env.verdict.json

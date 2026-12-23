@@ -23,6 +23,7 @@ const RUN_TEXT = {
   "job-loop-policy6": "job loop, policy 6",
   "job-loop-policy7": "job loop, policy 7",
   "job-loop-plain": "job loop, plain search check",
+  "case-studies": "case studies",
 };
 const ARM_TEXT = {
   "fixed": "fixed policy",

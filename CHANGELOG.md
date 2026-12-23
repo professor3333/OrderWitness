@@ -21,6 +21,10 @@ projects.
 
 ### Results
 
+- A signed partial verdict on wcraas_common ([record](results/case-studies/README.md)). The polluter sets four
+  environment variables, and the claim names one, `env:COTTONTAIL_HOST`. Its transfer reproduced the failure 3 of 3,
+  but restoring it made the victim fail on the next assertion, 3 of 3, so the verifier signed order witness only, as
+  the controller-side check had found on 2026-12-06. The site lists it under a new run, "case studies".
 - A twelfth published hosted run reproduced all 16 bundles with `ow 0.7.0` at the commit tagged `v0.7.0`
   ([record](results/reproduction/2026-12-23-github-hosted.json)).
 

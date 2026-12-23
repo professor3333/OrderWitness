@@ -79,7 +79,7 @@ def test_each_job_carries_the_verdict_signed_for_its_own_claim(site: Path) -> No
     signed = {
         (row["run"], row["name"]): (row["handle"], row["verdict"])
         for row in evidence["verdicts"]
-        if row["run"] != "signed"
+        if str(row["run"]).startswith("job-loop")
     }
     carrying = [job for job in evidence["jobs"] if job["signed"] is not None]
     assert {
@@ -89,6 +89,18 @@ def test_each_job_carries_the_verdict_signed_for_its_own_claim(site: Path) -> No
     # A run with a fixed arm had that arm's claims signed; the other run had a new claim signed.
     arms = {(job["run"], job["arm"]) for job in carrying if job["arm"] != "fixed"}
     assert arms == {("job-loop-models", "1.5b")}
+
+
+def test_a_curator_s_verdict_is_listed_without_a_job(site: Path) -> None:
+    evidence = _evidence(site)
+    (row,) = [row for row in evidence["verdicts"] if row["run"] == "case-studies"]
+    assert (row["name"], row["handle"], row["verdict"]) == (
+        "wcraas_common-env",
+        "env:COTTONTAIL_HOST",
+        "order_witness_only",
+    )
+    assert row["arms"] == {"alone": 3, "pair": 3, "restore": 0, "sham": 3, "transfer": 3}
+    assert not any(job["run"] == "case-studies" for job in evidence["jobs"])
 
 
 def test_a_signed_verdict_that_no_job_claimed_stops_the_build(tmp_path: Path) -> None:

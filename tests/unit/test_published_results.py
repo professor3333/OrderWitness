@@ -1292,6 +1292,36 @@ def test_the_app_demonstration_names_no_local_path_and_records_the_failed_run() 
     assert [d["status_code"] for d in completed] == [202]
 
 
+CASE_STUDIES = REPO / "results" / "case-studies"
+
+
+def test_the_partial_verdict_on_wcraas_is_signed_and_restore_moves_the_failure() -> None:
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    signed = CASE_STUDIES / "signed"
+    candidate = Candidate.model_validate_json(
+        (signed / "wcraas_common-env.candidate.json").read_bytes()
+    )
+    verdict = (signed / "wcraas_common-env.verdict.json").read_text()
+    statement = check_verdict(verdict, public, candidate=candidate).statement
+    assert statement.verdict is Verdict.ORDER_WITNESS_ONLY
+    assert str(candidate.handle) == "env:COTTONTAIL_HOST"
+    assert statement.report is not None
+    seen: dict[str, set[tuple[str, str | None]]] = {}
+    for trial in statement.report.trials:
+        found = trial.observation.victim_signature
+        seen.setdefault(trial.recipe.value, set()).add(
+            (trial.observation.result.value, None if found is None else found.location)
+        )
+    target = ("target_fail", "tests/test_wcraas_common.py:20")
+    assert seen == {
+        "alone": {("pass", None)},
+        "pair": {target},
+        "restore": {("other_fail", "tests/test_wcraas_common.py:21")},
+        "sham": {target},
+        "transfer": {target},
+    }
+
+
 PULL_INTAKE = REPO / "results" / "pull-intake"
 
 
