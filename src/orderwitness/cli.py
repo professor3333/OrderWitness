@@ -47,6 +47,7 @@ from orderwitness.controller.job import (
     job_identity,
 )
 from orderwitness.controller.summary import summarize
+from orderwitness.evaluation import paired
 from orderwitness.existing_tool import NAME as TOOL_NAME
 from orderwitness.existing_tool import TIME_LIMIT_S as TOOL_TIME_LIMIT_S
 from orderwitness.existing_tool import (
@@ -200,6 +201,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_serve_parser(commands)
     _add_status_parser(commands)
     _add_report_parser(commands)
+    _add_compare_parser(commands)
     _add_backup_parsers(commands)
     _add_witness_parser(commands)
     _add_existing_tool_parser(commands)
@@ -971,6 +973,51 @@ def _add_report_parser(commands: argparse._SubParsersAction[argparse.ArgumentPar
     report.add_argument("--json", type=Path, help="also write the report to this file")
 
 
+def _add_compare_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    compare = commands.add_parser(
+        "compare",
+        help="compare two arms on the same incidents from a table of outcomes",
+        description=(
+            "Read a table of outcomes, one row per attempt of an arm on an incident, and compare "
+            "two of its arms on every incident (ADR 0049). An arm's score on a positive is the "
+            "share of its seeds that end with a mechanism the verifier supports. The report gives "
+            "both arms' rates, the mean paired difference with a percentile bootstrap interval "
+            "over repositories, the decision that interval and the margin give, the incidents "
+            "where the arms disagree, each repository's results, the estimate without each "
+            "repository, the paired medians of replays and runner seconds, false mechanism claims "
+            "on the controls with their upper bound, and what each supported mechanism cost. A "
+            "positive without an outcome for both arms is refused, never left out. Exit status 0 "
+            "means the comparison was made and 2 means the input was rejected."
+        ),
+    )
+    compare.add_argument("--outcomes", type=Path, required=True, help="the table of outcomes")
+    compare.add_argument("--treatment", required=True, metavar="ARM", help="the arm under test")
+    compare.add_argument("--control", required=True, metavar="ARM", help="the arm it is held to")
+    compare.add_argument(
+        "--margin",
+        type=float,
+        required=True,
+        help="the smallest gain in rate worth having, declared in advance, above 0 and at most 1",
+    )
+    compare.add_argument(
+        "--seed", type=int, required=True, help="the bootstrap's seed, declared before the run"
+    )
+    compare.add_argument(
+        "--resamples",
+        type=int,
+        default=paired.RESAMPLES,
+        metavar="N",
+        help=f"bootstrap resamples (default: {paired.RESAMPLES})",
+    )
+    compare.add_argument(
+        "--confidence",
+        type=float,
+        default=paired.CONFIDENCE,
+        help=f"the interval's confidence (default: {paired.CONFIDENCE})",
+    )
+    compare.add_argument("--json", type=Path, help="also write the comparison to this file")
+
+
 def _add_traces_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     traces = commands.add_parser(
         "traces",
@@ -1212,6 +1259,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "status": _run_status,
         "doctor": _run_doctor,
         "report": _run_report,
+        "compare": _run_compare,
         "backup": _run_backup,
         "restore": _run_restore,
         "witness": _run_witness,
@@ -2008,6 +2056,30 @@ def _run_doctor(args: argparse.Namespace) -> int:
     return EXIT_NEGATIVE if diagnosis.failed else EXIT_OK
 
 
+def _run_compare(args: argparse.Namespace) -> int:
+    try:
+        table = paired.Outcomes.model_validate_json(args.outcomes.read_bytes())
+    except OSError as error:
+        raise InputError(f"cannot read the outcomes: {error}") from error
+    except ValidationError as error:
+        raise InputError(f"invalid table of outcomes:\n{describe(error)}") from error
+    try:
+        comparison = paired.compare(
+            table.outcomes,
+            treatment=args.treatment,
+            control=args.control,
+            margin=args.margin,
+            seed=args.seed,
+            resamples=args.resamples,
+            confidence=args.confidence,
+        )
+    except paired.ComparisonError as error:
+        raise InputError(str(error)) from error
+    print("\n".join(paired.render(comparison)))
+    _write_report(args.json, comparison)
+    return EXIT_OK
+
+
 def _run_report(args: argparse.Namespace) -> int:
     if args.hours < 1:
         raise InputError("--hours must be at least 1")
@@ -2574,7 +2646,8 @@ def _write_report(
     | ReplayReport
     | ToolReport
     | ledger_report.Report
-    | doctor.Diagnosis,
+    | doctor.Diagnosis
+    | paired.Comparison,
 ) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
