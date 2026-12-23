@@ -81,7 +81,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | Job claims the verifier refused | **1 of 12** from the fixed policy in policy 4's two runs (ljson: the transfer could not be tested) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
 | Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 12th published clean-machine run, at the 0.7.0 release commit ([record](results/reproduction/2026-12-23-github-hosted.json)) |
-| Container boundaries that hold, probed from inside the guest | **18 of 18**; 15 of them fail without isolation (negative control) |
+| Container boundaries that hold, probed from inside the guest | **19 of 19**; 16 of them fail without isolation (negative control) |
 | What a pinned local model added over the fixed policy | **nothing yet**: on the 8 incidents that reach a model, the 7B claimed the same **3 of 3** verified mechanisms, and the 1.5B **0 of 3** ([results](results/job-loop-models/README.md)) |
 
 <sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-19.] All incidents are public, so contamination is graded HIGH. "Development"
@@ -317,7 +317,7 @@ partial verdict: a value that causes the failure, but not alone.
 ## Isolation, tested from inside
 
 Replays execute other people's test code, so every trial gets a fresh, locked-down container. Each boundary is
-verified **from inside the guest** by a probe that tries to break it ([all 18 probes](docs/architecture.md#isolation-verified-from-inside-the-guest)):
+verified **from inside the guest** by a probe that tries to break it ([all 19 probes](docs/architecture.md#isolation-verified-from-inside-the-guest)):
 
 | Boundary | Enforced by | Probe inside the guest |
 |:--|:--|:--|
@@ -325,7 +325,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 18 pr
 | Source | read-only bind mount; an incident may ask for a writable scratch copy in `/tmp` | writing to the project fails |
 | Filesystem | `--read-only` root, 512 MiB `/tmp` tmpfs | writing to `/usr/local` fails; `/tmp` works |
 | Host disk | read-only output directory holding only the files the recorder writes; `--ulimit fsize` at the scratch size | a new file in `/ow/out` is refused; the file size limit is 512 MiB |
-| Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, seccomp | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2` |
+| Privileges | uid 10001, `--cap-drop=ALL`, `no-new-privileges`, the engine's default seccomp profile less 14 syscalls ([ADR 0046](docs/decisions/0046-guest-seccomp-profile.md)) | no capabilities, `NoNewPrivs: 1`, `Seccomp: 2`; reading process memory with `process_vm_readv` is refused |
 | Resources | 2 CPUs · 1.5 GiB without swap · 128 processes | cgroup `cpu.max`, `memory.max`, `memory.swap.max`, `pids.max` |
 | Host data | explicit environment only, no extra mounts | host canary variable absent; symlinks to a host file unreadable; engine socket absent |
 | Cleanup | killed by name on timeout and removed by the run; what a run killed outright leaves is found by `ow sweep` | no container outlives a run that ends normally, timed out or not |
@@ -333,8 +333,8 @@ verified **from inside the guest** by a probe that tries to break it ([all 18 pr
 > [!WARNING]
 > The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
 > [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and the engine's default seccomp profile. The [threat model](docs/threat-model.md) names the control and the test behind
-> each threat, prompt injection included.
+> and no VM per job. The [threat model](docs/threat-model.md) names the control and the test behind each threat, prompt
+> injection included.
 
 **What is in each image.** Every recipe image has a CycloneDX inventory beside its recipe, read from inside the image
 under the same boundary: its Python distributions and Debian packages. A test keeps each tied to its recipe's base,
@@ -437,7 +437,7 @@ the project asks for and supports the real one ([ADR 0041](docs/decisions/0041-h
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms signed on eight repositories, six from the pre-registered sample; the job loop runs incidents end to end; a dedicated OS account for the verifier remains |
 | ✅ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index and its two tools built and measured on development incidents (ADR 0029), and offered to a model by the opt-in policy 7, measured with the 1.5B: no verified mechanism (ADR 0030) |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
-| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done; a hostile project run end to end, every forbidden request refused (ADR 0041); bounded guest writes; every recipe image inventoried and scanned (ADR 0045) |
+| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done; a hostile project run end to end, every forbidden request refused (ADR 0041); bounded guest writes; every recipe image inventoried and scanned (ADR 0045); a seccomp profile narrowed from the engine default (ADR 0046) |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
 | ✅ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037); jobs and verifications traced (ADR 0038); a rollback to 0.5.0 rehearsed (ADR 0039); a worker taking deliveries to their jobs (ADR 0040); demonstrated end to end on an owned repository ([results](results/github-app-demonstration/README.md)) |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
@@ -598,6 +598,7 @@ uv run ow-curate scan --out results/image-scan/<date>/report.json   # ask OSV ab
 | [0043](docs/decisions/0043-checks-follow-their-branch.md) | A check is posted only while GitHub shows its commit on a branch it was tested on (its recorded runs' branches, or one the owner names), so a force-push that dropped the commit stops it; a deleted branch counts only through the default branch |
 | [0044](docs/decisions/0044-guest-output-expires.md) | What a guest printed is kept beside its receipt, outside the digest the ledger commits, so `ow purge` can remove it once its replay settled a week ago (by the ledger's clock) and the job still replays; backups leave it out |
 | [0045](docs/decisions/0045-guest-image-inventory-and-scan.md) | Every recipe image has a CycloneDX inventory read from inside it, tied to its recipe's pins; a dated OSV scan informs an image's approval and never blocks it |
+| [0046](docs/decisions/0046-guest-seccomp-profile.md) | Guests run under the engine's default seccomp profile less fourteen syscalls (process inspection, native AIO and four others), derived in code from the pinned upstream file |
 </details>
 
 ## Limitations

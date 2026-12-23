@@ -79,3 +79,16 @@ a finding. Its syscall is put back, with the reason recorded here.
   that guests may call, including a call a newer runtime starts to need. Following a newer default means deriving the
   profile again from that version's file, and amending this ADR.
 - A project that needs one of the fourteen calls cannot be replayed until this ADR is amended for it.
+
+## Amendments
+
+- **2026-12-23: measured; no syscall is put back** ([results](../../results/guest-seccomp/README.md)).
+  - At `3fe5f2e`, all 76 benchmark incidents were confirmed under the profile: 72 in a run two at a time, and the 4
+    others when run again one at a time. Every trial that fell short did so through time on a loaded machine: 6 hit
+    the 15 s limit, and one timing-dependent failure did not happen. Run the same way under the engine default, one of
+    the four lost a trial to time as well.
+  - All 16 published bundles reproduced under the profile, on a GitHub-hosted runner (Linux, x86_64) and on this
+    machine (macOS, arm64), so the restore, sham and transfer arms ran under it.
+  - The locked set's 12 negative controls keep their kind under it. 11 drew byte-identical incidents, and
+    pyTrnsysType's published incident still passes; its re-draft differs for the reason the locked set's page gives.
+  - No trial in any run failed with another signature, a setup error or a collection error.

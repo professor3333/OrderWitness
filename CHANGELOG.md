@@ -23,12 +23,27 @@ projects.
 ### Fixed
 
 - The threat model still counted 16 boundary probes, 13 failing without isolation, and had no row for the host's disk.
+- The architecture page repeated its trust-model warning as a plain paragraph.
+
+### Security
+
+- Guests run under the engine's default seccomp profile less fourteen syscalls: `ptrace`, `process_vm_readv` and
+  `process_vm_writev`, which the default allows on any kernel from 4.8; Linux native asynchronous I/O; `vmsplice`;
+  `remap_file_pages`; `name_to_handle_at`; and `fanotify_mark`. The upstream profile is kept verbatim and pinned, and
+  the guests' profile is derived from it in code
+  ([ADR 0046](docs/decisions/0046-guest-seccomp-profile.md), [#187](https://github.com/professor3333/OrderWitness/issues/187)).
+  A new boundary probe reads its own memory with `process_vm_readv`: the engine default allows it, the guests' profile
+  refuses it, and it fails without isolation. 19 of 19 probes hold, and 16 fail without isolation.
 
 ### Results
 
 - [The first scan of the 86 recipe image inventories](results/image-scan/README.md): 680 distinct packages asked about,
   232 with advisories, and advisories in every image, in locked packages and in the base images' `pip`, `setuptools`
   and `wheel`.
+- [The benchmark under the guests' seccomp profile](results/guest-seccomp/README.md): all 76 incidents confirmed (4 of
+  them when run again one at a time, after trials ran out of time on a loaded machine), all 16 bundles reproduced on a
+  hosted runner and on this machine, and the locked set's 12 controls kept their kind. No trial failed because of the
+  profile.
 
 ## [0.8.0] - 2026-12-23
 

@@ -59,7 +59,7 @@ the model ignored it, but the grammar offered no shell action anyway ([results](
 
 Replays run each project's own tests, which can do anything their author wrote. Each trial gets a fresh container,
 and every boundary is probed from inside it. The same probes, run without the container, are the negative control:
-15 of the 18 fail there, which shows they catch a missing boundary.
+16 of the 19 fail there, which shows they catch a missing boundary.
 
 | Threat | Control | Test, in `tests/integration/container/test_boundary.py` |
 |:--|:--|:--|
@@ -67,6 +67,7 @@ and every boundary is probed from inside it. The same probes, run without the co
 | Changing the project or the image | read-only source mount and root filesystem; a 512 MiB `/tmp` | `test_project_source_is_read_only`, `test_root_filesystem_is_read_only`, `test_scratch_tmp_is_writable` |
 | Filling the host's disk | a read-only output directory holding only the recorder's files; `--ulimit fsize` at the scratch size | `test_the_output_directory_takes_no_new_file`, `test_no_file_can_grow_past_the_scratch_size` |
 | Escalating privileges | uid 10001, no capabilities, `no-new-privileges`, seccomp | `test_runs_as_the_unprivileged_guest_user`, `test_no_capabilities_remain`, `test_privileges_cannot_be_regained`, `test_seccomp_filter_is_active` |
+| Inspecting or steering another process | the engine's default seccomp profile less 14 syscalls, among them `ptrace`, `process_vm_readv` and `process_vm_writev` ([ADR 0046](decisions/0046-guest-seccomp-profile.md)) | `test_process_memory_reads_are_refused` |
 | Exhausting the host | 2 CPUs, 1.5 GiB without swap, 128 processes; killed on timeout | `test_process_limit_is_enforced`, `test_memory_limit_is_enforced_without_swap`, `test_cpu_limit_is_enforced` |
 | Reading host data | explicit environment only; no extra mounts; no engine socket | `test_host_environment_is_absent`, `test_absolute_symlink_to_a_host_file_cannot_be_followed`, `test_relative_symlink_out_of_the_project_cannot_be_followed`, `test_container_engine_socket_is_absent` |
 
@@ -79,8 +80,9 @@ schemas. An event that carries a value where only a change flag belongs is rejec
 recorder writes, each capped at the scratch size by `--ulimit fsize`
 (`tests/integration/container/test_boundary.py`, ADR 0002's amendment of 2026-12-23).
 
-**Not covered yet:** VM-level isolation, a rootless engine, and a seccomp profile narrower than the engine's default
-([ADR 0002](decisions/0002-container-isolation-for-replays.md), [#187](https://github.com/professor3333/OrderWitness/issues/187)).
+**Not covered yet:** VM-level isolation and a rootless engine
+([ADR 0002](decisions/0002-container-isolation-for-replays.md)). The seccomp profile is a deny list on the engine's
+default, not an allowlist recorded from the guests ([ADR 0046](decisions/0046-guest-seccomp-profile.md)).
 
 ## Secrets and captured values
 

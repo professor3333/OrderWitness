@@ -45,7 +45,8 @@ pin every flag of the `docker create` command line.
   - The VM is shared across runs rather than disposable per job, and there is no VM-level kill timer yet.
   - The writable output directory is a host bind mount without a disk quota. The tmpfs is limited, but a test could
     still write to the output directory until the host disk fills. *(Closed 2026-12-23; see the amendments.)*
-  - The seccomp profile is the engine default, not a profile restricted to what pytest needs.
+  - The seccomp profile is the engine default, not a profile restricted to what pytest needs. *(Narrowed 2026-12-23
+    by fourteen syscalls, a deny list rather than a recorded allowlist; see the amendments.)*
   - Guest images are pinned and locked but not yet scanned or signed. *(Inventoried and scanned 2026-12-23, not
     signed; see the amendments.)*
 
@@ -98,3 +99,13 @@ pin every flag of the `docker create` command line.
     `setuptools` and `wheel` ([results](../../results/image-scan/README.md)). A finding informs an image's approval
     and does not block it. The boundary in this ADR, not the absence of advisories, is what protects the host.
   - The images are still not signed. Nothing reads an approval yet, and the intake profile pins an image ID.
+- **2026-12-23: a seccomp profile narrowed from the engine default**
+  ([ADR 0046](0046-guest-seccomp-profile.md), [#187](https://github.com/professor3333/OrderWitness/issues/187)).
+  - Every container now runs under the engine's default profile less fourteen syscalls. They are process inspection
+    (`ptrace`, `process_vm_readv`, `process_vm_writev`), native asynchronous I/O, `vmsplice`, `remap_file_pages`,
+    `name_to_handle_at` and `fanotify_mark`.
+  - The gap is narrowed, not closed as a recorded allowlist would close it: ADR 0046 explains why it is a deny list.
+  - A new probe reads its own memory with `process_vm_readv`. The guests' profile refuses it, the engine default
+    allows it, and it fails without isolation, so 19 probes hold inside and 16 fail outside.
+  - Every benchmark incident was confirmed again under the profile, and every published bundle reproduced under it on
+    a hosted runner. No trial failed because of the profile ([results](../../results/guest-seccomp/README.md)).

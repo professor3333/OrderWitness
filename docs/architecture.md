@@ -56,6 +56,7 @@ probes catch a missing boundary.
 | no capabilities remain | ❌ | ✅ |
 | privileges cannot be regained | ❌ | ✅ |
 | seccomp filter active | ❌ | ✅ |
+| reading process memory refused (`process_vm_readv`) | ❌ | ✅ |
 | process limit enforced | ❌ | ✅ |
 | memory limit enforced, no swap | ❌ | ✅ |
 | CPU limit enforced | ❌ | ✅ |
@@ -64,14 +65,14 @@ probes catch a missing boundary.
 | relative symlink out of the project unreadable | ❌ | ✅ |
 | container engine socket absent | ❌ | ✅ |
 
+The seccomp profile is the engine's default less fourteen syscalls, among them `ptrace` and `process_vm_readv`
+([ADR 0046](decisions/0046-guest-seccomp-profile.md)). The memory-read probe is the one that tells the two apart: the
+engine default allows the read on any current kernel.
 
 > [!WARNING]
 > The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
 > [ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and the engine's default seccomp profile.
-
-The trust model is reviewed repositories, not untrusted pull requests, and a container shares its host's kernel.
-[ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps.
+> and no VM per job.
 
 ## Components
 
