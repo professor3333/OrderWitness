@@ -100,8 +100,11 @@ from orderwitness.ledger.backup import (
 )
 from orderwitness.ledger.cancel import CancelOutcome, CancelReport, cancel
 from orderwitness.ledger.decisions import DecisionStore
+from orderwitness.ledger.durable import ReceiptStoreError
 from orderwitness.ledger.errors import LedgerError, UnknownRunError
 from orderwitness.ledger.metered import MeteredSearch, ReceiptStore, metered_search
+from orderwitness.ledger.purge import DEFAULT_DAYS as PURGE_DEFAULT_DAYS
+from orderwitness.ledger.purge import Retention, purge, retention
 from orderwitness.ledger.records import (
     CANCEL_REASON_MAX,
     Delivery,
@@ -110,7 +113,7 @@ from orderwitness.ledger.records import (
     digest,
 )
 from orderwitness.ledger.resume import ReceiptLookup, any_receipt
-from orderwitness.ledger.store import Ledger
+from orderwitness.ledger.store import Ledger, wall_clock_ms
 from orderwitness.model_smoke import describe as describe_smoke
 from orderwitness.model_smoke import smoke_local_model
 from orderwitness.models.candidate import Candidate
@@ -205,6 +208,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_review_parser(commands)
     _add_model_smoke_parser(commands)
     _add_sweep_parser(commands)
+    _add_purge_parser(commands)
     _add_traces_parser(commands)
     return parser
 
@@ -932,6 +936,33 @@ def _add_sweep_parser(commands: argparse._SubParsersAction[argparse.ArgumentPars
     sweep.add_argument("--docker", default="docker", help=argparse.SUPPRESS)
 
 
+def _add_purge_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    purging = commands.add_parser(
+        "purge",
+        help="list, or remove, the guest output kept beside a ledger's receipts once it is old",
+        description=(
+            "A replay's receipt keeps what the guest printed in a file of its own, which may hold "
+            "values of the project's state. Nothing reads it once the replay is over, so it can "
+            "go without changing anything the ledger committed, and the job still replays "
+            "(ADR 0044). This lists the outputs whose replay settled at least --days ago, by the "
+            "ledger's own record, and removes them with --remove. Outputs of replays still going "
+            "are left alone. Receipts written by 0.7.0 or earlier keep their output inside and are "
+            "only counted. Nothing is written to the ledger. Exit status 0 means no output that "
+            "old is left and 1 means some are listed but were not removed. " + _EXIT_HELP
+        ),
+    )
+    purging.add_argument("--ledger", type=Path, required=True, help="the job ledger to purge")
+    purging.add_argument(
+        "--days",
+        type=int,
+        default=PURGE_DEFAULT_DAYS,
+        metavar="N",
+        help=f"only output from replays that settled at least N days ago (default: "
+        f"{PURGE_DEFAULT_DAYS}); 0 means all of it",
+    )
+    purging.add_argument("--remove", action="store_true", help="remove it, not only list it")
+
+
 def _add_verify_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     verify = commands.add_parser(
         "verify",
@@ -1114,6 +1145,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "review": _run_review,
         "model-smoke": _run_model_smoke,
         "sweep": _run_sweep,
+        "purge": _run_purge,
         "traces": _run_traces,
     }
     handler = handlers.get(args.command)
@@ -2062,6 +2094,73 @@ def _run_sweep(args: argparse.Namespace) -> int:
         print("next: remove them with\n  ow sweep --remove")
         return EXIT_NEGATIVE
     return EXIT_NEGATIVE if failed else EXIT_OK
+
+
+def _run_purge(args: argparse.Namespace) -> int:
+    if args.days < 0:
+        raise InputError("--days cannot be negative")
+    try:
+        reading = Ledger.read(args.ledger)
+    except LedgerError as error:
+        raise InputError(str(error)) from error
+    store = Path(f"{args.ledger}.receipts")
+    found = Retention((), 0, 0, 0)
+    with reading as ledger:
+        if store.is_dir():
+            try:
+                found = retention(
+                    ledger, ReceiptStore(store), now_ms=wall_clock_ms(), days=args.days
+                )
+            except ReceiptStoreError as error:
+                raise InputError(str(error)) from error
+    plural = "day" if args.days == 1 else "days"
+    age = f"settled at least {args.days} {plural} ago" if args.days else "settled so far"
+    outputs = len(found.expired)
+    if not outputs:
+        print(f"no guest output from a replay {age}")
+    else:
+        size = _size(sum(o.size for o in found.expired))
+        unnamed = sum(not o.named for o in found.expired)
+        print(
+            f"{outputs} guest {'output' if outputs == 1 else 'outputs'} ({size}) from replays "
+            f"{age}"
+            + (f"; {unnamed} named by no attempt here, aged by file time" if unnamed else "")
+        )
+    failed = purge(found.expired) if args.remove and outputs else ()
+    if args.remove and outputs:
+        print(f"  removed {outputs - len(failed)}")
+        for output in failed:
+            print(f"  NOT removed: {output.path.name}")
+    kept = []
+    if found.younger:
+        kept.append(f"{found.younger} younger {'one' if found.younger == 1 else 'ones'}")
+    if found.unsettled:
+        kept.append(f"{found.unsettled} of replays still going")
+    if kept:
+        print(f"kept: {', '.join(kept)}")
+    if found.inside:
+        holds = (
+            "receipt holds its output inside, so it was"
+            if found.inside == 1
+            else "receipts hold their output inside, so they were"
+        )
+        print(
+            f"{found.inside} older {holds} left alone: removing the output would break the "
+            "digest the ledger committed"
+        )
+    if outputs and not args.remove:
+        print("next: remove them with")
+        print(f"  ow purge --ledger {args.ledger} --days {args.days} --remove")
+        return EXIT_NEGATIVE
+    return EXIT_NEGATIVE if failed else EXIT_OK
+
+
+def _size(size: int) -> str:
+    if size < 1024:
+        return f"{size} B"
+    if size < 1024 * 1024:
+        return f"{size / 1024:.1f} KiB"
+    return f"{size / (1024 * 1024):.1f} MiB"
 
 
 def _age(age: timedelta) -> str:
