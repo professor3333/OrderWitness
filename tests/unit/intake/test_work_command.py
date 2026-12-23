@@ -20,6 +20,7 @@ from orderwitness.sandbox import ContainerRunnerError
 from tests.unit.intake.test_admit import ARCHIVE, IMAGE, profiles
 from tests.unit.intake.test_fetch import SHA, GitHub
 from tests.unit.intake.test_github import write_key
+from tests.unit.intake.test_pull import DeliveryLog, Logged
 from tests.unit.intake.test_snapshot import STORAGE as SOURCE_STORAGE
 from tests.unit.intake.test_snapshot import SourceHost
 from tests.unit.ledger.helpers import FakeClock
@@ -289,3 +290,69 @@ def test_repeated_passes_run_a_job_once_and_report_a_refusal_once(
     assert jobs.given == ([FIRST] if admitted else [])
     refused = [line for line in out if "not admitted yet" in line]
     assert len(refused) == (0 if admitted else 1)
+
+
+@dataclass
+class WithLog:
+    """GitHub with the App's delivery log beside what a fetch and a snapshot ask for."""
+
+    log: DeliveryLog
+    rest: Both = field(default_factory=Both)
+
+    def __call__(
+        self, method: str, url: str, headers: Mapping[str, str], body: bytes | None, limit: int
+    ) -> HttpResponse:
+        if "/app/hook/deliveries" in url:
+            return self.log(method, url, headers, body, limit)
+        return self.rest(method, url, headers, body, limit)
+
+
+def pulling(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> tuple[WithLog, list[str]]:
+    secret = tmp_path / "webhook-secret"
+    secret.write_text("a webhook secret\n")
+    secret.chmod(0o600)
+    stored = Logged(1, FIRST, {}, b"{}", b"a webhook secret", installation=7)
+    stand_in = WithLog(DeliveryLog([stored]))
+    monkeypatch.setattr(cli, "GitHubApp", partial(GitHubApp, transport=stand_in))
+    return stand_in, [f"--pull-secret-file={secret}"]
+
+
+def test_a_pass_with_a_pull_secret_pulls_first_then_goes_on(
+    argv: list[str],
+    engine: Engine,
+    jobs: Jobs,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    github, pull = pulling(monkeypatch, tmp_path)
+    assert main([*argv, *pull]) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out[0].startswith("pulled 0 new deliveries from 1 logged attempt; 1 skipped")
+    assert out[1].startswith(f"delivery {FIRST}: captured: ")
+    assert jobs.given == [FIRST]
+    assert github.log.details() == []
+
+
+def test_an_outage_while_pulling_ends_the_pass_before_any_fetch(
+    argv: list[str],
+    engine: Engine,
+    jobs: Jobs,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    github, pull = pulling(monkeypatch, tmp_path)
+    github.log.outage_at = 0
+    assert main([*argv, *pull]) == 3
+    assert capsys.readouterr().out.startswith("ow pull: stopped, GitHub is unavailable: ")
+    assert (github.rest.runs.asked, jobs.given) == ([], [])
+
+
+def test_a_pull_secret_others_may_read_is_refused_before_any_pass(
+    argv: list[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    github, pull = pulling(monkeypatch, tmp_path)
+    (tmp_path / "webhook-secret").chmod(0o644)
+    assert main([*argv, *pull]) == 2
+    assert github.log.paths == []

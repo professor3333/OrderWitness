@@ -65,6 +65,7 @@ from orderwitness.intake.github import (
 )
 from orderwitness.intake.listener import PATH as WEBHOOK_PATH
 from orderwitness.intake.listener import WebhookServer, is_loopback
+from orderwitness.intake.pull import Pulled, PullReport, pull_deliveries
 from orderwitness.intake.snapshot import (
     ArchiveError,
     missing_trees,
@@ -182,6 +183,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_investigate_parser(commands)
     _add_cancel_parser(commands)
     _add_capture_parser(commands)
+    _add_pull_parser(commands)
     _add_fetch_parser(commands)
     _add_snapshot_parser(commands)
     _add_work_parser(commands)
@@ -474,6 +476,44 @@ def _add_capture_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
     capture.add_argument("--out", type=Path, required=True, help="where to write the incident")
 
 
+def _add_pull_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    pull = commands.add_parser(
+        "pull",
+        help="take new deliveries from the GitHub App's own delivery log, with nothing listening",
+        description=(
+            "Read the App's webhook delivery log with its own JWT and, oldest first, give each "
+            "delivery the ledger has not stored to the same judgment as ow serve and ow intake "
+            "(ADR 0042). GitHub logs every delivery for three days, whether or not it arrived, "
+            "so the webhook URL may point anywhere. The logged payload is serialized compactly and "
+            "used only if those bytes carry the logged signature under the webhook secret; one "
+            "that does not is refused and not stored. Pings and deliveries naming no installation "
+            "are skipped. Exit status 1 means a delivery was refused or GitHub refused a request, "
+            "and 3 that GitHub could not be reached; what was stored before stays stored, and "
+            "running it again goes on. " + _EXIT_HELP
+        ),
+    )
+    pull.add_argument("--ledger", type=Path, required=True, help="the job ledger")
+    pull.add_argument(
+        "--allowlist",
+        type=Path,
+        required=True,
+        help="the installations to accept, each with its one repository, as JSON",
+    )
+    pull.add_argument(
+        "--secret-file",
+        type=Path,
+        required=True,
+        help="the App's webhook secret, in a file only its owner may read (chmod 600)",
+    )
+    pull.add_argument("--app-client-id", required=True, help="the GitHub App's client ID")
+    pull.add_argument(
+        "--app-key",
+        type=Path,
+        required=True,
+        help="the App's private key (PEM), in a file only its owner may read (chmod 600)",
+    )
+
+
 def _add_fetch_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     fetch = commands.add_parser(
         "fetch",
@@ -545,7 +585,9 @@ def _add_work_parser(commands: argparse._SubParsersAction[argparse.ArgumentParse
         help="take recorded deliveries through fetch, snapshot and their job",
         description=(
             "One pass over the ledger, or one pass every --every seconds until stopped "
-            "(ADR 0040): fetch every recorded delivery not yet fetched, as ow fetch does; "
+            "(ADR 0040): with --pull-secret-file, first take new deliveries from the App's "
+            "delivery log, as ow pull does; fetch every recorded delivery not yet fetched, as ow "
+            "fetch does; "
             "snapshot every captured commit without a tree, as ow snapshot does; then run the "
             "job of every delivery the profiles admit, in arrival order, as ow investigate "
             "--delivery does, with the fixed policy. A delivery not yet admitted is reported "
@@ -580,6 +622,15 @@ def _add_work_parser(commands: argparse._SubParsersAction[argparse.ArgumentParse
         type=int,
         metavar="SECONDS",
         help=f"repeat the pass every SECONDS (at least {MIN_EVERY_S}) until stopped",
+    )
+    work.add_argument(
+        "--pull-secret-file",
+        type=Path,
+        metavar="SECRET_FILE",
+        help=(
+            "start each pass with ow pull, checking logged deliveries with this webhook secret "
+            "(chmod 600), so that no listener is needed (ADR 0042)"
+        ),
     )
     _add_trace_arg(work)
 
@@ -1031,6 +1082,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "investigate": _run_investigate,
         "cancel": _run_cancel,
         "capture": _run_capture,
+        "pull": _run_pull,
         "fetch": _run_fetch,
         "snapshot": _run_snapshot,
         "work": _run_work,
@@ -1402,6 +1454,44 @@ def _run_capture(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _run_pull(args: argparse.Namespace) -> int:
+    try:
+        secret = load_secret(args.secret_file)
+        allowlist = Allowlist.load(args.allowlist)
+        app = GitHubApp(args.app_client_id, load_app_key(args.app_key))
+    except IntakeConfigError as error:
+        raise InputError(str(error)) from error
+    refused = False
+    with _open_ledger(args.ledger) as ledger:
+        try:
+            for item in pull_deliveries(ledger, app, secret=secret, allowlist=allowlist):
+                if isinstance(item, Pulled):
+                    said = describe_answer(item.answer).split(": ", 1)[1]
+                    print(f"delivery {item.delivery_id} ({item.event}): {said}")
+                    refused |= item.answer.answer is DeliveryAnswer.REFUSED
+                    continue
+                print(_pull_summary(item))
+        except GitHubUnavailableError as error:
+            print(f"ow pull: stopped, GitHub is unavailable: {error}")
+            return EXIT_INFRASTRUCTURE
+        except GitHubRefusedError as error:
+            print(f"ow pull: stopped, GitHub refused: {error}")
+            return EXIT_NEGATIVE
+    return EXIT_NEGATIVE if refused else EXIT_OK
+
+
+def _pull_summary(report: PullReport) -> str:
+    new = "delivery" if len(report.pulled) == 1 else "deliveries"
+    logged = _counted(report.attempts, "logged attempt")
+    line = (
+        f"pulled {len(report.pulled)} new {new} from {logged}; {report.skipped} skipped "
+        "(stored before, pings or naming no installation)"
+    )
+    if not report.complete:
+        line += "\nthe log is longer than one pull reads; its oldest attempts were not read"
+    return line
+
+
 def _run_fetch(args: argparse.Namespace) -> int:
     try:
         allowlist = Allowlist.load(args.allowlist)
@@ -1496,6 +1586,8 @@ def _run_work(args: argparse.Namespace) -> int:
         Allowlist.load(args.allowlist)
         Profiles.load(args.profiles)
         load_app_key(args.app_key)
+        if args.pull_secret_file is not None:
+            load_secret(args.pull_secret_file)
     except IntakeConfigError as error:
         raise InputError(str(error)) from error
     reported: dict[str, str] = {}
@@ -1529,13 +1621,17 @@ def _run_work(args: argparse.Namespace) -> int:
 def _work_pass(
     args: argparse.Namespace, stop: Stop, reported: dict[str, str], finished: set[str]
 ) -> int:
-    """One pass: fetch, snapshot, then each admitted delivery's job, through the commands' code."""
+    """One pass: pull if asked, fetch, snapshot, then each admitted job, through the commands."""
     common = [
         f"--ledger={args.ledger}",
         f"--allowlist={args.allowlist}",
         f"--app-client-id={args.app_client_id}",
         f"--app-key={args.app_key}",
     ]
+    if args.pull_secret_file is not None:
+        status = main(["pull", *common, f"--secret-file={args.pull_secret_file}"])
+        if status in (EXIT_USAGE, EXIT_INFRASTRUCTURE):
+            return status
     with _open_ledger(args.ledger) as ledger:
         fetching = bool(ledger.unfetched())
     if fetching and (status := main(["fetch", *common])) != EXIT_OK:

@@ -85,6 +85,7 @@ class DeliveryLog:
 
     attempts: list[Logged]
     outage_at: int | None = None
+    """The attempt whose detail GitHub fails to give, or 0 for the list itself."""
     paths: list[str] = field(default_factory=list)
 
     def __call__(
@@ -93,6 +94,8 @@ class DeliveryLog:
         path = url.removeprefix("https://api.github.com")
         self.paths.append(path)
         if path.startswith(f"{LOG}?"):
+            if self.outage_at == 0:
+                return HttpResponse(503, {}, b"")
             listed = [a.listed() for a in sorted(self.attempts, key=lambda a: -a.attempt)]
             return HttpResponse(200, {}, json.dumps(listed).encode())
         attempt = int(path.removeprefix(f"{LOG}/"))
