@@ -38,6 +38,13 @@ projects.
   counts only if the commit reached the default branch. A commit a force-push dropped gets nothing posted, and its
   approval stays in force. A finding without a recorded delivery now needs `--branch`.
 
+### Fixed
+
+- The evaluation page said duplicate webhooks were not built. They are: a redelivery gets its first answer, and a
+  second delivery of the same workflow run attempt is recorded as already recorded
+  ([ADR 0031](docs/decisions/0031-webhook-intake.md)). The page now says so, and cites the force-push record for
+  stale commits.
+
 ### Results
 
 - A check withheld after a real force-push, on the demo repository ([record](results/force-push/README.md)). A red run
