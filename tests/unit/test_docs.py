@@ -119,6 +119,22 @@ def definitions(name: str) -> frozenset[str]:
     return frozenset(found)
 
 
+def _ours(path: str) -> bool:
+    """Whether a cited ``tests/`` path is in this repository's own test tree.
+
+    Case studies also name other projects' tests, which usually live under a ``tests/`` of
+    their own. A path in one of our test directories is ours whether or not the file exists,
+    so a mistyped citation is still reported. A path directly under ``tests/`` is ours only if
+    we track that file or directory. Anything else is another project's test, and is not
+    checked here.
+    """
+    rest = path.removeprefix("tests/")
+    directory, slash, _ = rest.partition("/")
+    if slash:
+        return any(name.startswith(f"tests/{directory}/") for name in tracked())
+    return _exists(path)
+
+
 def missing_tests(source: str) -> list[str]:
     """Cited tests that do not exist. ``…::name`` and ``::name`` cite the file named last."""
     missing = []
@@ -133,6 +149,9 @@ def missing_tests(source: str) -> list[str]:
                 continue
         else:
             path, _, name = cited.partition("::")
+            if not _ours(path):
+                last_file = None
+                continue  # another project's test, as a case study names it
             if path.endswith(".py"):
                 last_file = path
         if not _defined(path, name):
@@ -157,6 +176,18 @@ def test_the_checks_cover_the_documents_that_matter() -> None:
     assert {"README.md", "docs/threat-model.md", "docs/model_card.md"} <= set(living())
     assert FIRST_ADR not in living()
     assert "CHANGELOG.md" not in living()
+
+
+def test_only_this_repository_s_test_tree_is_checked_for_citations() -> None:
+    if not tracked():
+        pytest.skip("not a git checkout")
+    assert _ours("tests/unit/test_docs.py")
+    assert _ours("tests/unit/no_such_test_file.py")
+    assert _ours("tests/conftest.py")
+    assert _ours("tests/security")
+    assert not _ours("tests/test_wcraas_common.py")
+    assert not _ours("tests/test_wcraas_common.py:20")
+    assert not _ours("tests/api/test_api_client.py")
 
 
 @pytest.mark.parametrize("source", markdown())
