@@ -1,0 +1,320 @@
+[
+ {
+  "command": "ow-verifier init --key-dir keys",
+  "exit": 0,
+  "seconds": 0.339,
+  "lines": [
+   [
+    0.313,
+    "created verifier key in keys"
+   ],
+   [
+    0.313,
+    "  key id:     93d35d508ca66924f9a13b6c59ef91ab39e9750c80477197a5b335530d81aa4f"
+   ],
+   [
+    0.313,
+    "  public key: keys/verifier.pub"
+   ],
+   [
+    0.313,
+    "Share the public key; anyone can check verdicts with: ow check --public-key FILE ..."
+   ]
+  ]
+ },
+ {
+  "command": "ow investigate --project project --container orderwitness-guest:parse_it-886d7de --incident incident.json --ledger ledger.db --candidate candidate.json",
+  "exit": 0,
+  "seconds": 16.891,
+  "lines": [
+   [
+    16.806,
+    "job submitted a mechanism claim, by the fixed policy; it waits for the independent verifier"
+   ],
+   [
+    16.806,
+    "  polluter: test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case"
+   ],
+   [
+    16.806,
+    "  victim:   test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+   ],
+   [
+    16.806,
+    "  handle:   env:TEST_ENV"
+   ],
+   [
+    16.806,
+    "  run:      reac9f8ad8711d354"
+   ],
+   [
+    16.806,
+    "  model:    none; the fixed policy only"
+   ],
+   [
+    16.806,
+    "  steps:"
+   ],
+   [
+    16.806,
+    "    1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (872 ms)"
+   ],
+   [
+    16.806,
+    "    2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3226 ms)"
+   ],
+   [
+    16.806,
+    "    3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 1 alone\" -> {\"actual_order\":[1,13],\"event\":\"E3\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1911 ms)"
+   ],
+   [
+    16.806,
+    "    4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 1 again, while it is observed\" -> {\"actual_order\":[1,13],\"changed\":[],\"event\":\"E4\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (840 ms)"
+   ],
+   [
+    16.806,
+    "    5. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H1 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E5\",\"outcome\":\"pass\",\"restore_changed\":true,\"restored\":\"H1\",\"unexpected_nodes\":0} (533 ms)"
+   ],
+   [
+    16.807,
+    "    6. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"mechanism\",\"evidence_ids\":[\"E3\",\"E5\"],\"handle\":\"H1\",\"polluter\":1,\"span_ids\":[],\"victim\":13}} -> accepted"
+   ],
+   [
+    16.807,
+    "  decisions: 0 paid, 0 from the record; probes: 5 paid, 0 from the record"
+   ],
+   [
+    16.807,
+    "  spent:    5 of 24 replays, 0 of 12 decisions, 0 of 32000 input and 0 of 3000 output tokens"
+   ],
+   [
+    16.807,
+    "froze candidate bbccc59cff6c38f0 in candidate.json"
+   ],
+   [
+    16.807,
+    "next: have the independent verifier replay and sign it:"
+   ],
+   [
+    16.807,
+    "  ow-verifier verify --candidate candidate.json --project project --out verdict.json"
+   ]
+  ]
+ },
+ {
+  "command": "ow-verifier verify --key-dir keys --candidate candidate.json --project project --out verdict.json",
+  "exit": 0,
+  "seconds": 15.678,
+  "lines": [
+   [
+    15.584,
+    "verifier: MECHANISM SUPPORTED"
+   ],
+   [
+    15.584,
+    "  candidate: bbccc59cff6c38f0"
+   ],
+   [
+    15.584,
+    "  polluter:  test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case"
+   ],
+   [
+    15.584,
+    "  victim:    test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+   ],
+   [
+    15.584,
+    "  handle:    env:TEST_ENV"
+   ],
+   [
+    15.584,
+    "  schedule seed 1381590289, chosen by the verifier:"
+   ],
+   [
+    15.584,
+    "    alone    3/3 pass"
+   ],
+   [
+    15.584,
+    "    pair     3/3 target_fail"
+   ],
+   [
+    15.584,
+    "    restore  3/3 pass"
+   ],
+   [
+    15.584,
+    "    sham     3/3 target_fail"
+   ],
+   [
+    15.584,
+    "    transfer 3/3 target_fail"
+   ],
+   [
+    15.584,
+    "  signed by key 93d35d508ca66924 as uid 501"
+   ],
+   [
+    15.584,
+    "  wrote verdict.json"
+   ]
+  ]
+ },
+ {
+  "command": "ow export --verdict verdict.json --public-key keys/verifier.pub --out bundle",
+  "exit": 0,
+  "seconds": 0.619,
+  "lines": [
+   [
+    0.593,
+    "exported bundle bundle: mechanism_supported"
+   ],
+   [
+    0.593,
+    "  verdict.json   87b19dd2976c64b7  14222 bytes"
+   ],
+   [
+    0.593,
+    "  candidate.json 1f61a6b3fc38a963  2353 bytes"
+   ],
+   [
+    0.593,
+    "  verifier.pub   e57e42caa682545b  113 bytes"
+   ],
+   [
+    0.593,
+    "  report.md      8568d89603a0da87  2718 bytes"
+   ],
+   [
+    0.593,
+    "  manifest.json"
+   ],
+   [
+    0.593,
+    "next: read bundle/report.md, then replay it:"
+   ],
+   [
+    0.593,
+    "  ow replay bundle/manifest.json --project PATH --public-key keys/verifier.pub"
+   ]
+  ]
+ },
+ {
+  "command": "ow replay bundle/manifest.json --project project --public-key keys/verifier.pub",
+  "exit": 0,
+  "seconds": 17.159,
+  "lines": [
+   [
+    17.098,
+    "replay: REPRODUCED"
+   ],
+   [
+    17.098,
+    "  bundle:         bundle"
+   ],
+   [
+    17.098,
+    "  signed verdict: mechanism_supported"
+   ],
+   [
+    17.098,
+    "  replayed:       mechanism_supported (seed 1381590289)"
+   ],
+   [
+    17.098,
+    "    alone    signed 3/3, replayed 3/3 pass"
+   ],
+   [
+    17.098,
+    "    pair     signed 3/3, replayed 3/3 target_fail"
+   ],
+   [
+    17.098,
+    "    restore  signed 3/3, replayed 3/3 pass"
+   ],
+   [
+    17.098,
+    "    sham     signed 3/3, replayed 3/3 target_fail"
+   ],
+   [
+    17.098,
+    "    transfer signed 3/3, replayed 3/3 target_fail"
+   ]
+  ]
+ },
+ {
+  "command": "ow investigate --replay --project project --container orderwitness-guest:parse_it-886d7de --incident incident.json --ledger ledger.db",
+  "exit": 0,
+  "seconds": 0.595,
+  "lines": [
+   [
+    0.566,
+    "job submitted a mechanism claim, by the fixed policy; it waits for the independent verifier"
+   ],
+   [
+    0.566,
+    "  polluter: test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case"
+   ],
+   [
+    0.566,
+    "  victim:   test/test_prase_it.py::BaseTests::test_envvar_defined_false"
+   ],
+   [
+    0.566,
+    "  handle:   env:TEST_ENV"
+   ],
+   [
+    0.566,
+    "  run:      reac9f8ad8711d354 (run before; replayed from its receipts)"
+   ],
+   [
+    0.566,
+    "  model:    none; the fixed policy only"
+   ],
+   [
+    0.566,
+    "  steps:"
+   ],
+   [
+    0.566,
+    "    1. policy: {\"action\":\"probe\",\"args\":{\"recipe\":\"alone\",\"victim_id\":13}} predicting \"the victim passes alone\" -> {\"actual_order\":[13],\"event\":\"E1\",\"outcome\":\"pass\",\"unexpected_nodes\":0} (872 ms)"
+   ],
+   [
+    0.566,
+    "    2. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[0,1,2,3,4,5,6,7,8,9,10,11,12],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after the captured order, as in the incident\" -> {\"actual_order\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],\"event\":\"E2\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (3226 ms)"
+   ],
+   [
+    0.566,
+    "    3. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"pair\",\"victim_id\":13}} predicting \"the victim fails after test 1 alone\" -> {\"actual_order\":[1,13],\"event\":\"E3\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (1911 ms)"
+   ],
+   [
+    0.566,
+    "    4. policy: {\"action\":\"probe\",\"args\":{\"ordered_ids\":[1],\"recipe\":\"observe\",\"victim_id\":13}} predicting \"the victim fails after test 1 again, while it is observed\" -> {\"actual_order\":[1,13],\"changed\":[],\"event\":\"E4\",\"exception_type\":\"builtins.AssertionError\",\"failure_phase\":\"call\",\"outcome\":\"target_fail\",\"unexpected_nodes\":0} (840 ms)"
+   ],
+   [
+    0.566,
+    "    5. policy: {\"action\":\"probe\",\"args\":{\"handle\":\"H1\",\"ordered_ids\":[1],\"recipe\":\"restore\",\"victim_id\":13}} predicting \"restoring H1 after test 1 rescues the victim\" -> {\"actual_order\":[1,13],\"event\":\"E5\",\"outcome\":\"pass\",\"restore_changed\":true,\"restored\":\"H1\",\"unexpected_nodes\":0} (533 ms)"
+   ],
+   [
+    0.566,
+    "    6. policy: {\"action\":\"submit\",\"args\":{\"claim_level\":\"mechanism\",\"evidence_ids\":[\"E3\",\"E5\"],\"handle\":\"H1\",\"polluter\":1,\"span_ids\":[],\"victim\":13}} -> accepted"
+   ],
+   [
+    0.566,
+    "  decisions: 0 paid, 0 from the record; probes: 0 paid, 5 from the record"
+   ],
+   [
+    0.566,
+    "  spent:    5 of 24 replays, 0 of 12 decisions, 0 of 32000 input and 0 of 3000 output tokens"
+   ],
+   [
+    0.566,
+    "next: freeze it for the independent verifier with --candidate, or with"
+   ],
+   [
+    0.566,
+    "  ow freeze --incident incident.json --polluter test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case --handle env:TEST_ENV ..."
+   ]
+  ]
+ }
+]
