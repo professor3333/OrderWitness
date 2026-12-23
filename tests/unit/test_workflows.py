@@ -7,7 +7,12 @@ from pathlib import Path
 
 import pytest
 
-WORKFLOWS = sorted((Path(__file__).resolve().parents[2] / ".github" / "workflows").glob("*.yml"))
+from orderwitness.bundle.manifest import load_bundle
+from orderwitness.reproduce import load_recipes
+from orderwitness.verifier.signing import load_public_key
+
+REPO = Path(__file__).resolve().parents[2]
+WORKFLOWS = sorted((REPO / ".github" / "workflows").glob("*.yml"))
 
 
 def test_the_workflows_are_found() -> None:
@@ -32,3 +37,20 @@ def test_no_workflow_reads_a_secret_or_runs_on_pull_request_target(path: Path) -
     text = path.read_text()
     assert not re.search(r"\$\{\{\s*secrets\.", text)
     assert "pull_request_target" not in text
+
+
+def test_the_hosted_reproduction_checks_the_boundary_in_images_it_builds() -> None:
+    """ow doctor's canary runs only in images make reproduce has just built (ADR 0048)."""
+    text = (REPO / ".github" / "workflows" / "reproduce.yml").read_text()
+    named = re.findall(r"--image (\S+)", text)
+    assert named
+    assert "--json reproduce/doctor.json" in text
+    assert "reproduce/doctor.json\n" in text.split("upload-artifact", 1)[1]
+    public = load_public_key((REPO / "results" / "signed" / "verifier.pub").read_bytes())
+    recipes = load_recipes(REPO / "recipes")
+    built = set()
+    for manifest in (REPO / "results" / "bundles").glob("*/manifest.json"):
+        bundle = load_bundle(manifest, trusted_key=public)
+        repository = bundle.signed.statement.candidate.incident.repository.rstrip("/")
+        built.add(recipes[repository].tag)
+    assert set(named) <= built
