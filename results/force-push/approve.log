@@ -1,0 +1,32 @@
+check for professor3333/orderwitness-demo at 0e94978de518: Mechanism supported: env:DEMO_GREETING_STYLE
+  digest eb991a5c607b38bb9a671c128482fe71a9d1be13cc3e4be531e57cfd8e05f5e5
+  what will be posted, with the conclusion neutral:
+  | **Advisory.** This check never passes or fails a commit; CI does that. OrderWitness's independent verifier signed this finding, and the project's owner approved posting it.
+  | 
+  | | | |
+  | |:--|:--|
+  | | Verdict | mechanism supported |
+  | | Polluter | `tests/test_cli.py::test_the_cli_honours_the_loud_style` |
+  | | Victim | `tests/test_config.py::test_the_default_style_is_plain` |
+  | | State handle | `env:DEMO_GREETING_STYLE` |
+  | | Target failure | call phase · `builtins.AssertionError` · `tests/test_config.py:5` |
+  | 
+  | The victim passes alone and fails after the polluter. Restoring **`env:DEMO_GREETING_STYLE`** before the victim rescued it in every trial, a sham restore of an untouched key did not, and transferring only that value into a clean victim reproduced the failure. The handle is sufficient to explain this failure. Other shared state may be sufficient too. This supports triage; it is not a guarantee about any fix.
+  | 
+  | Five arms, 3 fresh trials each, in a schedule the verifier chose (seed 1551453644):
+  | 
+  | | Arm | Expected | Observed |
+  | |:--|:--|:--|
+  | | alone | `pass` | 3/3 |
+  | | pair | `target_fail` | 3/3 |
+  | | restore | `pass` | 3/3 |
+  | | sham | `target_fail` | 3/3 |
+  | | transfer | `target_fail` | 3/3 |
+  | 
+  | **Evidence.** Bundle `bundle`: manifest SHA-256 `cfa902b0b91dfb50c0b973c0f385ded5a847e57f7f151a09d82b3bcb8ed9ca2d`, verdict SHA-256 `2a9c35868b8b6102c1fd7ba0cbe40abbfbd4408d12e5c8b026c6ad5cf5f2e185`, signed by verifier key `4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b`.
+  | 
+  | ```bash
+  | ow check --verdict bundle/verdict.json --candidate bundle/candidate.json --public-key verifier.pub
+  | ow replay bundle/manifest.json --project PATH/TO/PROJECT --public-key verifier.pub
+  | ```
+approved by Niroj33 until 2026-12-24 05:29:07 UTC

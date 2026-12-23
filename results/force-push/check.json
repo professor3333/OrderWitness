@@ -1,0 +1,13 @@
+{
+  "repository": "professor3333/orderwitness-demo",
+  "sha": "0e94978de518520e375552a42706b8933956992f",
+  "name": "OrderWitness",
+  "title": "Mechanism supported: env:DEMO_GREETING_STYLE",
+  "status": "completed",
+  "conclusion": "neutral",
+  "digest": "eb991a5c607b38bb9a671c128482fe71a9d1be13cc3e4be531e57cfd8e05f5e5",
+  "approved": "approved by Niroj33 until 2026-12-24 05:29:07 UTC",
+  "completed_at": "2026-12-23T05:30:14Z",
+  "url": "https://github.com/professor3333/orderwitness-demo/runs/158329018376",
+  "app": "orderwitness-professor3333"
+}

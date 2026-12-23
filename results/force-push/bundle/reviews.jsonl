@@ -1,0 +1,1 @@
+{"schema_version":1,"sequence":0,"manifest_sha256":"cfa902b0b91dfb50c0b973c0f385ded5a847e57f7f151a09d82b3bcb8ed9ca2d","candidate_digest":"b72b3648857f1030dcd716c1db3a470c4e0dba0d5746a77a7ce3d94ed7cab233","decision":"accepted","reason":"reproduced by the verifier; the leak is the one written on purpose","reviewer":null,"recorded_at":"2026-12-23T05:29:07Z"}

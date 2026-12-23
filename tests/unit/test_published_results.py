@@ -1292,6 +1292,65 @@ def test_the_app_demonstration_names_no_local_path_and_records_the_failed_run() 
     assert [d["status_code"] for d in completed] == [202]
 
 
+FORCE_PUSH = REPO / "results" / "force-push"
+
+
+def test_the_force_push_demonstration_withheld_the_check_then_posted_it_once() -> None:
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    candidate = Candidate.model_validate_json((FORCE_PUSH / "candidate.json").read_bytes())
+    verdict = (FORCE_PUSH / "verdict.json").read_text()
+    statement = check_verdict(verdict, public, candidate=candidate).statement
+    assert statement.verdict is Verdict.MECHANISM_SUPPORTED
+    bundle = load_bundle(FORCE_PUSH / "bundle" / "manifest.json", trusted_key=public)
+    assert (FORCE_PUSH / "bundle" / "verdict.json").read_text() == verdict
+    reviewed = disposition(read_reviews(bundle))
+    assert reviewed is not None
+    assert reviewed.decision is Decision.ACCEPTED
+    _, check = load_check(FORCE_PUSH / "bundle", public)
+    assert check.sha == candidate.incident.revision
+    sha = check.sha[:12]
+    assert (FORCE_PUSH / "publish-1.log").read_text() == (
+        f"not published: commit {sha} is no longer on branch force-push-demo (GitHub compares "
+        "it as ahead, 1 ahead). A check is posted only while its commit is on a branch it was "
+        "tested on (ADR 0043)\nexit=1\n"
+    )
+    posted = (FORCE_PUSH / "publish-2.log").read_text().splitlines()
+    assert posted[0].endswith(f"at {sha}: posted: {check.title}")
+    assert posted[1] == "  the commit is on branch force-push-demo"
+    assert (
+        (FORCE_PUSH / "publish-3.log")
+        .read_text()
+        .splitlines()[0]
+        .endswith(f"at {sha}: already published: {check.title}")
+    )
+    made = json.loads((FORCE_PUSH / "check.json").read_text())
+    assert (made["digest"], made["sha"], made["conclusion"]) == (
+        check.digest(),
+        check.sha,
+        "neutral",
+    )
+    assert made["url"] == posted[2].strip()
+    updates = [
+        (a["activity_type"], a["before"], a["after"])
+        for a in json.loads((FORCE_PUSH / "branch-activity.json").read_text())
+    ]
+    main = "a0f727408603"
+    assert updates == [
+        ("branch_creation", "0" * 12, sha),
+        ("force_push", sha, main),
+        ("push", main, sha),
+    ]
+
+
+def test_the_force_push_demonstration_names_no_local_path() -> None:
+    for path in FORCE_PUSH.rglob("*"):
+        if path.is_file():
+            text = path.read_text()
+            assert "/Users/" not in text
+            assert "/home/" not in text
+            assert "~/" not in text
+
+
 CASE_STUDIES = REPO / "results" / "case-studies"
 
 

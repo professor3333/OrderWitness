@@ -1,0 +1,2 @@
+not published: commit 0e94978de518 is no longer on branch force-push-demo (GitHub compares it as ahead, 1 ahead). A check is posted only while its commit is on a branch it was tested on (ADR 0043)
+exit=1
