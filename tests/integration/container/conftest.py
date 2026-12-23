@@ -11,6 +11,7 @@ import pytest
 import orderwitness.bundle.replay
 import orderwitness.cli
 import orderwitness.curation.cli
+import orderwitness.doctor
 import orderwitness.verifier.service
 from orderwitness.sandbox import ContainerRunner
 from orderwitness.sandbox.container import RUN_LABEL
@@ -68,6 +69,7 @@ class PatientContainerRunner(ContainerRunner):
 
 RUNNER_BUILDERS = (
     orderwitness.cli,
+    orderwitness.doctor,
     orderwitness.verifier.service,
     orderwitness.bundle.replay,
     orderwitness.curation.cli,
