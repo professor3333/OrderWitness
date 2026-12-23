@@ -18,6 +18,8 @@ from orderwitness.intake.github import (
     API_VERSION,
     ARTIFACT_NAME,
     CHECK_NAME,
+    MAX_DELIVERY_PAGES,
+    MAX_LOGGED_BYTES,
     GitHubApp,
     GitHubRefusedError,
     GitHubUnavailableError,
@@ -366,3 +368,131 @@ def test_check_runs_stop_at_an_empty_page(key: rsa.RSAPrivateKey) -> None:
     github, stand_in = app(key, answer(200, {"total_count": 5, "check_runs": []}))
     assert github.check_runs(TOKEN, "owner/project", SHA) == ()
     assert len(stand_in.requests) == 1
+
+
+def logged(attempt: int, guid: str, event: str = "workflow_run", **fields: Any) -> dict[str, Any]:
+    item = {
+        "id": attempt,
+        "guid": guid,
+        "event": event,
+        "delivered_at": "2026-12-23T04:00:00Z",
+        "redelivery": False,
+        "installation_id": 7,
+        "status_code": 502,
+        "action": "completed",
+        "repository_id": 70,
+    }
+    return {**item, **fields}
+
+
+def next_page(cursor: str, host: str = "api.github.com") -> str:
+    return f'<https://{host}/app/hook/deliveries?per_page=100&cursor={cursor}>; rel="next"'
+
+
+def test_the_delivery_log_is_read_page_by_page_with_the_app_s_own_jwt(
+    key: rsa.RSAPrivateKey,
+) -> None:
+    github, stand_in = app(
+        key,
+        answer(200, [logged(12, "g-2"), logged(11, "g-1")], link=next_page("v1_11")),
+        answer(200, [logged(10, "g-1", redelivery=True)]),
+    )
+    log = github.hook_deliveries()
+    assert log.complete
+    assert [(d.id, d.guid, d.redelivery) for d in log.deliveries] == [
+        (12, "g-2", False),
+        (11, "g-1", False),
+        (10, "g-1", True),
+    ]
+    first, second = stand_in.requests
+    assert first.url == f"{API}/app/hook/deliveries?per_page=100"
+    assert second.url == f"{API}/app/hook/deliveries?per_page=100&cursor=v1_11"
+    for sent in stand_in.requests:
+        assert sent.method == "GET"
+        assert sent.headers["Authorization"].removeprefix("Bearer ") == app_jwt(CLIENT_ID, key, NOW)
+
+
+def test_only_the_next_link_s_cursor_is_used_never_its_url(key: rsa.RSAPrivateKey) -> None:
+    github, stand_in = app(
+        key,
+        answer(200, [logged(2, "g-2")], link=next_page("v1_2", host="elsewhere.invalid")),
+        answer(200, []),
+    )
+    github.hook_deliveries()
+    assert stand_in.requests[1].url == f"{API}/app/hook/deliveries?per_page=100&cursor=v1_2"
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        '<https://api.github.com/app/hook/deliveries?per_page=100>; rel="next"',
+        next_page("v1 2"),
+        next_page("v1_2&cursor=v1_3"),
+    ],
+)
+def test_a_next_link_without_one_plain_cursor_is_refused(key: rsa.RSAPrivateKey, link: str) -> None:
+    github, _ = app(key, answer(200, [logged(2, "g-2")], link=link))
+    with pytest.raises(GitHubRefusedError, match="no usable cursor"):
+        github.hook_deliveries()
+
+
+def test_a_log_longer_than_the_bound_is_read_up_to_it_and_said_to_be_incomplete(
+    key: rsa.RSAPrivateKey,
+) -> None:
+    pages = [
+        answer(200, [logged(100 - page, f"g-{page}")], link=next_page(f"v1_{page}"))
+        for page in range(MAX_DELIVERY_PAGES)
+    ]
+    github, stand_in = app(key, *pages)
+    log = github.hook_deliveries()
+    assert (log.complete, len(log.deliveries)) == (False, MAX_DELIVERY_PAGES)
+    assert len(stand_in.requests) == MAX_DELIVERY_PAGES
+
+
+@pytest.mark.parametrize("body", [{"items": []}, [{"id": 0, "guid": "g"}], b"not json"])
+def test_a_delivery_log_that_is_not_a_list_of_deliveries_is_refused(
+    key: rsa.RSAPrivateKey, body: Any
+) -> None:
+    github, _ = app(key, answer(200, body))
+    with pytest.raises(GitHubRefusedError, match="the delivery log"):
+        github.hook_deliveries()
+
+
+def test_a_logged_delivery_gives_its_headers_and_parsed_payload(key: rsa.RSAPrivateKey) -> None:
+    payload = {"action": "completed", "installation": {"id": 7}, "number": 1.5}
+    detail = {
+        "id": 12,
+        "guid": "g-2",
+        "request": {"headers": {"X-GitHub-Event": "workflow_run"}, "payload": payload},
+        "response": {"headers": {}, "payload": None},
+    }
+    github, stand_in = app(key, answer(200, detail))
+    request = github.hook_delivery(12)
+    assert (dict(request.headers), request.payload) == ({"X-GitHub-Event": "workflow_run"}, payload)
+    sent = stand_in.requests[0]
+    assert (sent.url, sent.limit) == (f"{API}/app/hook/deliveries/12", MAX_LOGGED_BYTES)
+    assert sent.headers["Authorization"].removeprefix("Bearer ") == app_jwt(CLIENT_ID, key, NOW)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        b"x" * (MAX_LOGGED_BYTES + 1),
+        b"[]",
+        {"request": {"payload": {}}},
+        {"request": {"headers": {"X-GitHub-Event": 1}, "payload": {}}},
+        {"request": {"headers": ["X-GitHub-Event"], "payload": {}}},
+    ],
+)
+def test_a_logged_delivery_that_is_too_large_or_not_a_request_is_refused(
+    key: rsa.RSAPrivateKey, body: Any
+) -> None:
+    github, _ = app(key, answer(200, body))
+    with pytest.raises(GitHubRefusedError, match="logged delivery 12"):
+        github.hook_delivery(12)
+
+
+def test_an_outage_while_reading_the_log_is_unavailable_not_refused(key: rsa.RSAPrivateKey) -> None:
+    github, _ = app(key, answer(503), answer(200, logged(1, "g")))
+    with pytest.raises(GitHubUnavailableError):
+        github.hook_deliveries()

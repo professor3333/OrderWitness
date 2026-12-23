@@ -1,4 +1,4 @@
-"""The GitHub App calls a fetch and a check need, and nothing else (ADRs 0034, 0035).
+"""The GitHub App calls a pull, a fetch and a check need, and nothing else (ADRs 0034, 0035, 0042).
 
 An App JWT is signed for each fetch or publication and exchanged for an
 installation token limited to one repository and the one permission the call
@@ -21,11 +21,11 @@ from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from orderwitness.intake.listener import is_loopback
 from orderwitness.intake.webhook import IntakeConfigError, read_private
@@ -42,6 +42,10 @@ MAX_SUMMARY_CHARS = 65_535
 MAX_CHECK_PAGES = 10
 TIMEOUT_S = 30
 MAX_JSON_BYTES = 1024 * 1024
+MAX_DELIVERY_PAGES = 20
+"""Pages of 100 read from the App's delivery log, which GitHub keeps for three days."""
+MAX_LOGGED_BYTES = 2 * 1024 * 1024
+"""A logged delivery holds its payload, which intake allows up to 1 MiB, with its headers."""
 JWT_BACKDATE_S = 60
 """GitHub recommends ``iat`` 60 seconds in the past, for clock drift."""
 JWT_LIFETIME_S = 9 * 60
@@ -175,6 +179,39 @@ class _CheckRuns(_Lenient):
 
 class _Token(_Lenient):
     token: str = Field(min_length=1, max_length=4096, pattern=r"^[\x21-\x7e]+$")
+
+
+class HookDelivery(_Lenient):
+    """One attempt in the App's delivery log; a redelivery is another attempt, same ``guid``."""
+
+    id: int = Field(ge=1)
+    guid: str = Field(min_length=1, max_length=64)
+    event: str = Field(min_length=1, max_length=64)
+    delivered_at: str = Field(max_length=64)
+    redelivery: bool = False
+    installation_id: int | None = Field(default=None, ge=1)
+    status_code: int | None = None
+
+
+_HOOK_DELIVERIES = TypeAdapter(tuple[HookDelivery, ...])
+_CURSOR = re.compile(r"[A-Za-z0-9_=-]{1,256}")
+
+
+@dataclass(frozen=True)
+class DeliveryLog:
+    """The attempts read from the App's delivery log, newest first."""
+
+    deliveries: tuple[HookDelivery, ...]
+    complete: bool
+    """False if the log had more than ``MAX_DELIVERY_PAGES`` pages, so the oldest were not read."""
+
+
+@dataclass(frozen=True)
+class LoggedRequest:
+    """A delivery as GitHub logged sending it: its headers, and its payload as parsed JSON."""
+
+    headers: Mapping[str, str]
+    payload: Any
 
 
 class GitHubApp:
@@ -316,6 +353,48 @@ class GitHubApp:
             raise GitHubRefusedError(201, "the check run (not the one that was posted)")
         return made
 
+    def hook_deliveries(self) -> DeliveryLog:
+        """The App's delivery log, newest first, read page by page with its own JWT."""
+        found: list[HookDelivery] = []
+        query = urlencode({"per_page": 100})
+        for _ in range(MAX_DELIVERY_PAGES):
+            jwt = app_jwt(self._client_id, self._key, int(self._clock()))
+            response = self._call("GET", f"/app/hook/deliveries?{query}", jwt, "the delivery log")
+            try:
+                found += _HOOK_DELIVERIES.validate_json(response.body)
+            except ValidationError as error:
+                raise GitHubRefusedError(
+                    response.status, "the delivery log (not the expected JSON)"
+                ) from error
+            try:
+                cursor = _next_cursor(response.headers.get("link"))
+            except ValueError as error:
+                raise GitHubRefusedError(response.status, f"the delivery log ({error})") from error
+            if cursor is None:
+                return DeliveryLog(tuple(found), complete=True)
+            query = urlencode({"per_page": 100, "cursor": cursor})
+        return DeliveryLog(tuple(found), complete=False)
+
+    def hook_delivery(self, attempt: int) -> LoggedRequest:
+        """One logged attempt's request: its headers and payload, bounded before it is parsed."""
+        jwt = app_jwt(self._client_id, self._key, int(self._clock()))
+        what = f"logged delivery {attempt}"
+        response = self._call(
+            "GET", f"/app/hook/deliveries/{int(attempt)}", jwt, what, limit=MAX_LOGGED_BYTES
+        )
+        if len(response.body) > MAX_LOGGED_BYTES:
+            raise GitHubRefusedError(response.status, f"{what} (over {MAX_LOGGED_BYTES} bytes)")
+        try:
+            request = json.loads(response.body)["request"]
+            headers, payload = request["headers"], request["payload"]
+        except (ValueError, TypeError, KeyError) as error:
+            raise GitHubRefusedError(response.status, f"{what} (not the expected JSON)") from error
+        if not isinstance(headers, dict) or not all(
+            isinstance(name, str) and isinstance(value, str) for name, value in headers.items()
+        ):
+            raise GitHubRefusedError(response.status, f"{what} (its headers are not strings)")
+        return LoggedRequest(headers, payload)
+
     def _call(
         self,
         method: str,
@@ -325,6 +404,7 @@ class GitHubApp:
         *,
         body: bytes | None = None,
         expect: int = 200,
+        limit: int = MAX_JSON_BYTES,
     ) -> HttpResponse:
         headers = {
             "Accept": "application/vnd.github+json",
@@ -334,7 +414,7 @@ class GitHubApp:
         }
         if body is not None:
             headers["Content-Type"] = "application/json"
-        response = self._transport(method, self._api + path, headers, body, MAX_JSON_BYTES)
+        response = self._transport(method, self._api + path, headers, body, limit)
         if response.status >= 500 or response.status == 429:
             raise GitHubUnavailableError(f"GitHub answered {response.status} to {what}")
         if response.status != expect:
@@ -349,6 +429,22 @@ def _parse[T: _Lenient](model: type[T], response: HttpResponse, what: str) -> T:
         return model.model_validate_json(response.body)
     except ValidationError as error:
         raise GitHubRefusedError(response.status, f"{what} (not the expected JSON)") from error
+
+
+def _next_cursor(link: str | None) -> str | None:
+    """The next page's cursor from a ``link`` header, or None on the last page.
+
+    Only the cursor is taken; the URL it came in is never followed.
+    """
+    for part in (link or "").split(","):
+        target, _, params = part.partition(";")
+        if 'rel="next"' not in params:
+            continue
+        cursors = parse_qs(urlsplit(target.strip().strip("<>")).query).get("cursor", [])
+        if len(cursors) != 1 or _CURSOR.fullmatch(cursors[0]) is None:
+            raise ValueError("the next page's link has no usable cursor")
+        return cursors[0]
+    return None
 
 
 def _json(value: Any) -> bytes:
