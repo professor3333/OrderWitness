@@ -308,7 +308,8 @@ accept its own claim.
 
 The [architecture page](docs/architecture.md) covers the processes, trust boundaries and every component. The case
 studies walk through [parse_it](docs/case-studies/parse_it.md) and
-[identixone-python](docs/case-studies/identixone-python.md) step by step.
+[identixone-python](docs/case-studies/identixone-python.md) step by step, and [ljson](docs/case-studies/ljson.md)
+shows a mechanism the verifier rejected each time it was claimed.
 
 ## Isolation, tested from inside
 

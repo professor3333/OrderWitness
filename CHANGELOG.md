@@ -11,6 +11,14 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- A case study of a rejected mechanism ([ljson](docs/case-studies/ljson.md)). Restoring a `data` binding rescues the
+  victim 3 of 3, and three deciders claimed it as the cause over five days. The verifier signed order witness only for
+  both distinct claims: once because the transfer's donor could not capture the binding, once because the transferred
+  value gave a different failure. The study sets out why a rescue is necessary but not sufficient, the reading that
+  fits all the controls, and what a single-handle verifier cannot test.
+
 ### Results
 
 - A twelfth published hosted run reproduced all 16 bundles with `ow 0.7.0` at the commit tagged `v0.7.0`
