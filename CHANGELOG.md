@@ -19,6 +19,12 @@ projects.
   writes a dated report ([ADR 0045](docs/decisions/0045-guest-image-inventory-and-scan.md)).
 - `ContainerRunner.run_script` runs a standard-library script in an image, in the replay boundary, and returns the
   one file it may write.
+- `ow report` reports on a job ledger's last hours without changing it: the runs and leases as they stand, then
+  intake, runs, attempts and their charge, replays per image and decisions per pinned model, from the receipts without
+  their output. It ends with what needs attention, such as a lease that ended with attempts in flight, a receipt that is
+  missing or changed, or a rise in failing replays, and exits 1 if anything does
+  ([ADR 0047](docs/decisions/0047-operating-report.md), [guide](docs/operations/daily-report.md),
+  [#198](https://github.com/professor3333/OrderWitness/issues/198)).
 
 ### Fixed
 
@@ -46,6 +52,9 @@ projects.
   profile.
 - A thirteenth published hosted run reproduced all 16 bundles with `ow 0.8.0` at the commit tagged `v0.8.0`
   ([record](results/reproduction/2026-12-23-github-hosted-2.json)).
+- [The operating report on four development ledgers](results/operating-report/README.md): it flags exactly the five
+  jobs the comparison's development run lost, finds every committed receipt with its digest, and gives the model run's
+  decision counts.
 
 ## [0.8.0] - 2026-12-23
 
