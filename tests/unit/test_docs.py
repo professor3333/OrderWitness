@@ -1,0 +1,169 @@
+"""The committed Markdown stays navigable: its links resolve and the tests it cites exist."""
+
+from __future__ import annotations
+
+import ast
+import re
+import shutil
+import subprocess
+from functools import cache
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+HEADING = re.compile(r"#+ (.*)")
+ANCHOR = re.compile(r'<a (?:id|name)="([^"]+)"')
+CITED_TEST = re.compile(r"`((?:tests/|…::|::)[^`\s]*)`")
+TEST_NAME = re.compile(r"[A-Za-z_]\w*(::[A-Za-z_]\w*)?")
+
+
+@cache
+def tracked() -> frozenset[str]:
+    """The files git tracks, so that a link to an ignored file that exists only here fails too."""
+    git = shutil.which("git")
+    if git is None:
+        return frozenset()
+    listed = subprocess.run([git, "ls-files", "-z"], cwd=REPO, capture_output=True, check=False)
+    if listed.returncode != 0:
+        return frozenset()
+    return frozenset(name for name in listed.stdout.decode().split("\0") if name)
+
+
+def _exists(path: str) -> bool:
+    """Whether git tracks the file, or a file in the directory, that ``path`` names."""
+    files = tracked()
+    directory = path.rstrip("/") + "/"
+    return path in files or any(name.startswith(directory) for name in files)
+
+
+def markdown() -> list[str]:
+    return sorted(name for name in tracked() if name.endswith(".md"))
+
+
+def living() -> list[str]:
+    """Docs kept true as the code changes; decision records and the changelog are dated."""
+    return [
+        name
+        for name in markdown()
+        if name in {"README.md", "CONTRIBUTING.md", "SECURITY.md"}
+        or (name.startswith("docs/") and not name.startswith("docs/decisions/"))
+    ]
+
+
+@cache
+def anchors(name: str) -> frozenset[str]:
+    """GitHub's anchors for a Markdown file's headings, and any explicit ``<a id>``."""
+    found: set[str] = set()
+    seen: dict[str, int] = {}
+    in_code = False
+    for line in (REPO / name).read_text().splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+        heading = None if in_code else HEADING.match(line)
+        if heading:
+            text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading[1])
+            slug = re.sub(r"[^\w\- ]", "", text.replace("`", "").replace("*", "").lower())
+            slug = slug.strip().replace(" ", "-")
+            count = seen.get(slug, 0)
+            seen[slug] = count + 1
+            found.add(f"{slug}-{count}" if count else slug)
+        found.update(ANCHOR.findall(line))
+    return frozenset(found)
+
+
+def _target(source: str, path: str) -> str | None:
+    """The tracked file or directory a relative link names, or None if it leaves the repository."""
+    target = (REPO / source).parent / path if path else REPO / source
+    try:
+        relative = target.resolve().relative_to(REPO)
+    except ValueError:
+        return None
+    return relative.as_posix()
+
+
+def _resolves(source: str, link: str) -> bool:
+    path, _, anchor = link.partition("#")
+    target = _target(source, path)
+    if target is None or not _exists(target):
+        return False
+    return not (anchor and target.endswith(".md")) or anchor in anchors(target)
+
+
+def broken_links(source: str) -> list[str]:
+    links = LINK.findall((REPO / source).read_text())
+    return [
+        link
+        for link in links
+        if not re.match(r"(https?|mailto):", link) and not _resolves(source, link)
+    ]
+
+
+@cache
+def definitions(name: str) -> frozenset[str]:
+    """A test file's top-level functions and classes, and each class's methods as ``C::m``."""
+    tree = ast.parse((REPO / name).read_text())
+    found: set[str] = set()
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+            found.add(node.name)
+        elif isinstance(node, ast.ClassDef):
+            found.add(node.name)
+            found.update(
+                f"{node.name}::{item.name}"
+                for item in node.body
+                if isinstance(item, ast.FunctionDef | ast.AsyncFunctionDef)
+            )
+    return frozenset(found)
+
+
+def missing_tests(source: str) -> list[str]:
+    """Cited tests that do not exist. ``…::name`` and ``::name`` cite the file named last."""
+    missing = []
+    last_file: str | None = None
+    for cited in CITED_TEST.findall((REPO / source).read_text()):
+        if cited.startswith(("…::", "::")):
+            path, name = last_file, cited.split("::", 1)[1]
+            if not TEST_NAME.fullmatch(name):
+                continue  # not a test: an address such as ::1, or an old pytest node ID
+            if path is None:
+                missing.append(cited)
+                continue
+        else:
+            path, _, name = cited.partition("::")
+            if path.endswith(".py"):
+                last_file = path
+        if not _defined(path, name):
+            missing.append(cited)
+    return missing
+
+
+def _defined(path: str, name: str) -> bool:
+    """Whether the cited file exists and, if a test is named, defines it (parameters aside)."""
+    if not _exists(path):
+        return False
+    return not name or re.sub(r"\[.*\]$", "", name) in definitions(path)
+
+
+FIRST_ADR = "docs/decisions/0001-dependency-free-in-guest-recorder.md"
+
+
+def test_the_checks_cover_the_documents_that_matter() -> None:
+    if not tracked():
+        pytest.skip("not a git checkout")
+    assert {"README.md", "docs/threat-model.md", FIRST_ADR} <= set(markdown())
+    assert {"README.md", "docs/threat-model.md", "docs/model_card.md"} <= set(living())
+    assert FIRST_ADR not in living()
+    assert "CHANGELOG.md" not in living()
+
+
+@pytest.mark.parametrize("source", markdown())
+def test_every_relative_link_points_at_a_tracked_file_and_heading(source: str) -> None:
+    assert broken_links(source) == []
+
+
+@pytest.mark.parametrize("source", living())
+def test_every_test_a_living_document_cites_exists(source: str) -> None:
+    assert missing_tests(source) == []
