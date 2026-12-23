@@ -23,6 +23,14 @@ projects.
   arms, what every job policy did on the incident, and why a cause spread over four keys cannot be claimed one key at a
   time.
 
+### Changed
+
+- `ow publish-check` posts a check only while GitHub shows its commit on a branch it was tested on
+  ([ADR 0043](docs/decisions/0043-checks-follow-their-branch.md)). The branches are those of the commit's recorded
+  workflow runs, or the one named with the new `--branch` option when no delivery recorded the commit. A deleted branch
+  counts only if the commit reached the default branch. A commit a force-push dropped gets nothing posted, and its
+  approval stays in force. A finding without a recorded delivery now needs `--branch`.
+
 ### Results
 
 - A signed partial verdict on wcraas_common ([record](results/case-studies/README.md)). The polluter sets four
