@@ -259,7 +259,11 @@ every approval and what was posted.
 
 This guide was followed once, on [`professor3333/orderwitness-demo`](https://github.com/professor3333/orderwitness-demo),
 from a failed CI run to a neutral check on its commit; the record, with every command's output, is in
-[results/github-app-demonstration](../../results/github-app-demonstration/README.md).
+[results/github-app-demonstration](../../results/github-app-demonstration/README.md). A later run on the same
+repository took a red run from the App's delivery log with nothing listening
+([results/pull-intake](../../results/pull-intake/README.md)). Another withheld an approved check while a force-push
+had dropped its commit, then posted it once the commit was back
+([results/force-push](../../results/force-push/README.md)).
 
 ## What each answer means
 

@@ -406,7 +406,10 @@ the project asks for and supports the real one ([ADR 0041](docs/decisions/0041-h
   neutral check on its commit ([results](results/github-app-demonstration/README.md)). `ow pull` takes deliveries from
   the App's own delivery log instead, so nothing has to listen: a red run on the same repository reached a mechanism
   claim in one `ow work --pull-secret-file` pass of 20 s, with the webhook pointing at an address that never answers
-  ([ADR 0042](docs/decisions/0042-pulling-deliveries.md), [results](results/pull-intake/README.md)).
+  ([ADR 0042](docs/decisions/0042-pulling-deliveries.md), [results](results/pull-intake/README.md)). A check is posted
+  only while its commit is on a branch it was tested on: after a real force-push dropped an approved finding's commit,
+  nothing was posted, and the same approval posted the check once the commit was back
+  ([ADR 0043](docs/decisions/0043-checks-follow-their-branch.md), [results](results/force-push/README.md)).
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model

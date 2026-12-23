@@ -33,6 +33,11 @@ projects.
 
 ### Results
 
+- A check withheld after a real force-push, on the demo repository ([record](results/force-push/README.md)). A red run
+  on a branch made for it was pulled, claimed and verified as mechanism supported, and its check approved. Then the
+  branch was force-pushed back to `main`. `ow publish-check` posted nothing, because the commit was ahead of its
+  branch. Once the branch held the commit again, the same approval posted one neutral check, and a third attempt said
+  `already published`.
 - A signed partial verdict on wcraas_common ([record](results/case-studies/README.md)). The polluter sets four
   environment variables, and the claim names one, `env:COTTONTAIL_HOST`. Its transfer reproduced the failure 3 of 3,
   but restoring it made the victim fail on the next assertion, 3 of 3, so the verifier signed order witness only, as
