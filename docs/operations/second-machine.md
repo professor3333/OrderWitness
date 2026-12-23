@@ -62,10 +62,15 @@ for anyone who can run it on their own computer.
 git clone https://github.com/professor3333/OrderWitness.git
 cd OrderWitness
 uv sync --frozen
+uv run ow doctor
 make reproduce
+uv run ow doctor --image orderwitness-guest:parse_it-886d7de
 ```
 
-The first run downloads and builds for a few minutes. Optionally, run `make check` to run the full test suite,
+`ow doctor` must report no `fail`. Before the run it checks the engine and the guests' seccomp profile; after it, a
+canary inside one of the images it built reports the replay boundary from the guest's side. A warning for an engine
+running as root or a machine below the blueprint's minimum does not stop the run. The first run downloads and builds
+for a few minutes. Optionally, run `make check` to run the full test suite,
 including the container tests, on that machine.
 
 ## Reading the result

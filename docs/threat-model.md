@@ -80,6 +80,15 @@ schemas. An event that carries a value where only a change flag belongs is rejec
 recorder writes, each capped at the scratch size by `--ulimit fsize`
 (`tests/integration/container/test_boundary.py`, ADR 0002's amendment of 2026-12-23).
 
+**A changed engine can be found before work is admitted.** `ow doctor --image IMAGE` runs a canary inside an image
+under the replay flags and compares 13 items with what the runner sets. Under the engine's default seccomp profile it
+fails on `process_vm_readv`
+(`tests/integration/container/test_doctor_in_container.py::test_under_the_engines_default_profile_the_canary_fails`),
+and outside a guest it fails too
+(`tests/unit/sandbox/test_canary.py::test_outside_a_guest_the_canary_reports_a_missing_boundary`). It checks less than
+the probes: not the file size limit, the CPU limit, symlinks out of the project or the engine socket
+([ADR 0048](decisions/0048-doctor.md)).
+
 **Not covered yet:** VM-level isolation and a rootless engine
 ([ADR 0002](decisions/0002-container-isolation-for-replays.md)). The seccomp profile is a deny list on the engine's
 default, not an allowlist recorded from the guests ([ADR 0046](decisions/0046-guest-seccomp-profile.md)).

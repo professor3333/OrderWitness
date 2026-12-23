@@ -25,6 +25,11 @@ projects.
   missing or changed, or a rise in failing replays, and exits 1 if anything does
   ([ADR 0047](docs/decisions/0047-operating-report.md), [guide](docs/operations/daily-report.md),
   [#198](https://github.com/professor3333/OrderWitness/issues/198)).
+- `ow doctor` checks a machine before it runs jobs: the engine answers and applies seccomp, and the guests' seccomp
+  profile is the one this build ships. With `--image`, a canary run under the replay flags reports from inside the
+  guest its user, capabilities, seccomp mode, writable paths, network and limits, and each must be what the runner
+  sets. With `--weights`, a model's file and the llama-server build must be its pin's
+  ([ADR 0048](docs/decisions/0048-doctor.md), [#200](https://github.com/professor3333/OrderWitness/issues/200)).
 
 ### Fixed
 

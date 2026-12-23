@@ -208,6 +208,7 @@ uv run ow review env-polluter-bundle --decision accepted --reason "reproduced lo
 
 | Command | What it does | Exit `0` | Exit `1` |
 |:--|:--|:--|:--|
+| `ow doctor` | Checks this machine before it runs jobs: the engine answers and applies seccomp (running as root is a warning), and the guests' seccomp profile is the pinned one. With `--image`, a canary inside the image reports what a guest gets, against what the runner sets: user, capabilities, `no_new_privs`, seccomp, a refused `process_vm_readv`, read-only root and project, loopback only, no name resolution, the process and memory limits. With `--weights`, a model's file and the llama-server build must be the pin's ([ADR 0048](docs/decisions/0048-doctor.md)) | nothing failed | a check failed |
 | `ow collect` | Lists node IDs in pytest's natural order without running them | collection complete | errors or no tests |
 | `ow confirm` | Victim alone ×3, then the full captured order ×3 | incident confirmed | not confirmed |
 | `ow search` | Narrows the captured order to a 1-minimal failing prefix, one replay per probe; `--strategy ranked` tests static suspects first; `--ledger` pays for each replay in the job ledger and resumes | polluter found | interaction, budget exhausted or not reproducible |
