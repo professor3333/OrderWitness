@@ -185,9 +185,9 @@ class HookDelivery(_Lenient):
     """One attempt in the App's delivery log; a redelivery is another attempt, same ``guid``."""
 
     id: int = Field(ge=1)
+    """Rises with the time of delivery."""
     guid: str = Field(min_length=1, max_length=64)
     event: str = Field(min_length=1, max_length=64)
-    delivered_at: str = Field(max_length=64)
     redelivery: bool = False
     installation_id: int | None = Field(default=None, ge=1)
     status_code: int | None = None

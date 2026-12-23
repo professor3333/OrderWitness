@@ -98,12 +98,16 @@ def _not_wanted(ledger: Ledger, listed: HookDelivery) -> bool:
 
 
 def _earliest_attempts(attempts: tuple[HookDelivery, ...]) -> list[HookDelivery]:
-    """Each delivery's first logged attempt, in the order GitHub delivered them."""
+    """Each delivery's first logged attempt, in the order GitHub delivered them.
+
+    GitHub's attempt IDs rise with the time of delivery. ``delivered_at`` is not compared:
+    its fractional seconds have a varying number of digits, so as text it can sort wrongly.
+    """
     first: dict[str, HookDelivery] = {}
     for attempt in attempts:
         if attempt.guid not in first or attempt.id < first[attempt.guid].id:
             first[attempt.guid] = attempt
-    return sorted(first.values(), key=lambda attempt: (attempt.delivered_at, attempt.id))
+    return sorted(first.values(), key=lambda attempt: attempt.id)
 
 
 def _answer(

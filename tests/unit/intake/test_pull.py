@@ -200,6 +200,32 @@ def test_deliveries_are_pulled_oldest_first(
     ]
 
 
+def test_the_order_is_by_attempt_id_not_by_the_delivery_time_as_text(
+    ledger: Ledger, key: rsa.RSAPrivateKey, secret: bytes
+) -> None:
+    """GitHub writes fractional seconds with as many digits as it likes: 07Z sorts after 07.5Z."""
+    earlier = failed_run(secret, 1, DELIVERY)
+    later = failed_run(secret, 2, OTHER_DELIVERY, run={"id": 78})
+    log = DeliveryLog([earlier, later])
+    times = {1: "2026-12-23T04:00:07Z", 2: "2026-12-23T04:00:07.5Z"}
+    listed = log.__call__
+
+    def with_times(
+        method: str, url: str, headers: Mapping[str, str], body: bytes | None, limit: int
+    ) -> HttpResponse:
+        answer = listed(method, url, headers, body, limit)
+        if not url.endswith(f"{LOG}?per_page=100"):
+            return answer
+        items = json.loads(answer.body)
+        for item in items:
+            item["delivered_at"] = times[item["id"]]
+        return HttpResponse(answer.status, answer.headers, json.dumps(items).encode())
+
+    app = GitHubApp("Iv23liOrderWitness", key, transport=with_times, clock=lambda: 1.8e9)
+    pulled = list(pull_deliveries(ledger, app, secret=secret, allowlist=ALLOWED))
+    assert [p.delivery_id for p in pulled if isinstance(p, Pulled)] == [DELIVERY, OTHER_DELIVERY]
+
+
 def test_pings_and_deliveries_naming_no_installation_are_not_asked_for(
     ledger: Ledger, key: rsa.RSAPrivateKey, secret: bytes
 ) -> None:
