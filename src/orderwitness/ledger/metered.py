@@ -25,7 +25,12 @@ from typing import Protocol, cast
 
 from orderwitness.context.rank import RankedTest
 from orderwitness.ledger.budget import DEFAULT_BUDGET, Budget, Charge
-from orderwitness.ledger.durable import DurableStore, ReceiptStoreError, RecordEndedError
+from orderwitness.ledger.durable import (
+    DurableStore,
+    ReceiptStoreError,
+    RecordEndedError,
+    write_durably,
+)
 from orderwitness.ledger.errors import AttemptError, LedgerError
 from orderwitness.ledger.records import (
     OPEN_ATTEMPT_STATES,
@@ -77,11 +82,45 @@ class ObservingRunner(InterveningRunner, Protocol):
     ) -> RunReceipt: ...
 
 
+OUTPUT_SUFFIX = ".out"
+
+
+def apart(receipt: RunReceipt) -> RunReceipt:
+    """The receipt as it is stored and committed: without the output the guest printed."""
+    return receipt.model_copy(update={"output_tail": ""}) if receipt.output_tail else receipt
+
+
 class ReceiptStore(DurableStore[RunReceipt]):
-    """The replays' receipts: one file per probe attempt, written durably beside the ledger."""
+    """The replays' receipts: one file per probe attempt, written durably beside the ledger.
+
+    What the guest printed is kept in a file of its own beside the receipt, so it can expire
+    without changing the receipt the ledger committed (ADR 0044).
+    """
 
     def __init__(self, directory: Path) -> None:
         super().__init__(directory, RunReceipt)
+
+    def output_path(self, key: str) -> Path:
+        return self.directory / f"{digest(key)}{OUTPUT_SUFFIX}"
+
+    def put(self, key: str, receipt: RunReceipt) -> str:
+        """Write the guest's output, then the receipt without it; return the receipt's digest."""
+        if receipt.output_tail:
+            write_durably(self.output_path(key), receipt.output_tail)
+        return super().put(key, apart(receipt))
+
+    def output(self, key: str) -> str | None:
+        """What the guest printed in this attempt, or None if it printed nothing or was purged.
+
+        A receipt stored before outputs were kept apart still holds its output inside.
+        """
+        try:
+            return self.output_path(key).read_bytes().decode("utf-8")
+        except FileNotFoundError:
+            stored = self.get(key)
+        if stored is None:
+            return None
+        return stored[1].output_tail or None
 
     def find(self, attempt: Attempt) -> FoundReceipt | None:
         """Resumption's lookup: a probe that ran cost exactly its reservation."""
@@ -292,7 +331,7 @@ class MeteredRunner:
         receipt_digest = self.receipts.put(key, receipt)
         self.ledger.commit(lease, key, actual=Charge.probe(), receipt_digest=receipt_digest)
         self.paid.append(key)
-        return receipt
+        return apart(receipt)
 
 
 def label_reused(report: SearchReport, reused: Sequence[int]) -> SearchReport:

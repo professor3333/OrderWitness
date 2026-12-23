@@ -45,18 +45,7 @@ class DurableStore[T: StrictModel]:
     def put(self, key: str, receipt: T) -> str:
         """Write the receipt and flush it to disk before returning its digest."""
         text = receipt.model_dump_json()
-        target = self.path(key)
-        temporary = target.with_suffix(".tmp")
-        with temporary.open("w", encoding="utf-8") as handle:
-            handle.write(text)
-            handle.flush()
-            os.fsync(handle.fileno())
-        temporary.replace(target)
-        directory = os.open(self.directory, os.O_RDONLY)
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
+        write_durably(self.path(key), text)
         return digest(text)
 
     def get(self, key: str) -> tuple[str, T] | None:
@@ -70,3 +59,18 @@ class DurableStore[T: StrictModel]:
         except ValidationError as error:
             raise ReceiptStoreError(f"the receipt stored for {key} does not parse") from error
         return digest(text), receipt
+
+
+def write_durably(target: Path, text: str) -> None:
+    """Write ``text`` whole under ``target``, flushed to disk with its directory entry."""
+    temporary = target.with_name(target.name + ".tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as handle:
+        handle.write(text)
+        handle.flush()
+        os.fsync(handle.fileno())
+    temporary.replace(target)
+    directory = os.open(target.parent, os.O_RDONLY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
