@@ -220,8 +220,9 @@ profiles admit, through the same code as steps 6 to 8. With `--pull-secret-file
 ~/.config/orderwitness-intake/webhook-secret` each pass first pulls new deliveries from the App's log, as `ow pull`
 does, so the worker needs no listener beside it. A delivery waiting for you to approve an image or a new
 dependency file is reported once and taken up on a later pass once you have. The worker never asks a model and never
-publishes: step 9 stays yours. Only one worker runs per ledger; a second exits at once. Without `--every` it makes a
-single pass and exits.
+publishes: step 9 stays yours. Only one worker runs per ledger; a second exits at once. A worker started again skips
+every job that ended, saying how many, and resumes any it finds cut short. Without `--every` it makes a single pass
+and exits.
 
 ## 9. Publish a finding as a check
 

@@ -58,6 +58,11 @@ projects.
 
 ### Changed
 
+- A new `ow work` process skips the jobs that ended before it started, printing one line that counts them, instead of
+  replaying each from its ledger ([ADR 0040, amended](docs/decisions/0040-delivery-worker.md#amendments),
+  [#179](https://github.com/professor3333/OrderWitness/issues/179)). It names each delivery's job as `ow investigate
+  --delivery` does, and resumes a job cut short as before. The replays cost nothing, but they printed the whole
+  history and grew with the ledger, on every restart.
 - Milestone 2 (runtime and retrieval) is marked done in the README: the job ledger resumes after a crash without paying
   twice, every span the code index returns resolves to its blob and lines, structure-aware and lexical retrieval were
   measured on development incidents, and policy 7 measured a model using them.

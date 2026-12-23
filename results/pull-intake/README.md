@@ -55,4 +55,5 @@ ID alone. The two pulls here were in the right order anyway: no two of their del
 - **Loss after three days.** GitHub keeps the log for three days, and nothing here waited that long.
 - **New workers repeat ended jobs.** A new worker process replays every recorded job from its receipts, as milestone
   6's second pass did too. It pays for nothing, but its output grows with the ledger
-  ([#179](https://github.com/professor3333/OrderWitness/issues/179)).
+  ([#179](https://github.com/professor3333/OrderWitness/issues/179)). A later change makes a new worker skip jobs that
+  ended ([ADR 0040, amended](../../docs/decisions/0040-delivery-worker.md#amendments)).

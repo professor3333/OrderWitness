@@ -67,3 +67,18 @@ second `Ctrl-C` interrupts at once; an interrupted job resumes from its ledger o
 
 - The App guide adds a step: run `ow work --every 60` beside `ow serve`.
 - `ow status` already lists deliveries, fetches, snapshots and runs, so it needs no change.
+
+## Amendments
+
+- **2026-12-23: a new process skips jobs that ended**
+  ([#179](https://github.com/professor3333/OrderWitness/issues/179)).
+  - The first pass of a new process no longer shows every finished job again. Doing so cost nothing, since each
+    replay came from a receipt, but it printed the whole history and took longer as the ledger grew. A worker
+    restarted by a service manager would have replayed everything on every restart. Both demonstrations' second
+    passes showed it ([App](../../results/github-app-demonstration/README.md),
+    [pull](../../results/pull-intake/README.md)).
+  - A pass now names each admitted delivery's job exactly as `ow investigate --delivery` does: the incident, the
+    snapshot's tree, the approved image and the fixed policy. It leaves the delivery out if that job's run is past
+    exploring (verifying, review or closed), and prints one line that counts such deliveries. A run cut short
+    (queued, preparing, exploring, or inconclusive before its verdict) still resumes, as before.
+  - `ow status` remains the status report, and `ow investigate --delivery ID --replay` shows one job from its ledger.
