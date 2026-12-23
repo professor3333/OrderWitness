@@ -26,6 +26,7 @@ from orderwitness.intake.github import (
     HttpResponse,
     Scope,
     app_jwt,
+    check_branch_name,
     http_transport,
     load_app_key,
 )
@@ -368,6 +369,92 @@ def test_check_runs_stop_at_an_empty_page(key: rsa.RSAPrivateKey) -> None:
     github, stand_in = app(key, answer(200, {"total_count": 5, "check_runs": []}))
     assert github.check_runs(TOKEN, "owner/project", SHA) == ()
     assert len(stand_in.requests) == 1
+
+
+def test_a_workflow_run_gives_the_branch_and_commit_it_ran_on(key: rsa.RSAPrivateKey) -> None:
+    run = {"id": 51, "head_sha": SHA, "head_branch": "feature/x", "repository": {"id": 9001}}
+    github, stand_in = app(key, answer(200, run | {"event": "push", "status": "completed"}))
+    found = github.workflow_run(TOKEN, "owner/project", 51)
+    assert (found.head_branch, found.head_sha, found.repository.id) == ("feature/x", SHA, 9001)
+    (sent,) = stand_in.requests
+    assert (sent.method, sent.url) == ("GET", f"{API}/repos/owner/project/actions/runs/51")
+    assert sent.headers["Authorization"] == f"Bearer {TOKEN}"
+
+
+@pytest.mark.parametrize(
+    ("status", "ahead", "on_branch"),
+    [
+        ("identical", 0, True),
+        ("behind", 0, True),
+        ("ahead", 2, False),
+        ("diverged", 8, False),
+    ],
+)
+def test_a_commit_is_on_a_branch_only_if_the_branch_holds_all_of_it(
+    key: rsa.RSAPrivateKey, status: str, ahead: int, on_branch: bool
+) -> None:
+    compared = {"status": status, "ahead_by": ahead, "behind_by": 74, "files": []}
+    github, stand_in = app(key, answer(200, compared))
+    comparison = github.compare(TOKEN, "owner/project", "feature/x", SHA)
+    assert comparison is not None
+    assert comparison.on_branch is on_branch
+    (sent,) = stand_in.requests
+    assert sent.url == f"{API}/repos/owner/project/compare/feature/x...{SHA}?per_page=1"
+
+
+def test_a_branch_that_does_not_exist_compares_as_none(key: rsa.RSAPrivateKey) -> None:
+    github, _ = app(key, answer(404, {"message": "Not Found"}))
+    assert github.compare(TOKEN, "owner/project", "gone", SHA) is None
+
+
+@pytest.mark.parametrize("status", [403, 422])
+def test_another_refusal_to_compare_is_not_taken_for_a_missing_branch(
+    key: rsa.RSAPrivateKey, status: int
+) -> None:
+    github, _ = app(key, answer(status, {"message": "no"}))
+    with pytest.raises(GitHubRefusedError) as refused:
+        github.compare(TOKEN, "owner/project", "main", SHA)
+    assert refused.value.status == status
+
+
+@pytest.mark.parametrize(
+    "branch",
+    ["", "a..b", "-x", ".x", "/x", "x/", "x//y", "x.", "a b", "x?y", "x#y", "x%2e", "é", "x" * 256],
+)
+def test_a_branch_name_that_could_change_the_url_is_never_sent(
+    key: rsa.RSAPrivateKey, branch: str
+) -> None:
+    github, stand_in = app(key)
+    with pytest.raises(ValueError, match="not one this tool compares"):
+        github.compare(TOKEN, "owner/project", branch, SHA)
+    assert stand_in.requests == []
+
+
+@pytest.mark.parametrize("branch", ["main", "feature/policy-7", "release_1.2", "a+b", "x" * 255])
+def test_ordinary_branch_names_are_compared(branch: str) -> None:
+    assert check_branch_name(branch) == branch
+
+
+def test_a_comparison_needs_a_full_sha(key: rsa.RSAPrivateKey) -> None:
+    github, stand_in = app(key)
+    with pytest.raises(ValueError, match="not a full commit SHA"):
+        github.compare(TOKEN, "owner/project", "main", "abc123")
+    assert stand_in.requests == []
+
+
+def test_the_default_branch_is_read_from_the_repository(key: rsa.RSAPrivateKey) -> None:
+    github, stand_in = app(key, answer(200, {"id": 9001, "default_branch": "trunk"}))
+    assert github.default_branch(TOKEN, "owner/project") == "trunk"
+    (sent,) = stand_in.requests
+    assert sent.url == f"{API}/repos/owner/project"
+
+
+def test_a_default_branch_name_that_could_change_a_url_is_refused(
+    key: rsa.RSAPrivateKey,
+) -> None:
+    github, _ = app(key, answer(200, {"default_branch": "../main"}))
+    with pytest.raises(ValueError, match="not one this tool compares"):
+        github.default_branch(TOKEN, "owner/project")
 
 
 def logged(attempt: int, guid: str, event: str = "workflow_run", **fields: Any) -> dict[str, Any]:

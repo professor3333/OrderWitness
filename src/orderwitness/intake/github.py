@@ -20,8 +20,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Any
-from urllib.parse import parse_qs, urlencode, urlsplit
+from typing import Any, Literal
+from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
@@ -177,6 +177,36 @@ class _CheckRuns(_Lenient):
     check_runs: tuple[CheckRun, ...]
 
 
+class _Repository(_Lenient):
+    id: int = Field(ge=1)
+
+
+class WorkflowRun(_Lenient):
+    """A workflow run as GitHub reports it now: the commit and branch it ran on."""
+
+    id: int = Field(ge=1)
+    head_sha: str = Field(pattern=r"^[0-9a-f]{40}$")
+    head_branch: str | None = None
+    repository: _Repository
+
+
+class Comparison(_Lenient):
+    """How a commit stands against a branch: GitHub's compare of ``BRANCH...SHA``."""
+
+    status: Literal["ahead", "behind", "identical", "diverged"]
+    ahead_by: int = Field(ge=0)
+    behind_by: int = Field(ge=0)
+
+    @property
+    def on_branch(self) -> bool:
+        """Whether the commit is the branch's head or one of its ancestors (ADR 0043)."""
+        return self.status in ("identical", "behind") and self.ahead_by == 0
+
+
+class _RepositoryInfo(_Lenient):
+    default_branch: str = Field(min_length=1, max_length=255)
+
+
 class _Token(_Lenient):
     token: str = Field(min_length=1, max_length=4096, pattern=r"^[\x21-\x7e]+$")
 
@@ -303,6 +333,39 @@ class GitHubApp:
             raise GitHubRefusedError(archive.status, f"{what} from the archive host")
         return archive.body
 
+    def workflow_run(self, token: str, repository: str, run_id: int) -> WorkflowRun:
+        """The workflow run as GitHub reports it now, read with an ``actions: read`` token."""
+        response = self._call(
+            "GET", f"/repos/{repository}/actions/runs/{run_id}", token, "the workflow run"
+        )
+        return _parse(WorkflowRun, response, "the workflow run")
+
+    def compare(self, token: str, repository: str, branch: str, sha: str) -> Comparison | None:
+        """How the commit stands against the branch, or None if there is no such branch.
+
+        Read with a ``contents: read`` token. The branch name is checked before it enters
+        the URL (ADR 0043).
+        """
+        if re.fullmatch(r"[0-9a-f]{40}", sha) is None:
+            raise ValueError(f"not a full commit SHA: {sha!r}")
+        check_branch_name(branch)
+        query = urlencode({"per_page": 1})
+        path = f"/repos/{repository}/compare/{quote(branch, safe='/')}...{sha}?{query}"
+        try:
+            response = self._call("GET", path, token, "the comparison")
+        except GitHubRefusedError as error:
+            if error.status == 404:
+                return None
+            raise
+        return _parse(Comparison, response, "the comparison")
+
+    def default_branch(self, token: str, repository: str) -> str:
+        """The repository's default branch."""
+        response = self._call("GET", f"/repos/{repository}", token, "the repository")
+        branch = _parse(_RepositoryInfo, response, "the repository").default_branch
+        check_branch_name(branch)
+        return branch
+
     def check_runs(self, token: str, repository: str, sha: str) -> tuple[CheckRun, ...]:
         """Every check run named ``CHECK_NAME`` on the commit, completed or not."""
         found: list[CheckRun] = []
@@ -420,6 +483,26 @@ class GitHubApp:
         if response.status != expect:
             raise GitHubRefusedError(response.status, what)
         return response
+
+
+_BRANCH = re.compile(r"[A-Za-z0-9._+/-]{1,255}")
+
+
+def check_branch_name(branch: str) -> str:
+    """A branch name safe to put in a URL path, or ValueError (ADR 0043).
+
+    Git allows more than this; a branch outside it is not compared, so its check is
+    not posted.
+    """
+    if (
+        _BRANCH.fullmatch(branch) is None
+        or ".." in branch
+        or "//" in branch
+        or branch.startswith(("/", "-", "."))
+        or branch.endswith(("/", "."))
+    ):
+        raise ValueError(f"the branch name {branch!r} is not one this tool compares")
+    return branch
 
 
 def _parse[T: _Lenient](model: type[T], response: HttpResponse, what: str) -> T:
