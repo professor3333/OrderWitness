@@ -24,8 +24,21 @@ projects.
   says that guest output stays in local receipts.
 - A test that every relative link in the committed Markdown names a committed file or heading, and that every test the
   README, threat model, cards and guides cite by node ID exists. CONTRIBUTING asks changes to cite tests that way.
+- `ow pull`, and `ow work --pull-secret-file`: deliveries taken from the GitHub App's own delivery log, so that nothing
+  on the machine listens and no public forwarder is needed ([ADR 0042](docs/decisions/0042-pulling-deliveries.md),
+  [#170](https://github.com/professor3333/OrderWitness/issues/170)). The log is read with the App's JWT. Each logged
+  payload is serialized compactly and used only if those bytes carry the logged signature under the webhook secret; it
+  then goes to the listener's own intake function, so a ledger fed both ways keeps one answer per delivery. Pulls go
+  oldest first, by attempt ID, and an outage part way keeps what came before. The App guide shows both ways.
 
 ### Results
+
+- Deliveries pulled from the App's log, with nothing listening ([record](results/pull-intake/README.md)). With the
+  App's webhook pointing at an address that never answers, `ow pull` took the four deliveries GitHub had logged after
+  the listener stopped, skipping the four it had stored. A red run on a branch of
+  [`orderwitness-demo`](https://github.com/professor3333/orderwitness-demo) then reached a mechanism claim on
+  `env:DEMO_GREETING_STYLE` in one `ow work --pull-secret-file` pass of 20 s, after 5 paid replays; a second pass pulled
+  nothing and paid nothing. All 16 logged attempts serialized back to their signed bytes.
 
 - The GitHub App was shown end to end on a repository the owner controls
   ([record](results/github-app-demonstration/README.md)). A failed CI run of

@@ -8,7 +8,9 @@ downloads the stream each recorded run kept and captures its incident
 to its commit as an advisory, neutral check ([ADR 0035](../decisions/0035-advisory-check.md)). The listener itself
 runs nothing: a delivery's job starts when you run `ow investigate --delivery`
 ([ADR 0037](../decisions/0037-jobs-from-deliveries.md)), or when a worker you started with `ow work` takes it up
-([ADR 0040](../decisions/0040-delivery-worker.md)). This guide sets it up once, for one repository you own.
+([ADR 0040](../decisions/0040-delivery-worker.md)). Without a listener, `ow pull` takes the same deliveries from the
+App's own delivery log, so nothing on the machine listens on the network
+([ADR 0042](../decisions/0042-pulling-deliveries.md)). This guide sets it up once, for one repository you own.
 
 ## 1. Create a private GitHub App
 
@@ -82,6 +84,26 @@ is refused whichever way it arrived.
 
 GitHub sends a `ping` when the webhook is saved; the listener answers it with 200 and prints
 `a delivery: ignored, ping (200): ping; nothing stored`.
+
+### Or pull, with nothing listening
+
+Steps 3 and 4 are optional. GitHub logs every delivery it sends the App for three days, whether or not it arrived, and
+the App can read that log with its own key. Leave the webhook URL pointing at an address that never answers, such as
+`https://example.invalid/webhook`, and take the deliveries from the log instead:
+
+```bash
+uv run ow pull --ledger ~/orderwitness/intake.db \
+  --allowlist ~/.config/orderwitness-intake/allowlist.json \
+  --secret-file ~/.config/orderwitness-intake/webhook-secret \
+  --app-client-id Iv23li… --app-key ~/.config/orderwitness-intake/app.pem
+```
+
+It prints one line per delivery the ledger had not stored, as the listener would have answered it, then a count of
+what it skipped: deliveries stored before, by either way, and pings. Each logged payload is serialized compactly and
+used only if those bytes carry the logged `X-Hub-Signature-256` under your webhook secret; a delivery that does not is
+refused and not stored. GitHub shows every attempt in the App's Advanced tab as failed, which is expected. A delivery
+not pulled within three days is gone from the log, so pull at least daily, or let the worker do it (see
+[Steps 6 to 8 as deliveries arrive](#steps-6-to-8-as-deliveries-arrive)).
 
 ## 5. Check a delivery
 
@@ -194,7 +216,9 @@ uv run ow work --ledger ~/orderwitness/intake.db \
 ```
 
 Every 60 seconds it fetches what was recorded, snapshots each new commit, and runs the job of each delivery your
-profiles admit, through the same code as steps 6 to 8. A delivery waiting for you to approve an image or a new
+profiles admit, through the same code as steps 6 to 8. With `--pull-secret-file
+~/.config/orderwitness-intake/webhook-secret` each pass first pulls new deliveries from the App's log, as `ow pull`
+does, so the worker needs no listener beside it. A delivery waiting for you to approve an image or a new
 dependency file is reported once and taken up on a later pass once you have. The worker never asks a model and never
 publishes: step 9 stays yours. Only one worker runs per ledger; a second exits at once. Without `--every` it makes a
 single pass and exits.

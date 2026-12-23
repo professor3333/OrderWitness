@@ -54,4 +54,5 @@ ID alone. The two pulls here were in the right order anyway: no two of their del
 - **A payload that does not serialize back.** None did. One would be refused and not stored, as the unit tests show.
 - **Loss after three days.** GitHub keeps the log for three days, and nothing here waited that long.
 - **New workers repeat ended jobs.** A new worker process replays every recorded job from its receipts, as milestone
-  6's second pass did too. It pays for nothing, but its output grows with the ledger.
+  6's second pass did too. It pays for nothing, but its output grows with the ledger
+  ([#179](https://github.com/professor3333/OrderWitness/issues/179)).
