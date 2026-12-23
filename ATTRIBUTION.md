@@ -133,3 +133,15 @@ Users download them themselves; they are never redistributed. They run on
 At run time OrderWitness depends on [pydantic](https://github.com/pydantic/pydantic) (MIT) and
 [cryptography](https://github.com/pyca/cryptography) (Apache-2.0 or BSD-3-Clause), installed from PyPI at the
 versions locked in `uv.lock`. Neither is bundled in a release.
+
+## Seccomp profile
+
+The guests' seccomp profile derives from the container engine's default profile, `profiles/seccomp/default.json`
+by the [Moby project](https://github.com/moby/profiles), licensed
+[Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). The file is kept verbatim in
+`images/seccomp/moby-default-docker-v29.8.2.json`, as vendored in `moby/moby` at tag `docker-v29.8.2`, SHA-256
+`536529b665dd0972c37bfb569f5d4ac8a53592e7b00752bc39ff063ca9864c74`.
+
+Modified: fourteen syscalls are removed from every rule that allows them, and the one rule left with no syscall is
+dropped, as `orderwitness.sandbox.seccomp` derives it ([ADR 0046](docs/decisions/0046-guest-seccomp-profile.md)). The
+result ships as `orderwitness/sandbox/guest-seccomp.json`.
