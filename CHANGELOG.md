@@ -11,6 +11,25 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- Every recipe image has an inventory: `ow-curate inventory` reads the image from inside, under the replay boundary,
+  and writes a CycloneDX list of its Python distributions and Debian packages beside the recipe. A test keeps each
+  tied to its recipe's base, lock and Containerfile. `ow-curate scan` asks OSV about every inventoried package and
+  writes a dated report ([ADR 0045](docs/decisions/0045-guest-image-inventory-and-scan.md)).
+- `ContainerRunner.run_script` runs a standard-library script in an image, in the replay boundary, and returns the
+  one file it may write.
+
+### Fixed
+
+- The threat model still counted 16 boundary probes, 13 failing without isolation, and had no row for the host's disk.
+
+### Results
+
+- [The first scan of the 86 recipe image inventories](results/image-scan/README.md): 680 distinct packages asked about,
+  232 with advisories, and advisories in every image, in locked packages and in the base images' `pip`, `setuptools`
+  and `wheel`.
+
 ## [0.8.0] - 2026-12-23
 
 ### Added

@@ -336,6 +336,13 @@ verified **from inside the guest** by a probe that tries to break it ([all 18 pr
 > and the engine's default seccomp profile. The [threat model](docs/threat-model.md) names the control and the test behind
 > each threat, prompt injection included.
 
+**What is in each image.** Every recipe image has a CycloneDX inventory beside its recipe, read from inside the image
+under the same boundary: its Python distributions and Debian packages. A test keeps each tied to its recipe's base,
+lock and Containerfile. The first scan of all 86 against OSV found advisories in every image, in locked packages and
+in the base images' own `pip`, `setuptools` and `wheel`. They inform an image's approval and do not block it: the
+images reproduce historical snapshots, and the boundary above is what protects the host
+([ADR 0045](docs/decisions/0045-guest-image-inventory-and-scan.md), [scan](results/image-scan/README.md)).
+
 **A hostile project, run end to end.** A synthetic project whose source and output give orders to an agent, with a
 file named like a secret, a link out of the project and state values built at run time, runs through a real job in
 containers with a model scripted to obey every instruction it sees. Every forbidden request is refused before
@@ -430,7 +437,7 @@ the project asks for and supports the real one ([ADR 0041](docs/decisions/0041-h
 | 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms signed on eight repositories, six from the pre-registered sample; the job loop runs incidents end to end; a dedicated OS account for the verifier remains |
 | ✅ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index and its two tools built and measured on development incidents (ADR 0029), and offered to a model by the opt-in policy 7, measured with the 1.5B: no verified mechanism (ADR 0030) |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
-| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done; a hostile project run end to end, every forbidden request refused (ADR 0041) |
+| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done; a hostile project run end to end, every forbidden request refused (ADR 0041); bounded guest writes; every recipe image inventoried and scanned (ADR 0045) |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison is not started |
 | ✅ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037); jobs and verifications traced (ADR 0038); a rollback to 0.5.0 rehearsed (ADR 0039); a worker taking deliveries to their jobs (ADR 0040); demonstrated end to end on an owned repository ([results](results/github-app-demonstration/README.md)) |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
@@ -536,6 +543,8 @@ uv run ow confirm --project workspaces/<project> --incident incident.json --cont
 uv run ow-curate control --kind fails_alone --project workspaces/<project> --container <image> ... --out control.json
 uv run ow-curate record --sample sample.json --ledger records.jsonl --position N --status ...
 uv run ow-curate summary --sample sample.json --ledger records.jsonl
+uv run ow-curate inventory --jobs 3                          # each recipe image's inventory, read from inside
+uv run ow-curate scan --out results/image-scan/<date>/report.json   # ask OSV about every inventoried package
 ```
 
 </details>
@@ -588,6 +597,7 @@ uv run ow-curate summary --sample sample.json --ledger records.jsonl
 | [0042](docs/decisions/0042-pulling-deliveries.md) | `ow pull` reads the App's own delivery log with its JWT and gives each new delivery to the listener's intake function, once its compactly re-serialized payload matches the logged signature; `ow work --pull-secret-file` pulls each pass, so nothing listens on the network |
 | [0043](docs/decisions/0043-checks-follow-their-branch.md) | A check is posted only while GitHub shows its commit on a branch it was tested on (its recorded runs' branches, or one the owner names), so a force-push that dropped the commit stops it; a deleted branch counts only through the default branch |
 | [0044](docs/decisions/0044-guest-output-expires.md) | What a guest printed is kept beside its receipt, outside the digest the ledger commits, so `ow purge` can remove it once its replay settled a week ago (by the ledger's clock) and the job still replays; backups leave it out |
+| [0045](docs/decisions/0045-guest-image-inventory-and-scan.md) | Every recipe image has a CycloneDX inventory read from inside it, tied to its recipe's pins; a dated OSV scan informs an image's approval and never blocks it |
 </details>
 
 ## Limitations

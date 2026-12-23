@@ -91,6 +91,13 @@ recorded with their reasons:
 
 The [evaluation page](evaluation.md#reproducing-recorded-pairs) breaks this down by batch.
 
+**What each image holds** ([ADR 0045](decisions/0045-guest-image-inventory-and-scan.md)): every recipe carries
+`inventory.cdx.json`, a CycloneDX list of the Python distributions and Debian packages in its image, read from inside
+it. It shows the locked packages and also what the pinned base image brought: its `pip`, `setuptools` and `wheel`, and
+its operating system (Debian 11 for the 19 Python 3.6 images, Debian 12 for the 66 Python 3.7 and 3.8 images, and
+Debian 13 for the one Python 3.9 image). The [first scan](../results/image-scan/README.md) against OSV found
+advisories in every image. The images are kept as they are, because their old pins are part of what is reproduced.
+
 ## Contamination
 
 **Every incident is graded HIGH.** Each pair, its revision and often its fix are public and predate the models that

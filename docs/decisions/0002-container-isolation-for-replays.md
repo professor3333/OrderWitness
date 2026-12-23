@@ -46,7 +46,8 @@ pin every flag of the `docker create` command line.
   - The writable output directory is a host bind mount without a disk quota. The tmpfs is limited, but a test could
     still write to the output directory until the host disk fills. *(Closed 2026-12-23; see the amendments.)*
   - The seccomp profile is the engine default, not a profile restricted to what pytest needs.
-  - Guest images are pinned and locked but not yet scanned or signed.
+  - Guest images are pinned and locked but not yet scanned or signed. *(Inventoried and scanned 2026-12-23, not
+    signed; see the amendments.)*
 
 ## Alternatives considered
 
@@ -88,3 +89,12 @@ pin every flag of the `docker create` command line.
     scratch size. Both fail without isolation, so all 18 probes hold inside and 15 fail outside.
   - On this engine, writing past the limit was checked by hand: it fails with `EFBIG` and leaves the file at the
     limit.
+- **2026-12-23: every recipe image is inventoried, and the inventories are scanned**
+  ([ADR 0045](0045-guest-image-inventory-and-scan.md), [#189](https://github.com/professor3333/OrderWitness/issues/189)).
+  - The gap "guest images are pinned and locked but not yet scanned" is closed for the 86 recipe images.
+  - Each has a CycloneDX inventory beside its recipe, read from inside the image under this ADR's boundary. A test
+    keeps it tied to the recipe's base, lock and Containerfile.
+  - The first OSV scan found advisories in every image, both in locked packages and in the base images' `pip`,
+    `setuptools` and `wheel` ([results](../../results/image-scan/README.md)). A finding informs an image's approval
+    and does not block it. The boundary in this ADR, not the absence of advisories, is what protects the host.
+  - The images are still not signed. Nothing reads an approval yet, and the intake profile pins an image ID.
