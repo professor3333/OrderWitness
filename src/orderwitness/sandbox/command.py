@@ -98,10 +98,20 @@ def observe_spec_text(node: str) -> str:
     return json.dumps({"node": _NODE_ID.validate_python(node)})
 
 
+MAX_EVENT_BYTES = 64 * 1024 * 1024
+"""The largest event stream read; the recorder writes a few kilobytes per test."""
+
+
 def read_events(path: Path) -> tuple[tuple[RecorderEvent, ...], str | None]:
-    """The parsed event stream, or an error message when it is missing or malformed."""
-    if not path.exists():
+    """The parsed event stream, or an error message when it is missing, too large or malformed.
+
+    An empty file counts as missing: the runner creates it before the guest starts.
+    """
+    size = path.stat().st_size if path.exists() else 0
+    if size == 0:
         return (), "recorder produced no event stream"
+    if size > MAX_EVENT_BYTES:
+        return (), f"the event stream is larger than {MAX_EVENT_BYTES // (1024 * 1024)} MiB"
     try:
         return parse_events(path.read_bytes()), None
     except EventStreamError as error:

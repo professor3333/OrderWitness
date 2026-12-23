@@ -49,8 +49,11 @@ class HandleState:
 
     @classmethod
     def read(cls, path: Path) -> Self | None:
-        """The state the recorder captured, or None if the donor never got that far."""
-        if not path.exists():
+        """The state the recorder captured, or None if the donor never got that far.
+
+        An empty file counts as missing: the runner creates it before the guest starts.
+        """
+        if not path.exists() or path.stat().st_size == 0:
             return None
         if path.stat().st_size > MAX_STATE_BYTES:
             raise ValueError("captured state file is too large")
