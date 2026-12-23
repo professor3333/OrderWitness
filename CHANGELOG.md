@@ -18,6 +18,10 @@ projects.
   both distinct claims: once because the transfer's donor could not capture the binding, once because the transferred
   value gave a different failure. The study sets out why a rescue is necessary but not sufficient, the reading that
   fits all the controls, and what a single-handle verifier cannot test.
+- A case study of a partial verdict ([wcraas_common](docs/case-studies/wcraas_common.md)), the mirror of ljson: a value
+  whose transfer reproduces the failure, but whose restore does not rescue the victim. It walks through the signed five
+  arms, what every job policy did on the incident, and why a cause spread over four keys cannot be claimed one key at a
+  time.
 
 ### Results
 

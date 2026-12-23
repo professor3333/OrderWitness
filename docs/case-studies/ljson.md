@@ -20,6 +20,8 @@ claimed that value as the cause:
 The independent verifier signed **order witness only** for both distinct claims, for two different reasons, and the
 later claims named handles it had already judged. The pair stands, and no cause is claimed. This is what the transfer
 arm is for: a restore shows that a value is *enough to rescue* the victim, not that it *causes* the failure.
+[wcraas_common](wcraas_common.md) is the mirror case: a value whose transfer reproduces the failure, but whose restore
+does not rescue.
 
 ## The incident
 

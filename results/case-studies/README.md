@@ -5,7 +5,7 @@ like any job's claim. None counts in an evaluation: every incident here is a dev
 
 ## wcraas_common: a partial verdict
 
-For a case study of a partial verdict. The incident is
+For the [case study](../../docs/case-studies/wcraas_common.md). The incident is
 [`wcraas_common-env`](../../benchmark/public/wcraas_common-env.json). The polluter writes four environment variables,
 and the claim names one of them, `env:COTTONTAIL_HOST`.
 
