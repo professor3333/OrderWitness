@@ -14,6 +14,8 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+HTML_LINK = re.compile(r'\b(?:href|src|srcset)="([^"\s]+)"')
+"""A link in an HTML tag that Markdown allows, such as a picture's source for each theme."""
 HEADING = re.compile(r"#+ (.*)")
 ANCHOR = re.compile(r'<a (?:id|name)="([^"]+)"')
 CITED_TEST = re.compile(r"`((?:tests/|…::|::)[^`\s]*)`")
@@ -93,7 +95,8 @@ def _resolves(source: str, link: str) -> bool:
 
 
 def broken_links(source: str) -> list[str]:
-    links = LINK.findall((REPO / source).read_text())
+    text = (REPO / source).read_text()
+    links = LINK.findall(text) + HTML_LINK.findall(text)
     return [
         link
         for link in links
@@ -188,6 +191,11 @@ def test_only_this_repository_s_test_tree_is_checked_for_citations() -> None:
     assert not _ours("tests/test_wcraas_common.py")
     assert not _ours("tests/test_wcraas_common.py:20")
     assert not _ours("tests/api/test_api_client.py")
+
+
+def test_links_in_html_tags_are_checked_too() -> None:
+    text = '<img alt="x" src="docs/a.svg"> <source srcset="docs/b.svg"> <a href="c.md#d">c</a>'
+    assert HTML_LINK.findall(text) == ["docs/a.svg", "docs/b.svg", "c.md#d"]
 
 
 @pytest.mark.parametrize("source", markdown())
