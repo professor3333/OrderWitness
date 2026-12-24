@@ -27,6 +27,8 @@ projects.
 - The README's "How it works" shows a drawn figure of the five steps of a job, for the light or the dark theme, in
   place of a Mermaid chart that GitHub shrank to the page's width, with its labels too small to read and its zoom
   buttons over the two outcomes. `docs/assets/render_figures.py` draws it with the other figures.
+- A `ci` run on main is no longer cancelled when the next merge lands. A commit that had passed on its branch and its
+  pull request showed a cancelled check, as a red cross, on every page where it was the latest change.
 
 ### Fixed
 

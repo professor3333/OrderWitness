@@ -39,6 +39,12 @@ def test_no_workflow_reads_a_secret_or_runs_on_pull_request_target(path: Path) -
     assert "pull_request_target" not in text
 
 
+def test_a_ci_run_on_main_is_never_cancelled_by_the_next_merge() -> None:
+    """A cancelled run marks a commit that passed with a red cross on every page that lists it."""
+    text = (REPO / ".github" / "workflows" / "ci.yml").read_text()
+    assert "cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}" in text
+
+
 def test_the_hosted_reproduction_checks_the_boundary_in_images_it_builds() -> None:
     """ow doctor's canary runs only in images make reproduce has just built (ADR 0048)."""
     text = (REPO / ".github" / "workflows" / "reproduce.yml").read_text()

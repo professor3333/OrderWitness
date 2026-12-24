@@ -9,8 +9,10 @@ permissions:
   contents: read
 
 concurrency:
+  # A newer push cancels a stale run on a branch or a pull request. On main every run finishes,
+  # so each merged commit shows its own result, never a check cancelled by the next merge.
   group: ci-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   ci:
