@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Fixed
+
+- The evidence explorer listed a day's first clean-machine run after that day's later ones, because it sorted the
+  record names. Records are now ordered by date, then by the day's number, and a record whose name carries no date
+  stops the build.
+
 ### Results
 
 - A fifteenth published hosted run reproduced all 16 bundles with `ow 0.10.0` at the commit tagged `v0.10.0`, and its

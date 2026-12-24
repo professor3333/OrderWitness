@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 from collections import Counter
@@ -36,6 +37,8 @@ EXPECTED = {
 }
 """The outcome each arm needs for a supported mechanism; the page counts the trials that gave it."""
 PAGE_FILES = ("index.html", "app.js", "style.css", "favicon.svg")
+RECORD_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})-(.+?)(?:-(\d+))?")
+"""A reproduction record's name: its date, where it ran, and the day's number after the first."""
 
 
 class SiteError(Exception):
@@ -157,10 +160,24 @@ def screening(results: Path) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda row: row["position"])
 
 
+def record_order(name: str) -> tuple[str, int, str]:
+    """Where a reproduction record falls in time: by date, then by the day's number.
+
+    A day's first record has no number, so sorting the names alone would put it after the third.
+    """
+    match = RECORD_NAME.fullmatch(name)
+    if match is None:
+        raise SiteError(f"reproduction record {name!r} is not named DATE-WHERE[-N]")
+    return match[1], int(match[3] or 1), match[2]
+
+
 def reproductions(results: Path) -> list[dict[str, Any]]:
-    """Every published replay of the evidence bundles, on a clean runner or this machine."""
+    """Every published replay of the bundles, on a clean runner or this machine, oldest first."""
     rows = []
-    for path in sorted((results / "reproduction").glob("*.json")):
+    paths = sorted(
+        (results / "reproduction").glob("*.json"), key=lambda path: record_order(path.stem)
+    )
+    for path in paths:
         record = json.loads(path.read_text())
         hosted = record.get("hosted_run") or {}
         rows.append(

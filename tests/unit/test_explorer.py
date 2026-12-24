@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from orderwitness.explorer import PAGE_FILES, SiteError, build, main, verdicts
+from orderwitness.explorer import PAGE_FILES, SiteError, build, main, reproductions, verdicts
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
@@ -137,6 +137,37 @@ def test_a_verdict_whose_signature_does_not_check_stops_the_build(tmp_path: Path
     (results / "signed" / f"{name}.verdict.json").write_text(json.dumps(document))
     with pytest.raises(SiteError, match="signature"):
         verdicts(results)
+
+
+def _record(folder: Path, name: str) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    record = {"reproduced": 1, "bundles": [{}], "hosted_run": {"commit": "0" * 40, "run": "r"}}
+    (folder / f"{name}.json").write_text(json.dumps(record))
+
+
+def test_reproductions_are_listed_by_date_then_by_the_day_s_number(tmp_path: Path) -> None:
+    names = [
+        "2026-12-08-github-hosted",
+        "2026-12-07-github-hosted-3",
+        "2026-12-07-github-hosted",
+        "2026-12-06-development-machine",
+        "2026-12-07-github-hosted-2",
+    ]
+    for name in names:
+        _record(tmp_path / "reproduction", name)
+    assert [row["record"] for row in reproductions(tmp_path)] == [
+        "2026-12-06-development-machine",
+        "2026-12-07-github-hosted",
+        "2026-12-07-github-hosted-2",
+        "2026-12-07-github-hosted-3",
+        "2026-12-08-github-hosted",
+    ]
+
+
+def test_a_reproduction_record_without_a_dated_name_stops_the_build(tmp_path: Path) -> None:
+    _record(tmp_path / "reproduction", "latest")
+    with pytest.raises(SiteError, match="DATE-WHERE"):
+        reproductions(tmp_path)
 
 
 def test_the_command_exits_1_without_results(
