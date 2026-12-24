@@ -260,19 +260,37 @@ function jobsView() {
 function screeningView() {
   const rows = evidence.screening;
   const counts = countBy(rows, "status");
-  return [
+  const order = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const body = el("tbody");
+  let status = "";
+  let query = "";
+  function render() {
+    const shown = rows.filter((s) => (!status || s.status === status)
+      && (!query || [s.repository, s.reason].join(" ").toLowerCase().includes(query)));
+    body.replaceChildren(...shown.map((s) => el("tr", {},
+      el("td", { class: "num" }, String(s.position)),
+      el("td", {}, repoAt(s.repository, s.revision)),
+      el("td", {}, badge(STATUS_TEXT[s.status] || s.status, s.status === "reproduced" ? "good" : "none")),
+      el("td", { class: "small" }, s.reason))));
+    count.textContent = `${shown.length} of ${rows.length} positions`;
+  }
+  const count = el("p", { class: "muted" });
+  const view = [
     el("h1", {}, "Screening"),
     el("p", {}, "Repositories from the iPFlakies dataset, in a pre-registered, seeded order, each screened in turn with ",
       "none skipped. A repository counts as reproduced when its recorded victim passes alone and fails after its ",
       "recorded polluter in fresh containers."),
-    el("div", { class: "stats" }, Object.entries(counts).sort((a, b) => b[1] - a[1])
-      .map(([status, n]) => stat(String(n), STATUS_TEXT[status] || status))),
-    table(["#", "Repository", "Outcome", "Reason"], rows.map((s) => el("tr", {},
-      el("td", { class: "num" }, String(s.position)),
-      el("td", {}, repoAt(s.repository, s.revision)),
-      el("td", {}, badge(STATUS_TEXT[s.status] || s.status, s.status === "reproduced" ? "good" : "none")),
-      el("td", { class: "small" }, s.reason)))),
+    el("div", { class: "stats" }, order.map(([name, n]) => stat(String(n), STATUS_TEXT[name] || name))),
+    el("div", { class: "controls" },
+      filterBox("Filter by repository or reason", (q) => { query = q; render(); }),
+      select("outcomes", order.map(([name]) => [name, STATUS_TEXT[name] || name]), (value) => { status = value; render(); })),
+    count,
+    el("div", { class: "scroll" }, el("table", {},
+      el("thead", {}, el("tr", {}, ["#", "Repository", "Outcome", "Reason"].map((h) => el("th", { scope: "col" }, h)))),
+      body)),
   ];
+  render();
+  return view;
 }
 
 function reproductionsView() {

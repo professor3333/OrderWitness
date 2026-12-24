@@ -16,6 +16,8 @@ projects.
 - The evidence explorer's overview shows the figure of the five arms, drawn for the light or the dark theme, with
   links to the signed verdicts and the source. The site build copies the figure from `docs/assets`, and a test keeps
   the two the same.
+- The explorer's screening page can be filtered by outcome, and searched by repository or by the words of a reason,
+  like the verdict and job pages.
 
 ### Changed
 
