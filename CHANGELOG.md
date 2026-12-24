@@ -11,6 +11,8 @@ projects.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-24
+
 ### Added
 
 - An end-to-end suite runs every terminal outcome in containers on our own fixture projects. A recorded red run goes
@@ -702,7 +704,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.10.0
 [0.9.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.9.0
 [0.8.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.8.0
 [0.7.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.7.0
