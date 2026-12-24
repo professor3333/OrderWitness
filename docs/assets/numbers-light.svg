@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 228" width="1280" height="228" role="img" aria-label="71 of 154 recorded pairs reproduce in their full repositories; 11 repositories with a mechanism the verifier signed; 0 of 8 near-miss controls accepted as a cause; 16 of 16 bundles reproduced on a clean GitHub runner; 19 of 19 container boundaries hold, probed from inside">
+<title>71 of 154 recorded pairs reproduce in their full repositories; 11 repositories with a mechanism the verifier signed; 0 of 8 near-miss controls accepted as a cause; 16 of 16 bundles reproduced on a clean GitHub runner; 19 of 19 container boundaries hold, probed from inside</title>
+<rect x="1" y="1" width="241.2" height="226" rx="16" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="26" y="26" width="40" height="5" rx="2.5" fill="#0969da"/>
+<text x="26" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#0969da">71<tspan fill="#59636e" font-size="30"> / 154</tspan></text>
+<text x="26" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">recorded pairs</text>
+<text x="26" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">reproduce in their</text>
+<text x="26" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">full repositories</text>
+<rect x="260.2" y="1" width="241.2" height="226" rx="16" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="285.2" y="26" width="40" height="5" rx="2.5" fill="#1a7f37"/>
+<text x="285.2" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#1a7f37">11</text>
+<text x="285.2" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">repositories with a</text>
+<text x="285.2" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">mechanism the</text>
+<text x="285.2" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">verifier signed</text>
+<rect x="519.4" y="1" width="241.2" height="226" rx="16" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="544.4" y="26" width="40" height="5" rx="2.5" fill="#1a7f37"/>
+<text x="544.4" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#1a7f37">0<tspan fill="#59636e" font-size="30"> / 8</tspan></text>
+<text x="544.4" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">near-miss controls</text>
+<text x="544.4" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">accepted as a cause</text>
+<rect x="778.6" y="1" width="241.2" height="226" rx="16" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="803.6" y="26" width="40" height="5" rx="2.5" fill="#8250df"/>
+<text x="803.6" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#8250df">16<tspan fill="#59636e" font-size="30"> / 16</tspan></text>
+<text x="803.6" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">bundles reproduced</text>
+<text x="803.6" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">on a clean GitHub</text>
+<text x="803.6" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">runner</text>
+<rect x="1037.8" y="1" width="241.2" height="226" rx="16" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="1062.8" y="26" width="40" height="5" rx="2.5" fill="#9a6700"/>
+<text x="1062.8" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#9a6700">19<tspan fill="#59636e" font-size="30"> / 19</tspan></text>
+<text x="1062.8" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">container boundaries</text>
+<text x="1062.8" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">hold, probed from</text>
+<text x="1062.8" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#1f2328">inside</text>
+</svg>
