@@ -24,6 +24,9 @@ projects.
 - The evidence explorer's verdict and job tables show each row's run under its repository or incident instead of in
   a column of its own, so a row takes fewer lines. A handle breaks only after a dot, a colon or an underscore, never
   inside a name, and the reproductions list the newest run first.
+- The README's "How it works" shows a drawn figure of the five steps of a job, for the light or the dark theme, in
+  place of a Mermaid chart that GitHub shrank to the page's width, with its labels too small to read and its zoom
+  buttons over the two outcomes. `docs/assets/render_figures.py` draws it with the other figures.
 
 ### Fixed
 

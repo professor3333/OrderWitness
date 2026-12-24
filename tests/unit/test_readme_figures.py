@@ -9,7 +9,7 @@ from xml.dom import minidom
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "docs" / "assets"
 README = ROOT / "README.md"
-FIGURES = ("arms", "numbers")
+FIGURES = ("arms", "numbers", "pipeline")
 
 
 def drawing() -> ModuleType:

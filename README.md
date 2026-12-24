@@ -252,26 +252,10 @@ verdict. A finding supports triage. It is not a guarantee about the fix, and Ord
 A claim is only as strong as the experiment behind it. OrderWitness climbs a ladder of controlled replays, and every
 rung must hold in **every** fresh trial:
 
-```mermaid
-flowchart LR
-    I["Incident<br/>captured order · victim<br/>target signature"]
-    C["ow confirm<br/>victim alone ×3<br/>captured order ×3"]
-    S["ow search<br/>order-preserving narrowing<br/>≤ 24 replays"]
-    W["ow witness<br/>victim alone ×3<br/>polluter → victim ×3"]
-    OW(["Order witness"])
-    F["ow freeze<br/>claim pinned to<br/>source tree + image"]
-    V["ow-verifier<br/>its own seed · five arms ×3<br/>signs the verdict"]
-    MS(["Mechanism supported<br/>signed"])
-    OO(["Order witness only<br/>cause left empty"])
-    I --> C --> S --> W --> OW
-    OW --> F --> V
-    V -- every arm holds --> MS
-    V -- any arm fails --> OO
-    classDef done stroke:#2da44e,stroke-width:3px
-    classDef partial stroke:#bf8700,stroke-width:2px
-    class OW,MS done
-    class OO partial
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pipeline-dark.svg">
+  <img src="docs/assets/pipeline-light.svg" width="100%" alt="The five steps from a red CI run to a signed verdict: confirm the incident, search for the polluter, witness the pair, explain it by restoring one value at a time, and have the separate verifier run the five arms and sign. The first four steps are one ledger job, ow investigate. A job ends inconclusive, as an order witness, or as a supported mechanism.">
+</picture>
 
 1. **Confirm the incident.** The victim must pass alone, and the full captured order must fail with the incident's
    *target signature*: phase, exception type and the innermost failing line inside the project.

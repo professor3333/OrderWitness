@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 596" width="1280" height="596" role="img" aria-label="The steps from a red CI run to a signed verdict: confirm the incident, search for the polluter, witness the pair, explain it by restoring one value at a time, then have the separate verifier run the five arms and sign. The first four steps are one ledger job, ow investigate. A job ends inconclusive, as an order witness, or as a supported mechanism signed by the verifier.">
+<title>The steps from a red CI run to a signed verdict: confirm the incident, search for the polluter, witness the pair, explain it by restoring one value at a time, then have the separate verifier run the five arms and sign. The first four steps are one ledger job, ow investigate. A job ends inconclusive, as an order witness, or as a supported mechanism signed by the verifier.</title>
+<defs><marker id="step-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9198a1"/></marker></defs>
+<rect x="1" y="1" width="1278" height="594" rx="18" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+<text x="56" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#e6edf3">From a red CI run to a signed verdict</text>
+<text x="56" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#9198a1">Each step runs in fresh containers and must hold before the next one starts.</text>
+<rect x="56" y="150" width="204" height="180" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="86" cy="190" r="16" fill="#58a6ff"/>
+<text x="86" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">1</text>
+<text x="112" y="197" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#58a6ff">confirm</text>
+<text x="76" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">The victim passes</text>
+<text x="76" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">alone and fails in</text>
+<text x="76" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">the captured order,</text>
+<text x="76" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">3 of 3 each.</text>
+<line x1="266" y1="190" x2="291" y2="190" stroke="#9198a1" stroke-width="2" marker-end="url(#step-dark)"/>
+<rect x="297" y="150" width="204" height="180" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="327" cy="190" r="16" fill="#58a6ff"/>
+<text x="327" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">2</text>
+<text x="353" y="197" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#58a6ff">search</text>
+<text x="317" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">Order-preserving</text>
+<text x="317" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">delta debugging</text>
+<text x="317" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">narrows the order to</text>
+<text x="317" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">one polluter.</text>
+<line x1="507" y1="190" x2="532" y2="190" stroke="#9198a1" stroke-width="2" marker-end="url(#step-dark)"/>
+<rect x="538" y="150" width="204" height="180" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="568" cy="190" r="16" fill="#58a6ff"/>
+<text x="568" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">3</text>
+<text x="594" y="197" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#58a6ff">witness</text>
+<text x="558" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">The polluter, run</text>
+<text x="558" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">right before the</text>
+<text x="558" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">victim, breaks it 3</text>
+<text x="558" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">of 3 times.</text>
+<line x1="748" y1="190" x2="773" y2="190" stroke="#9198a1" stroke-width="2" marker-end="url(#step-dark)"/>
+<rect x="779" y="150" width="204" height="180" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<circle cx="809" cy="190" r="16" fill="#58a6ff"/>
+<text x="809" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">4</text>
+<text x="835" y="197" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#58a6ff">explain</text>
+<text x="799" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">Restore one value</text>
+<text x="799" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">the polluter changed</text>
+<text x="799" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">at a time, until one</text>
+<text x="799" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">rescues the victim.</text>
+<line x1="989" y1="190" x2="1014" y2="190" stroke="#9198a1" stroke-width="2" marker-end="url(#step-dark)"/>
+<rect x="1020" y="150" width="204" height="180" rx="14" fill="#161b22" stroke="#a371f7" stroke-width="1.5"/>
+<circle cx="1050" cy="190" r="16" fill="#58a6ff"/>
+<text x="1050" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#0d1117">5</text>
+<text x="1076" y="197" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" fill="#58a6ff">verify</text>
+<text x="1040" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">A separate verifier,</text>
+<text x="1040" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">with its own key and</text>
+<text x="1040" y="284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">seed, runs the five</text>
+<text x="1040" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">arms and signs.</text>
+<rect x="56" y="348" width="927" height="58" rx="12" fill="#13233a" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="78" y="373" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" fill="#58a6ff">ow investigate</text>
+<text x="78" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">one job: every replay is reserved and paid for in the ledger, and a crash resumes it</text>
+<rect x="1020" y="348" width="204" height="58" rx="12" fill="#161b22" stroke="#a371f7" stroke-width="1.5"/>
+<text x="1040" y="373" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" fill="#a371f7">ow-verifier</text>
+<text x="1040" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">its own key and seed</text>
+<text x="56" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#e6edf3">Where a job can end</text>
+<rect x="56" y="464" width="373.333" height="96" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="78" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#9198a1">inconclusive</text>
+<text x="78" y="524" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">the victim fails alone, or the captured</text>
+<text x="78" y="546" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">order passes, so nothing is claimed</text>
+<rect x="453.333" y="464" width="373.333" height="96" rx="14" fill="#272215" stroke="#272215" stroke-width="1.5"/>
+<text x="475.333" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#d29922">order witness</text>
+<text x="475.333" y="524" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">the pair reproduces, but no value passes</text>
+<text x="475.333" y="546" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">every control, so the cause stays empty</text>
+<rect x="850.667" y="464" width="373.333" height="96" rx="14" fill="#12261e" stroke="#12261e" stroke-width="1.5"/>
+<text x="872.667" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#3fb950">mechanism supported</text>
+<text x="872.667" y="524" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">restore, sham and transfer all agree in</text>
+<text x="872.667" y="546" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3">15 of 15 runs, and the verifier signs</text>
+</svg>

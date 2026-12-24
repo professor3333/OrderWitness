@@ -1,4 +1,4 @@
-"""Draw the README's figures: the five arms of a mechanism check, and the headline numbers.
+"""Draw the README's figures: the five arms, the headline numbers and the steps of a job.
 
 usage: uv run python docs/assets/render_figures.py
 
@@ -243,6 +243,120 @@ def arms(theme: Theme) -> str:
     return _svg(width, height, title, body)
 
 
+# The steps of a job ------------------------------------------------------------------------
+
+STEPS = (
+    ("confirm", "The victim passes alone and fails in the captured order, 3 of 3 each."),
+    ("search", "Order-preserving delta debugging narrows the order to one polluter."),
+    ("witness", "The polluter, run right before the victim, breaks it 3 of 3 times."),
+    ("explain", "Restore one value the polluter changed at a time, until one rescues the victim."),
+    ("verify", "A separate verifier, with its own key and seed, runs the five arms and signs."),
+)
+"""Each step: its name and what must hold before the next one runs."""
+ENDINGS = (
+    ("inconclusive", "none",
+     "the victim fails alone, or the captured order passes, so nothing is claimed"),
+    ("order witness", "amber",
+     "the pair reproduces, but no value passes every control, so the cause stays empty"),
+    ("mechanism supported", "green",
+     "restore, sham and transfer all agree in 15 of 15 runs, and the verifier signs"),
+)  # fmt: skip
+"""Where a job can end: the verdict, its colour and what it means."""
+
+
+def pipeline(theme: Theme) -> str:
+    """The steps from a red CI run to a signed verdict, and where a job can end."""
+    width, height = 1280, 596
+    t = theme
+    left, card, gap, top, tall = 56, 204, 37, 150, 180
+    body = [
+        "<defs>"
+        f'<marker id="step-{t.name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" '
+        f'markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="{t.muted}"/>'
+        "</marker></defs>",
+        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" fill="{t.card}" '
+        f'stroke="{t.border}" stroke-width="2"/>',
+        _text(56, 70, "From a red CI run to a signed verdict", size=32, fill=t.text, weight=700),
+        _text(
+            56,
+            106,
+            "Each step runs in fresh containers and must hold before the next one starts.",
+            size=20,
+            fill=t.muted,
+        ),
+    ]
+    for index, (name, what) in enumerate(STEPS):
+        x = left + index * (card + gap)
+        if index:
+            body.append(
+                f'<line x1="{x - gap + 6}" y1="{top + 40}" x2="{x - 6}" y2="{top + 40}" '
+                f'stroke="{t.muted}" stroke-width="2" marker-end="url(#step-{t.name})"/>'
+            )
+        verifier = index == len(STEPS) - 1
+        body.append(
+            f'<rect x="{x}" y="{top}" width="{card}" height="{tall}" rx="14" fill="{t.tile}" '
+            f'stroke="{t.purple if verifier else t.border}" stroke-width="1.5"/>'
+        )
+        body.append(f'<circle cx="{x + 30}" cy="{top + 40}" r="16" fill="{t.blue}"/>')
+        body.append(
+            _text(
+                x + 30, top + 46, str(index + 1), size=17, fill=t.card, weight=700, anchor="middle"
+            )
+        )
+        body.append(_text(x + 56, top + 47, name, size=22, fill=t.blue, weight=700, mono=True))
+        for row, line in enumerate(_wrap(what, 16, card - 40)):
+            body.append(_text(x + 20, top + 88 + row * 23, line, size=16, fill=t.text))
+    band = top + tall + 18
+    job = 4 * card + 3 * gap
+    body.append(
+        f'<rect x="{left}" y="{band}" width="{job}" height="58" rx="12" fill="{t.blue_soft}" '
+        f'stroke="{t.blue}" stroke-width="1.5"/>'
+    )
+    body.append(
+        _text(left + 22, band + 25, "ow investigate", size=18, fill=t.blue, weight=700, mono=True)
+    )
+    body.append(
+        _text(
+            left + 22,
+            band + 47,
+            "one job: every replay is reserved and paid for in the ledger, and a crash resumes it",
+            size=16,
+            fill=t.text,
+        )
+    )
+    x = left + 4 * (card + gap)
+    body.append(
+        f'<rect x="{x}" y="{band}" width="{card}" height="58" rx="12" fill="{t.tile}" '
+        f'stroke="{t.purple}" stroke-width="1.5"/>'
+    )
+    body.append(
+        _text(x + 20, band + 25, "ow-verifier", size=18, fill=t.purple, weight=700, mono=True)
+    )
+    body.append(_text(x + 20, band + 47, "its own key and seed", size=16, fill=t.text))
+    row = band + 98
+    body.append(_text(56, row, "Where a job can end", size=20, fill=t.text, weight=700))
+    wide = (width - 2 * left - 2 * 24) / 3
+    for index, (verdict, accent, meaning) in enumerate(ENDINGS):
+        x = left + index * (wide + 24)
+        color = t.muted if accent == "none" else getattr(t, accent)
+        soft = t.tile if accent == "none" else getattr(t, f"{accent}_soft")
+        body.append(
+            f'<rect x="{x:g}" y="{row + 18}" width="{wide:g}" height="96" rx="14" fill="{soft}" '
+            f'stroke="{t.border if accent == "none" else soft}" stroke-width="1.5"/>'
+        )
+        body.append(_text(x + 22, row + 52, verdict, size=19, fill=color, weight=700))
+        for line_no, line in enumerate(_wrap(meaning, 16, wide - 44)):
+            body.append(_text(x + 22, row + 78 + line_no * 22, line, size=16, fill=t.text))
+    title = (
+        "The steps from a red CI run to a signed verdict: confirm the incident, search for the "
+        "polluter, witness the pair, explain it by restoring one value at a time, then have the "
+        "separate verifier run the five arms and sign. The first four steps are one ledger job, "
+        "ow investigate. A job ends inconclusive, as an order witness, or as a supported "
+        "mechanism signed by the verifier."
+    )
+    return _svg(width, height, title, body)
+
+
 # The headline numbers ----------------------------------------------------------------------
 
 
@@ -353,6 +467,7 @@ def figures() -> dict[str, str]:
     for theme in THEMES:
         drawn[f"arms-{theme.name}.svg"] = arms(theme)
         drawn[f"numbers-{theme.name}.svg"] = tiles(theme, stats)
+        drawn[f"pipeline-{theme.name}.svg"] = pipeline(theme)
     return drawn
 
 
