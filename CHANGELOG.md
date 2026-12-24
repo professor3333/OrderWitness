@@ -29,6 +29,9 @@ projects.
   buttons over the two outcomes. `docs/assets/render_figures.py` draws it with the other figures.
 - The architecture page shows a drawn figure of the controller, the guest and the verifier, and what crosses between
   them, in place of a Mermaid chart that GitHub shrank the same way.
+- The evaluation page opens its acceptance gates with a short table of each gate's status, and gives each gate its own
+  section: what was asked for, what was measured, point by point, and the status. The four-column table before it
+  left each column a few words wide on GitHub.
 - A `ci` run on main is no longer cancelled when the next merge lands. A commit that had passed on its branch and its
   pull request showed a cancelled check, as a red cross, on every page where it was the latest change.
 
