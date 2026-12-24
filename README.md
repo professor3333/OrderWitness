@@ -16,7 +16,7 @@
   <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-2A6DB2">
 </p>
 
-**[Quick start](#quick-start)** · **[Results](#results-at-a-glance)** · **[Evidence explorer](https://professor3333.github.io/OrderWitness/)** · **[How it works](#how-it-works)** · **[Status](#project-status)** · **[Evaluation](docs/evaluation.md)** · **[Architecture](docs/architecture.md)** · **[Design decisions](docs/decisions/)**
+**[Quick start](#quick-start)** · **[Results](#results-at-a-glance)** · **[Evidence explorer](https://professor3333.github.io/OrderWitness/)** · **[How it works](#how-it-works)** · **[Status](#project-status)** · **[Evaluation](docs/evaluation.md)** · **[Architecture](docs/architecture.md)** · **[Design decisions](docs/decisions/README.md)**
 
 </div>
 
@@ -527,60 +527,6 @@ uv run ow-curate scan --out results/image-scan/<date>/report.json   # ask OSV ab
 
 </details>
 
-<details>
-<summary><b>Design decisions</b></summary>
-
-| ADR | Decision |
-|:--|:--|
-| [0001](docs/decisions/0001-dependency-free-in-guest-recorder.md) | The in-guest recorder is a dependency-free pytest plugin that runs under old project interpreters |
-| [0002](docs/decisions/0002-container-isolation-for-replays.md) | Replays run in locked-down disposable containers, with the boundary verified from inside, and the known gaps recorded |
-| [0003](docs/decisions/0003-five-arm-mechanism-verification.md) | A mechanism verdict rests on five controlled arms: alone, pair, restore, sham and transfer |
-| [0004](docs/decisions/0004-order-preserving-polluter-search.md) | Polluter search is order-preserving delta debugging with a replay budget |
-| [0005](docs/decisions/0005-independent-signing-verifier.md) | An independent verifier, with its own key, replays every claim and signs the verdict |
-| [0006](docs/decisions/0006-evidence-bundles.md) | Evidence bundles derive everything from the signed verdict and replay offline |
-| [0007](docs/decisions/0007-ranked-polluter-search.md) | Ranked search tests static suspects first, and stays opt-in until evaluated |
-| [0008](docs/decisions/0008-pre-registered-screening.md) | Dataset candidates are screened in a pre-registered order, and every outcome is recorded |
-| [0009](docs/decisions/0009-scratch-copy-workspace.md) | Tests can run in a writable scratch copy while the source stays read-only |
-| [0010](docs/decisions/0010-hosted-reproduction-runner.md) | A GitHub-hosted runner reproduces the published evidence, by hand and weekly |
-| [0011](docs/decisions/0011-module-attribute-handles.md) | Module-attribute state handles with JSON values, restored in place |
-| [0012](docs/decisions/0012-job-ledger.md) | A SQLite job ledger with worst-case reservations and fenced leases |
-| [0013](docs/decisions/0013-typed-tool-actions.md) | Typed tool actions, issued handles and a registry that refuses before dispatch |
-| [0014](docs/decisions/0014-provider-boundary.md) | One provider contract, and every model call paid for through the ledger |
-| [0015](docs/decisions/0015-local-inference.md) | A pinned local model, served on a private socket, held to a grammar per job |
-| [0016](docs/decisions/0016-job-loop.md) | One job, one ledger run: references, a fixed fast path, then one paid decision at a time |
-| [0017](docs/decisions/0017-searching-policy.md) | The fixed policy searches for the polluter first; a model only chooses which written key to restore |
-| [0018](docs/decisions/0018-versions-and-releases.md) | Semantic versions, tags on main, releases published from a tag by a checked workflow |
-| [0019](docs/decisions/0019-restore-order.md) | Job policy 3: restore the keys the victim names or shares words with first; refuse PASS and PWD names |
-| [0020](docs/decisions/0020-observed-attribute-handles.md) | Observe which project attributes the polluter changed, by name only, and issue them to jobs as policy 4 |
-| [0021](docs/decisions/0021-evidence-explorer.md) | A static evidence explorer on GitHub Pages, built from the committed results, with every signature checked |
-| [0022](docs/decisions/0022-what-a-job-shows-its-model.md) | Job policy 5: show a model no replay times, and offer it only the handles its polluter writes |
-| [0023](docs/decisions/0023-locked-evaluation-set.md) | The locked evaluation set: 24 unread incidents and 12 negative controls, chosen by a rule written before any control is run |
-| [0024](docs/decisions/0024-claim-only-what-was-rescued.md) | Job policy 6: offer a model a mechanism claim only for a handle whose restore rescued the victim |
-| [0025](docs/decisions/0025-comparison-arms.md) | The arms of the paired comparison: what each one gets, and what it may use |
-| [0027](docs/decisions/0027-cancelling-a-job.md) | Cancel a job by a request in the ledger: its next step is refused, and its run closes as cancelled |
-| [0028](docs/decisions/0028-ledger-backup-and-restore.md) | Back up a ledger with SQLite's backup API and its receipts; a restore cancels every run that could still spend |
-| [0029](docs/decisions/0029-code-index.md) | Index a tree's Python definitions and their literal facts with `ast`, for `locate` and `read` |
-| [0030](docs/decisions/0030-a-model-that-reads-code.md) | Job policy 7, opt-in: a model choosing restores may also locate and read the tree's code |
-| [0031](docs/decisions/0031-webhook-intake.md) | Webhook intake: check size and signature before parsing, then store every signed delivery with its answer |
-| [0032](docs/decisions/0032-webhook-listener.md) | The webhook listener binds a loopback address only and serves one bounded request at a time |
-| [0033](docs/decisions/0033-captured-incidents.md) | A recorded CI run gives at most one incident: its first failure, with every test before it, and nothing relaxed to keep one |
-| [0034](docs/decisions/0034-fetching-a-recorded-stream.md) | Fetch a recorded run's stream with a token for one repository and Actions read, checked against the delivery, bounded, and never followed with credentials |
-| [0035](docs/decisions/0035-advisory-check.md) | A check is always neutral, rendered from a signed bundle, approved by its digest for at most 7 days, and posted once |
-| [0036](docs/decisions/0036-commit-snapshots.md) | A captured commit's source comes from its archive, checked to be that commit, bounded, unpacked with every entry checked first, and kept read-only under its tree digest |
-| [0037](docs/decisions/0037-jobs-from-deliveries.md) | A captured delivery runs as a job against its commit's snapshot on the image the owner approved for its repository by content ID, refused if the commit changed a dependency file the image was built from |
-| [0038](docs/decisions/0038-traces.md) | `--trace` writes a job's and a verification's OpenTelemetry spans as OTLP JSON lines to a local file, through the command's own tracer provider, with allowlisted attributes holding identifiers, digests, codes and timings only, and exceptions kept by type alone |
-| [0039](docs/decisions/0039-rolling-back-a-release.md) | A rollback reinstalls the previous release from its checked assets; ledgers only move forward, so an older release refuses a newer schema without writing and the newer ledger is kept for rolling forward; the rehearsal against 0.5.0 is declared, timed and published |
-| [0040](docs/decisions/0040-delivery-worker.md) | `ow work` takes recorded deliveries through fetch, snapshot and their fixed-policy job in one pass, or one pass every N seconds, through the commands' own code; one worker per ledger, never publishing or asking a model |
-| [0041](docs/decisions/0041-hostile-fixtures.md) | A synthetic hostile project runs end to end in `tests/security`: a scripted model obeys its injected instructions, every forbidden request is refused, no canary reaches anything shown or published, and the verifier refuses the decoy |
-| [0042](docs/decisions/0042-pulling-deliveries.md) | `ow pull` reads the App's own delivery log with its JWT and gives each new delivery to the listener's intake function, once its compactly re-serialized payload matches the logged signature; `ow work --pull-secret-file` pulls each pass, so nothing listens on the network |
-| [0043](docs/decisions/0043-checks-follow-their-branch.md) | A check is posted only while GitHub shows its commit on a branch it was tested on (its recorded runs' branches, or one the owner names), so a force-push that dropped the commit stops it; a deleted branch counts only through the default branch |
-| [0044](docs/decisions/0044-guest-output-expires.md) | What a guest printed is kept beside its receipt, outside the digest the ledger commits, so `ow purge` can remove it once its replay settled a week ago (by the ledger's clock) and the job still replays; backups leave it out |
-| [0045](docs/decisions/0045-guest-image-inventory-and-scan.md) | Every recipe image has a CycloneDX inventory read from inside it, tied to its recipe's pins; a dated OSV scan informs an image's approval and never blocks it |
-| [0046](docs/decisions/0046-guest-seccomp-profile.md) | Guests run under the engine's default seccomp profile less fourteen syscalls (process inspection, native AIO and four others), derived in code from the pinned upstream file |
-| [0047](docs/decisions/0047-operating-report.md) | `ow report` reads a job ledger and its receipts without changing them and says what needs attention: a lost attempt, a missing or changed receipt, a lease that ended with work in flight, a rise in failing replays, a check with no answer |
-| [0048](docs/decisions/0048-doctor.md) | `ow doctor` checks the engine, the shipped seccomp profile, a pinned model and, from inside an image, the replay boundary a guest gets, before a machine runs jobs |
-| [0049](docs/decisions/0049-paired-analysis.md) | The paired comparison's analysis is code fixed before the locked run: incidents as units with seeds averaged, a seeded bootstrap over repositories, a decision from the interval and a declared margin, and cost per success undefined at zero |
-</details>
 
 ## Limitations
 

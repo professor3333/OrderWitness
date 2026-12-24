@@ -193,6 +193,17 @@ def test_only_this_repository_s_test_tree_is_checked_for_citations() -> None:
     assert not _ours("tests/api/test_api_client.py")
 
 
+def test_every_decision_record_is_in_the_index() -> None:
+    if not tracked():
+        pytest.skip("not a git checkout")
+    records = sorted(
+        name for name in tracked() if re.fullmatch(r"docs/decisions/\d{4}-.+\.md", name)
+    )
+    index = LINK.findall((REPO / "docs" / "decisions" / "README.md").read_text())
+    listed = [f"docs/decisions/{link}" for link in index if re.fullmatch(r"\d{4}-.+\.md", link)]
+    assert sorted(listed) == records
+
+
 def test_links_in_html_tags_are_checked_too() -> None:
     text = '<img alt="x" src="docs/a.svg"> <source srcset="docs/b.svg"> <a href="c.md#d">c</a>'
     assert HTML_LINK.findall(text) == ["docs/a.svg", "docs/b.svg", "c.md#d"]
