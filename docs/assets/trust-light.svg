@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 612" width="1280" height="612" role="img" aria-label="The three processes. The controller, ow, proposes: it sends the guest the exact order and reads back JSON-lines events, and sends the verifier a frozen candidate, nothing else. The guest, a fresh container on the project&#x27;s own Python with a read-only source and no network, runs the tests. The verifier, a separate program with its own key, runs a fresh container for every trial and returns a signed verdict that anyone can check with the public key alone.">
+<title>The three processes. The controller, ow, proposes: it sends the guest the exact order and reads back JSON-lines events, and sends the verifier a frozen candidate, nothing else. The guest, a fresh container on the project&#x27;s own Python with a read-only source and no network, runs the tests. The verifier, a separate program with its own key, runs a fresh container for every trial and returns a signed verdict that anyone can check with the public key alone.</title>
+<defs><marker id="cross-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#59636e"/></marker></defs>
+<rect x="1" y="1" width="1278" height="610" rx="18" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+<text x="56" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#1f2328">Who proposes, who runs, who accepts</text>
+<text x="56" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#59636e">Only what an arrow names crosses a boundary. Captured values never leave the guest.</text>
+<path d="M 226 214 V 168 H 1080 V 208" stroke="#59636e" stroke-width="2" fill="none" marker-end="url(#cross-light)"/>
+<rect x="525" y="156" width="256" height="28" rx="6" fill="#ffffff"/>
+<text x="653" y="173" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#59636e">a frozen candidate, nothing else</text>
+<path d="M 1080 514 V 558 H 226 V 520" stroke="#59636e" stroke-width="2" fill="none" marker-end="url(#cross-light)" stroke-dasharray="7 6"/>
+<rect x="446.25" y="546" width="413.5" height="28" rx="6" fill="#ffffff"/>
+<text x="653" y="563" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#59636e">the signed verdict, checked with the public key alone</text>
+<line x1="404" y1="310" x2="528" y2="310" stroke="#59636e" stroke-width="2" fill="none" marker-end="url(#cross-light)"/>
+<rect x="401.75" y="263" width="128.5" height="28" rx="6" fill="#ffffff"/>
+<text x="466" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#59636e">the exact order</text>
+<line x1="528" y1="420" x2="404" y2="420" stroke="#59636e" stroke-width="2" fill="none" marker-end="url(#cross-light)"/>
+<rect x="394.25" y="433" width="143.5" height="28" rx="6" fill="#ffffff"/>
+<text x="466" y="450" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#59636e">JSON-lines events</text>
+<line x1="928" y1="364" x2="804" y2="364" stroke="#59636e" stroke-width="2" fill="none" marker-end="url(#cross-light)"/>
+<rect x="794.25" y="309" width="143.5" height="48" rx="6" fill="#ffffff"/>
+<text x="866" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#59636e">a fresh container</text>
+<text x="866" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#59636e">for every trial</text>
+<rect x="56" y="214" width="340" height="300" rx="16" fill="#f6f8fa" stroke="#0969da" stroke-width="2"/>
+<text x="78" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0969da">Controller</text>
+<rect x="284.4" y="234" width="89.6" height="28" rx="14" fill="#0969da"/>
+<text x="329.2" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">proposes</text>
+<text x="78" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e">ow · Python 3.12</text>
+<rect x="74" y="326" width="304" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="88" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">ow CLI and the job ledger</text>
+<rect x="74" y="372" width="304" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="88" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">seeded probes, strict classifier</text>
+<rect x="74" y="418" width="304" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="88" y="442" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#1f2328">ContainerRunner</text>
+<rect x="74" y="464" width="304" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="88" y="488" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">typed receipts</text>
+<rect x="536" y="214" width="260" height="300" rx="16" fill="#f6f8fa" stroke="#9a6700" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="558" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#9a6700">Guest</text>
+<rect x="716.2" y="234" width="57.8" height="28" rx="14" fill="#9a6700"/>
+<text x="745.1" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">runs</text>
+<text x="558" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e">a fresh container, the</text>
+<text x="558" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e">project&#x27;s own Python</text>
+<rect x="554" y="326" width="224" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="568" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#1f2328">pytest + ow_recorder</text>
+<rect x="554" y="372" width="224" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="568" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">read-only source</text>
+<rect x="554" y="418" width="224" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="568" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">no network</text>
+<rect x="554" y="464" width="224" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="568" y="488" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">unprivileged, seccomp</text>
+<rect x="936" y="214" width="288" height="300" rx="16" fill="#f6f8fa" stroke="#8250df" stroke-width="2"/>
+<text x="958" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#8250df">Verifier</text>
+<rect x="1120.35" y="234" width="81.65" height="28" rx="14" fill="#8250df"/>
+<text x="1161.17" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">accepts</text>
+<text x="958" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e">ow-verifier, a separate</text>
+<text x="958" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#59636e">program</text>
+<rect x="954" y="326" width="252" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="968" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">its own key and account</text>
+<rect x="954" y="372" width="252" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="968" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">its own seed and replays</text>
+<rect x="954" y="418" width="252" height="36" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="968" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328">Ed25519-signed verdict</text>
+</svg>

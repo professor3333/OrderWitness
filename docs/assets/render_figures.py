@@ -1,4 +1,4 @@
-"""Draw the README's figures: the five arms, the headline numbers and the steps of a job.
+"""Draw the figures: the five arms, the headline numbers, the steps of a job, the processes.
 
 usage: uv run python docs/assets/render_figures.py
 
@@ -357,6 +357,125 @@ def pipeline(theme: Theme) -> str:
     return _svg(width, height, title, body)
 
 
+# The processes and what crosses between them -----------------------------------------------
+
+PROCESSES = (
+    ("Controller", "ow · Python 3.12", "proposes", "blue", 56, 340,
+     ("ow CLI and the job ledger", "seeded probes, strict classifier", "ContainerRunner",
+      "typed receipts")),
+    ("Guest", "a fresh container, the project's own Python", "runs", "amber", 536, 260,
+     ("pytest + ow_recorder", "read-only source", "no network", "unprivileged, seccomp")),
+    ("Verifier", "ow-verifier, a separate program", "accepts", "purple", 936, 288,
+     ("its own key and account", "its own seed and replays", "Ed25519-signed verdict")),
+)  # fmt: skip
+"""Each process: its name, what it is, its role, its colour, its left edge and width, and parts."""
+
+
+def _label(x: float, y: float, lines: tuple[str, ...], t: Theme) -> list[str]:
+    """Centred lines on the card's colour, so a line drawn under them stays readable."""
+    wide = max(len(line) for line in lines) * 15 * WRAP_EM + 16
+    tall = 20 * len(lines) + 8
+    out = [
+        f'<rect x="{x - wide / 2:g}" y="{y - 17:g}" width="{wide:g}" height="{tall}" rx="6" '
+        f'fill="{t.card}"/>'
+    ]
+    for row, line in enumerate(lines):
+        out.append(_text(x, y + row * 20, line, size=15, fill=t.muted, anchor="middle"))
+    return out
+
+
+def trust(theme: Theme) -> str:
+    """The three processes, and the only things that cross between them."""
+    width, height = 1280, 612
+    t = theme
+    top, tall = 214, 300
+    body = [
+        "<defs>"
+        f'<marker id="cross-{t.name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" '
+        f'markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="{t.muted}"/>'
+        "</marker></defs>",
+        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" fill="{t.card}" '
+        f'stroke="{t.border}" stroke-width="2"/>',
+        _text(56, 70, "Who proposes, who runs, who accepts", size=32, fill=t.text, weight=700),
+        _text(
+            56,
+            106,
+            "Only what an arrow names crosses a boundary. Captured values never leave the guest.",
+            size=20,
+            fill=t.muted,
+        ),
+    ]
+    arrow = f'stroke="{t.muted}" stroke-width="2" fill="none" marker-end="url(#cross-{t.name})"'
+    controller, guest, verifier = PROCESSES
+    c_mid = controller[4] + controller[5] / 2
+    v_mid = verifier[4] + verifier[5] / 2
+    lane = 168
+    body.append(f'<path d="M {c_mid:g} {top} V {lane} H {v_mid:g} V {top - 6}" {arrow}/>')
+    body += _label((c_mid + v_mid) / 2, lane + 5, ("a frozen candidate, nothing else",), t)
+    low = top + tall + 44
+    body.append(
+        f'<path d="M {v_mid:g} {top + tall} V {low} H {c_mid:g} V {top + tall + 6}" {arrow} '
+        'stroke-dasharray="7 6"/>'
+    )
+    body += _label(
+        (c_mid + v_mid) / 2, low + 5, ("the signed verdict, checked with the public key alone",), t
+    )
+    c_right = controller[4] + controller[5]
+    g_left, g_right = guest[4], guest[4] + guest[5]
+    v_left = verifier[4]
+    body.append(
+        f'<line x1="{c_right + 8}" y1="{top + 96}" x2="{g_left - 8}" y2="{top + 96}" {arrow}/>'
+    )
+    body += _label((c_right + g_left) / 2, top + 66, ("the exact order",), t)
+    body.append(
+        f'<line x1="{g_left - 8}" y1="{top + 206}" x2="{c_right + 8}" y2="{top + 206}" {arrow}/>'
+    )
+    body += _label((c_right + g_left) / 2, top + 236, ("JSON-lines events",), t)
+    body.append(
+        f'<line x1="{v_left - 8}" y1="{top + 150}" x2="{g_right + 8}" y2="{top + 150}" {arrow}/>'
+    )
+    body += _label((g_right + v_left) / 2, top + 112, ("a fresh container", "for every trial"), t)
+    for name, what, role, accent, x, wide, parts in PROCESSES:
+        color = getattr(t, accent)
+        dashed = ' stroke-dasharray="8 6"' if name == "Guest" else ""
+        body.append(
+            f'<rect x="{x}" y="{top}" width="{wide}" height="{tall}" rx="16" fill="{t.tile}" '
+            f'stroke="{color}" stroke-width="2"{dashed}/>'
+        )
+        body.append(_text(x + 22, top + 40, name, size=24, fill=color, weight=700))
+        pill = len(role) * 15 * SANS_EM + 26
+        body.append(
+            f'<rect x="{x + wide - 22 - pill:g}" y="{top + 20}" width="{pill:g}" height="28" '
+            f'rx="14" fill="{color}"/>'
+        )
+        body.append(
+            _text(x + wide - 22 - pill / 2, top + 39, role, size=15, fill=t.card, weight=700,
+                  anchor="middle")
+        )  # fmt: skip
+        for row, line in enumerate(_wrap(what, 16, wide - 44)):
+            body.append(_text(x + 22, top + 68 + row * 22, line, size=16, fill=t.muted))
+        first = top + 112
+        for row, part in enumerate(parts):
+            y = first + row * 46
+            body.append(
+                f'<rect x="{x + 18}" y="{y}" width="{wide - 36}" height="36" rx="8" '
+                f'fill="{t.card}" stroke="{t.border}" stroke-width="1"/>'
+            )
+            mono = part in {"ContainerRunner", "pytest + ow_recorder"}
+            body.append(
+                _text(x + 32, y + 24, part, size=15 if mono else 16, fill=t.text, mono=mono)
+            )
+    title = (
+        "The three processes. The controller, ow, proposes: it sends the guest the exact order "
+        "and reads back JSON-lines events, and sends the verifier a frozen candidate, nothing "
+        "else. The guest, a fresh container on the project's own Python with a read-only source "
+        "and no network, runs the tests. The verifier, a separate program with its own key, runs "
+        "a fresh container for every trial and returns a signed verdict that anyone can check "
+        "with the public key alone."
+    )
+    return _svg(width, height, title, body)
+
+
 # The headline numbers ----------------------------------------------------------------------
 
 
@@ -468,6 +587,7 @@ def figures() -> dict[str, str]:
         drawn[f"arms-{theme.name}.svg"] = arms(theme)
         drawn[f"numbers-{theme.name}.svg"] = tiles(theme, stats)
         drawn[f"pipeline-{theme.name}.svg"] = pipeline(theme)
+        drawn[f"trust-{theme.name}.svg"] = trust(theme)
     return drawn
 
 

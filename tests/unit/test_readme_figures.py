@@ -1,6 +1,7 @@
-"""The README's figures are drawn from the committed records, and agree with its results."""
+"""The figures are drawn from the committed records, and the README's agree with its results."""
 
 import importlib.util
+import os
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -9,7 +10,13 @@ from xml.dom import minidom
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "docs" / "assets"
 README = ROOT / "README.md"
-FIGURES = ("arms", "numbers", "pipeline")
+FIGURES = {
+    "arms": README,
+    "numbers": README,
+    "pipeline": README,
+    "trust": ROOT / "docs" / "architecture.md",
+}
+"""Each figure, and the page that shows it."""
 
 
 def drawing() -> ModuleType:
@@ -38,13 +45,14 @@ def test_each_headline_number_is_also_in_the_readme_results() -> None:
         assert stat.readme in readme, stat
 
 
-def test_the_readme_shows_each_figure_in_both_themes() -> None:
-    readme = README.read_text(encoding="utf-8")
-    for name in FIGURES:
+def test_each_page_shows_its_figures_in_both_themes() -> None:
+    for name, page in FIGURES.items():
         for theme in ("light", "dark"):
             minidom.parse(str(ASSETS / f"{name}-{theme}.svg"))  # noqa: S318 - our own drawing
-        assert f'srcset="docs/assets/{name}-dark.svg"' in readme
-        assert f'src="docs/assets/{name}-light.svg"' in readme
+        text = page.read_text(encoding="utf-8")
+        folder = os.path.relpath(ASSETS, page.parent)
+        assert f'srcset="{folder}/{name}-dark.svg"' in text, page
+        assert f'src="{folder}/{name}-light.svg"' in text, page
 
 
 def test_the_latest_hosted_record_is_the_last_of_the_latest_day() -> None:

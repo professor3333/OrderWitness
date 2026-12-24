@@ -6,25 +6,10 @@ How OrderWitness is built: the processes, the boundaries between them, and what 
 
 ## Processes and trust boundaries
 
-```mermaid
-flowchart LR
-    subgraph host["Controller · Python 3.12"]
-        CLI["ow CLI"] --> PR["probe<br/>seeded schedule · strict classifier"]
-        PR --> RUN["ContainerRunner"]
-        REC["typed receipts"] --> PR
-    end
-    subgraph guest["Disposable container · the project's own Python"]
-        PY["pytest + ow_recorder"]
-    end
-    subgraph verifier["Verifier · its own program, key and account"]
-        VER["ow-verifier<br/>own seed · own replays"] --> SIG["Ed25519-signed verdict"]
-    end
-    RUN -- "exact order · read-only source · no network" --> PY
-    PY -- "JSON-lines events" --> REC
-    CLI -- "frozen candidate only" --> VER
-    VER -- "fresh containers per trial" --> PY
-    SIG -. "ow check: public key only" .-> CLI
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/trust-dark.svg">
+  <img src="assets/trust-light.svg" width="100%" alt="The three processes. The controller, ow, proposes: it sends the guest the exact order and reads back JSON-lines events, and sends the verifier a frozen candidate, nothing else. The guest, a fresh container on the project's own Python with a read-only source and no network, runs the tests. The verifier, a separate program with its own key, runs a fresh container for every trial and returns a signed verdict that anyone can check with the public key alone.">
+</picture>
 
 - **The controller** (`ow`, Python 3.12) proposes. It runs replays through a runner, reads only the recorder's event
   stream, validated against strict schemas, and pays for every replay and model call in the job ledger.
