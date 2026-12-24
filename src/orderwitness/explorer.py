@@ -37,6 +37,8 @@ EXPECTED = {
 }
 """The outcome each arm needs for a supported mechanism; the page counts the trials that gave it."""
 PAGE_FILES = ("index.html", "app.js", "style.css", "favicon.svg")
+FIGURES = ("arms-light.svg", "arms-dark.svg")
+"""The README's figures that the overview shows too, copied from ``docs/assets``."""
 RECORD_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})-(.+?)(?:-(\d+))?")
 """A reproduction record's name: its date, where it ran, and the day's number after the first."""
 
@@ -194,8 +196,10 @@ def reproductions(results: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def build(results: Path, page: Path, out: Path, *, commit: str | None) -> dict[str, Any]:
-    """Write the page and its data to ``out``; return the data's summary."""
+def build(
+    results: Path, page: Path, out: Path, *, commit: str | None, figures: Path
+) -> dict[str, Any]:
+    """Write the page, its figures and its data to ``out``; return the data's summary."""
     signed = verdicts(results)
     job_rows = jobs(results, signed)
     screened = screening(results)
@@ -223,6 +227,8 @@ def build(results: Path, page: Path, out: Path, *, commit: str | None) -> dict[s
     (out / "data" / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     for name in PAGE_FILES:
         shutil.copyfile(page / name, out / name)
+    for name in FIGURES:
+        shutil.copyfile(figures / name, out / name)
     return meta
 
 
@@ -230,11 +236,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m orderwitness.explorer", description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--page", type=Path, default=Path("site"), help="the page's own files")
+    parser.add_argument(
+        "--figures", type=Path, default=Path("docs/assets"), help="where the README's figures are"
+    )
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--commit", help="the commit the results come from, shown on the page")
     args = parser.parse_args(argv)
     try:
-        meta = build(args.results, args.page, args.out, commit=args.commit)
+        meta = build(args.results, args.page, args.out, commit=args.commit, figures=args.figures)
     except (SiteError, OSError, ValueError) as error:
         print(f"site: {error}", file=sys.stderr)
         return 1

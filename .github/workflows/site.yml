@@ -1,15 +1,16 @@
 name: site
 
-# The evidence explorer on GitHub Pages: the page in site/ and the committed results, as JSON.
-# Rebuilt whenever main changes the results, the page or its builder. The build checks every
-# verdict's signature against the published verifier key and fails rather than publish one
-# that does not check. No secret is read.
+# The evidence explorer on GitHub Pages: the page in site/, two README figures and the committed
+# results, as JSON. Rebuilt whenever main changes the results, the page, its figures or its
+# builder. The build checks every verdict's signature against the published verifier key and
+# fails rather than publish one that does not check. No secret is read.
 on:
   push:
     branches: [main]
     paths:
       - "results/**"
       - "site/**"
+      - "docs/assets/arms-*.svg"
       - "src/orderwitness/explorer.py"
       - ".github/workflows/site.yml"
   workflow_dispatch:

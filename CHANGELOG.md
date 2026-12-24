@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- The evidence explorer's overview shows the figure of the five arms, drawn for the light or the dark theme, with
+  links to the signed verdicts and the source. The site build copies the figure from `docs/assets`, and a test keeps
+  the two the same.
+
 ### Fixed
 
 - The evidence explorer listed a day's first clean-machine run after that day's later ones, because it sorted the

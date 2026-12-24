@@ -5,21 +5,31 @@ from __future__ import annotations
 import json
 import re
 import shutil
+from fnmatch import fnmatch
 from pathlib import Path
 
 import pytest
 
-from orderwitness.explorer import PAGE_FILES, SiteError, build, main, reproductions, verdicts
+from orderwitness.explorer import (
+    FIGURES,
+    PAGE_FILES,
+    SiteError,
+    build,
+    main,
+    reproductions,
+    verdicts,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 PAGE = ROOT / "site"
+ASSETS = ROOT / "docs" / "assets"
 
 
 @pytest.fixture(scope="module")
 def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
     out = tmp_path_factory.mktemp("site")
-    build(RESULTS, PAGE, out, commit="0" * 40)
+    build(RESULTS, PAGE, out, commit="0" * 40, figures=ASSETS)
     return out
 
 
@@ -112,7 +122,7 @@ def test_a_signed_verdict_that_no_job_claimed_stops_the_build(tmp_path: Path) ->
             run / "signed" / f"anonapi-factory-sequence.{suffix}"
         )
     with pytest.raises(SiteError, match="no job claimed"):
-        build(results, ROOT / "site", tmp_path / "out", commit=None)
+        build(results, PAGE, tmp_path / "out", commit=None, figures=ASSETS)
 
 
 def test_every_link_points_at_a_committed_results_file(site: Path) -> None:
@@ -189,3 +199,13 @@ def test_the_page_loads_nothing_from_another_host() -> None:
     script = (PAGE / "app.js").read_text()
     assert re.findall(r'fetch\("([^"]+)"', script) == ["data/evidence.json"]
     assert "innerHTML" not in script
+
+
+def test_the_overview_shows_the_readme_s_own_figures(site: Path) -> None:
+    script = (PAGE / "app.js").read_text()
+    workflow = (ROOT / ".github" / "workflows" / "site.yml").read_text()
+    watched = re.findall(r'^      - "([^"]+)"$', workflow, re.MULTILINE)
+    for name in FIGURES:
+        assert (site / name).read_bytes() == (ASSETS / name).read_bytes()
+        assert f'"{name}"' in script
+        assert any(fnmatch(f"docs/assets/{name}", pattern) for pattern in watched), name
