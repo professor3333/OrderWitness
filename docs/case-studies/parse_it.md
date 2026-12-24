@@ -63,6 +63,10 @@ median of 0.5–0.7 s, including container start, so a full five-arm check takes
 6. **Order witness.** `ow witness` established the pair 3/3. The same check against the first test of the
    captured order, an unrelated predecessor, was not established: the victim passed after it in all three trials.
 
+<p align="center">
+  <img alt="Terminal output of ow witness on parse_it: the victim passes alone 3 of 3 and fails after the polluter 3 of 3; order witness established" src="../assets/witness-parse-it.svg" width="100%">
+</p>
+
 ## The mechanism (milestone 1)
 
 [ACTUAL RESULT, 2026-12-02] `ow verify` ran the five arms for the handle `env:TEST_ENV`, three fresh containers per
@@ -79,6 +83,10 @@ arm in a seeded order ([ADR 0003](../decisions/0003-five-arm-mechanism-verificat
 All five arms held, so **the mechanism is supported**: the polluter's change to `TEST_ENV` is sufficient to break
 the victim, and undoing it is sufficient to rescue it. The value itself never left the guests and controller
 memory. Neither report contains it.
+
+<p align="center">
+  <img alt="Terminal output of ow verify on parse_it: all five arms hold for env:TEST_ENV. The victim passes alone, fails after the polluter, passes when TEST_ENV is restored, still fails after a sham restore, and fails when only a donor's TEST_ENV is transferred; mechanism supported" src="../assets/verify-parse-it.svg" width="100%">
+</p>
 
 **Control.** The polluter checks the lowercase spelling `test_env`, but never sets it. With `env:test_env` as the
 handle, restore did not rescue the victim and transfer did not break a clean one, so only the order witness stood.

@@ -1,12 +1,14 @@
-"""The README's figures are drawn from the committed records."""
+"""The README's figures are drawn from the committed records, and agree with its results."""
 
 import importlib.util
 import sys
 from pathlib import Path
 from types import ModuleType
+from xml.dom import minidom
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "docs" / "assets"
+README = ROOT / "README.md"
 FIGURES = ("arms", "numbers")
 
 
@@ -28,6 +30,21 @@ def test_each_figure_is_the_drawing_of_the_records() -> None:
     for name, svg in drawn.items():
         committed = (ASSETS / name).read_text(encoding="utf-8")
         assert committed == svg, f"{name}: redraw with uv run python docs/assets/render_figures.py"
+
+
+def test_each_headline_number_is_also_in_the_readme_results() -> None:
+    readme = README.read_text(encoding="utf-8")
+    for stat in drawing().numbers():
+        assert stat.readme in readme, stat
+
+
+def test_the_readme_shows_each_figure_in_both_themes() -> None:
+    readme = README.read_text(encoding="utf-8")
+    for name in FIGURES:
+        for theme in ("light", "dark"):
+            minidom.parse(str(ASSETS / f"{name}-{theme}.svg"))  # noqa: S318 - our own drawing
+        assert f'srcset="docs/assets/{name}-dark.svg"' in readme
+        assert f'src="docs/assets/{name}-light.svg"' in readme
 
 
 def test_the_latest_hosted_record_is_the_last_of_the_latest_day() -> None:

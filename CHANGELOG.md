@@ -27,6 +27,19 @@ projects.
   model, the verifier signs `mechanism_supported`, and the bundle replays offline. Waits are shortened, with their real
   times printed. The recording (`docs/assets/demo-parse-it.cast.json`) is rendered by `docs/assets/render_demo.py`,
   and a test keeps the SVG equal to that rendering.
+- Two README figures, each drawn for the light and the dark theme: the five arms of a mechanism check, and the
+  headline numbers as tiles. `docs/assets/render_figures.py` draws the numbers from the committed records (the
+  screening ledger, the signed verdicts, the latest hosted reproduction and the boundary probes), and a test keeps
+  the pictures equal to the records and each number in the README's results table.
+- A [command reference](docs/commands.md), grouped by task, with the commands the README's table never listed, and an
+  [index of the design decisions](docs/decisions/README.md) by area, which a test keeps complete.
+
+### Changed
+
+- The README reads as a project page: the demo, why OrderWitness, the experiment, the results with their figure, a
+  quick start, and a short status table and documentation map. The long tables moved to their own pages, and the
+  item-by-item status to [docs/status.md](docs/status.md).
+- The docs test also checks links in HTML tags (`href`, `src`, `srcset`), so a missing picture fails it.
 
 ### Results
 

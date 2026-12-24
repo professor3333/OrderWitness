@@ -16,7 +16,7 @@
   <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-2A6DB2">
 </p>
 
-**[Quick start](#quick-start)** · **[Results](#results-at-a-glance)** · **[Evidence explorer](https://professor3333.github.io/OrderWitness/)** · **[How it works](#how-it-works)** · **[Status](#project-status)** · **[Evaluation](docs/evaluation.md)** · **[Architecture](docs/architecture.md)** · **[Design decisions](docs/decisions/README.md)**
+**[Quick start](#quick-start)** · **[Results](#results-at-a-glance)** · **[How it works](#how-it-works)** · **[Evidence explorer](https://professor3333.github.io/OrderWitness/)** · **[Documentation](#documentation)** · **[Status](#project-status)**
 
 </div>
 
@@ -75,7 +75,26 @@ seed and signs the verdict. Bundles replay offline, and a fresh machine has repr
 > ([ADR 0011](docs/decisions/0011-module-attribute-handles.md)), and a job observes which ones the polluter changed
 > ([ADR 0020](docs/decisions/0020-observed-attribute-handles.md)).
 
+## The experiment behind every claim
+
+Every claim about a value is a controlled experiment: five arms, each run three times, every time in a fresh
+container. The verdict comes from the separate verifier, never from the tool that made the claim.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/arms-dark.svg">
+  <img alt="The five arms of a mechanism check, three fresh runs each, shown for parse_it's claim env:TEST_ENV. Alone: the victim passes. Pair: after the polluter it fails as in CI. Restore: with TEST_ENV put back first it passes. Sham: with a placebo key restored it still fails. Transfer: with only TEST_ENV set from a donor run it fails the same way. All 15 agreeing gives mechanism supported, signed by the independent verifier; otherwise order witness only, and the cause stays empty." src="docs/assets/arms-light.svg" width="100%">
+</picture>
+
+A rescue by the sham would mean the hook did the work, not the value. A transfer that fails means the value is not
+enough on its own. Either way, only the ordered pair is reported
+([ADR 0003](docs/decisions/0003-five-arm-mechanism-verification.md)).
+
 ## Results at a glance
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers-dark.svg">
+  <img alt="Headline numbers, read from the committed records: 71 of 154 recorded pairs reproduce in their full repositories; 11 repositories with a mechanism the verifier signed; 0 of 8 near-miss controls accepted as a cause; 16 of 16 bundles reproduced on a clean GitHub runner; 19 of 19 container boundaries hold, probed from inside." src="docs/assets/numbers-light.svg" width="100%">
+</picture>
 
 Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo.6176417) dataset, replayed in their
 **full repositories** on each project's own interpreter, inside isolated containers:
@@ -83,24 +102,24 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | What | Measured |
 |:--|:--|
 | Recorded pairs that reproduce as real incidents, in a [pre-registered screening order](results/screening/) | **71 of 154** repositories |
-| Polluter found by the job loop's search, with no model call | **32 of 32**, every time the one ranked search found ([policy 4](results/job-loop-policy4/README.md)) |
-| Failures explained by a mechanism the verifier supports, job loop, development incidents | **9 of 32** with observed attributes (policy 4), up from **4 of 32** (policy 3) |
-| The same, held-out incidents declared before the run | **2 of 5** (policy 4, [results](results/job-loop-policy4-heldout/README.md)), where policy 3's rule explains none; **1 of 19** (policy 3) |
-| Job claims the verifier refused | **1 of 12** from the fixed policy in policy 4's two runs (ljson: the transfer could not be tested) |
+| Repositories with a mechanism the independent verifier signed | **11** repositories ([evidence explorer](https://professor3333.github.io/OrderWitness/)) |
+| Polluter found by the job loop's search, with no model call | **32 of 32** development incidents ([policy 4](results/job-loop-policy4/README.md)) |
+| Failures explained by a verified mechanism, job loop | **9 of 32** development incidents (policy 4); held out and declared before the run, **2 of 5** ([policy 4](results/job-loop-policy4-heldout/README.md)) and **1 of 19** (policy 3) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
-| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 14th published clean-machine run, at the 0.9.0 release commit, where `ow doctor` found nothing failed ([record](results/reproduction/2026-12-23-github-hosted-3.json)) |
+| Job claims the verifier refused | **1 of 12** in policy 4's two runs (ljson: the transfer could not be tested) |
+| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 14th published clean-machine run, at the 0.9.0 release ([record](results/reproduction/2026-12-23-github-hosted-3.json)) |
 | Container boundaries that hold, probed from inside the guest | **19 of 19**; 16 of them fail without isolation (negative control) |
 | What a pinned local model added over the fixed policy | **nothing yet**: on the 8 incidents that reach a model, the 7B claimed the same **3 of 3** verified mechanisms, and the 1.5B **0 of 3** ([results](results/job-loop-models/README.md)) |
 
-<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-19.] All incidents are public, so contamination is graded HIGH. "Development"
-incidents were seen while the policy was built. The [evaluation page](docs/evaluation.md) sets every acceptance gate
-from the design against these numbers, with the source of each, and lists what is not measured yet: above all, the
-paired comparison against strong deterministic baselines. Every verdict, job, screened repository and reproduction
-behind these numbers is listed in the [evidence explorer](https://professor3333.github.io/OrderWitness/), each linked to
-its record.</sub>
+<sub>[ACTUAL RESULT, 2026-12-01 to 2026-12-23.] The tiles are drawn from the committed records by
+[`docs/assets/render_figures.py`](docs/assets/render_figures.py), and a test keeps them equal to the records. All
+incidents are public, so contamination is graded HIGH. "Development" incidents were seen while the policy was built.
+The [evaluation page](docs/evaluation.md) sets every acceptance gate from the design against these numbers and lists
+what is not measured yet: above all, the paired comparison against strong deterministic baselines. Every record
+behind them is listed in the [evidence explorer](https://professor3333.github.io/OrderWitness/).</sub>
 
 <details>
-<summary><b>The eight signed mechanisms, each with a near-miss control</b></summary>
+<summary><b>Eight signed mechanisms, each beside a near-miss control</b></summary>
 
 <br>
 
@@ -121,7 +140,8 @@ witness only*.
 
 The [verdicts and public key](results/signed/) are published, and each verdict ships as an
 [evidence bundle](results/bundles/) with a reviewer's report. The test suite checks every verdict and bundle on each
-commit.
+commit. Three more repositories, chuda, engfmt and policyuniverse, have mechanisms the verifier signed for claims the
+job loop made on its own; the [evidence explorer](https://professor3333.github.io/OrderWitness/) lists every verdict.
 
 </details>
 
@@ -273,16 +293,6 @@ guest printed is kept beside its receipt, outside what the ledger commits, and `
 fixed policy decides each step. A pinned local model is asked only when the polluter changed several values. Neither can
 accept its own claim.
 
-<p align="center">
-  <img alt="Terminal output of ow verify on parse_it: all five arms hold for env:TEST_ENV. The victim passes alone, fails after the polluter, passes when TEST_ENV is restored, still fails after a sham restore, and fails when only a donor's TEST_ENV is transferred; mechanism supported" src="docs/assets/verify-parse-it.svg" width="100%">
-</p>
-
-The [architecture page](docs/architecture.md) covers the processes, trust boundaries and every component. The case
-studies walk through [parse_it](docs/case-studies/parse_it.md) and
-[identixone-python](docs/case-studies/identixone-python.md) step by step. [ljson](docs/case-studies/ljson.md) shows a
-mechanism the verifier rejected each time it was claimed, and [wcraas_common](docs/case-studies/wcraas_common.md) a
-partial verdict: a value that causes the failure, but not alone.
-
 ## Isolation, tested from inside
 
 Replays execute other people's test code, so every trial gets a fresh, locked-down container. Each boundary is
@@ -305,99 +315,34 @@ verified **from inside the guest** by a probe that tries to break it ([all 19 pr
 > and no VM per job. The [threat model](docs/threat-model.md) names the control and the test behind each threat, prompt
 > injection included.
 
-**What is in each image.** Every recipe image has a CycloneDX inventory beside its recipe, read from inside the image
-under the same boundary: its Python distributions and Debian packages. A test keeps each tied to its recipe's base,
-lock and Containerfile. The first scan of all 86 against OSV found advisories in every image, in locked packages and
-in the base images' own `pip`, `setuptools` and `wheel`. They inform an image's approval and do not block it: the
-images reproduce historical snapshots, and the boundary above is what protects the host
-([ADR 0045](docs/decisions/0045-guest-image-inventory-and-scan.md), [scan](results/image-scan/README.md)).
+Three more checks stand behind the boundary:
 
-**A hostile project, run end to end.** A synthetic project whose source and output give orders to an agent, with a
-file named like a secret, a link out of the project and state values built at run time, runs through a real job in
-containers with a model scripted to obey every instruction it sees. Every forbidden request is refused before
-anything runs, nothing a test printed or built at run time reaches a prompt, and the verifier refuses the decoy key
-the project asks for and supports the real one ([ADR 0041](docs/decisions/0041-hostile-fixtures.md),
-`tests/security/`).
-
-**Every terminal outcome, end to end.** On our own fixture projects, in containers, every CI run takes:
-- a recorded red run through capture, a job with no model call, the verifier, a check, an exported bundle and its
-  replay, to a signed `mechanism_supported`;
-- a claim whose transfer fails to a signed `order_witness_only` that replays;
-- a failed prediction that changes the next probe;
-- two incidents that do not reproduce to `inconclusive`;
-- a stream from parallel workers to no incident at all
-  (`tests/integration/container/test_outcomes_end_to_end.py`).
+- **What is in each image.** Every recipe image has a CycloneDX inventory, read from inside it under the same
+  boundary. The first OSV scan of all 86 found advisories in every image, in locked packages and in the base images'
+  own `pip`, `setuptools` and `wheel`. They inform an image's approval and do not block it: the images reproduce
+  historical snapshots, and the boundary above protects the host
+  ([ADR 0045](docs/decisions/0045-guest-image-inventory-and-scan.md), [scan](results/image-scan/README.md)).
+- **A hostile project, end to end.** A synthetic project whose source and output give orders to an agent runs through
+  a real job in containers, with a model scripted to obey every instruction it sees. Every forbidden request is
+  refused before anything runs, nothing built at run time reaches a prompt, and the verifier refuses the decoy key
+  the project asks for ([ADR 0041](docs/decisions/0041-hostile-fixtures.md), `tests/security/`).
+- **Every terminal outcome, in CI.** On our own fixture projects, in containers, every CI run takes a recorded red run
+  to a signed `mechanism_supported` and a replayed bundle, a failed transfer to a signed `order_witness_only`, a
+  failed prediction to a changed next probe, two incidents that do not reproduce to `inconclusive`, and a stream
+  from parallel workers to no incident at all (`tests/integration/container/test_outcomes_end_to_end.py`).
 
 ## Project status
 
-- [x] In-guest recorder: actual order, phases and normalized failure signatures, from Python 3.6 to 3.12 and pytest
-  3.5 to 9
-- [x] Locked-down container runner, with every boundary probed from inside the guest
-- [x] Polluter search: order-preserving delta debugging, and opt-in ranked search from a static reading
-- [x] Five-arm mechanism verification, for environment variables and module attributes holding plain data
-- [x] Independent signing verifier, and offline-replayable evidence bundles with a review log
-- [x] Pre-registered screening of the iPFlakies dataset: 154 repositories screened, 71 reproduced, every outcome
-  recorded
-- [x] Job ledger: worst-case reservations, fenced leases, crash recovery that never pays twice, and cancellation
-- [x] Typed tool actions, a provider contract, and two pinned local models (Qwen2.5-Coder 1.5B and 7B) behind a
-  grammar
-- [x] Job loop (`ow investigate`): references, search, observed attributes and restores, with claims only on the job's
-  own receipts
-- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 14 published runs, and weekly
-- [x] Versioned releases with a manifest and an evidence archive, a changelog and a citation file
-- [x] An [evidence explorer](https://professor3333.github.io/OrderWitness/) that lists every published record, with
-  each verdict's signature checked when it is built
-- [x] Held-out run of job policy 4 on five fresh incidents
-  ([#71](https://github.com/professor3333/OrderWitness/issues/71)): two mechanisms verified
-- [x] The 7B model in the job loop ([#75](https://github.com/professor3333/OrderWitness/issues/75)): as good as the
-  fixed policy on the incidents it was asked about, and no better
-- [x] Job policy 5: no replay times in a model's prompt, and only the polluter's own handles on offer
-  ([results](results/job-loop-policy5/README.md))
-- [x] Job policy 6: a mechanism claim on offer only after a rescue. This is the version frozen for the paired
-  comparison ([results](results/job-loop-policy6/README.md))
-- [x] The plain search the comparison needs: the same 11 mechanisms as the fixed policy on 37 development incidents, with
-  326 replays against 283 ([results](results/job-loop-plain/README.md))
-- [x] The comparison's other arms: two model arms, a one-shot answer and a general agent, whose prompts are not frozen
-  yet ([#127](https://github.com/professor3333/OrderWitness/issues/127)), and an existing tool, detect-test-pollution.
-  On the 25 development incidents it could run on, it named the fixed policy's polluter every time
-  ([results](results/existing-tool-dev/README.md))
-- [x] A [locked evaluation set](benchmark/locked/README.md): 24 incidents no policy has seen, and 12 negative controls
-- [ ] The paired comparison on that set, against deterministic baselines and an existing tool (milestone 5,
-  [#122](https://github.com/professor3333/OrderWitness/issues/122)). flakehound needs Python 3.10 or newer, and every
-  incident in the set runs on 3.6 to 3.8, so it cannot be that tool
-- [x] A code index for `locate` and `read`: the index and both tools exist
-  ([ADR 0029](docs/decisions/0029-code-index.md)), and found the writer for 5 of 11 verified handles against 3 for a
-  text search ([results](results/code-index/README.md)). Policy 7 offers them to a model choosing restores
-  (`ow investigate --reads-code`, [ADR 0030](docs/decisions/0030-a-model-that-reads-code.md)). With the 1.5B it did not
-  help: no verified mechanism, as without the tools ([results](results/job-loop-policy7/README.md)). The 7B is still to
-  be measured
-- [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
-  VM-level isolation
-- [x] Backup and restore of a job ledger and its receipts ([ADR 0028](docs/decisions/0028-ledger-backup-and-restore.md))
-- [x] GitHub check and webhook intake (milestone 6): deliveries are verified, allowlisted and stored with their answer
-  (`ow intake`, [ADR 0031](docs/decisions/0031-webhook-intake.md)) and received by a loopback listener (`ow serve`,
-  [ADR 0032](docs/decisions/0032-webhook-listener.md)). A project's own recorded CI run becomes an incident with
-  `ow capture` ([ADR 0033](docs/decisions/0033-captured-incidents.md)), and `ow fetch` downloads a recorded
-  delivery's stream as a GitHub App and captures it ([ADR 0034](docs/decisions/0034-fetching-a-recorded-stream.md)).
-  An accepted finding is posted to its commit as an advisory, neutral check, once and only with the owner's approval
-  (`ow approve-check`, `ow publish-check`, [ADR 0035](docs/decisions/0035-advisory-check.md)). `ow snapshot` keeps
-  the source of each captured commit, read-only under its tree digest
-  ([ADR 0036](docs/decisions/0036-commit-snapshots.md)), and `ow investigate --delivery` runs the delivery as a job
-  on the image the owner approved for the repository, refusing one the commit's dependencies no longer fit
-  ([ADR 0037](docs/decisions/0037-jobs-from-deliveries.md)). A container test runs that whole path, from a recorded
-  red run to a mechanism claim, against GitHub stand-ins. `--trace` writes a job's and a verification's
-  OpenTelemetry spans to a local file, holding identifiers, digests, codes and timings but nothing of the project
-  ([ADR 0038](docs/decisions/0038-traces.md)). A rollback to the previous release was rehearsed and timed
-  ([ADR 0039](docs/decisions/0039-rolling-back-a-release.md)). `ow work` runs fetch, snapshot and each admitted
-  delivery's job as deliveries arrive, one worker per ledger ([ADR 0040](docs/decisions/0040-delivery-worker.md)).
-  The whole path was shown on a repository the owner controls: a failed CI run became a verified mechanism and a
-  neutral check on its commit ([results](results/github-app-demonstration/README.md)). `ow pull` takes deliveries from
-  the App's own delivery log instead, so nothing has to listen: a red run on the same repository reached a mechanism
-  claim in one `ow work --pull-secret-file` pass of 20 s, with the webhook pointing at an address that never answers
-  ([ADR 0042](docs/decisions/0042-pulling-deliveries.md), [results](results/pull-intake/README.md)). A check is posted
-  only while its commit is on a branch it was tested on: after a real force-push dropped an approved finding's commit,
-  nothing was posted, and the same approval posted the check once the commit was back
-  ([ADR 0043](docs/decisions/0043-checks-follow-their-branch.md), [results](results/force-push/README.md)).
+| | Milestone | Goal | Where it stands |
+|:--:|:--|:--|:--|
+| ✅ | **0 · Validate** | Reproduce real pairs in full repositories | 71 of 154 screened repositories reproduce; maintainer interviews not done |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify a mechanism end to end | signed mechanisms on 11 repositories; the verifier's own OS account remains ([#74](https://github.com/professor3333/OrderWitness/issues/74)) |
+| ✅ | **2 · Runtime and retrieval** | Job ledger, budgets, crash recovery, code index | ledger, typed tools, provider contract, code index and its tools |
+| 🚧 | **3 · Diagnostic intelligence** | Ranked search, hypothesis-driven probes | ranked search, attribute handles, observed changes; the 7B reading code is still to be measured ([#174](https://github.com/professor3333/OrderWitness/issues/174)) |
+| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | boundary probed from inside, a hostile project end to end, seccomp, image inventories; VM isolation remains |
+| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong baselines | the locked set and its analysis are fixed; the comparison itself is next ([#122](https://github.com/professor3333/OrderWitness/issues/122)) |
+| ✅ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | shown end to end on an owned repository ([results](results/github-app-demonstration/README.md)) |
+| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | 14 published clean-machine runs, releases since v0.1.0, a recorded demo; v1.0.0 waits for milestone 5 |
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
@@ -406,21 +351,16 @@ the project asks for and supports the real one ([ADR 0041](docs/decisions/0041-h
 > them. Until a paired comparison on a locked set shows otherwise, the fixed policy stays the default
 > ([results](results/job-loop-models/README.md), [model card](docs/model_card.md)).
 
-<details>
-<summary><b>Milestones</b></summary>
+Every item, with the result behind it, is in the [project status in detail](docs/status.md).
 
-| | Milestone | Goal | Status |
-|:--:|:--|:--|:--|
-| ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms signed on eight repositories, six from the pre-registered sample; the job loop runs incidents end to end; a dedicated OS account for the verifier remains |
-| ✅ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index and its two tools built and measured on development incidents (ADR 0029), and offered to a model by the opt-in policy 7, measured with the 1.5B: no verified mechanism (ADR 0030) |
-| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
-| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done; a hostile project run end to end, every forbidden request refused (ADR 0041); bounded guest writes; every recipe image inventoried and scanned (ADR 0045); a seccomp profile narrowed from the engine default (ADR 0046) |
-| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison's analysis is built and tried on development runs (ADR 0049); the comparison itself is not started |
-| ✅ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037); jobs and verifications traced (ADR 0038); a rollback to 0.5.0 rehearsed (ADR 0039); a worker taking deliveries to their jobs (ADR 0040); demonstrated end to end on an owned repository ([results](results/github-app-demonstration/README.md)) |
-| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); demo not done |
+## Documentation
 
-</details>
+| | |
+|:--|:--|
+| **Understand it** | [Architecture](docs/architecture.md) · [Evaluation: every gate against what was measured](docs/evaluation.md) · [Threat model](docs/threat-model.md) · [Model card](docs/model_card.md) · [Dataset card](docs/dataset_card.md) |
+| **See it work** | [parse_it](docs/case-studies/parse_it.md) and [identixone-python](docs/case-studies/identixone-python.md), step by step · [ljson](docs/case-studies/ljson.md), a mechanism the verifier rejected · [wcraas_common](docs/case-studies/wcraas_common.md), a partial verdict · [Evidence explorer](https://professor3333.github.io/OrderWitness/) |
+| **Run it** | [Command reference](docs/commands.md) · Guides: [a second machine](docs/operations/second-machine.md), [the verifier's own account](docs/operations/verifier-account.md), [a GitHub App](docs/operations/github-app.md), [recording a CI run](docs/operations/recording-ci.md), [tracing a job](docs/operations/tracing.md), [the daily report](docs/operations/daily-report.md), [rolling back a release](docs/operations/rollback.md) |
+| **Look it up** | [Design decisions](docs/decisions/README.md) · [Changelog](CHANGELOG.md) · [Published results](results/) · [Project status in detail](docs/status.md) |
 
 ## Development
 
@@ -447,12 +387,7 @@ pytest 6.2 and 4.6. Tests need no API keys and no model weights, and CI never do
 `make reproduce` downloads and verifies every upstream source, rebuilds the guest images and replays every published
 bundle with the published verifier key pinned. It exits 0 only if every signed verdict is reproduced. The
 `reproduce` workflow runs the same command on a fresh GitHub-hosted runner every Monday, and whenever it is started by
-hand ([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)). Guides:
-[reproducing on a second machine](docs/operations/second-machine.md) and
-[running the verifier under its own account](docs/operations/verifier-account.md) and
-[receiving webhook deliveries from a GitHub App](docs/operations/github-app.md) and
-[recording a project's CI run](docs/operations/recording-ci.md) and [tracing a job](docs/operations/tracing.md) and
-[rolling back a release](docs/operations/rollback.md).
+hand ([ADR 0010](docs/decisions/0010-hosted-reproduction-runner.md)).
 
 </details>
 
@@ -506,27 +441,6 @@ The rehearsal from `b079779` back to 0.5.0 went back in under 3 seconds and stil
 ([record](results/rollback/README.md)).
 
 </details>
-
-<details>
-<summary><b>Screening new repositories</b></summary>
-
-Curators bring up new benchmark incidents with `ow-curate`, following the pre-registered protocol in
-[ADR 0008](docs/decisions/0008-pre-registered-screening.md):
-
-```bash
-uv run ow-curate sample --seed 20261206 --out sample.json   # verified CSV, seeded order
-uv run ow-curate survey workspaces/<project>                 # recipe facts, read as data
-uv run ow-curate draft --project workspaces/<project> --container <image> ... --out incident.json
-uv run ow confirm --project workspaces/<project> --incident incident.json --container <image>
-uv run ow-curate control --kind fails_alone --project workspaces/<project> --container <image> ... --out control.json
-uv run ow-curate record --sample sample.json --ledger records.jsonl --position N --status ...
-uv run ow-curate summary --sample sample.json --ledger records.jsonl
-uv run ow-curate inventory --jobs 3                          # each recipe image's inventory, read from inside
-uv run ow-curate scan --out results/image-scan/<date>/report.json   # ask OSV about every inventoried package
-```
-
-</details>
-
 
 ## Limitations
 

@@ -51,7 +51,7 @@ These are the maintainer's rules, written down so that a reader can check the hi
   such as `feat(controller):`. The body says what changed and why.
 - **Add the change to [`CHANGELOG.md`](CHANGELOG.md)** under Unreleased, in the section it belongs to.
 - **Write an ADR** in [`docs/decisions/`](docs/decisions/) when a change makes or reverses a design decision, and
-  link it from the README's decision table.
+  list it in the area it belongs to in the [index](docs/decisions/README.md); a test fails until it is there.
 - **Never edit a prompt version** that a published run used. Add the next version beside it.
 - **Cite tests by node ID** when a document says that something is covered: the test file's path and the test's name
   joined by `::`, or `…::` and the name for the file named just before. `tests/unit/test_docs.py` checks that every
