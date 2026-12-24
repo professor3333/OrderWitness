@@ -107,7 +107,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | Failures explained by a verified mechanism, job loop | **9 of 32** development incidents (policy 4); held out and declared before the run, **2 of 5** ([policy 4](results/job-loop-policy4-heldout/README.md)) and **1 of 19** (policy 3) |
 | Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
 | Job claims the verifier refused | **1 of 12** in policy 4's two runs (ljson: the transfer could not be tested) |
-| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 14th published clean-machine run, at the 0.9.0 release ([record](results/reproduction/2026-12-23-github-hosted-3.json)) |
+| Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 15th published clean-machine run, at the 0.10.0 release ([record](results/reproduction/2026-12-24-github-hosted.json)) |
 | Container boundaries that hold, probed from inside the guest | **19 of 19**; 16 of them fail without isolation (negative control) |
 | What a pinned local model added over the fixed policy | **nothing yet**: on the 8 incidents that reach a model, the 7B claimed the same **3 of 3** verified mechanisms, and the 1.5B **0 of 3** ([results](results/job-loop-models/README.md)) |
 
@@ -342,7 +342,7 @@ Three more checks stand behind the boundary:
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | boundary probed from inside, a hostile project end to end, seccomp, image inventories; VM isolation remains |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong baselines | the locked set and its analysis are fixed; the comparison itself is next ([#122](https://github.com/professor3333/OrderWitness/issues/122)) |
 | ✅ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | shown end to end on an owned repository ([results](results/github-app-demonstration/README.md)) |
-| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | 14 published clean-machine runs, releases since v0.1.0, a recorded demo; v1.0.0 waits for milestone 5 |
+| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | 15 published clean-machine runs, releases since v0.1.0, a recorded demo; v1.0.0 waits for milestone 5 |
 
 > [!WARNING]
 > **The models do not add value yet.** The fixed policy finds every mechanism the verifier has supported, with no model
