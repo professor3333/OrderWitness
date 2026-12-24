@@ -40,8 +40,13 @@ def test_no_workflow_reads_a_secret_or_runs_on_pull_request_target(path: Path) -
 
 
 def test_a_ci_run_on_main_is_never_cancelled_by_the_next_merge() -> None:
-    """A cancelled run marks a commit that passed with a red cross on every page that lists it."""
+    """A cancelled run marks a commit that passed with a red cross on every page that lists it.
+
+    Within one concurrency group GitHub cancels a waiting run when a newer one queues, even when
+    cancel-in-progress is off, so each commit on main needs a group of its own.
+    """
     text = (REPO / ".github" / "workflows" / "ci.yml").read_text()
+    assert "github.ref == 'refs/heads/main' && github.sha || github.ref" in text
     assert "cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}" in text
 
 
