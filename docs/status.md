@@ -41,39 +41,43 @@ lands.
 - [ ] The paired comparison on that set, against deterministic baselines and an existing tool (milestone 5,
   [#122](https://github.com/professor3333/OrderWitness/issues/122)). flakehound needs Python 3.10 or newer, and every
   incident in the set runs on 3.6 to 3.8, so it cannot be that tool
-- [x] A code index for `locate` and `read`: the index and both tools exist
-  ([ADR 0029](decisions/0029-code-index.md)), and found the writer for 5 of 11 verified handles against 3 for a
-  text search ([results](../results/code-index/README.md)). Policy 7 offers them to a model choosing restores
-  (`ow investigate --reads-code`, [ADR 0030](decisions/0030-a-model-that-reads-code.md)). With the 1.5B it did not
-  help: no verified mechanism, as without the tools ([results](../results/job-loop-policy7/README.md)). The 7B is still to
-  be measured
+- [x] A code index for `locate` and `read`:
+  - the index and both tools exist ([ADR 0029](decisions/0029-code-index.md)), and found the writer for 5 of 11
+    verified handles against 3 for a text search ([results](../results/code-index/README.md));
+  - policy 7 offers them to a model choosing restores (`ow investigate --reads-code`,
+    [ADR 0030](decisions/0030-a-model-that-reads-code.md)). With the 1.5B it did not help: no verified mechanism, as
+    without the tools ([results](../results/job-loop-policy7/README.md)). The 7B is still to be measured
 - [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
   VM-level isolation
 - [x] Backup and restore of a job ledger and its receipts ([ADR 0028](decisions/0028-ledger-backup-and-restore.md))
-- [x] GitHub check and webhook intake (milestone 6): deliveries are verified, allowlisted and stored with their answer
-  (`ow intake`, [ADR 0031](decisions/0031-webhook-intake.md)) and received by a loopback listener (`ow serve`,
-  [ADR 0032](decisions/0032-webhook-listener.md)). A project's own recorded CI run becomes an incident with
-  `ow capture` ([ADR 0033](decisions/0033-captured-incidents.md)), and `ow fetch` downloads a recorded
-  delivery's stream as a GitHub App and captures it ([ADR 0034](decisions/0034-fetching-a-recorded-stream.md)).
-  An accepted finding is posted to its commit as an advisory, neutral check, once and only with the owner's approval
-  (`ow approve-check`, `ow publish-check`, [ADR 0035](decisions/0035-advisory-check.md)). `ow snapshot` keeps
-  the source of each captured commit, read-only under its tree digest
-  ([ADR 0036](decisions/0036-commit-snapshots.md)), and `ow investigate --delivery` runs the delivery as a job
-  on the image the owner approved for the repository, refusing one the commit's dependencies no longer fit
-  ([ADR 0037](decisions/0037-jobs-from-deliveries.md)). A container test runs that whole path, from a recorded
-  red run to a mechanism claim, against GitHub stand-ins. `--trace` writes a job's and a verification's
-  OpenTelemetry spans to a local file, holding identifiers, digests, codes and timings but nothing of the project
-  ([ADR 0038](decisions/0038-traces.md)). A rollback to the previous release was rehearsed and timed
-  ([ADR 0039](decisions/0039-rolling-back-a-release.md)). `ow work` runs fetch, snapshot and each admitted
-  delivery's job as deliveries arrive, one worker per ledger ([ADR 0040](decisions/0040-delivery-worker.md)).
-  The whole path was shown on a repository the owner controls: a failed CI run became a verified mechanism and a
-  neutral check on its commit ([results](../results/github-app-demonstration/README.md)). `ow pull` takes deliveries from
-  the App's own delivery log instead, so nothing has to listen: a red run on the same repository reached a mechanism
-  claim in one `ow work --pull-secret-file` pass of 20 s, with the webhook pointing at an address that never answers
-  ([ADR 0042](decisions/0042-pulling-deliveries.md), [results](../results/pull-intake/README.md)). A check is posted
-  only while its commit is on a branch it was tested on: after a real force-push dropped an approved finding's commit,
-  nothing was posted, and the same approval posted the check once the commit was back
-  ([ADR 0043](decisions/0043-checks-follow-their-branch.md), [results](../results/force-push/README.md)).
+- [x] GitHub check and webhook intake (milestone 6):
+  - deliveries are verified, allowlisted and stored with their answer (`ow intake`,
+    [ADR 0031](decisions/0031-webhook-intake.md)) and received by a loopback listener (`ow serve`,
+    [ADR 0032](decisions/0032-webhook-listener.md));
+  - a project's own recorded CI run becomes an incident with `ow capture`
+    ([ADR 0033](decisions/0033-captured-incidents.md)), and `ow fetch` downloads a recorded delivery's stream as a
+    GitHub App and captures it ([ADR 0034](decisions/0034-fetching-a-recorded-stream.md));
+  - an accepted finding is posted to its commit as an advisory, neutral check, once and only with the owner's approval
+    (`ow approve-check`, `ow publish-check`, [ADR 0035](decisions/0035-advisory-check.md));
+  - `ow snapshot` keeps the source of each captured commit, read-only under its tree digest
+    ([ADR 0036](decisions/0036-commit-snapshots.md)), and `ow investigate --delivery` runs the delivery as a job on
+    the image the owner approved for the repository, refusing one the commit's dependencies no longer fit
+    ([ADR 0037](decisions/0037-jobs-from-deliveries.md)). A container test runs that whole path, from a recorded red
+    run to a mechanism claim, against GitHub stand-ins;
+  - `--trace` writes a job's and a verification's OpenTelemetry spans to a local file, holding identifiers, digests,
+    codes and timings but nothing of the project ([ADR 0038](decisions/0038-traces.md));
+  - a rollback to the previous release was rehearsed and timed ([ADR 0039](decisions/0039-rolling-back-a-release.md));
+  - `ow work` runs fetch, snapshot and each admitted delivery's job as deliveries arrive, one worker per ledger
+    ([ADR 0040](decisions/0040-delivery-worker.md));
+  - the whole path was shown on a repository the owner controls: a failed CI run became a verified mechanism and a
+    neutral check on its commit ([results](../results/github-app-demonstration/README.md));
+  - `ow pull` takes deliveries from the App's own delivery log instead, so nothing has to listen: a red run on the
+    same repository reached a mechanism claim in one `ow work --pull-secret-file` pass of 20 s, with the webhook
+    pointing at an address that never answers ([ADR 0042](decisions/0042-pulling-deliveries.md),
+    [results](../results/pull-intake/README.md));
+  - a check is posted only while its commit is on a branch it was tested on: after a real force-push dropped an
+    approved finding's commit, nothing was posted, and the same approval posted the check once the commit was back
+    ([ADR 0043](decisions/0043-checks-follow-their-branch.md), [results](../results/force-push/README.md)).
 
 ## Milestones
 
