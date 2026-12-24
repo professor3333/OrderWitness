@@ -76,6 +76,15 @@ function repoAt(url, revision) {
   return link(`${url}/tree/${revision}`, `${shortRepo(url)} @ ${revision.slice(0, 7)}`);
 }
 
+function handleCode(handle) {
+  // A handle may break only after its dots, colons and underscores, never inside a name.
+  return el("code", {}, handle.split(/(?<=[.:_])(?![_])/).map((part, i) => (i ? [el("wbr"), part] : part)));
+}
+
+function runLine(run) {
+  return el("div", { class: "muted small" }, RUN_TEXT[run] || run);
+}
+
 function badge(text, kind) {
   return el("span", { class: `badge ${kind}` }, text);
 }
@@ -183,12 +192,11 @@ function verdictsView() {
     const shown = rows.filter((v) => (!run || v.run === run)
       && (!query || [v.repository, v.handle, v.polluter, v.victim, v.name].join(" ").toLowerCase().includes(query)));
     body.replaceChildren(...shown.map((v) => el("tr", {},
-      el("td", {}, repoAt(v.repository, v.revision)),
-      el("td", {}, el("code", {}, v.handle), el("div", { class: "muted small" }, v.role === "control" ? "near-miss control" : "claim")),
+      el("td", {}, repoAt(v.repository, v.revision), runLine(v.run)),
+      el("td", {}, handleCode(v.handle), el("div", { class: "muted small" }, v.role === "control" ? "near-miss control" : "claim")),
       el("td", {}, verdictBadge(v.verdict)),
       el("td", { class: "arms" }, ARMS.map((arm) => el("span", { class: v.arms[arm] === 3 ? "arm ok" : "arm off", title: `${arm}: ${v.arms[arm]} of 3 as a mechanism needs` }, `${arm} ${v.arms[arm]}/3`))),
       el("td", { class: "num" }, v.seed === null ? "–" : String(v.seed)),
-      el("td", {}, RUN_TEXT[v.run] || v.run),
       el("td", {}, link(v.link, "record")))));
     count.textContent = `${shown.length} of ${rows.length} verdicts`;
   }
@@ -204,7 +212,7 @@ function verdictsView() {
       select("runs", runsOf(rows), (r) => { run = r; render(); })),
     count,
     el("div", { class: "scroll" }, el("table", {},
-      el("thead", {}, el("tr", {}, ["Repository", "Handle", "Verdict", "Arms", "Seed", "Run", ""].map((h) => el("th", { scope: "col" }, h)))),
+      el("thead", {}, el("tr", {}, ["Repository and run", "Handle", "Verdict", "Arms", "Seed", ""].map((h) => el("th", { scope: "col" }, h)))),
       body)),
   ];
   render();
@@ -219,11 +227,10 @@ function jobsView() {
   function render() {
     const shown = rows.filter((j) => (!run || j.run === run) && (!query || [j.incident, j.handle || ""].join(" ").toLowerCase().includes(query)));
     body.replaceChildren(...shown.map((j) => el("tr", {},
-      el("td", {}, j.incident),
-      el("td", {}, RUN_TEXT[j.run] || j.run),
+      el("td", {}, j.incident, runLine(j.run)),
       el("td", {}, ARM_TEXT[j.arm] || j.arm),
       el("td", {}, j.claim === null ? el("span", { class: "muted" }, `closed: ${j.stop || j.end}`)
-        : [j.claim === "mechanism" ? "mechanism" : "order witness", j.handle ? [" on ", el("code", {}, j.handle)] : null]),
+        : [j.claim === "mechanism" ? "mechanism" : "order witness", j.handle ? [" on ", handleCode(j.handle)] : null]),
       el("td", {}, j.signed ? verdictBadge(j.signed) : el("span", { class: "muted" }, "–")),
       el("td", { class: "num" }, String(j.replays)),
       el("td", { class: "num" }, String(j.decisions)),
@@ -243,7 +250,7 @@ function jobsView() {
       select("runs", runsOf(rows), (r) => { run = r; render(); })),
     count,
     el("div", { class: "scroll" }, el("table", {},
-      el("thead", {}, el("tr", {}, ["Incident", "Run", "Arm", "Claim", "Verifier", "Replays", "Decisions", "Time", ""].map((h) => el("th", { scope: "col" }, h)))),
+      el("thead", {}, el("tr", {}, ["Incident and run", "Arm", "Claim", "Verifier", "Replays", "Decisions", "Time", ""].map((h) => el("th", { scope: "col" }, h)))),
       body)),
   ];
   render();
@@ -273,8 +280,8 @@ function reproductionsView() {
     el("h1", {}, "Reproductions"),
     el("p", {}, el("code", {}, "make reproduce"), " downloads and verifies every upstream source, rebuilds the guest ",
       "images and replays every published bundle with the published verifier key pinned. On a GitHub-hosted runner, ",
-      "it is a machine that never saw the development work."),
-    table(["Record", "Where", "Bundles reproduced", "Commit", ""], evidence.reproductions.map((r) => el("tr", {},
+      "it is a machine that never saw the development work. The newest run is first."),
+    table(["Record", "Where", "Bundles reproduced", "Commit", ""], evidence.reproductions.slice().reverse().map((r) => el("tr", {},
       el("td", {}, r.record),
       el("td", {}, r.where),
       el("td", {}, badge(`${r.reproduced} of ${r.bundles}`, r.reproduced === r.bundles ? "good" : "partial")),

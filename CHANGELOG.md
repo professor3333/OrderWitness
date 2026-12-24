@@ -17,6 +17,12 @@ projects.
   links to the signed verdicts and the source. The site build copies the figure from `docs/assets`, and a test keeps
   the two the same.
 
+### Changed
+
+- The evidence explorer's verdict and job tables show each row's run under its repository or incident instead of in
+  a column of its own, so a row takes fewer lines. A handle breaks only after a dot, a colon or an underscore, never
+  inside a name, and the reproductions list the newest run first.
+
 ### Fixed
 
 - The evidence explorer listed a day's first clean-machine run after that day's later ones, because it sorted the

@@ -44,7 +44,7 @@ body {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: break-word; }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .skip { position: absolute; left: -9999px; }
