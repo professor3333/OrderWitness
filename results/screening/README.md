@@ -403,15 +403,53 @@ added to ADR 0008 before the drafts.
 
 ## What the failures say
 
-| Cause | Repositories | Could change with |
-|:--|:--:|:--|
-| Upstream gone | 9 | nothing: the source is lost (#0, #29, #65, #99, #109, #115, #126, #147, #154) |
-| Runner and recorder limits | 30 | a writable scratch copy of the source (#1, now built, see below); recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121, #130); dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135, #152); a longer replay limit for suites whose orders take 15 seconds or more (#32, #33); mapping old pytest node IDs (#48, #107); installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only under `src/` (#102); system programs such as `git` in the guest image (#101); passing the recorder's options other than on the command line, which a test's own argument parser reads (#103) |
-| Out of scope by design | 4 | nothing: external services need a different evidence contract (#2, a live API; #89 and #149, data downloaded at import; #96, a polluter that downloads from Google Play) |
-| Reconstructed order | 23 | choosing unrelated tests that neither fail, skip nor change the state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108, #119, #128, #137, #139, #143); the drafter drops tests that fail or skip from #7 on, but a test that cleans the state still breaks the order, and at #91, #108 and #137 too many tests skip or fail without the network, at #139 without tkinter, and at #143 with the cutoff's PyYAML, for three redraws |
-| Environment, or the polluter itself | 13 | perhaps dependencies from the project's own time rather than the cutoff's: the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64, #85 and #110), an old pin cannot start with what the cutoff resolves (#31, #40, #148) or with what the project's own lock pins beside it (#74), and a source distribution cannot be built with the cutoff's setuptools (#35); not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache another test fills |
-| Build tools | 4 | a compiler in the build image: a dependency is published only as source that needs one (#42, #57, #66, #131) |
-| Reproduced | 71 | |
+| Cause | Repositories |
+|:--|--:|
+| Upstream gone | 9 |
+| Runner and recorder limits | 30 |
+| Out of scope by design | 4 |
+| Reconstructed order | 23 |
+| Environment, or the polluter itself | 13 |
+| Build tools | 4 |
+| Reproduced | 71 |
+
+**Upstream gone (9).** Nothing could change these: the source is lost (#0, #29, #65, #99, #109, #115, #126, #147,
+#154).
+
+**Runner and recorder limits (30).** These could change with:
+
+- a writable scratch copy of the source (#1, now built, see below);
+- recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121, #130);
+- dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135, #152);
+- a longer replay limit for suites whose orders take 15 seconds or more (#32, #33);
+- mapping old pytest node IDs (#48, #107);
+- installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only
+  under `src/` (#102);
+- system programs such as `git` in the guest image (#101);
+- passing the recorder's options other than on the command line, which a test's own argument parser reads (#103).
+
+**Out of scope by design (4).** Nothing could change these: external services need a different evidence contract (#2,
+a live API; #89 and #149, data downloaded at import; #96, a polluter that downloads from Google Play).
+
+**Reconstructed order (23).** These could change with choosing unrelated tests that neither fail, skip nor change the
+state the victim depends on (#6, #7, #9, #10, #11, #41, #54, #58, #81, #82, #83, #88, #91, #94, #98, #104, #105, #108,
+#119, #128, #137, #139, #143). The drafter drops tests that fail or skip from #7 on, but a test that cleans the state
+still breaks the order, and at #91, #108 and #137 too many tests skip or fail without the network, at #139 without
+tkinter, and at #143 with the cutoff's PyYAML, for three redraws.
+
+**Environment, or the polluter itself (13).** Perhaps dependencies from the project's own time, rather than the
+cutoff's, would change these:
+
+- the recorded polluter fails alone (#24, #34, #38 under Python 3, #60, #64, #85 and #110);
+- an old pin cannot start with what the cutoff resolves (#31, #40, #148), or with what the project's own lock pins
+  beside it (#74);
+- a source distribution cannot be built with the cutoff's setuptools (#35).
+
+That was not tried, because the rules fix the environment. At #52 the polluter fails alone because it needs a cache
+another test fills.
+
+**Build tools (4).** A compiler in the build image would change these: a dependency is published only as source that
+needs one (#42, #57, #66, #131).
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third ten,
@@ -461,21 +499,25 @@ Read from the source of each polluter and victim, **not yet tested by the mechan
 
 When the second batch was published, the mechanism check tested only single environment keys. Module-attribute
 handles for plain JSON data followed ([ADR 0011](../../docs/decisions/0011-module-attribute-handles.md)), developed
-on `vcdriver`, `ljson` and `django-hug`. Of the third batch, `terrascan`'s dict and `pyMeterBus`'s flag are plain
-data that an attribute handle can name. `epsagon-python`'s environment variable fits an environment handle, but the
-victim fails on the reloaded functions, which no adapter restores. Database engines, functions and classes are
-outside both adapters. Of the fourth batch, `crom`'s `factory.auto_id_type` is a plain string an attribute handle
-can name; the others are a mock, a logging handler and a cached client. Of the fifth batch, `tokendito`'s
-settings are plain strings, but the incident's victim checks `okta_password`, a name the credential policy refuses
-to handle; the others are a factory counter, tornado's options object and a rebound module. Of the sixth batch,
-`clashogram`'s `LANG` is a single environment variable an environment handle can name; the others are Celery's
-task registry, a replaced standard-library function, pytest fixtures and a replaced method. The seventh batch's
-five were not read for their state before job policy 4's held-out run, which verified the two mechanisms above
-([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)); sporco, PyJsonFriendly and l293d have not
-been read. The eighth to thirteenth batches have not been read for their state either, with one exception: Verifone's
-two tests were read during screening, to judge whether they needed the service's credentials. The other 24
-are the positives of the [locked evaluation set](../../benchmark/locked/README.md). The fourteenth batch's five,
-screened after the set was locked, have not been read either.
+on `vcdriver`, `ljson` and `django-hug`. For the later batches, by what an adapter can name:
+
+- **Third batch.** `terrascan`'s dict and `pyMeterBus`'s flag are plain data that an attribute handle can name.
+  `epsagon-python`'s environment variable fits an environment handle, but the victim fails on the reloaded functions,
+  which no adapter restores. Database engines, functions and classes are outside both adapters.
+- **Fourth batch.** `crom`'s `factory.auto_id_type` is a plain string an attribute handle can name; the others are a
+  mock, a logging handler and a cached client.
+- **Fifth batch.** `tokendito`'s settings are plain strings, but the incident's victim checks `okta_password`, a name
+  the credential policy refuses to handle; the others are a factory counter, tornado's options object and a rebound
+  module.
+- **Sixth batch.** `clashogram`'s `LANG` is a single environment variable an environment handle can name; the others
+  are Celery's task registry, a replaced standard-library function, pytest fixtures and a replaced method.
+- **Seventh batch.** Its five were not read for their state before job policy 4's held-out run, which verified the two
+  mechanisms above ([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)); sporco, PyJsonFriendly
+  and l293d have not been read.
+- **Eighth to thirteenth batches.** These have not been read for their state either, with one exception: Verifone's two
+  tests were read during screening, to judge whether they needed the service's credentials. The other 24 are the
+  positives of the [locked evaluation set](../../benchmark/locked/README.md).
+- **Fourteenth batch.** Its five, screened after the set was locked, have not been read either.
 
 ### Secondary analysis after the scratch copy, 2026-12-06
 
@@ -570,21 +612,24 @@ recipe ([`confirmations/`](confirmations/)):
 Each reproduced repository contributes one incident, its first confirmed pair, so a repository with several victims
 does not count several times. The ledger records every pair's outcome.
 
-**Which incidents are still held out.** The first nine were held out from ranked search, then informed its revision,
-so they are now development cases ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), amendment).
-The third batch's six were the held-out set for revised ranked search and for attribute handles
-([`../search-heldout/`](../search-heldout/), [`../attribute-handles/`](../attribute-handles/)); nothing was changed
-after seeing them; the fourth to sixth batches followed the same way. All nineteen of the third to sixth batches
-were then the held-out set for job policy 3 ([`../job-loop-heldout/`](../job-loop-heldout/README.md)), so they are now
-development cases too. The seventh batch's five were the held-out set for job policy 4
-([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)) and are development cases now. The eighth
-batch's six, the ninth, tenth and eleventh batches' two each, the twelfth batch's seven and the thirteenth batch's six
-have informed nothing but screening: together, 25 incidents from 25 repositories. Verifone's two tests were read during
-screening (above). The other 24 are the positives of the
-[locked evaluation set](../../benchmark/locked/README.md), so no policy runs on them before a declaration is pushed.
-The fourteenth batch's five (elemental to OccamTools), the fifteenth batch's six (Flask-JWT-Router to observed) and the
-last batch's three (cloudnetpy, dynamic-conf and zanna) were screened after the set was locked. They are held out
-too, outside the set.
+**Which incidents are still held out.**
+
+- The first nine were held out from ranked search, then informed its revision, so they are now development cases
+  ([ADR 0007](../../docs/decisions/0007-ranked-polluter-search.md), amendment).
+- The third batch's six were the held-out set for revised ranked search and for attribute handles
+  ([`../search-heldout/`](../search-heldout/), [`../attribute-handles/`](../attribute-handles/)); nothing was changed
+  after seeing them; the fourth to sixth batches followed the same way. All nineteen of the third to sixth batches
+  were then the held-out set for job policy 3 ([`../job-loop-heldout/`](../job-loop-heldout/README.md)), so they are
+  now development cases too.
+- The seventh batch's five were the held-out set for job policy 4
+  ([`../job-loop-policy4-heldout/`](../job-loop-policy4-heldout/README.md)) and are development cases now.
+- The eighth batch's six, the ninth, tenth and eleventh batches' two each, the twelfth batch's seven and the
+  thirteenth batch's six have informed nothing but screening: together, 25 incidents from 25 repositories. Verifone's
+  two tests were read during screening (above). The other 24 are the positives of the
+  [locked evaluation set](../../benchmark/locked/README.md), so no policy runs on them before a declaration is pushed.
+- The fourteenth batch's five (elemental to OccamTools), the fifteenth batch's six (Flask-JWT-Router to observed) and
+  the last batch's three (cloudnetpy, dynamic-conf and zanna) were screened after the set was locked. They are held
+  out too, outside the set.
 
 **Two re-confirmations needed a retry.** On the images rebuilt from the published recipes, the first attempt for
 `vcdriver-config` and `django-hug-camelcase` each had trials that hit the 15-second replay limit (15 to 19 seconds,

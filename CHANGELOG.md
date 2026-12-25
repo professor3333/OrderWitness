@@ -37,6 +37,9 @@ projects.
 - The command reference gives each command a section of its own: what it does, its options one per line, and its exit
   status on one line, in place of four-column tables whose descriptions ran to five lines in a cell. The contents link
   every command by group, and a test keeps the reference to the subcommands the three programs accept.
+- The screening page gives each cause of failure its own short paragraph, with what could change it listed point by
+  point, beside a table of the counts. One cell of the table before held fourteen remedies in a row. What the later
+  batches' state means for the two adapters, and which incidents are still held out, are lists by batch.
 - A `ci` run on main is no longer cancelled when the next merge lands: each commit on main has a concurrency group of
   its own. A commit that had passed on its branch and its pull request showed a cancelled check, as a red cross, on
   every page where it was the latest change.
