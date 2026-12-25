@@ -18,6 +18,9 @@ projects.
   the two the same.
 - The explorer's screening page can be filtered by outcome, and searched by repository or by the words of a reason,
   like the verdict and job pages.
+- The screening page opens with a figure of where the 154 screened repositories went, one square per repository in
+  the pre-registered order, coloured by its outcome in the screening ledger, for the light or the dark theme.
+  `docs/assets/render_figures.py` draws it from the ledger, and a test keeps the two the same.
 
 ### Changed
 

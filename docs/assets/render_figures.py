@@ -1,4 +1,5 @@
-"""Draw the figures: the five arms, the headline numbers, the steps of a job, the processes.
+"""Draw the figures: the five arms, the headline numbers, the steps of a job, the processes, and
+where the screened repositories went.
 
 usage: uv run python docs/assets/render_figures.py
 
@@ -579,15 +580,114 @@ def tiles(theme: Theme, stats: tuple[Stat, ...]) -> str:
     return _svg(width, height, title, body)
 
 
+OUTCOMES = (
+    ("reproduced", "green", ("reproduced",), "confirmed: alone passed 3/3, the order failed 3/3"),
+    ("order not confirmed", "amber", ("not_confirmed",),
+     "the pair reproduced, but the drafted order was never clean, or ran too long"),
+    ("pair could not be tested", "red", ("invalid_run", "victim_fails_alone"),
+     "a test fails alone, or runs too long"),
+    ("could not build or collect", "blue",
+     ("unsupported_python", "collection_failed", "build_failed", "pair_not_collected"), ""),
+    ("source unavailable", "", ("source_unavailable",), "the repository or its commit is gone"),
+)  # fmt: skip
+"""Each group of screening outcomes: its label, colour, ledger statuses and what they mean.
+
+A group with no colour is drawn as an outline: there was nothing to run.
+"""
+
+
+def screened(results: Path = ROOT / "results") -> list[str]:
+    """The ledger's status for each screened repository, in screening order, duplicates left out."""
+    statuses = [row["status"] for row in explorer.screening(results)]
+    known = {status for _, _, group, _ in OUTCOMES for status in group}
+    unknown = sorted(set(statuses) - known - {"duplicate"})
+    if unknown:
+        raise ValueError(f"no group for screening status {unknown}")
+    return [status for status in statuses if status != "duplicate"]
+
+
+def outcomes(theme: Theme, statuses: list[str]) -> str:
+    """Every screened repository as a square in screening order, coloured by its outcome."""
+    t = theme
+    columns, size, pitch = 14, 34, 40
+    left, top = 56, 146
+    rows = -(-len(statuses) // columns)
+    legend = left + columns * pitch - (pitch - size) + 56
+    room = 1280 - 56 - legend
+    group_of = {status: n for n, (_, _, group, _) in enumerate(OUTCOMES) for status in group}
+
+    def square(x: float, y: float, side: int, accent: str) -> str:
+        if accent:
+            return (
+                f'<rect x="{x:g}" y="{y:g}" width="{side}" height="{side}" rx="6" fill="{accent}"/>'
+            )
+        return (
+            f'<rect x="{x + 1:g}" y="{y + 1:g}" width="{side - 2}" height="{side - 2}" rx="5" '
+            f'fill="none" stroke="{t.lane}" stroke-width="2" stroke-dasharray="4 3"/>'
+        )
+
+    body = []
+    for index, status in enumerate(statuses):
+        accent = OUTCOMES[group_of[status]][1]
+        x = left + (index % columns) * pitch
+        y = top + (index // columns) * pitch
+        body.append(square(x, y, size, getattr(t, accent) if accent else ""))
+    bottom = top + rows * pitch - (pitch - size)
+    body.append(_text(left, bottom + 30, "first screened", size=15, fill=t.muted))
+    body.append(
+        _text(legend - 56, bottom + 30, "last screened", size=15, fill=t.muted, anchor="end")
+    )
+    y = top + 4
+    summary = []
+    for label, accent, group, meaning in OUTCOMES:
+        count = sum(status in group for status in statuses)
+        summary.append(f"{count} {label}")
+        colour = getattr(t, accent) if accent else t.muted
+        body.append(square(legend, y, 22, getattr(t, accent) if accent else ""))
+        body.append(
+            f'<text x="{legend + 34}" y="{y + 19}" font-family="{SANS}" fill="{t.text}">'
+            f'<tspan font-size="24" font-weight="700" fill="{colour}">{count}</tspan>'
+            f'<tspan font-size="17"> {escape(label)}</tspan></text>'
+        )
+        if len(group) > 1 and not meaning:
+            meaning = " · ".join(
+                f"{status.replace('_', ' ').replace('python', 'Python')} "
+                f"{sum(s == status for s in statuses)}"
+                for status in group
+            )
+        y += 24
+        for line in _wrap(meaning, 15, room - 34):
+            y += 20
+            body.append(_text(legend + 34, y, line, size=15, fill=t.muted))
+        y += 40
+    height = max(bottom + 62, y + 12)
+    title = f"Where the {len(statuses)} screened repositories went"
+    frame = [
+        f'<rect x="1" y="1" width="1278" height="{height - 2}" rx="18" fill="{t.card}" '
+        f'stroke="{t.border}" stroke-width="2"/>',
+        _text(56, 70, title, size=32, fill=t.text, weight=700),
+        _text(
+            56,
+            106,
+            "One square per repository, in the pre-registered screening order.",
+            size=20,
+            fill=t.muted,
+        ),
+    ]
+    return _svg(1280, height, f"{title}: " + "; ".join(summary), frame + body)
+
+
 def figures() -> dict[str, str]:
     """Every figure, by its file name under docs/assets."""
     stats = numbers()
+    statuses = screened()
     drawn = {}
     for theme in THEMES:
         drawn[f"arms-{theme.name}.svg"] = arms(theme)
         drawn[f"numbers-{theme.name}.svg"] = tiles(theme, stats)
         drawn[f"pipeline-{theme.name}.svg"] = pipeline(theme)
         drawn[f"trust-{theme.name}.svg"] = trust(theme)
+        drawn[f"screening-{theme.name}.svg"] = outcomes(theme, statuses)
     return drawn
 
 

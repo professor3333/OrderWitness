@@ -11,6 +11,11 @@ position 52's repository and revision, so it is recorded as a duplicate, and 154
 passed `ow confirm`: the victim passed alone, and the reconstructed order failed with the target signature, in every
 fresh trial.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/assets/screening-dark.svg">
+  <img alt="Where the 154 screened repositories went, one square per repository in screening order: 71 reproduced; 24 order not confirmed, where the pair reproduced but the drafted order was never clean or ran too long; 14 pair could not be tested, because a test fails alone or runs too long; 36 could not build or collect; 9 source unavailable." src="../../docs/assets/screening-light.svg" width="100%">
+</picture>
+
 | Positions | Screened | Reproduced |
 |:--|--:|--:|
 | 0–9 (2026-12-06) | 10 | 2 |

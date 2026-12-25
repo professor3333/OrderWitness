@@ -15,6 +15,7 @@ FIGURES = {
     "numbers": README,
     "pipeline": README,
     "trust": ROOT / "docs" / "architecture.md",
+    "screening": ROOT / "results" / "screening" / "README.md",
 }
 """Each figure, and the page that shows it."""
 
