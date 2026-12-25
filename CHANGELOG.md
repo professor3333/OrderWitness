@@ -54,6 +54,8 @@ projects.
 - The evidence explorer listed a day's first clean-machine run after that day's later ones, because it sorted the
   record names. Records are now ordered by date, then by the day's number, and a record whose name carries no date
   stops the build.
+- The figure scripts in `docs/assets` are type-checked with the rest of the code. They were outside mypy's files, and
+  the figure script held three assignments of a fraction to a name first bound to a whole number.
 - The status page still said mechanisms were signed on eight repositories, six of them from the pre-registered sample.
   The signed verdicts support a mechanism on 11, nine of them from the sample, as the README says.
 

@@ -31,7 +31,7 @@ You need [uv](https://docs.astral.sh/uv/), Python 3.12 and, for the container te
 uv sync                    # the locked development environment
 uv run ruff check          # lint
 uv run ruff format         # format
-uv run mypy                # strict type-check, of src and tests
+uv run mypy                # strict type-check, of src, tests and the figure scripts
 uv run pytest              # the suite; container tests skip when no engine is running
 ```
 

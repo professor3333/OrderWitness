@@ -65,7 +65,7 @@ select = [
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "docs/assets"]
 exclude = ["^tests/fixtures/"]
 plugins = ["pydantic.mypy"]
 

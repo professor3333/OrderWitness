@@ -173,13 +173,13 @@ def arms(theme: Theme) -> str:
             fill=t.muted,
         ),
     ]
-    for x, letter, fill, meaning in (
+    for at, letter, fill, meaning in (
         (1016, "P", t.amber, "polluter"),
         (1124, "V", t.purple, "victim"),
     ):
-        body.append(f'<circle cx="{x + 13}" cy="64" r="13" fill="{fill}"/>')
-        body.append(_text(x + 13, 69.5, letter, size=14, fill=t.card, weight=700, anchor="middle"))
-        body.append(_text(x + 34, 70, meaning, size=18, fill=t.muted))
+        body.append(f'<circle cx="{at + 13}" cy="64" r="13" fill="{fill}"/>')
+        body.append(_text(at + 13, 69.5, letter, size=14, fill=t.card, weight=700, anchor="middle"))
+        body.append(_text(at + 34, 70, meaning, size=18, fill=t.muted))
     top, pitch = 150, 82
     for index, (name, what, before, passes, outcome) in enumerate(ARMS):
         cy = top + pitch * index + pitch / 2
@@ -287,7 +287,7 @@ def pipeline(theme: Theme) -> str:
         ),
     ]
     for index, (name, what) in enumerate(STEPS):
-        x = left + index * (card + gap)
+        x: float = left + index * (card + gap)
         if index:
             body.append(
                 f'<line x1="{x - gap + 6}" y1="{top + 40}" x2="{x - 6}" y2="{top + 40}" '
