@@ -14,8 +14,8 @@ authors:
 repository-code: "https://github.com/professor3333/OrderWitness"
 url: "https://github.com/professor3333/OrderWitness"
 license: Apache-2.0
-version: 0.10.0
-date-released: "2026-12-24"
+version: 0.11.0
+date-released: "2026-12-25"
 keywords:
   - flaky tests
   - order-dependent tests
