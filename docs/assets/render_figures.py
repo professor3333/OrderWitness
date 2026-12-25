@@ -633,9 +633,9 @@ def outcomes(theme: Theme, statuses: list[str]) -> str:
         y = top + (index // columns) * pitch
         body.append(square(x, y, size, getattr(t, accent) if accent else ""))
     bottom = top + rows * pitch - (pitch - size)
-    body.append(_text(left, bottom + 30, "first screened", size=15, fill=t.muted))
+    body.append(_text(left, bottom + 30, "first screened", size=17, fill=t.muted))
     body.append(
-        _text(legend - 56, bottom + 30, "last screened", size=15, fill=t.muted, anchor="end")
+        _text(legend - 56, bottom + 30, "last screened", size=17, fill=t.muted, anchor="end")
     )
     y = top + 4
     summary = []
@@ -643,22 +643,26 @@ def outcomes(theme: Theme, statuses: list[str]) -> str:
         count = sum(status in group for status in statuses)
         summary.append(f"{count} {label}")
         colour = getattr(t, accent) if accent else t.muted
-        body.append(square(legend, y, 22, getattr(t, accent) if accent else ""))
+        body.append(square(legend, y, 26, getattr(t, accent) if accent else ""))
         body.append(
-            f'<text x="{legend + 34}" y="{y + 19}" font-family="{SANS}" fill="{t.text}">'
-            f'<tspan font-size="24" font-weight="700" fill="{colour}">{count}</tspan>'
-            f'<tspan font-size="17"> {escape(label)}</tspan></text>'
+            f'<text x="{legend + 40}" y="{y + 23}" font-family="{SANS}" fill="{t.text}">'
+            f'<tspan font-size="30" font-weight="700" fill="{colour}">{count}</tspan>'
+            f'<tspan font-size="20"> {escape(label)}</tspan></text>'
         )
-        if len(group) > 1 and not meaning:
-            meaning = " · ".join(
-                f"{status.replace('_', ' ').replace('python', 'Python')} "
-                f"{sum(s == status for s in statuses)}"
-                for status in group
-            )
-        y += 24
-        for line in _wrap(meaning, 15, room - 34):
-            y += 20
-            body.append(_text(legend + 34, y, line, size=15, fill=t.muted))
+        lines = _wrap(meaning, 17, room - 40)
+        if not meaning:  # each status and its count, broken only between two of them
+            lines = []
+            for status in group:
+                part = status.replace("_", " ").replace("python", "Python")
+                part = f"{part} {sum(s == status for s in statuses)}"
+                if lines and len(lines[-1]) + 3 + len(part) <= (room - 40) // (17 * WRAP_EM):
+                    lines[-1] += f" · {part}"
+                else:
+                    lines.append(part)
+        y += 28
+        for line in lines:
+            y += 24
+            body.append(_text(legend + 40, y, line, size=17, fill=t.muted))
         y += 40
     height = max(bottom + 62, y + 12)
     title = f"Where the {len(statuses)} screened repositories went"
