@@ -37,6 +37,8 @@ projects.
   left each column a few words wide on GitHub.
 - The status page lists the parts of milestone 6, and of the code index, one per line, in place of two paragraphs, one
   of them twenty lines long.
+- The status page gives each milestone a short section of its own, with its goal and what it has so far point by
+  point, each design decision linked, in place of a four-column table whose last cell for milestone 6 held ten items.
 - The command reference gives each command a section of its own: what it does, its options one per line, and its exit
   status on one line, in place of four-column tables whose descriptions ran to five lines in a cell. The contents link
   every command by group, and a test keeps the reference to the subcommands the three programs accept.

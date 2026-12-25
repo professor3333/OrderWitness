@@ -83,13 +83,81 @@ lands.
 
 The milestones follow the blueprint's eight, from validation to release.
 
-| | Milestone | Goal | Status |
-|:--:|:--|:--|:--|
-| ✅ | **0 · Validate** | Reproduce real pairs in full-repository environments | reproduction gate met on two repositories, both with a supported mechanism; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify one environment-variable mechanism end to end | mechanisms signed on eight repositories, six from the pre-registered sample; the job loop runs incidents end to end; a dedicated OS account for the verifier remains |
-| ✅ | **2 · Runtime and retrieval** | Durable job ledger, budgets, crash recovery, code index | ledger, typed tool actions, provider contract and metered handlers done (ADRs 0012–0014); code index and its two tools built and measured on development incidents (ADR 0029), and offered to a model by the opt-in policy 7, measured with the 1.5B: no verified mechanism (ADR 0030) |
-| 🚧 | **3 · Diagnostic intelligence** | Ranked search baseline, hypothesis-driven probes | ranked search with recorded hypotheses; attribute handles (ADR 0011); jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth (ADR 0020, development cases) |
-| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | container isolation and signed verdicts done; a hostile project run end to end, every forbidden request refused (ADR 0041); bounded guest writes; every recipe image inventoried and scanned (ADR 0045); a seccomp profile narrowed from the engine default (ADR 0046) |
-| 🚧 | **5 · Controlled evaluation** | Paired comparison against strong deterministic baselines | declared held-out runs of the fixed policy; the evaluation set is locked (ADR 0023); the paired comparison's analysis is built and tried on development runs (ADR 0049); the comparison itself is not started |
-| ✅ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | ledger backup and restore (ADR 0028) and `ow status` done; webhook deliveries received, verified and stored (ADRs 0031, 0032); incidents captured from a project's own CI run (ADR 0033) and fetched for a recorded delivery (ADR 0034); approved findings posted as advisory checks (ADR 0035); captured commits snapshotted (ADR 0036) and run as jobs on an approved image (ADR 0037); jobs and verifications traced (ADR 0038); a rollback to 0.5.0 rehearsed (ADR 0039); a worker taking deliveries to their jobs (ADR 0040); demonstrated end to end on an owned repository ([results](../results/github-app-demonstration/README.md)) |
-| 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | clean-machine reproduction of every bundle; versioned releases from v0.1.0 (ADR 0018); a recorded demo of a real run opens the README |
+### ✅ 0 · Validate
+
+*Reproduce real pairs in full-repository environments.*
+
+- Reproduction gate met on two repositories, both with a supported mechanism.
+- Maintainer interviews not done.
+
+### 🚧 1 · Vertical slice
+
+*Record, replay and verify one environment-variable mechanism end to end.*
+
+- Mechanisms signed on eight repositories, six from the pre-registered sample.
+- The job loop runs incidents end to end.
+- A dedicated OS account for the verifier remains.
+
+### ✅ 2 · Runtime and retrieval
+
+*Durable job ledger, budgets, crash recovery, code index.*
+
+- Ledger, typed tool actions, provider contract and metered handlers done (ADRs [0012](decisions/0012-job-ledger.md),
+  [0013](decisions/0013-typed-tool-actions.md), [0014](decisions/0014-provider-boundary.md)).
+- Code index and its two tools built and measured on development incidents ([ADR 0029](decisions/0029-code-index.md)), and
+  offered to a model by the opt-in policy 7, measured with the 1.5B: no verified mechanism
+  ([ADR 0030](decisions/0030-a-model-that-reads-code.md)).
+
+### 🚧 3 · Diagnostic intelligence
+
+*Ranked search baseline, hypothesis-driven probes.*
+
+- Ranked search with recorded hypotheses.
+- Attribute handles ([ADR 0011](decisions/0011-module-attribute-handles.md)).
+- Jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth
+  ([ADR 0020](decisions/0020-observed-attribute-handles.md), development cases).
+
+### 🚧 4 · Reliability and security
+
+*Isolation, offline execution, redaction, signed manifests.*
+
+- Container isolation and signed verdicts done.
+- A hostile project run end to end, every forbidden request refused ([ADR 0041](decisions/0041-hostile-fixtures.md)).
+- Bounded guest writes.
+- Every recipe image inventoried and scanned ([ADR 0045](decisions/0045-guest-image-inventory-and-scan.md)).
+- A seccomp profile narrowed from the engine default ([ADR 0046](decisions/0046-guest-seccomp-profile.md)).
+
+### 🚧 5 · Controlled evaluation
+
+*Paired comparison against strong deterministic baselines.*
+
+- Declared held-out runs of the fixed policy.
+- The evaluation set is locked ([ADR 0023](decisions/0023-locked-evaluation-set.md)).
+- The paired comparison's analysis is built and tried on development runs
+  ([ADR 0049](decisions/0049-paired-analysis.md)).
+- The comparison itself is not started.
+
+### ✅ 6 · Production integration
+
+*GitHub check, webhook intake, backup and restore.*
+
+- Ledger backup and restore ([ADR 0028](decisions/0028-ledger-backup-and-restore.md)) and `ow status` done.
+- Webhook deliveries received, verified and stored (ADRs [0031](decisions/0031-webhook-intake.md),
+  [0032](decisions/0032-webhook-listener.md)).
+- Incidents captured from a project's own CI run ([ADR 0033](decisions/0033-captured-incidents.md)) and fetched for a
+  recorded delivery ([ADR 0034](decisions/0034-fetching-a-recorded-stream.md)).
+- Approved findings posted as advisory checks ([ADR 0035](decisions/0035-advisory-check.md)).
+- Captured commits snapshotted ([ADR 0036](decisions/0036-commit-snapshots.md)) and run as jobs on an approved image
+  ([ADR 0037](decisions/0037-jobs-from-deliveries.md)).
+- Jobs and verifications traced ([ADR 0038](decisions/0038-traces.md)).
+- A rollback to 0.5.0 rehearsed ([ADR 0039](decisions/0039-rolling-back-a-release.md)).
+- A worker taking deliveries to their jobs ([ADR 0040](decisions/0040-delivery-worker.md)).
+- Demonstrated end to end on an owned repository ([results](../results/github-app-demonstration/README.md)).
+
+### 🚧 7 · Release
+
+*Clean-machine reproduction, documentation, demo.*
+
+- Clean-machine reproduction of every bundle.
+- Versioned releases from v0.1.0 ([ADR 0018](decisions/0018-versions-and-releases.md)).
+- A recorded demo of a real run opens the README.
