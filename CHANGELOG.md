@@ -54,6 +54,8 @@ projects.
 - The evidence explorer listed a day's first clean-machine run after that day's later ones, because it sorted the
   record names. Records are now ordered by date, then by the day's number, and a record whose name carries no date
   stops the build.
+- The status page still said mechanisms were signed on eight repositories, six of them from the pre-registered sample.
+  The signed verdicts support a mechanism on 11, nine of them from the sample, as the README says.
 
 ### Results
 
