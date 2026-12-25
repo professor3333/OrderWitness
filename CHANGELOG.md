@@ -11,6 +11,13 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- A sixteenth published hosted run reproduced all 16 bundles with `ow 0.11.0` at the commit tagged `v0.11.0`, and its
+  `ow doctor` checks found nothing failed
+  ([record](results/reproduction/2026-12-25-github-hosted.json),
+  [doctor](results/reproduction/doctor/2026-12-25-github-hosted.json)).
+
 ## [0.11.0] - 2026-12-25
 
 ### Added

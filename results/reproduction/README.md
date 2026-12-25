@@ -23,6 +23,7 @@ outcome. From 0.9.0 the hosted run also ends with `ow doctor`, and its checks ar
 | [`2026-12-23-github-hosted-2.json`](2026-12-23-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-23-github-hosted-3.json`](2026-12-23-github-hosted-3.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-24-github-hosted.json`](2026-12-24-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-25-github-hosted.json`](2026-12-25-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -117,6 +118,15 @@ commit reached `main`, before the tag, and took under four minutes. `ow doctor` 
 identixone-python image (Python 3.6.15) and the parse_it image (Python 3.8.20), and the same two checks warned, the
 engine running as root and 15.6 GiB of memory. No bundle was added in 0.10.0, which adds the paired analysis, the
 end-to-end suite and documentation, so this run checks that the release still reproduces the published ones.
+
+[ACTUAL RESULT, 2026-12-25] A sixteenth published hosted run, at commit `4307980`, the commit tagged `v0.11.0`,
+reproduced the same sixteen signed verdicts with `ow 0.11.0`
+([run](https://github.com/professor3333/OrderWitness/actions/runs/51723221900)). It was started just after the release
+commit reached `main`, before the tag, and took under four minutes. `ow doctor` found nothing failed
+([record](doctor/2026-12-25-github-hosted.json)): the canary reported all 13 items as the runner sets them in the
+identixone-python image (Python 3.6.15) and the parse_it image (Python 3.8.20), and the same two checks warned, the
+engine running as root and 15.6 GiB of memory. No bundle was added in 0.11.0, which changes the evidence explorer, the
+figures and the documentation, so this run checks that the release still reproduces the published ones.
 
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
