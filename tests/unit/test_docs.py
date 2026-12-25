@@ -204,6 +204,15 @@ def test_every_decision_record_is_in_the_index() -> None:
     assert sorted(listed) == records
 
 
+def test_every_results_folder_is_in_the_index() -> None:
+    if not tracked():
+        pytest.skip("not a git checkout")
+    folders = {name.split("/")[1] for name in tracked() if re.fullmatch(r"results/[^/]+/.+", name)}
+    index = LINK.findall((REPO / "results" / "README.md").read_text(encoding="utf-8"))
+    listed = {link.split("/")[0] for link in index if not link.startswith(("http", "#", "."))}
+    assert sorted(folders - listed) == [], "add the folder to results/README.md"
+
+
 def test_links_in_html_tags_are_checked_too() -> None:
     text = '<img alt="x" src="docs/a.svg"> <source srcset="docs/b.svg"> <a href="c.md#d">c</a>'
     assert HTML_LINK.findall(text) == ["docs/a.svg", "docs/b.svg", "c.md#d"]
