@@ -34,6 +34,9 @@ projects.
   left each column a few words wide on GitHub.
 - The status page lists the parts of milestone 6, and of the code index, one per line, in place of two paragraphs, one
   of them twenty lines long.
+- The command reference gives each command a section of its own: what it does, its options one per line, and its exit
+  status on one line, in place of four-column tables whose descriptions ran to five lines in a cell. The contents link
+  every command by group.
 - A `ci` run on main is no longer cancelled when the next merge lands: each commit on main has a concurrency group of
   its own. A commit that had passed on its branch and its pull request showed a cancelled check, as a red cross, on
   every page where it was the latest change.
