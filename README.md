@@ -153,7 +153,7 @@ Engine, Docker Desktop or OrbStack).
 Install the CLI from a release:
 
 ```bash
-uv tool install https://github.com/professor3333/OrderWitness/releases/download/v0.11.0/orderwitness-0.11.0-py3-none-any.whl
+uv tool install https://github.com/professor3333/OrderWitness/releases/download/v0.12.0/orderwitness-0.12.0-py3-none-any.whl
 ow --version
 ```
 
