@@ -305,24 +305,38 @@ own protocol.
 src/orderwitness/
 ├── models/          strict schemas: failure signatures, verdicts, incidents
 ├── recorder/        in-guest pytest plugin and the controller-side event parser
-├── sandbox/         local and container runners, typed receipts
+├── sandbox/         local and container runners, receipts, the guests' seccomp profile, the canary, ow sweep
 ├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
 ├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
 ├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log
-├── ledger/          the job ledger: budgets, leases, reserved and settled attempts, resumption
+├── ledger/          the job ledger: budgets, leases, attempts, resumption, cancel, backup, status, report, purge
 ├── tools/           what a model decision may say and do: typed actions, handles, registry, handlers
 ├── providers/       the model contract, the scripted stand-in, model pins and the llama.cpp adapter
 ├── prompts/         the agent's versioned prompt templates
 ├── controller/      the job loop: references, the fixed policy, the context pack, stop rules, claims
-├── context/         read-only static facts: the shared state each test writes, predecessor ranking
-├── curation/        screening dataset candidates: sample, survey, incident drafts, ledger
-├── tree.py          source-tree digests, identical to the recipes' shell pipeline
-└── cli.py           the ow command
-images/guest/        generic guest Containerfile
+├── context/         read-only static facts: each test's shared-state writes, predecessor ranking, the code index
+├── curation/        screening: sample, survey, incident drafts, ledger, negative controls, the locked set
+├── intake/          GitHub intake: webhook, listener, pulled deliveries, fetch, capture, snapshot, admission, worker
+├── publish/         the advisory check: rendered from a signed bundle, approved, then published
+├── telemetry/       OpenTelemetry spans, the local JSON-lines exporter and the ow traces summary
+├── inventory/       each guest image's package inventory and the advisory scan
+├── evaluation/      the paired analysis behind ow compare
+├── cli.py           the ow command
+├── console.py       exit codes and input errors shared by ow and ow-verifier
+├── doctor.py        ow doctor: whether this machine can run jobs, and what a guest gets inside the boundary
+├── existing_tool.py detect-test-pollution, the paired comparison's existing tool
+├── explorer.py      builds the evidence explorer from the committed results
+├── model_smoke.py   ow model-smoke: a model's valid actions, repeatability and speed at the decision boundary
+├── release.py       the release checks: tag, notes from the changelog, manifest
+├── reproduce.py     make reproduce: fetch and check each upstream source, build its image, replay every bundle
+└── tree.py          source-tree digests, identical to the recipes' shell pipeline
+images/              generic guest Containerfile and the engine's default seccomp profile, verbatim
 recipes/             reviewed, hash-locked environments for real projects
 benchmark/public/    publishable incident manifests
 examples/            a runnable incident for the bundled fixture project
+site/                the evidence explorer's page
 results/             measured results, with no third-party source
-docs/                design decisions, case studies, artwork
+docs/                design decisions, case studies, operations guides, artwork
 tests/               unit, integration, container, security and guest-compatibility suites
+.github/             the ci, release, reproduce and site workflows, issue forms
 ```

@@ -213,6 +213,30 @@ def test_every_results_folder_is_in_the_index() -> None:
     assert sorted(folders - listed) == [], "add the folder to results/README.md"
 
 
+def architecture_layout() -> list[str]:
+    """The lines of the tree under the architecture page's Layout heading."""
+    page = (REPO / "docs" / "architecture.md").read_text(encoding="utf-8")
+    block = page.split("## Layout", 1)[1].split("```text\n", 1)[1].split("```", 1)[0]
+    return [line for line in block.split("\n") if line]
+
+
+def test_the_architecture_layout_names_every_package_and_folder() -> None:
+    if not tracked():
+        pytest.skip("not a git checkout")
+    package = "src/orderwitness/"
+    parts = [
+        name.removeprefix(package).split("/") for name in tracked() if name.startswith(package)
+    ]
+    ours = {part[0] + ("/" if len(part) > 1 else "") for part in parts}
+    ours -= {"__init__.py", "__main__.py", "py.typed"}
+    folders = {name.split("/")[0] + "/" for name in tracked() if "/" in name}
+    lines = architecture_layout()
+    inside = {line.split()[1] for line in lines if line.startswith(("├── ", "└── "))}
+    top = {line.split("/")[0] + "/" for line in lines if not line.startswith(("├", "└"))}
+    assert sorted(ours ^ inside) == [], "keep the layout in docs/architecture.md to the package"
+    assert sorted(folders ^ top) == [], "keep the layout in docs/architecture.md to the folders"
+
+
 def test_links_in_html_tags_are_checked_too() -> None:
     text = '<img alt="x" src="docs/a.svg"> <source srcset="docs/b.svg"> <a href="c.md#d">c</a>'
     assert HTML_LINK.findall(text) == ["docs/a.svg", "docs/b.svg", "c.md#d"]

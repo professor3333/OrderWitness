@@ -25,6 +25,9 @@ projects.
 - The held-out search page's reading still gave the tally over twenty-eight incidents, eight wins and nineteen ties,
   from before the seventh batch. Over the thirty-three it ran on, as its own summary and the test that pins the
   records say, ranked search won eight times, tied twenty-four times and lost once.
+- The architecture page's layout left out five packages, `intake`, `publish`, `telemetry`, `inventory` and
+  `evaluation`, seven modules, among them `doctor.py` and `explorer.py`, and the `site` and `.github` folders. It now
+  names each package, module and folder, and a test keeps it to what git tracks.
 
 ### Results
 
