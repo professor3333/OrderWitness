@@ -16,6 +16,9 @@ projects.
 - `docs/README.md`, which GitHub shows when one opens the folder, says what each document is for: the pages that
   explain the project, the case studies, the command reference and the guides, the design decisions and how the
   figures are drawn. The README's documentation table links it, and a test fails while a document is missing from it.
+- Guides at the top of `recipes/`, `tests/` and `benchmark/`. The first says what a recipe holds and how its image is
+  built, with the recipes counted by guest Python, kept to the recipes by a test; the second gives the test suites,
+  what they run on and their markers; the third, the two sets of incidents.
 
 ### Changed
 

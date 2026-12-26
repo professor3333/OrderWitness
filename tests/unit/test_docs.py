@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import json
 import re
 import shutil
 import subprocess
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -250,6 +252,19 @@ def test_the_documentation_index_links_every_document() -> None:
     index = LINK.findall((REPO / "docs" / "README.md").read_text(encoding="utf-8"))
     listed = {f"docs/{link.split('#')[0]}" for link in index if not link.startswith(("http", "."))}
     assert sorted(documents - listed) == [], "add the document to docs/README.md"
+
+
+def test_the_recipes_guide_counts_what_the_recipes_hold() -> None:
+    sources = [json.loads(path.read_text()) for path in sorted(REPO.glob("recipes/*/source.json"))]
+    guide = (REPO / "recipes" / "README.md").read_text(encoding="utf-8")
+    per_python = Counter(source["image"]["base"].split(":")[1].split("-")[0] for source in sources)
+    table = dict(re.findall(r"^\| (3\.\d+) \| (\d+) \|$", guide, re.MULTILINE))
+    assert {version: int(count) for version, count in table.items()} == per_python
+    assert f"| **All** | **{len(sources)}** |" in guide
+    screened = sum("screening" in source for source in sources)
+    assert f"{screened} recipes come from the pre-registered screening" in guide
+    amd64 = sum(source["image"].get("platform") == "linux/amd64" for source in sources)
+    assert f"{amd64} are built for `linux/amd64`" in guide
 
 
 def test_links_in_html_tags_are_checked_too() -> None:
