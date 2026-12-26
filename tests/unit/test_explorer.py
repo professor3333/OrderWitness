@@ -201,6 +201,13 @@ def test_the_page_loads_nothing_from_another_host() -> None:
     assert "innerHTML" not in script
 
 
+def test_the_built_site_holds_the_page_its_figures_and_its_data_only(site: Path) -> None:
+    published = sorted(
+        path.relative_to(site).as_posix() for path in site.rglob("*") if path.is_file()
+    )
+    assert published == sorted((*PAGE_FILES, *FIGURES, "data/evidence.json", "data/meta.json"))
+
+
 def test_the_overview_shows_the_readme_s_own_figures(site: Path) -> None:
     script = (PAGE / "app.js").read_text()
     workflow = (ROOT / ".github" / "workflows" / "site.yml").read_text()
