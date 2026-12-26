@@ -56,6 +56,26 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command", metavar="COMMAND")
 
+    verify = commands.add_parser(
+        "verify",
+        help="verify a frozen candidate and write a signed verdict",
+        description=(
+            "Exit status 0 means the mechanism is supported and 1 means any other verdict: "
+            "order witness only, inconclusive, or stale. Exit status 2 means the input was "
+            "rejected and 3 means the replay infrastructure failed; neither signs anything."
+        ),
+    )
+    _add_key_dir(verify)
+    verify.add_argument("--candidate", type=Path, required=True, help="frozen candidate (JSON)")
+    verify.add_argument("--project", type=Path, required=True, help="project root to replay")
+    verify.add_argument("--out", type=Path, required=True, help="where to write the verdict")
+    verify.add_argument(
+        "--trace",
+        type=Path,
+        metavar="PATH",
+        help="append OpenTelemetry spans of the verification to a local file, as OTLP JSON lines",
+    )
+
     init = commands.add_parser("init", help="create this verifier's signing key")
     _add_key_dir(init)
 
@@ -76,25 +96,6 @@ def build_parser() -> argparse.ArgumentParser:
         "--controller-user", help="the account the controller (ow) runs as, to check separation"
     )
 
-    verify = commands.add_parser(
-        "verify",
-        help="verify a frozen candidate and write a signed verdict",
-        description=(
-            "Exit status 0 means the mechanism is supported and 1 means any other verdict: "
-            "order witness only, inconclusive, or stale. Exit status 2 means the input was "
-            "rejected and 3 means the replay infrastructure failed; neither signs anything."
-        ),
-    )
-    _add_key_dir(verify)
-    verify.add_argument("--candidate", type=Path, required=True, help="frozen candidate (JSON)")
-    verify.add_argument("--project", type=Path, required=True, help="project root to replay")
-    verify.add_argument("--out", type=Path, required=True, help="where to write the verdict")
-    verify.add_argument(
-        "--trace",
-        type=Path,
-        metavar="PATH",
-        help="append OpenTelemetry spans of the verification to a local file, as OTLP JSON lines",
-    )
     return parser
 
 

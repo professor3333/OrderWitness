@@ -181,40 +181,47 @@ def build_parser() -> argparse.ArgumentParser:
             "Explain an order-dependent pytest failure: find the earlier test that "
             "changed shared state and verify the mechanism with controlled replays."
         ),
+        epilog=(
+            "The commands are listed as the command reference groups them: investigating an "
+            "incident, getting a signed verdict and sharing it, running a job ledger, taking "
+            "incidents from GitHub, and checking a machine. Each takes --help. The reference, "
+            "with every exit status: https://github.com/professor3333/OrderWitness/blob/"
+            f"v{__version__}/docs/commands.md"
+        ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command", metavar="COMMAND")
-    _add_doctor_parser(commands)
     _add_collect_parser(commands)
     _add_confirm_parser(commands)
     _add_search_parser(commands)
-    _add_investigate_parser(commands)
-    _add_cancel_parser(commands)
-    _add_capture_parser(commands)
-    _add_pull_parser(commands)
-    _add_fetch_parser(commands)
-    _add_snapshot_parser(commands)
-    _add_work_parser(commands)
-    _add_approve_check_parser(commands)
-    _add_publish_check_parser(commands)
-    _add_intake_parser(commands)
-    _add_serve_parser(commands)
-    _add_status_parser(commands)
-    _add_report_parser(commands)
-    _add_compare_parser(commands)
-    _add_backup_parsers(commands)
     _add_witness_parser(commands)
-    _add_existing_tool_parser(commands)
+    _add_investigate_parser(commands)
     _add_verify_parser(commands)
     _add_freeze_parser(commands)
     _add_check_parser(commands)
     _add_export_parser(commands)
     _add_replay_parser(commands)
     _add_review_parser(commands)
-    _add_model_smoke_parser(commands)
-    _add_sweep_parser(commands)
+    _add_status_parser(commands)
+    _add_report_parser(commands)
+    _add_cancel_parser(commands)
+    _add_backup_parsers(commands)
     _add_purge_parser(commands)
     _add_traces_parser(commands)
+    _add_capture_parser(commands)
+    _add_intake_parser(commands)
+    _add_serve_parser(commands)
+    _add_pull_parser(commands)
+    _add_fetch_parser(commands)
+    _add_snapshot_parser(commands)
+    _add_work_parser(commands)
+    _add_approve_check_parser(commands)
+    _add_publish_check_parser(commands)
+    _add_doctor_parser(commands)
+    _add_sweep_parser(commands)
+    _add_model_smoke_parser(commands)
+    _add_compare_parser(commands)
+    _add_existing_tool_parser(commands)
     return parser
 
 

@@ -25,6 +25,9 @@ projects.
 
 ### Changed
 
+- `ow --help` and `ow-verifier --help` list their commands in the command reference's order, from investigating an
+  incident to checking a machine, instead of the order they were added in; `ow --help` ends with a link to the
+  reference for its own version. A test keeps each program's order in step with the page.
 - The architecture page groups its components in the order an incident meets them, from a red CI run to a job, then
   replays, the polluter search, the job, verifying and publishing, and operating, each with a paragraph of its own and
   the longest split into points. The table before held 26 rows, one cell of them over 2,700 characters long.

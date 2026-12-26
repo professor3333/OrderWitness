@@ -1,7 +1,8 @@
 # Command reference
 
 OrderWitness installs three commands: `ow`, the controller that investigates; `ow-verifier`, the independent verifier
-that alone signs verdicts; and `ow-curate`, which screens new benchmark incidents. Every command takes `--help`.
+that alone signs verdicts; and `ow-curate`, which screens new benchmark incidents. Every command takes `--help`, and
+each program's `--help` lists its commands in this page's order.
 
 **Exit status.** Each command exits `0` or `1` as its entry says, `2` when its input is rejected, and `3` when the
 replay infrastructure or GitHub fails. Add `--json report.json` to keep the full per-trial report. `ow investigate`
