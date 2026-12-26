@@ -161,8 +161,8 @@ cannot claim this mechanism, and the verifier correctly declines to.
   third batch terrascan's findings, pyMeterBus's flag and authnzerver's engine), the static reading sees nothing, and
   ranking costs nothing: without hypotheses it is plain narrowing. A suspect that does write shared state, but not
   the victim's, costs a replay (coinbase).
-- **Twenty-eight held-out cases are not an evaluation.** Over the twenty-eight, ranked search won eight times,
-  tied nineteen times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
+- **Thirty-three held-out cases are not an evaluation.** Over the thirty-three, ranked search won eight times,
+  tied twenty-four times and lost once, by a single replay. That cannot support a superiority claim, and the savings are small when
   the captured orders are only 14 tests long. Plain narrowing stays the default. The ties show what the ranking still
   misses: state that changes through calls into the code under test. The loss shows the cost of a real but
   irrelevant write.

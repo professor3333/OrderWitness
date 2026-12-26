@@ -17,6 +17,15 @@ projects.
   replays, the polluter search, the job, verifying and publishing, and operating, each with a paragraph of its own and
   the longest split into points. The table before held 26 rows, one cell of them over 2,700 characters long.
 
+### Fixed
+
+- The architecture page said attribute mechanisms were signed on four repositories. The signed verdicts support one
+  on seven: the three job policy 4 found, chuda's in its development run and engfmt's and policyuniverse's in its
+  held-out run, were missing.
+- The held-out search page's reading still gave the tally over twenty-eight incidents, eight wins and nineteen ties,
+  from before the seventh batch. Over the thirty-three it ran on, as its own summary and the test that pins the
+  records say, ranked search won eight times, tied twenty-four times and lost once.
+
 ### Results
 
 - A sixteenth published hosted run reproduced all 16 bundles with `ow 0.11.0` at the commit tagged `v0.11.0`, and its

@@ -251,8 +251,10 @@ every intervention was applied at the victim's boundary. Captured values stay in
 
 - Handles are environment variables (`env:NAME`) or, since [ADR 0011](decisions/0011-module-attribute-handles.md),
   module attributes holding plain JSON data (`attr:MODULE:QUALNAME`), restored in place.
-- On real repositories, four attribute mechanisms are supported and signed: django-hug, and on held-out incidents
-  declared in advance, terrascan's findings dict, pyMeterBus's debug flag and crom's factory setting.
+- On real repositories, attribute mechanisms are supported and signed on seven: django-hug, and on held-out incidents
+  declared in advance, terrascan's findings dict, pyMeterBus's debug flag and crom's factory setting; then, found by
+  job policy 4 ([ADR 0020](decisions/0020-observed-attribute-handles.md)), chuda's default logger configuration and,
+  on its held-out run, engfmt's `Spacer` and a policy dict in policyuniverse's tests.
 - Two development cases are order witnesses; on the held-out sets, near-misses end as order witness only, and a
   registry of classes fails closed.
 
