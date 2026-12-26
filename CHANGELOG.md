@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Changed
+
+- The architecture page groups its components in the order an incident meets them, from a red CI run to a job, then
+  replays, the polluter search, the job, verifying and publishing, and operating, each with a paragraph of its own and
+  the longest split into points. The table before held 26 rows, one cell of them over 2,700 characters long.
+
 ### Results
 
 - A sixteenth published hosted run reproduced all 16 bundles with `ow 0.11.0` at the commit tagged `v0.11.0`, and its
