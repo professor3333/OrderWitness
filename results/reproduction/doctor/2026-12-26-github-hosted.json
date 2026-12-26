@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "version": "0.12.0",
+  "checks": [
+    {
+      "name": "engine",
+      "outcome": "ok",
+      "detail": "server 28.0.4"
+    },
+    {
+      "name": "engine seccomp",
+      "outcome": "ok",
+      "detail": "the engine applies seccomp"
+    },
+    {
+      "name": "engine rootless",
+      "outcome": "warn",
+      "detail": "the engine runs as root, a gap ADR 0002 lists"
+    },
+    {
+      "name": "seccomp profile",
+      "outcome": "ok",
+      "detail": "guest-seccomp.json, 8d5819f2cd3a as pinned"
+    },
+    {
+      "name": "boundary in orderwitness-guest:identixone-232e5df",
+      "outcome": "ok",
+      "detail": "Python 3.6.15: all 13 items as the runner sets them"
+    },
+    {
+      "name": "boundary in orderwitness-guest:parse_it-886d7de",
+      "outcome": "ok",
+      "detail": "Python 3.8.20: all 13 items as the runner sets them"
+    },
+    {
+      "name": "memory",
+      "outcome": "warn",
+      "detail": "15.6 GiB; the blueprint's minimum is 16 GiB"
+    },
+    {
+      "name": "free disk",
+      "outcome": "ok",
+      "detail": "84.0 GiB under the home directory; the minimum is 25 GiB"
+    }
+  ]
+}

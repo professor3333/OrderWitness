@@ -17,6 +17,13 @@ projects.
   the tests' 60 s, because each sets its runner's limit from its own `--timeout`. A busy hosted runner timed one out.
   The tests now give that option the test limit too, and a test checks every command's `--timeout` there.
 
+### Results
+
+- A seventeenth published hosted run reproduced all 16 bundles with `ow 0.12.0` at the commit tagged `v0.12.0`, and
+  its `ow doctor` checks found nothing failed
+  ([record](results/reproduction/2026-12-26-github-hosted.json),
+  [doctor](results/reproduction/doctor/2026-12-26-github-hosted.json)).
+
 ## [0.12.0] - 2026-12-26
 
 ### Added

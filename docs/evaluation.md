@@ -58,7 +58,7 @@ AI benefit, beat the strongest fixed method at a matched budget.
 duplicate, stale and cancellation fixtures pass.
 
 **Measured:**
-- 16 published runs on fresh GitHub-hosted runners reproduced every bundle that existed at the time. The last run
+- 17 published runs on fresh GitHub-hosted runners reproduced every bundle that existed at the time. The last run
   reproduced 16 of 16, including 8 `order_witness_only` controls.
 - Ledger crash and resume tests run on every commit. In policy 4's run, the ledger refused 6 stale commits after host
   sleep.
@@ -245,9 +245,9 @@ seed it draws, and signs the verdict.
 | Job-loop claims (7 runs) | 20 | 2 |
 
 The 16 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
-replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.11.0`
-([run 51723221900](https://github.com/professor3333/OrderWitness/actions/runs/51723221900),
-[record](../results/reproduction/2026-12-25-github-hosted.json)), where `ow doctor` also checked the replay boundary
+replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.12.0`
+([run 51899450210](https://github.com/professor3333/OrderWitness/actions/runs/51899450210),
+[record](../results/reproduction/2026-12-26-github-hosted.json)), where `ow doctor` also checked the replay boundary
 from inside two of the images the run built.
 
 ## Not measured yet

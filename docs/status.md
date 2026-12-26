@@ -19,7 +19,7 @@ lands.
   grammar
 - [x] Job loop (`ow investigate`): references, search, observed attributes and restores, with claims only on the job's
   own receipts
-- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 16 published runs, and weekly
+- [x] Clean-machine reproduction of every published bundle on GitHub-hosted runners, 17 published runs, and weekly
 - [x] Versioned releases with a manifest and an evidence archive, a changelog and a citation file
 - [x] An [evidence explorer](https://professor3333.github.io/OrderWitness/) that lists every published record, with
   each verdict's signature checked when it is built
