@@ -19,6 +19,9 @@ projects.
 - Guides at the top of `recipes/`, `tests/` and `benchmark/`. The first says what a recipe holds and how its image is
   built, with the recipes counted by guest Python, kept to the recipes by a test; the second gives the test suites,
   what they run on and their markers; the third, the two sets of incidents.
+- Guides at the top of `images/` and `site/`: the Containerfile every guest image is built from and who builds from it,
+  the upstream seccomp profile and how the guests' own is derived from it; the evidence explorer's page files, how to
+  build and preview the site, and what its build checks.
 
 ### Changed
 

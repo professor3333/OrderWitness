@@ -188,7 +188,8 @@ def test_the_command_exits_1_without_results(
 
 
 def test_the_page_loads_nothing_from_another_host() -> None:
-    assert sorted(path.name for path in PAGE.iterdir()) == sorted(PAGE_FILES)
+    # the folder's guide sits beside the page and is not published
+    assert sorted(path.name for path in PAGE.iterdir()) == sorted((*PAGE_FILES, "README.md"))
     html = (PAGE / "index.html").read_text()
     policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', html)
     assert policy is not None
