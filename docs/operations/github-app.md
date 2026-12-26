@@ -1,12 +1,15 @@
 # Receiving webhook deliveries from a GitHub App
 
 `ow serve` receives GitHub's deliveries, checks each one and stores the answer in a job ledger
-([ADR 0031](../decisions/0031-webhook-intake.md), [ADR 0032](../decisions/0032-webhook-listener.md)). `ow fetch` then
-downloads the stream each recorded run kept and captures its incident
-([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md)), `ow snapshot` downloads the source of that commit
-([ADR 0036](../decisions/0036-commit-snapshots.md)), and `ow publish-check` posts a finding you accepted and approved
-to its commit as an advisory, neutral check ([ADR 0035](../decisions/0035-advisory-check.md)). The listener itself
-runs nothing: a delivery's job starts when you run `ow investigate --delivery`
+([ADR 0031](../decisions/0031-webhook-intake.md), [ADR 0032](../decisions/0032-webhook-listener.md)). Then:
+
+- `ow fetch` downloads the stream each recorded run kept and captures its incident
+  ([ADR 0034](../decisions/0034-fetching-a-recorded-stream.md));
+- `ow snapshot` downloads the source of that commit ([ADR 0036](../decisions/0036-commit-snapshots.md));
+- `ow publish-check` posts a finding you accepted and approved to its commit as an advisory, neutral check
+  ([ADR 0035](../decisions/0035-advisory-check.md)).
+
+The listener itself runs nothing: a delivery's job starts when you run `ow investigate --delivery`
 ([ADR 0037](../decisions/0037-jobs-from-deliveries.md)), or when a worker you started with `ow work` takes it up
 ([ADR 0040](../decisions/0040-delivery-worker.md)). Without a listener, `ow pull` takes the same deliveries from the
 App's own delivery log, so nothing on the machine listens on the network
@@ -216,13 +219,16 @@ uv run ow work --ledger ~/orderwitness/intake.db \
 ```
 
 Every 60 seconds it fetches what was recorded, snapshots each new commit, and runs the job of each delivery your
-profiles admit, through the same code as steps 6 to 8. With `--pull-secret-file
-~/.config/orderwitness-intake/webhook-secret` each pass first pulls new deliveries from the App's log, as `ow pull`
-does, so the worker needs no listener beside it. A delivery waiting for you to approve an image or a new
-dependency file is reported once and taken up on a later pass once you have. The worker never asks a model and never
-publishes: step 9 stays yours. Only one worker runs per ledger; a second exits at once. A worker started again skips
-every job that ended, saying how many, and resumes any it finds cut short. Without `--every` it makes a single pass
-and exits.
+profiles admit, through the same code as steps 6 to 8.
+
+- With `--pull-secret-file ~/.config/orderwitness-intake/webhook-secret` each pass first pulls new deliveries from the
+  App's log, as `ow pull` does, so the worker needs no listener beside it.
+- A delivery waiting for you to approve an image or a new dependency file is reported once and taken up on a later
+  pass once you have.
+- The worker never asks a model and never publishes: step 9 stays yours.
+- Only one worker runs per ledger; a second exits at once.
+- A worker started again skips every job that ended, saying how many, and resumes any it finds cut short.
+- Without `--every` it makes a single pass and exits.
 
 Each replay leaves what the test printed beside its receipt, and that can include the project's values. Remove it once
 it is a week old, for example daily from your own scheduler
@@ -254,25 +260,29 @@ uv run ow publish-check BUNDLE --public-key verifier.pub --ledger ~/orderwitness
 ```
 
 The check appears on the commit the verdict names, and only there. Its conclusion is always neutral, so it never
-passes or fails the commit. Just before posting, the command asks GitHub whether the commit is still on the branch its
-failed run was tested on. If a force-push has dropped it, nothing is posted, the command says so, and the approval
-stays in force: if the commit returns to the branch, run it again. A branch that has been deleted counts only if the
-commit reached the default branch ([ADR 0043](../decisions/0043-checks-follow-their-branch.md)). A finding that did not
-come from a recorded delivery, such as one from `ow capture`, names its branch with `--branch`. It is posted once:
-running `publish-check` again says `already published`. If GitHub's answer is lost, the command stops with exit
-status 3. Running it again first looks for the check on the commit and
-records it as `found` instead of posting a second one. `ow status --ledger ~/orderwitness/intake.db --checks` lists
-every approval and what was posted.
+passes or fails the commit.
+
+- Just before posting, the command asks GitHub whether the commit is still on the branch its failed run was tested
+  on. If a force-push has dropped it, nothing is posted, the command says so, and the approval stays in force: if the
+  commit returns to the branch, run it again. A branch that has been deleted counts only if the commit reached the
+  default branch ([ADR 0043](../decisions/0043-checks-follow-their-branch.md)).
+- A finding that did not come from a recorded delivery, such as one from `ow capture`, names its branch with
+  `--branch`.
+- It is posted once: running `publish-check` again says `already published`. If GitHub's answer is lost, the command
+  stops with exit status 3. Running it again first looks for the check on the commit and records it as `found`
+  instead of posting a second one.
+- `ow status --ledger ~/orderwitness/intake.db --checks` lists every approval and what was posted.
 
 ## Shown on a real repository
 
-This guide was followed once, on [`professor3333/orderwitness-demo`](https://github.com/professor3333/orderwitness-demo),
-from a failed CI run to a neutral check on its commit; the record, with every command's output, is in
-[results/github-app-demonstration](../../results/github-app-demonstration/README.md). A later run on the same
-repository took a red run from the App's delivery log with nothing listening
-([results/pull-intake](../../results/pull-intake/README.md)). Another withheld an approved check while a force-push
-had dropped its commit, then posted it once the commit was back
-([results/force-push](../../results/force-push/README.md)).
+This guide was followed on [`professor3333/orderwitness-demo`](https://github.com/professor3333/orderwitness-demo):
+
+- once, from a failed CI run to a neutral check on its commit; the record, with every command's output, is in
+  [results/github-app-demonstration](../../results/github-app-demonstration/README.md);
+- in a later run, which took a red run from the App's delivery log with nothing listening
+  ([results/pull-intake](../../results/pull-intake/README.md));
+- in another, which withheld an approved check while a force-push had dropped its commit, then posted it once the
+  commit was back ([results/force-push](../../results/force-push/README.md)).
 
 ## What each answer means
 

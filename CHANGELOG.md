@@ -28,6 +28,9 @@ projects.
 - The threat model gives the GitHub integration a section of its own, in three parts, deliveries; streams, archives
   and jobs; and checks, with each threat's control in a sentence and its tests one per line. They were 16 rows of a
   23-row table whose cells ran to 770 characters. What keeps traces local now sits with the other secrets.
+- The App guide's opening, its worker, its check publication and its record of real runs are points instead of
+  paragraphs of up to eleven lines, and the evaluation page's notes on its table of job runs are a list, set apart
+  from what the table shows, instead of one block of small print.
 
 ### Fixed
 
