@@ -237,6 +237,21 @@ def test_the_architecture_layout_names_every_package_and_folder() -> None:
     assert sorted(folders ^ top) == [], "keep the layout in docs/architecture.md to the folders"
 
 
+def test_the_documentation_index_links_every_document() -> None:
+    if not tracked():
+        pytest.skip("not a git checkout")
+    documents = {
+        name
+        for name in markdown()
+        if name.startswith("docs/")
+        and name != "docs/README.md"
+        and not re.fullmatch(r"docs/decisions/\d{4}-.+\.md", name)
+    }
+    index = LINK.findall((REPO / "docs" / "README.md").read_text(encoding="utf-8"))
+    listed = {f"docs/{link.split('#')[0]}" for link in index if not link.startswith(("http", "."))}
+    assert sorted(documents - listed) == [], "add the document to docs/README.md"
+
+
 def test_links_in_html_tags_are_checked_too() -> None:
     text = '<img alt="x" src="docs/a.svg"> <source srcset="docs/b.svg"> <a href="c.md#d">c</a>'
     assert HTML_LINK.findall(text) == ["docs/a.svg", "docs/b.svg", "c.md#d"]

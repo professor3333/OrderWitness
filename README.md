@@ -344,7 +344,7 @@ Every item, with the result behind it, is in the [project status in detail](docs
 | **Understand it** | [Architecture](docs/architecture.md) · [Evaluation: every gate against what was measured](docs/evaluation.md) · [Threat model](docs/threat-model.md) · [Model card](docs/model_card.md) · [Dataset card](docs/dataset_card.md) |
 | **See it work** | [parse_it](docs/case-studies/parse_it.md) and [identixone-python](docs/case-studies/identixone-python.md), step by step · [ljson](docs/case-studies/ljson.md), a mechanism the verifier rejected · [wcraas_common](docs/case-studies/wcraas_common.md), a partial verdict · [Evidence explorer](https://professor3333.github.io/OrderWitness/) |
 | **Run it** | [Command reference](docs/commands.md) · Guides: [a second machine](docs/operations/second-machine.md), [the verifier's own account](docs/operations/verifier-account.md), [a GitHub App](docs/operations/github-app.md), [recording a CI run](docs/operations/recording-ci.md), [tracing a job](docs/operations/tracing.md), [the daily report](docs/operations/daily-report.md), [rolling back a release](docs/operations/rollback.md) |
-| **Look it up** | [Design decisions](docs/decisions/README.md) · [Changelog](CHANGELOG.md) · [Published results](results/README.md) · [Project status in detail](docs/status.md) |
+| **Look it up** | [All documentation](docs/README.md) · [Design decisions](docs/decisions/README.md) · [Changelog](CHANGELOG.md) · [Published results](results/README.md) · [Project status in detail](docs/status.md) |
 
 ## Development
 

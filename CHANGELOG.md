@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- `docs/README.md`, which GitHub shows when one opens the folder, says what each document is for: the pages that
+  explain the project, the case studies, the command reference and the guides, the design decisions and how the
+  figures are drawn. The README's documentation table links it, and a test fails while a document is missing from it.
+
 ### Changed
 
 - The architecture page groups its components in the order an incident meets them, from a red CI run to a job, then
