@@ -79,9 +79,14 @@ RUNNER_BUILDERS = (
 
 @pytest.fixture(autouse=True)
 def patient_container_runners(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Runners that the commands under test build get the test limit too."""
+    """Runners that the commands under test build get the test limit too.
+
+    ``ow-curate draft`` and ``control`` set their runner's limit from their own ``--timeout``,
+    whose default would otherwise put the product's 15 s back.
+    """
     for module in RUNNER_BUILDERS:
         monkeypatch.setattr(module, "ContainerRunner", PatientContainerRunner)
+    monkeypatch.setattr(orderwitness.curation.cli, "DEFAULT_TIMEOUT_S", TEST_TRIAL_LIMIT_S)
 
 
 @pytest.fixture

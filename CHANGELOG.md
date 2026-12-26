@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Fixed
+
+- In the container tests, `ow-curate draft` and `control` still ran each replay under the product's 15 s limit, not
+  the tests' 60 s, because each sets its runner's limit from its own `--timeout`. A busy hosted runner timed one out.
+  The tests now give that option the test limit too, and a test checks every command's `--timeout` there.
+
 ## [0.12.0] - 2026-12-26
 
 ### Added
