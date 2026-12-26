@@ -1,8 +1,8 @@
 # Threat model
 
 What can go wrong when OrderWitness runs other people's tests and lets a model choose actions, what stops each
-threat, and which test shows it. Each row names a test that runs on every commit, or a container test that CI runs
-on every push and pull request. Where nothing is built yet, the row says so.
+threat, and which test shows it. Each threat names a test that runs on every commit, or a container test that CI
+runs on every push and pull request. Where nothing is built yet, the page says so.
 
 The trust model is **reviewed repositories**, not untrusted pull requests, and a container shares its host's kernel.
 The verifier has its own signing key but runs under the developer's own OS account for now
@@ -117,6 +117,11 @@ default, not an allowlist recorded from the guests ([ADR 0046](decisions/0046-gu
   or earlier keep their output inside, and `ow purge` only counts them.
 - **Observed attributes are named, never valued.** An attribute of a module or test the job was never issued is
   counted, not named (`tests/unit/tools/test_observe.py::test_tests_this_job_never_issued_are_counted_not_named`).
+- **Traces hold no project content and stay on the machine.** Spans are opened through one helper that never records
+  an exception's message or stack trace; the exporter writes only allowlisted keys, cuts strings to 128 characters and
+  counts the rest; the resource ignores `OTEL_*` variables; the only exporter writes a local file, created 0600
+  ([ADR 0038](decisions/0038-traces.md), `tests/unit/telemetry/test_export.py` and
+  `tests/unit/controller/test_traced_job.py`).
 
 ## Forged or stale evidence
 
@@ -128,22 +133,136 @@ default, not an allowlist recorded from the guests ([ADR 0046](decisions/0046-gu
 | A claim replayed against changed source | the candidate is pinned to the tree's digest; a changed tree gets a signed `stale` verdict, and nothing runs | `tests/integration/verifier/test_service.py::test_a_changed_project_is_stale_and_nothing_runs` |
 | The controller signing its own claims | the controller cannot import the verifier's key or signing service | `tests/unit/test_import_boundaries.py` |
 | A published page showing an unchecked verdict | the explorer checks every signature while it builds | `tests/unit/test_explorer.py::test_a_verdict_whose_signature_does_not_check_stops_the_build` |
-| A forged webhook delivery | the HMAC-SHA256 of the raw body is checked in constant time before it is parsed, and nothing unsigned or oversized is stored ([ADR 0031](decisions/0031-webhook-intake.md)) | `tests/unit/intake/test_webhook.py::test_a_delivery_that_fails_its_headers_or_signature_is_refused_and_not_stored`, `::test_an_oversized_body_is_refused_before_its_signature_is_computed` |
-| A replayed or duplicated delivery | each signed delivery is stored with its answer before it is given; the same ID gets the same answer, with another body it is a conflict, and a run attempt is recorded once | `tests/unit/intake/test_webhook.py::test_a_redelivery_gets_the_first_answer_even_after_the_allowlist_changed`, `::test_a_known_delivery_id_with_another_body_is_a_conflict_and_changes_nothing`, `tests/unit/ledger/test_deliveries.py` |
-| A fork's run or another repository's delivery | an installation is allowlisted for one repository, by ID; a run whose head is in another repository is refused | `tests/unit/intake/test_webhook.py::test_a_signed_delivery_intake_does_not_accept_is_refused_and_stored` |
-| A recorded CI stream that is huge, parallel or names another commit | A captured stream is at most 32 MiB and strictly parsed; several sessions in one stream give `missing_worker_order` without trusting it to parse; the repository and commit come from the caller, never the stream ([ADR 0033](decisions/0033-captured-incidents.md)) | `tests/unit/intake/test_capture.py` |
-| Fetching a stream with the App's credentials | the App key must be readable by its owner only; each token is asked for one repository and `actions: read`, kept in memory and never stored or printed; GitHub's redirect is followed by hand, `https` only and without the token ([ADR 0034](decisions/0034-fetching-a-recorded-stream.md)) | `tests/unit/intake/test_github.py::test_the_token_is_asked_for_one_repository_and_actions_read`, `::test_the_archive_is_fetched_from_the_redirect_without_the_token`, `::test_the_app_key_is_an_rsa_pem_only_its_owner_may_read`, `::test_the_transport_fetches_only_https_beyond_loopback` |
-| An artifact from another run, or a huge or crafted archive | the artifact's run, repository and commit must be the delivery's; its declared size, download and file are bounded; the archive is opened in memory and must hold exactly `ow-events.jsonl`, so no path in it is ever written | `tests/unit/intake/test_fetch.py::test_an_artifact_that_is_not_the_delivery_s_stream_is_not_downloaded`, `::test_an_archive_that_is_not_one_stream_is_refused`, `::test_a_stream_over_the_bound_is_refused_by_size_before_and_after_reading`, `::test_a_download_larger_than_its_declared_size_is_refused_at_the_bound` |
-| A check posted without the owner's consent, or for another finding, commit or repository | a check needs an accepted decision and an unexpired approval of its exact digest, which covers the repository, commit, title and summary; it is rendered only from a bundle signed by the trusted key, and its token is limited to the allowlisted repository and `checks: write` ([ADR 0035](decisions/0035-advisory-check.md)) | `tests/unit/publish/test_publisher.py::test_a_check_without_an_approval_in_force_is_not_sent`, `::test_only_an_accepted_finding_is_approved_or_published`, `::test_approving_one_finding_does_not_approve_another`, `::test_a_repository_not_on_the_allowlist_gets_no_check`, `tests/unit/publish/test_check.py::test_the_digest_binds_every_field_that_is_posted` |
-| A check posted for a commit a force-push dropped | just before posting, GitHub is asked whether the commit is still on a branch it was tested on: each recorded run's branch, or the one the owner names; a deleted branch counts only through the default branch; otherwise nothing is posted, and a check is never moved to a branch's new head ([ADR 0043](decisions/0043-checks-follow-their-branch.md)) | `tests/unit/publish/test_publisher.py::test_a_commit_a_force_push_dropped_is_not_posted_until_it_is_back`, `…::test_a_deleted_branch_counts_only_through_the_default_branch`, `…::test_a_post_lost_before_a_force_push_is_not_posted_after_it`; shown on GitHub after a real force-push ([record](../results/force-push/README.md)) |
-| A commit's archive that writes outside its tree, through a symlink, over another file, or without bound | the archive must name the commit in its header; it is decompressed within 256 MiB and every entry is checked before any is written: relative paths without `..`, unique ignoring case, only files, directories and in-tree symlinks, nothing under a symlink, at most 20,000 entries; the checks do not rely on Python's `data` filter, which still applies ([ADR 0036](decisions/0036-commit-snapshots.md)) | `tests/unit/intake/test_snapshot.py::test_an_archive_that_could_escape_or_mislead_is_refused_before_anything_is_kept`, `::test_an_archive_over_a_bound_is_refused`, `::test_an_archive_of_another_commit_is_not_kept` |
-| A delivery's job run on the wrong source, on an image the owner did not approve, or on one built for other dependencies | the incident and snapshot must still have their recorded digests; the image is named by content ID in the owner's profile for the repository, by ID and name, and must be the ID found; a listed dependency file that is missing or changed refuses the job before any run ([ADR 0037](decisions/0037-jobs-from-deliveries.md)) | `tests/unit/intake/test_admit.py`, `tests/integration/container/test_delivery_job_in_container.py` |
-| The worker runs a job that no one started by hand | it runs only deliveries signed for an allowlisted installation, from that one repository's own runs (a fork's run is refused at intake), on the image the owner approved with its dependency files' digests; each job is the fixed policy in the same isolated guests, asks no model and publishes nothing; one worker holds a ledger ([ADR 0040](decisions/0040-delivery-worker.md)). Anyone who can push a branch to that repository can still have its tests run in a guest: the blueprint's assumption of a reviewed repository | `tests/unit/intake/test_work_command.py`, `tests/integration/container/test_delivery_job_in_container.py` |
-| A trace carries project content, a path or guest output, or is sent off the machine | spans are opened through one helper that never records an exception's message or stack trace; the exporter writes only allowlisted keys, cuts strings to 128 characters and counts the rest; the resource ignores `OTEL_*` variables; the only exporter writes a local file, created 0600 ([ADR 0038](decisions/0038-traces.md)) | `tests/unit/telemetry/test_export.py`, `tests/unit/controller/test_traced_job.py` |
-| A check posted twice, or read as a CI result | the publication is recorded before the request; a lost answer is found by the check's `external_id` before anything is posted again; every check is completed and `neutral`, whatever the verdict | `tests/unit/publish/test_publisher.py::test_a_lost_answer_is_found_on_github_and_never_posted_twice`, `tests/unit/intake/test_github.py::test_a_check_run_is_always_completed_and_neutral`, `tests/unit/ledger/test_publications.py` |
-| A pulled delivery that GitHub did not send, or a log that leads the pull elsewhere | `ow pull` reads the App's own delivery log over TLS with the App's JWT, and uses a logged payload only if its compact serialization carries the logged signature under the webhook secret; the same function as the listener then judges it, so a delivery stored either way has one answer. Only the cursor is taken from a `link` header, and a logged request is read up to 2 MiB ([ADR 0042](decisions/0042-pulling-deliveries.md)) | `tests/unit/intake/test_pull.py::test_a_payload_that_was_signed_as_other_bytes_is_refused_and_not_stored`, `::test_a_delivery_signed_with_another_secret_is_refused_and_not_stored`, `::test_a_logged_request_naming_another_delivery_is_refused`, `::test_a_failed_run_never_received_is_recorded_as_the_listener_would_have`, `tests/unit/intake/test_github.py::test_only_the_next_link_s_cursor_is_used_never_its_url`, `::test_a_logged_delivery_that_is_too_large_or_not_a_request_is_refused` |
-| A listener exposed to the network, or held by a slow or huge request | `ow serve` binds a loopback address only; a request needs a length of at most 1 MiB, which is checked before the body is read, a stalled connection is closed after 10 seconds, and a repeated intake header is refused ([ADR 0032](decisions/0032-webhook-listener.md)) | `tests/unit/intake/test_listener.py`, `tests/unit/intake/test_serve_command.py::test_an_address_that_is_not_loopback_is_refused_before_anything_is_read` |
 | A downloaded archive escaping its folder | `make reproduce` refuses archives with escaping paths and insecure URLs | `tests/unit/test_reproduce.py::test_archives_that_escape_or_insecure_urls_are_refused` |
+
+## GitHub intake and checks
+
+The GitHub integration takes in deliveries, recorded streams and commit archives from outside, and posts checks
+back. Each threat below gives its control, then the tests that show it.
+
+### Deliveries
+
+**A listener exposed to the network, or held by a slow or huge request.** `ow serve` binds a loopback address only; a
+request needs a length of at most 1 MiB, which is checked before the body is read, a stalled connection is closed
+after 10 seconds, and a repeated intake header is refused ([ADR 0032](decisions/0032-webhook-listener.md)).
+
+- `tests/unit/intake/test_listener.py`
+- `tests/unit/intake/test_serve_command.py::test_an_address_that_is_not_loopback_is_refused_before_anything_is_read`
+
+**A forged webhook delivery.** The HMAC-SHA256 of the raw body is checked in constant time before it is parsed, and
+nothing unsigned or oversized is stored ([ADR 0031](decisions/0031-webhook-intake.md)).
+
+- `tests/unit/intake/test_webhook.py::test_a_delivery_that_fails_its_headers_or_signature_is_refused_and_not_stored`
+- `tests/unit/intake/test_webhook.py::test_an_oversized_body_is_refused_before_its_signature_is_computed`
+
+**A replayed or duplicated delivery.** Each signed delivery is stored with its answer before it is given; the same ID
+gets the same answer, with another body it is a conflict, and a run attempt is recorded once.
+
+- `tests/unit/intake/test_webhook.py::test_a_redelivery_gets_the_first_answer_even_after_the_allowlist_changed`
+- `tests/unit/intake/test_webhook.py::test_a_known_delivery_id_with_another_body_is_a_conflict_and_changes_nothing`
+- `tests/unit/ledger/test_deliveries.py`
+
+**A fork's run or another repository's delivery.** An installation is allowlisted for one repository, by ID; a run
+whose head is in another repository is refused.
+
+- `tests/unit/intake/test_webhook.py::test_a_signed_delivery_intake_does_not_accept_is_refused_and_stored`
+
+**A pulled delivery that GitHub did not send, or a log that leads the pull elsewhere.** `ow pull` reads the App's own
+delivery log over TLS with the App's JWT, and uses a logged payload only if its compact serialization carries the
+logged signature under the webhook secret; the same function as the listener then judges it, so a delivery stored
+either way has one answer. Only the cursor is taken from a `link` header, and a logged request is read up to 2 MiB
+([ADR 0042](decisions/0042-pulling-deliveries.md)).
+
+- `tests/unit/intake/test_pull.py::test_a_payload_that_was_signed_as_other_bytes_is_refused_and_not_stored`
+- `tests/unit/intake/test_pull.py::test_a_delivery_signed_with_another_secret_is_refused_and_not_stored`
+- `tests/unit/intake/test_pull.py::test_a_logged_request_naming_another_delivery_is_refused`
+- `tests/unit/intake/test_pull.py::test_a_failed_run_never_received_is_recorded_as_the_listener_would_have`
+- `tests/unit/intake/test_github.py::test_only_the_next_link_s_cursor_is_used_never_its_url`
+- `tests/unit/intake/test_github.py::test_a_logged_delivery_that_is_too_large_or_not_a_request_is_refused`
+
+### Streams, archives and jobs
+
+**Fetching a stream with the App's credentials.** The App key must be readable by its owner only; each token is asked
+for one repository and `actions: read`, kept in memory and never stored or printed; GitHub's redirect is followed by
+hand, `https` only and without the token ([ADR 0034](decisions/0034-fetching-a-recorded-stream.md)).
+
+- `tests/unit/intake/test_github.py::test_the_token_is_asked_for_one_repository_and_actions_read`
+- `tests/unit/intake/test_github.py::test_the_archive_is_fetched_from_the_redirect_without_the_token`
+- `tests/unit/intake/test_github.py::test_the_app_key_is_an_rsa_pem_only_its_owner_may_read`
+- `tests/unit/intake/test_github.py::test_the_transport_fetches_only_https_beyond_loopback`
+
+**An artifact from another run, or a huge or crafted archive.** The artifact's run, repository and commit must be the
+delivery's; its declared size, download and file are bounded; the archive is opened in memory and must hold exactly
+`ow-events.jsonl`, so no path in it is ever written.
+
+- `tests/unit/intake/test_fetch.py::test_an_artifact_that_is_not_the_delivery_s_stream_is_not_downloaded`
+- `tests/unit/intake/test_fetch.py::test_an_archive_that_is_not_one_stream_is_refused`
+- `tests/unit/intake/test_fetch.py::test_a_stream_over_the_bound_is_refused_by_size_before_and_after_reading`
+- `tests/unit/intake/test_fetch.py::test_a_download_larger_than_its_declared_size_is_refused_at_the_bound`
+
+**A recorded CI stream that is huge, parallel or names another commit.** A captured stream is at most 32 MiB and
+strictly parsed; several sessions in one stream give `missing_worker_order` without trusting it to parse; the
+repository and commit come from the caller, never the stream ([ADR 0033](decisions/0033-captured-incidents.md)).
+
+- `tests/unit/intake/test_capture.py`
+
+**A commit's archive that writes outside its tree, through a symlink, over another file, or without bound.** The
+archive must name the commit in its header; it is decompressed within 256 MiB and every entry is checked before any is
+written: relative paths without `..`, unique ignoring case, only files, directories and in-tree symlinks, nothing
+under a symlink, at most 20,000 entries; the checks do not rely on Python's `data` filter, which still applies
+([ADR 0036](decisions/0036-commit-snapshots.md)).
+
+- `tests/unit/intake/test_snapshot.py::test_an_archive_that_could_escape_or_mislead_is_refused_before_anything_is_kept`
+- `tests/unit/intake/test_snapshot.py::test_an_archive_over_a_bound_is_refused`
+- `tests/unit/intake/test_snapshot.py::test_an_archive_of_another_commit_is_not_kept`
+
+**A delivery's job run on the wrong source, on an image the owner did not approve, or on one built for other
+dependencies.** The incident and snapshot must still have their recorded digests; the image is named by content ID in
+the owner's profile for the repository, by ID and name, and must be the ID found; a listed dependency file that is
+missing or changed refuses the job before any run ([ADR 0037](decisions/0037-jobs-from-deliveries.md)).
+
+- `tests/unit/intake/test_admit.py`
+- `tests/integration/container/test_delivery_job_in_container.py`
+
+**The worker runs a job that no one started by hand.** It runs only deliveries signed for an allowlisted installation,
+from that one repository's own runs (a fork's run is refused at intake), on the image the owner approved with its
+dependency files' digests; each job is the fixed policy in the same isolated guests, asks no model and publishes
+nothing; one worker holds a ledger ([ADR 0040](decisions/0040-delivery-worker.md)). Anyone who can push a branch to
+that repository can still have its tests run in a guest: the blueprint's assumption of a reviewed repository.
+
+- `tests/unit/intake/test_work_command.py`
+- `tests/integration/container/test_delivery_job_in_container.py`
+
+### Checks
+
+**A check posted without the owner's consent, or for another finding, commit or repository.** A check needs an
+accepted decision and an unexpired approval of its exact digest, which covers the repository, commit, title and
+summary; it is rendered only from a bundle signed by the trusted key, and its token is limited to the allowlisted
+repository and `checks: write` ([ADR 0035](decisions/0035-advisory-check.md)).
+
+- `tests/unit/publish/test_publisher.py::test_a_check_without_an_approval_in_force_is_not_sent`
+- `tests/unit/publish/test_publisher.py::test_only_an_accepted_finding_is_approved_or_published`
+- `tests/unit/publish/test_publisher.py::test_approving_one_finding_does_not_approve_another`
+- `tests/unit/publish/test_publisher.py::test_a_repository_not_on_the_allowlist_gets_no_check`
+- `tests/unit/publish/test_check.py::test_the_digest_binds_every_field_that_is_posted`
+
+**A check posted for a commit a force-push dropped.** Just before posting, GitHub is asked whether the commit is still
+on a branch it was tested on: each recorded run's branch, or the one the owner names; a deleted branch counts only
+through the default branch; otherwise nothing is posted, and a check is never moved to a branch's new head
+([ADR 0043](decisions/0043-checks-follow-their-branch.md)).
+
+- `tests/unit/publish/test_publisher.py::test_a_commit_a_force_push_dropped_is_not_posted_until_it_is_back`
+- `tests/unit/publish/test_publisher.py::test_a_deleted_branch_counts_only_through_the_default_branch`
+- `tests/unit/publish/test_publisher.py::test_a_post_lost_before_a_force_push_is_not_posted_after_it`
+- shown on GitHub after a real force-push ([record](../results/force-push/README.md))
+
+**A check posted twice, or read as a CI result.** The publication is recorded before the request; a lost answer is
+found by the check's `external_id` before anything is posted again; every check is completed and `neutral`, whatever
+the verdict.
+
+- `tests/unit/publish/test_publisher.py::test_a_lost_answer_is_found_on_github_and_never_posted_twice`
+- `tests/unit/intake/test_github.py::test_a_check_run_is_always_completed_and_neutral`
+- `tests/unit/ledger/test_publications.py`
 
 ## Spend and crashes
 

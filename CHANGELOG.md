@@ -16,6 +16,9 @@ projects.
 - The architecture page groups its components in the order an incident meets them, from a red CI run to a job, then
   replays, the polluter search, the job, verifying and publishing, and operating, each with a paragraph of its own and
   the longest split into points. The table before held 26 rows, one cell of them over 2,700 characters long.
+- The threat model gives the GitHub integration a section of its own, in three parts, deliveries; streams, archives
+  and jobs; and checks, with each threat's control in a sentence and its tests one per line. They were 16 rows of a
+  23-row table whose cells ran to 770 characters. What keeps traces local now sits with the other secrets.
 
 ### Fixed
 
