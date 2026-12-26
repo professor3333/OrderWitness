@@ -40,6 +40,9 @@ projects.
 - The architecture page's layout left out five packages, `intake`, `publish`, `telemetry`, `inventory` and
   `evaluation`, seven modules, among them `doctor.py` and `explorer.py`, and the `site` and `.github` folders. It now
   names each package, module and folder, and a test keeps it to what git tracks.
+- A note under the evaluation page's table of job runs said the plain search check made no claim the verifier had not
+  judged, but a sentence added between them made it read as no mechanism claim at all. Each arm of that check claimed
+  11 supported mechanisms; it asked for no verdict, because an earlier signed one covers each claim.
 
 ### Results
 

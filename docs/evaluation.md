@@ -203,8 +203,9 @@ The exception is the 1.5B's claim on ljson, which the verifier refused under pol
 gave a different failure; the 1.5B made the same claim under policy 5. In policy 4's development run, the fixed arm made
 10 claims and the verifier refused one, also ljson's, whose transfer could not be tested; in its held-out run, it
 supported both. The checks of policies 5 and 6 made no claim the verifier had not already judged, so nothing was signed;
-under policy 6 the 7B joined the 1.5B in its claim on ljson. Under policy 7, the 1.5B made no mechanism claim. Nor did the plain search check, whose times include the
-host being asleep. The table leaves out two repeat runs of the 1.5B on two
+under policy 6 the 7B joined the 1.5B in its claim on ljson. Under policy 7, the 1.5B made no mechanism claim. The
+plain search check asked for no verdict either: an earlier signed verdict covers each of its claims, on the same pair,
+handle, image and source tree. Its times include the host being asleep. The table leaves out two repeat runs of the 1.5B on two
 incidents, under policy 5. The 32 incidents of policy 4 are the 13 development incidents plus the 19 held-out ones,
 which were seen by then.</sub>
 
