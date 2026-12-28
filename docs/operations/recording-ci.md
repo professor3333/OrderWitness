@@ -41,6 +41,9 @@ exactly the file that was reviewed:
   `PYTHONPATH`. Replays do not install the project, so the recorder names the project directories the run imported from
   and the incident keeps them ([ADR 0050](../decisions/0050-source-roots.md)). A regular install imports a copy from
   `site-packages`, which no replay has. This needs a recorder newer than 0.12.0.
+- **Tests that read `sys.argv` do not see the recorder.** It removes its own options before the project's code loads, and
+  replays of the captured incident show such tests a bare command line
+  ([ADR 0051](../decisions/0051-command-line-tests-see.md)). This also needs a recorder newer than 0.12.0.
 - **`PYTHONHASHSEED` is optional.** With a fixed seed the incident records it and replays use the same one. Without
   it, the incident records none, and a failure that depends on hash order may not replay.
 - **The stream holds node IDs, phases and failure signatures**, never test output or variable values. Failure

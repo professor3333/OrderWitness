@@ -433,6 +433,8 @@ added to ADR 0008 before the drafts.
   ([ADR 0050](../../docs/decisions/0050-source-roots.md)), and #102's outcome stays as recorded;
 - system programs such as `git` in the guest image (#101);
 - passing the recorder's options other than on the command line, which a test's own argument parser reads (#103).
+  Captured incidents now hide those options ([ADR 0051](../../docs/decisions/0051-command-line-tests-see.md)); screened
+  ones, and #103's outcome, stay as recorded.
 
 **Out of scope by design (4).** Nothing could change these: external services need a different evidence contract (#2,
 a live API; #89 and #149, data downloaded at import; #96, a polluter that downloads from Google Play).

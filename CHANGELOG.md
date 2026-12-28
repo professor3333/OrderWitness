@@ -21,6 +21,10 @@ projects.
 
 ### Fixed
 
+- Adding the recorder to a CI job could fail a test that reads `sys.argv`, for example through `argparse`, because the
+  test saw the recorder's options as its own. The recorder now removes them before the project's code loads, and replays
+  of a captured incident show tests a bare command line. Incidents made earlier replay as before
+  ([ADR 0051](docs/decisions/0051-command-line-tests-see.md)).
 - In the container tests, `ow-curate draft` and `control` still ran each replay under the product's 15 s limit, not
   the tests' 60 s, because each sets its runner's limit from its own `--timeout`. A busy hosted runner timed one out.
   The tests now give that option the test limit too, and a test checks every command's `--timeout` there.
