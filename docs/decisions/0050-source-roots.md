@@ -52,6 +52,12 @@ its time.
   or none.
 - An older release refuses an incident or stream that names source roots, because it does not know the field.
 
+## Amendment, 2026-12-28: tried on a real project
+
+ColonyScanalyser, position 102, was repeated with `--source-root src` and nothing else changed. It collected 459 tests
+instead of none, all six recorded pairs tried confirmed, and a job's claim about a class attribute under `src/` was
+signed as mechanism supported ([results](../../results/source-roots/README.md)).
+
 ## Alternatives considered
 
 - **Install the project in the guest.** Rejected. A build backend is code that runs at install time, and the

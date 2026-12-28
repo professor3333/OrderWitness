@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- ColonyScanalyser, whose package lives under `src/` and which could not collect a test in screening, collects 459 with
+  source roots. All six recorded pairs tried confirm, and a job's claim on a class attribute is signed as mechanism
+  supported. A secondary result: the screening yield stays 71 of 154 ([results](results/source-roots/README.md)).
+
 ## [0.13.0] - 2026-12-28
 
 ### Added

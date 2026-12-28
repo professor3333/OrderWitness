@@ -96,7 +96,8 @@ The milestones follow the blueprint's eight, from validation to release.
 
 *Record, replay and verify one environment-variable mechanism end to end.*
 
-- Mechanisms signed on 11 repositories, nine of them from the pre-registered sample.
+- Mechanisms signed on 12 repositories. The pre-registered screening reproduced nine of them, and
+  one more collected only after source roots ([results](../results/source-roots/README.md)).
 - The job loop runs incidents end to end.
 - A dedicated OS account for the verifier remains.
 

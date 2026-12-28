@@ -44,6 +44,7 @@ filters, and checks each verdict's signature when it is built.
 | [`attribute-handles/`](attribute-handles/README.md) | Five-arm checks of module attributes holding plain data, on screened incidents |
 | [`attribute-observation/`](attribute-observation/stage-1/README.md) | The recorder naming the attributes a polluter changed, on 32 pairs, against plain runs |
 | [`case-studies/`](case-studies/README.md) | Verdicts signed to illustrate the case studies, such as wcraas_common's partial verdict |
+| [`source-roots/`](source-roots/README.md) | A `src/` project that could not collect in screening, confirmed and signed once incidents could name source roots |
 
 ## The job loop
 

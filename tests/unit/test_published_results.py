@@ -1398,6 +1398,40 @@ def test_the_partial_verdict_on_wcraas_is_signed_and_restore_moves_the_failure()
     }
 
 
+SOURCE_ROOTS = REPO / "results" / "source-roots"
+
+
+def test_the_src_project_confirms_and_its_mechanism_is_signed_with_the_source_root() -> None:
+    confirmations = sorted((SOURCE_ROOTS / "confirmations").glob("*.json"))
+    assert len(confirmations) == 6
+    for path in confirmations:
+        assert ConfirmationReport.model_validate_json(path.read_bytes()).confirmed, path.name
+    incident = IncidentManifest.model_validate_json(
+        (SOURCE_ROOTS / "colonyscanalyser-test-init.incident.json").read_bytes()
+    )
+    assert incident.runner.source_roots == ("src",)
+    signed = SOURCE_ROOTS / "signed"
+    candidate = Candidate.model_validate_json(
+        (signed / "colonyscanalyser-id-count.candidate.json").read_bytes()
+    )
+    assert candidate.incident == incident
+    assert str(candidate.handle) == "attr:colonyscanalyser.base:Unique.id_count"
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    verdict = (signed / "colonyscanalyser-id-count.verdict.json").read_text()
+    statement = check_verdict(verdict, public, candidate=candidate).statement
+    assert statement.verdict is Verdict.MECHANISM_SUPPORTED
+    job = JobReport.model_validate_json(
+        (SOURCE_ROOTS / "colonyscanalyser-test-init.job.json").read_bytes()
+    )
+    assert job.submission is not None
+    assert job.submission.handle == candidate.handle
+    assert (job.probes_paid, job.decisions_paid) == (8, 0)
+    sample = json.loads((REPO / "results" / "screening" / "sample.json").read_text())
+    pairs = next(r["pairs"] for r in sample["order"] if r["url"] == incident.repository)
+    recorded = next(p["polluters"] for p in pairs if p["victim"] == incident.victim)
+    assert job.submission.polluter in recorded
+
+
 PULL_INTAKE = REPO / "results" / "pull-intake"
 
 

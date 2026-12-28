@@ -1,0 +1,174 @@
+{
+  "incident_digest": "133be5139e408211553b3893f1fc21540e40300ecdb45eccfbe21bd5f0de38b2",
+  "victim": "tests/unit/test_base.py::TestUnique::test_unique",
+  "order": [
+    "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+    "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-100000000000000]",
+    "tests/unit/test_plate.py::TestPlateCollection::TestMethods::test_add[2-0]",
+    "tests/unit/test_base.py::TestUnique::test_id[1]",
+    "tests/unit/test_imaging.py::TestMMToPixels::test_ppmm[100-150]",
+    "tests/unit/test_imaging.py::TestCutImageCircle::test_exceed_shape[image0]",
+    "tests/unit/test_imaging.py::TestCropImage::test_crop_center[image0-crop_shape2-center1]",
+    "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[1-100000000000000-colonies0-0-]",
+    "tests/unit/test_geometry.py::TestCircle::test_area[1]",
+    "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[2-100000000000000-colonies0-0-]",
+    "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-0]",
+    "tests/unit/test_geometry.py::TestCircle::test_diameter[1]",
+    "tests/unit/test_colony.py::TestColony::TestMethods::test_get_timepoint[timepoints0]",
+    "tests/unit/test_base.py::TestUnique::test_unique"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/unit/test_base.py:185",
+    "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit/test_base.py::TestUnique::test_unique"
+      ],
+      "wall_ms": 326,
+      "image": "sha256:df6182dbfa7e80091f1b837b33c57b26b2129bb427375877ad1aa1891f862703",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit/test_base.py::TestUnique::test_unique"
+      ],
+      "wall_ms": 306,
+      "image": "sha256:df6182dbfa7e80091f1b837b33c57b26b2129bb427375877ad1aa1891f862703",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/unit/test_base.py::TestUnique::test_unique"
+      ],
+      "wall_ms": 287,
+      "image": "sha256:df6182dbfa7e80091f1b837b33c57b26b2129bb427375877ad1aa1891f862703",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit/test_base.py:185",
+          "message_fingerprint": "6b931b420a47cb09945639057d39eae5fd06bc92e9218db7276fef9bc60f89f4"
+        }
+      },
+      "actual_order": [
+        "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-100000000000000]",
+        "tests/unit/test_plate.py::TestPlateCollection::TestMethods::test_add[2-0]",
+        "tests/unit/test_base.py::TestUnique::test_id[1]",
+        "tests/unit/test_imaging.py::TestMMToPixels::test_ppmm[100-150]",
+        "tests/unit/test_imaging.py::TestCutImageCircle::test_exceed_shape[image0]",
+        "tests/unit/test_imaging.py::TestCropImage::test_crop_center[image0-crop_shape2-center1]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[1-100000000000000-colonies0-0-]",
+        "tests/unit/test_geometry.py::TestCircle::test_area[1]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[2-100000000000000-colonies0-0-]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-0]",
+        "tests/unit/test_geometry.py::TestCircle::test_diameter[1]",
+        "tests/unit/test_colony.py::TestColony::TestMethods::test_get_timepoint[timepoints0]",
+        "tests/unit/test_base.py::TestUnique::test_unique"
+      ],
+      "wall_ms": 1098,
+      "image": "sha256:df6182dbfa7e80091f1b837b33c57b26b2129bb427375877ad1aa1891f862703",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit/test_base.py:185",
+          "message_fingerprint": "6b931b420a47cb09945639057d39eae5fd06bc92e9218db7276fef9bc60f89f4"
+        }
+      },
+      "actual_order": [
+        "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-100000000000000]",
+        "tests/unit/test_plate.py::TestPlateCollection::TestMethods::test_add[2-0]",
+        "tests/unit/test_base.py::TestUnique::test_id[1]",
+        "tests/unit/test_imaging.py::TestMMToPixels::test_ppmm[100-150]",
+        "tests/unit/test_imaging.py::TestCutImageCircle::test_exceed_shape[image0]",
+        "tests/unit/test_imaging.py::TestCropImage::test_crop_center[image0-crop_shape2-center1]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[1-100000000000000-colonies0-0-]",
+        "tests/unit/test_geometry.py::TestCircle::test_area[1]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[2-100000000000000-colonies0-0-]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-0]",
+        "tests/unit/test_geometry.py::TestCircle::test_diameter[1]",
+        "tests/unit/test_colony.py::TestColony::TestMethods::test_get_timepoint[timepoints0]",
+        "tests/unit/test_base.py::TestUnique::test_unique"
+      ],
+      "wall_ms": 1099,
+      "image": "sha256:df6182dbfa7e80091f1b837b33c57b26b2129bb427375877ad1aa1891f862703",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/unit/test_base.py:185",
+          "message_fingerprint": "6b931b420a47cb09945639057d39eae5fd06bc92e9218db7276fef9bc60f89f4"
+        }
+      },
+      "actual_order": [
+        "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-100000000000000]",
+        "tests/unit/test_plate.py::TestPlateCollection::TestMethods::test_add[2-0]",
+        "tests/unit/test_base.py::TestUnique::test_id[1]",
+        "tests/unit/test_imaging.py::TestMMToPixels::test_ppmm[100-150]",
+        "tests/unit/test_imaging.py::TestCutImageCircle::test_exceed_shape[image0]",
+        "tests/unit/test_imaging.py::TestCropImage::test_crop_center[image0-crop_shape2-center1]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[1-100000000000000-colonies0-0-]",
+        "tests/unit/test_geometry.py::TestCircle::test_area[1]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_properties[2-100000000000000-colonies0-0-]",
+        "tests/unit/test_plate.py::TestPlate::TestProperties::test_iterable[1-0]",
+        "tests/unit/test_geometry.py::TestCircle::test_diameter[1]",
+        "tests/unit/test_colony.py::TestColony::TestMethods::test_get_timepoint[timepoints0]",
+        "tests/unit/test_base.py::TestUnique::test_unique"
+      ],
+      "wall_ms": 1090,
+      "image": "sha256:df6182dbfa7e80091f1b837b33c57b26b2129bb427375877ad1aa1891f862703",
+      "intervention_changed": null
+    }
+  ]
+}

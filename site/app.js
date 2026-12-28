@@ -24,6 +24,7 @@ const RUN_TEXT = {
   "job-loop-policy7": "job loop, policy 7",
   "job-loop-plain": "job loop, plain search check",
   "case-studies": "case studies",
+  "source-roots": "source roots, after screening",
 };
 const ARM_TEXT = {
   "fixed": "fixed policy",

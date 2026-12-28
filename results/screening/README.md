@@ -537,6 +537,13 @@ give **3 of 10**.
 This is a post-hoc analysis. The primary, pre-registered yield stays **2 of 10**, and the ledger keeps position 1's
 recorded outcome. From position 10 on, the protocol uses scratch copies (ADR 0008, dated amendment).
 
+### Secondary analysis after source roots, 2026-12-28
+
+ADR 0050 let an incident name the project directories its tests import from, which position 102 (ColonyScanalyser)
+lacked. Repeated with `--source-root src` on the same image, 459 tests collect instead of none, and all six recorded
+pairs tried **confirm** ([results](../source-roots/README.md)). This too is post hoc: the yield stays **71 of 154**, and
+the ledger keeps position 102's recorded outcome.
+
 ## Incidents
 
 The reproduced repositories became benchmark incidents, each re-confirmed with the image rebuilt from its published
