@@ -21,7 +21,7 @@ PIN = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([^\s;\\]+)", re.MULTILINE)
 
 
 def test_every_recipe_has_an_inventory() -> None:
-    assert len(RECIPES) == 86
+    assert len(RECIPES) == 87
     assert [d.name for d in RECIPES if not (d / INVENTORY_NAME).is_file()] == []
 
 

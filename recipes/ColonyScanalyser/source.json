@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/Erik-White/ColonyScanalyser",
+  "revision": "38034b7d62a7c4f72a9f6981d0218c23f22cc7c8",
+  "license": "GPL-3.0",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/Erik-White/ColonyScanalyser/tar.gz/38034b7d62a7c4f72a9f6981d0218c23f22cc7c8",
+    "sha256": "6fc94dad5aad6d2623356eef04c858f031262c2861cae6bc2f8af1f3c194a180"
+  },
+  "tree": {
+    "files": 68,
+    "sha256": "c7b83fe04113591e53b240af39f140b30fa482aacf4ffafd14b36259a451b513",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 2
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.8-slim@sha256:1d52838af602b4b5a831beb13a0e4d073280665ea7be7f69ce2382f29c5a613f",
+    "lock": "recipes/ColonyScanalyser/requirements.txt",
+    "tag": "orderwitness-guest:ColonyScanalyser-38034b7"
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

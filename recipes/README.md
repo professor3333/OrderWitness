@@ -32,7 +32,7 @@ from.
 
 ## The recipes
 
-84 recipes come from the pre-registered screening ([ADR 0008](../docs/decisions/0008-pre-registered-screening.md),
+85 recipes come from the pre-registered screening ([ADR 0008](../docs/decisions/0008-pre-registered-screening.md),
 [results](../results/screening/README.md)), each for a repository it drew. The other two, parse_it and
 identixone-python, came first, in milestone 0.
 
@@ -40,9 +40,9 @@ identixone-python, came first, in milestone 0.
 |:--|--:|
 | 3.6 | 19 |
 | 3.7 | 26 |
-| 3.8 | 40 |
+| 3.8 | 41 |
 | 3.9 | 1 |
-| **All** | **86** |
+| **All** | **87** |
 
 13 are built for `linux/amd64`, under emulation on an arm64 machine. In each, a dependency had no arm64 wheel for the
 guest's Python, and building it from source failed or left out a native library it loads, so the screening protocol's

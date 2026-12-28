@@ -37,6 +37,7 @@ nothing of it is published but identifiers and digests.
 | cloudnetpy | https://github.com/tukiains/cloudnetpy | `26f2607b890630146469cfa410fce99438ceee3f` | MIT |
 | coinbase-commerce-python | https://github.com/coinbase/coinbase-commerce-python | `d306fc562309edb909c8ace501c63327a7635975` | Apache-2.0 |
 | colltools | https://github.com/JakubTesarek/colltools | `e50f98ccda33ab409fcdba277a39f071824e24c7` | Apache-2.0 |
+| ColonyScanalyser | https://github.com/Erik-White/ColonyScanalyser | `38034b7d62a7c4f72a9f6981d0218c23f22cc7c8` | GPL-3.0 |
 | compilertools | https://github.com/JGoutin/compilertools | `7b898cb6970f5f25c5356b15a2efd0cb2e54d566` | BSD-2-Clause |
 | config-better | https://github.com/kade-robertson/config-better | `c14638da3fe95a669a04db2602e1f6ea15591c36` | MIT |
 | coo | https://github.com/wilfredinni/coo | `da9e75d46ed65599cd2223b029ac30c08496a80b` | MIT |

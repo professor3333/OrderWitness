@@ -1,0 +1,5 @@
+numpy>=1.18
+matplotlib
+scikit-image>=0.17
+webcolors
+pytest==7.0.1
