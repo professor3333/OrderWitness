@@ -293,13 +293,7 @@ def _drafting_config(args: argparse.Namespace) -> RunnerConfig:
 
 def _container(image: str, config: RunnerConfig) -> ContainerRunner:
     """A runner for this environment, at the limit every confirmation uses."""
-    return ContainerRunner(
-        image=image,
-        hash_seed=config.hash_seed or "0",
-        disabled_plugins=config.disabled_plugins,
-        project_environment=config.environment,
-        scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
-    )
+    return ContainerRunner.for_config(image, config)
 
 
 def _run_draft(args: argparse.Namespace) -> int:

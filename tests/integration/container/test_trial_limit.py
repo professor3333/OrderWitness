@@ -15,12 +15,13 @@ SOURCE = Path(orderwitness.__file__).parent
 
 
 def _builds_a_container_runner(path: Path) -> bool:
-    return any(
-        isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "ContainerRunner"
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
-    )
+    """Whether the module calls ``ContainerRunner(...)`` or ``ContainerRunner.for_config(...)``."""
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Call):
+            called = node.func.value if isinstance(node.func, ast.Attribute) else node.func
+            if isinstance(called, ast.Name) and called.id == "ContainerRunner":
+                return True
+    return False
 
 
 def test_every_module_that_builds_a_container_runner_gets_the_test_limit() -> None:

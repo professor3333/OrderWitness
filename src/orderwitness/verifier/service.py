@@ -18,7 +18,6 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from orderwitness import __version__
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import Verdict
-from orderwitness.models.incident import Workspace
 from orderwitness.probe.mechanism import MechanismReport, MechanismRunner, verify_mechanism
 from orderwitness.sandbox.container import ContainerRunner
 from orderwitness.telemetry.spans import span
@@ -36,14 +35,7 @@ RunnerFactory = Callable[[Candidate], MechanismRunner]
 
 def container_runner(candidate: Candidate) -> ContainerRunner:
     """A runner pinned to the candidate's content-addressed image, configured from its incident."""
-    config = candidate.incident.runner
-    return ContainerRunner(
-        image=candidate.image,
-        hash_seed=config.hash_seed or "0",
-        disabled_plugins=config.disabled_plugins,
-        project_environment=config.environment,
-        scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
-    )
+    return ContainerRunner.for_config(candidate.image, candidate.incident.runner)
 
 
 def verify_candidate(

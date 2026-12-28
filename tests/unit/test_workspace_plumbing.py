@@ -43,5 +43,5 @@ def test_the_cli_builds_runners_in_the_incidents_workspace(
     args = argparse.Namespace(
         container="guest@sha256:" + "a" * 64, unsandboxed_local=False, project=tmp_path, python=None
     )
-    runner = _runner(args, hash_seed="0", disabled_plugins=(), environment={}, workspace=workspace)
+    runner = _runner(args, with_workspace(workspace).incident.runner)
     assert runner.scratch_copy is (workspace is Workspace.SCRATCH_COPY)

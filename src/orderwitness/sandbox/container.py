@@ -30,9 +30,10 @@ import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Self
 
 from orderwitness.models.handle import StateHandle
-from orderwitness.models.incident import check_environment
+from orderwitness.models.incident import RunnerConfig, Workspace, check_environment
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox import seccomp
 from orderwitness.sandbox.command import (
@@ -101,6 +102,18 @@ class ContainerRunner:
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
+
+    @classmethod
+    def for_config(cls, image: str, config: RunnerConfig, *, python: str = "python") -> Self:
+        """A runner that replays as the incident's configuration says."""
+        return cls(
+            image=image,
+            hash_seed=config.hash_seed or "0",
+            disabled_plugins=config.disabled_plugins,
+            python=python,
+            project_environment=config.environment,
+            scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
+        )
 
     def run(
         self,

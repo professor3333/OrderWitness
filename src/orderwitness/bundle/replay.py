@@ -16,7 +16,6 @@ from orderwitness.bundle.recipe import ReplayRecipe
 from orderwitness.models.base import StrictModel
 from orderwitness.models.candidate import Sha256Hex
 from orderwitness.models.enums import ProbeResult, Verdict
-from orderwitness.models.incident import Workspace
 from orderwitness.probe.mechanism import (
     EXPECTED,
     MechanismReport,
@@ -63,13 +62,7 @@ class ReplayReport(StrictModel):
 
 def replay_runner(recipe: ReplayRecipe, image: str) -> ContainerRunner:
     """A container runner configured as the verifier's was, in ``image``."""
-    return ContainerRunner(
-        image=image,
-        hash_seed=recipe.runner.hash_seed or "0",
-        disabled_plugins=recipe.runner.disabled_plugins,
-        project_environment=recipe.runner.environment,
-        scratch_copy=recipe.runner.workspace is Workspace.SCRATCH_COPY,
-    )
+    return ContainerRunner.for_config(image, recipe.runner)
 
 
 def replay_bundle(

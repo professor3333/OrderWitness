@@ -121,7 +121,7 @@ from orderwitness.model_smoke import smoke_local_model
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
-from orderwitness.models.incident import GitSha, IncidentManifest, RepositoryUrl, Workspace
+from orderwitness.models.incident import GitSha, IncidentManifest, RepositoryUrl, RunnerConfig
 from orderwitness.models.signature import FailureSignature
 from orderwitness.probe.confirm import ConfirmationReport, confirm_incident
 from orderwitness.probe.mechanism import MechanismReport, verify_mechanism
@@ -1300,7 +1300,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def _run_collect(args: argparse.Namespace) -> int:
-    runner = _runner(args, hash_seed="0", disabled_plugins=(), environment={})
+    runner = _runner(args)
     try:
         result = runner.collect(args.project, args.paths)
     except ValueError as error:
@@ -1317,13 +1317,7 @@ def _run_collect(args: argparse.Namespace) -> int:
 
 def _run_confirm(args: argparse.Namespace) -> int:
     manifest = _load_incident(args.incident)
-    runner = _runner(
-        args,
-        hash_seed=manifest.runner.hash_seed or "0",
-        disabled_plugins=manifest.runner.disabled_plugins,
-        environment=manifest.runner.environment,
-        workspace=manifest.runner.workspace,
-    )
+    runner = _runner(args, manifest.runner)
     report = confirm_incident(
         runner, args.project, manifest, seed=args.seed, trials_per_arm=args.trials
     )
@@ -1336,13 +1330,7 @@ def _run_search(args: argparse.Namespace) -> int:
     manifest = _load_incident(args.incident)
     if args.budget < 2:
         raise InputError("--budget must be at least 2")
-    runner = _runner(
-        args,
-        hash_seed=manifest.runner.hash_seed or "0",
-        disabled_plugins=manifest.runner.disabled_plugins,
-        environment=manifest.runner.environment,
-        workspace=manifest.runner.workspace,
-    )
+    runner = _runner(args, manifest.runner)
     ranking = None
     if args.strategy == Strategy.RANKED.value:
         ranking = rank_predecessors(args.project, manifest.order)
@@ -1426,13 +1414,7 @@ def _investigate(args: argparse.Namespace) -> int:
         raise InputError("--reads-code needs --model, choosing handles")
     if args.candidate is not None and args.container is None:
         raise InputError("--candidate needs --container: the verifier replays in containers")
-    runner = _runner(
-        args,
-        hash_seed=manifest.runner.hash_seed or "0",
-        disabled_plugins=manifest.runner.disabled_plugins,
-        environment=manifest.runner.environment,
-        workspace=manifest.runner.workspace,
-    )
+    runner = _runner(args, manifest.runner)
     try:
         image = _image_of(runner)
     except ContainerRunnerError as error:
@@ -2215,13 +2197,7 @@ def _run_witness(args: argparse.Namespace) -> int:
     manifest = _load_incident(args.incident)
     if args.polluter not in manifest.predecessors:
         raise InputError("--polluter must be a predecessor of the victim")
-    runner = _runner(
-        args,
-        hash_seed=manifest.runner.hash_seed or "0",
-        disabled_plugins=manifest.runner.disabled_plugins,
-        environment=manifest.runner.environment,
-        workspace=manifest.runner.workspace,
-    )
+    runner = _runner(args, manifest.runner)
     report = check_order_witness(
         runner,
         args.project,
@@ -2363,13 +2339,8 @@ def _run_existing_tool(args: argparse.Namespace) -> int:
         raise InputError(f"project directory not found: {args.project}")
     if not args.wheels.is_dir():
         raise InputError(f"wheel directory not found: {args.wheels}")
-    runner = ContainerRunner(
-        image=args.container,
-        hash_seed=manifest.runner.hash_seed or "0",
-        disabled_plugins=manifest.runner.disabled_plugins,
-        python=args.python or "python",
-        project_environment=manifest.runner.environment,
-        scratch_copy=manifest.runner.workspace is Workspace.SCRATCH_COPY,
+    runner = ContainerRunner.for_config(
+        args.container, manifest.runner, python=args.python or "python"
     )
     try:
         report = run_tool(
@@ -2420,13 +2391,7 @@ def _run_verify(args: argparse.Namespace) -> int:
         handle = StateHandle.parse(args.handle)
     except ValueError as error:
         raise InputError(f"invalid --handle: {describe(error)}") from error
-    runner = _runner(
-        args,
-        hash_seed=manifest.runner.hash_seed or "0",
-        disabled_plugins=manifest.runner.disabled_plugins,
-        environment=manifest.runner.environment,
-        workspace=manifest.runner.workspace,
-    )
+    runner = _runner(args, manifest.runner)
     report = verify_mechanism(
         runner,
         args.project,
@@ -2594,39 +2559,23 @@ def _load_incident(path: Path) -> IncidentManifest:
         raise InputError(f"invalid incident manifest:\n{describe(error)}") from error
 
 
-def _runner(
-    args: argparse.Namespace,
-    *,
-    hash_seed: str,
-    disabled_plugins: tuple[str, ...],
-    environment: dict[str, str],
-    workspace: Workspace = Workspace.READ_ONLY,
-) -> AnyRunner:
+def _runner(args: argparse.Namespace, config: RunnerConfig | None = None) -> AnyRunner:
+    """The runner the options chose, set up as ``config`` says or with the defaults."""
     if not args.unsandboxed_local and args.container is None:
         raise InputError(_CHOOSE_ISOLATION)
     if not args.project.is_dir():
         raise InputError(f"project directory not found: {args.project}")
     if args.container is not None:
-        return ContainerRunner(
-            image=args.container,
-            hash_seed=hash_seed,
-            disabled_plugins=disabled_plugins,
-            python=args.python or "python",
-            project_environment=environment,
-            scratch_copy=workspace is Workspace.SCRATCH_COPY,
-        )
+        guest_python = args.python or "python"
+        if config is None:
+            return ContainerRunner(image=args.container, python=guest_python)
+        return ContainerRunner.for_config(args.container, config, python=guest_python)
     if args.python is None:
         raise InputError("--unsandboxed-local needs --python")
     python = Path(args.python)
     if not (python.is_file() and os.access(python, os.X_OK)):
         raise InputError(f"interpreter not found or not executable: {python}")
-    return LocalRunner(
-        python=python,
-        hash_seed=hash_seed,
-        disabled_plugins=disabled_plugins,
-        project_environment=environment,
-        scratch_copy=workspace is Workspace.SCRATCH_COPY,
-    )
+    return LocalRunner(python=python) if config is None else LocalRunner.for_config(python, config)
 
 
 def _run_model_smoke(args: argparse.Namespace) -> int:
