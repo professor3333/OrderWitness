@@ -139,6 +139,29 @@ def test_a_recorded_red_run_ends_as_a_signed_mechanism_replayed_without_a_model(
     assert again.probes_paid == again.decisions_paid == 0
 
 
+def test_a_recorded_run_of_a_src_package_ends_as_a_signed_mechanism(
+    guest: GuestInterpreter, guest_image: str, src_layout: Path, tmp_path: Path
+) -> None:
+    """The recorded source root reaches the job, the verifier and the offline replay (#228)."""
+    events, incident = tmp_path / "events.jsonl", tmp_path / "incident.json"
+    assert record_the_whole_suite(guest, src_layout, events, "src") == 1
+    capture = [f"--events={events}", "--repository=https://example.invalid/fixtures/src"]
+    assert ow(["capture", *capture, f"--revision={REVISION}", f"--out={incident}"]) == 0
+
+    candidate = tmp_path / "candidate.json"
+    job = investigate(src_layout, guest_image, incident, tmp_path, f"--candidate={candidate}")
+    assert handle_of(job) == "env:OW_GREETING_STYLE"
+    no_model_was_asked(job)
+
+    key_dir, verdict = tmp_path / "keys", tmp_path / "verdict.json"
+    generate_key(key_dir)
+    assert verify(key_dir, candidate, src_layout, verdict) == 0, dissent(verdict)
+    public = key_dir / PUBLIC_KEY_FILE
+    statement = check_verdict(verdict.read_text(), load_public_key(public.read_bytes())).statement
+    assert statement.candidate.incident.runner.source_roots == ("src",)
+    export_and_replay(verdict, public, src_layout, tmp_path / "bundle")
+
+
 def test_a_claim_whose_transfer_fails_is_signed_as_an_order_witness_only_and_replays(
     guest_image: str, two_channels: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
