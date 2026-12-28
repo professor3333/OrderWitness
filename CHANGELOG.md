@@ -24,6 +24,8 @@ projects.
 
 ### Results
 
+- A nineteenth published hosted run reproduced all 18 bundles, ColonyScanalyser's two included
+  ([record](results/reproduction/2026-12-28-github-hosted-2.json), [doctor](results/reproduction/doctor/2026-12-28-github-hosted-2.json)).
 - An eighteenth published hosted run reproduced all 16 bundles with `ow 0.13.0` at the commit tagged `v0.13.0`, and its
   `ow doctor` checks found nothing failed ([record](results/reproduction/2026-12-28-github-hosted.json),
   [doctor](results/reproduction/doctor/2026-12-28-github-hosted.json)).

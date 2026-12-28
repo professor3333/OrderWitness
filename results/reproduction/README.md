@@ -26,6 +26,7 @@ outcome. From 0.9.0 the hosted run also ends with `ow doctor`, and its checks ar
 | [`2026-12-25-github-hosted.json`](2026-12-25-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-26-github-hosted.json`](2026-12-26-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-28-github-hosted.json`](2026-12-28-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-28-github-hosted-2.json`](2026-12-28-github-hosted-2.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **18 of 18** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -145,6 +146,13 @@ commit reached `main`, before the tag, and took under five minutes. `ow doctor` 
 ([record](doctor/2026-12-28-github-hosted.json)), with the same 13 items in both images and the same two warnings. No
 bundle was added in 0.13.0. It changed the recorder and how both runners set the import path and command line, and none
 of the sixteen incidents asks for either, so the run also shows that they still replay to the same verdicts.
+
+[ACTUAL RESULT, 2026-12-28] A nineteenth published hosted run, at commit `cf924c5`, reproduced **eighteen of eighteen**
+signed verdicts ([run](https://github.com/professor3333/OrderWitness/actions/runs/52234226153)). It ran on the branch
+that added ColonyScanalyser's two bundles, before they were merged, and took under six minutes. They are the first from a
+project whose package lives only under `src/`: the runner built the image from its recipe for x86_64, and the class
+counter's claim and its near-miss control each reached the signed verdict again. `ow doctor` found nothing failed
+([record](doctor/2026-12-28-github-hosted-2.json)), with the same two warnings.
 
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
