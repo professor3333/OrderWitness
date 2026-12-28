@@ -13,6 +13,9 @@ projects.
 
 ### Results
 
+- An eighteenth published hosted run reproduced all 16 bundles with `ow 0.13.0` at the commit tagged `v0.13.0`, and its
+  `ow doctor` checks found nothing failed ([record](results/reproduction/2026-12-28-github-hosted.json),
+  [doctor](results/reproduction/doctor/2026-12-28-github-hosted.json)).
 - ColonyScanalyser, whose package lives under `src/` and which could not collect a test in screening, collects 459 with
   source roots. All six recorded pairs tried confirm, and a job's claim on a class attribute is signed as mechanism
   supported. A secondary result: the screening yield stays 71 of 154 ([results](results/source-roots/README.md)).

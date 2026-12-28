@@ -25,6 +25,7 @@ outcome. From 0.9.0 the hosted run also ends with `ow doctor`, and its checks ar
 | [`2026-12-24-github-hosted.json`](2026-12-24-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-25-github-hosted.json`](2026-12-25-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 | [`2026-12-26-github-hosted.json`](2026-12-26-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
+| [`2026-12-28-github-hosted.json`](2026-12-28-github-hosted.json) | Linux, x86_64, engine 28.0.4, GitHub runner image `ubuntu24 20261129.29.1` | **16 of 16** | yes: a fresh GitHub-hosted runner, started from the owner's account |
 
 [ACTUAL RESULT, 2026-12-06] The development machine rehearsed the full procedure from empty workspaces: it
 downloaded and verified both upstream sources, rebuilt both guest images and reproduced all four signed verdicts,
@@ -136,6 +137,14 @@ commit reached `main`, before the tag, and took under four minutes. `ow doctor` 
 ([record](doctor/2026-12-26-github-hosted.json)): the canary again reported all 13 items as the runner sets them in the
 identixone-python and parse_it images, and the same two checks warned, the engine running as root and 15.6 GiB of
 memory. No bundle was added in 0.12.0, which changes the order of the commands' `--help` and the documentation.
+
+[ACTUAL RESULT, 2026-12-28] An eighteenth published hosted run, at commit `948360d`, the commit tagged `v0.13.0`,
+reproduced the same sixteen signed verdicts with `ow 0.13.0`
+([run](https://github.com/professor3333/OrderWitness/actions/runs/52228640744)). It was started just after the release
+commit reached `main`, before the tag, and took under five minutes. `ow doctor` found nothing failed
+([record](doctor/2026-12-28-github-hosted.json)), with the same 13 items in both images and the same two warnings. No
+bundle was added in 0.13.0. It changed the recorder and how both runners set the import path and command line, and none
+of the sixteen incidents asks for either, so the run also shows that they still replay to the same verdicts.
 
 One more hosted run is not in the table. At commit `0cfa506`, a run started two minutes before the second one also
 reproduced all four bundles ([run](https://github.com/professor3333/OrderWitness/actions/runs/47748815139)). Earlier
