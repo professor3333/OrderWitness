@@ -429,7 +429,8 @@ added to ADR 0008 before the drafts.
 - a longer replay limit for suites whose orders take 15 seconds or more (#32, #33);
 - mapping old pytest node IDs (#48, #107);
 - installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only
-  under `src/` (#102);
+  under `src/` (#102). The second now has source roots
+  ([ADR 0050](../../docs/decisions/0050-source-roots.md)), and #102's outcome stays as recorded;
 - system programs such as `git` in the guest image (#101);
 - passing the recorder's options other than on the command line, which a test's own argument parser reads (#103).
 

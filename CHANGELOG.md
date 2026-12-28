@@ -11,6 +11,14 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- Projects whose package lives under `src/` can be replayed ([ADR 0050](docs/decisions/0050-source-roots.md)). The guest
+  never installs a project, so nothing outside the checkout's root could be imported. The recorder now names the project
+  directories its interpreter started with, from an editable install or `PYTHONPATH`; the captured incident keeps them,
+  and every replay puts them on the import path. `ow collect`, `ow-curate draft` and `ow-curate control` take
+  `--source-root`. Incidents without source roots keep their digests.
+
 ### Fixed
 
 - In the container tests, `ow-curate draft` and `control` still ran each replay under the product's 15 s limit, not

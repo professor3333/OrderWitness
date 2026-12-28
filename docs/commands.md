@@ -37,6 +37,8 @@ Confirm a recorded failure, find the polluter, and test what it changed.
 
 Lists node IDs in pytest's natural order without running them.
 
+- `--source-root src` puts a project directory on the import path, for a package kept there. An incident names its own.
+
 **Exit status:** `0` collection complete · `1` errors or no tests
 
 ### `ow confirm`
@@ -215,7 +217,8 @@ A GitHub App turns a project's own red CI run into a job, and posts an approved 
 
 Turns a project's own recorded CI run into an incident: the run's first failing test, every test that ran before it
 and the failure's signature, with the repository and commit given on the command line
-([guide](operations/recording-ci.md)).
+([guide](operations/recording-ci.md)). The project directories the run imported from, such as `src`, come from the
+stream too ([ADR 0050](decisions/0050-source-roots.md)).
 
 **Exit status:** `0` an incident was written · `1` no incident, and why
 

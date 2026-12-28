@@ -37,6 +37,10 @@ exactly the file that was reviewed:
 - **Keep the job serial.** With `-n` (pytest-xdist), every worker writes to the same file, the per-worker order is
   lost, and `ow capture` answers `missing_worker_order`. Record the serial job, or add a serial one.
 - **Add to `PYTHONPATH`** if the job already sets it; the recorder's folder only needs to be on the path.
+- **Install the project in editable mode** (`pip install -e .`) if its package lives under `src/`, or put `src` on
+  `PYTHONPATH`. Replays do not install the project, so the recorder names the project directories the run imported from
+  and the incident keeps them ([ADR 0050](../decisions/0050-source-roots.md)). A regular install imports a copy from
+  `site-packages`, which no replay has. This needs a recorder newer than 0.12.0.
 - **`PYTHONHASHSEED` is optional.** With a fixed seed the incident records it and replays use the same one. Without
   it, the incident records none, and a failure that depends on hash order may not replay.
 - **The stream holds node IDs, phases and failure signatures**, never test output or variable values. Failure

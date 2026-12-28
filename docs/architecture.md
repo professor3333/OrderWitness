@@ -119,7 +119,9 @@ source.
 **Container runner.** One fresh, locked-down container per trial, from a locally built image that is never pulled at
 run time. Killed and removed on timeout, and the image ID is recorded on every receipt. An incident can ask for a
 writable scratch copy of the source in the run's bounded tmpfs, so tests that write into their working directory work
-while the source stays read-only.
+while the source stays read-only. An incident also names its source roots, such as `src`, which go on the import path
+after the recorder, because the guest never installs the project
+([ADR 0050](decisions/0050-source-roots.md)).
 
 **Local runner.** The same protocol in a fresh local process with a fixed environment, for trusted projects.
 

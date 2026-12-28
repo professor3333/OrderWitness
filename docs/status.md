@@ -10,6 +10,8 @@ lands.
   3.5 to 9
 - [x] Locked-down container runner, with every boundary probed from inside the guest
 - [x] Polluter search: order-preserving delta debugging, and opt-in ranked search from a static reading
+- [x] Projects that keep their package under `src/`: a recorded run names the directories it imported from, and replays
+  use them ([ADR 0050](decisions/0050-source-roots.md))
 - [x] Five-arm mechanism verification, for environment variables and module attributes holding plain data
 - [x] Independent signing verifier, and offline-replayable evidence bundles with a review log
 - [x] Pre-registered screening of the iPFlakies dataset: 154 repositories screened, 71 reproduced, every outcome

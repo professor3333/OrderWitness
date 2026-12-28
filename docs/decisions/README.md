@@ -27,6 +27,7 @@ How other people's test code is contained, and how that is checked.
 |:--|:--|:--|
 | [0002](0002-container-isolation-for-replays.md) | Replays run in locked-down disposable containers, with the boundary verified from inside, and the known gaps recorded | 2026-12-01 |
 | [0009](0009-scratch-copy-workspace.md) | Tests can run in a writable scratch copy while the source stays read-only | 2026-12-06 |
+| [0050](0050-source-roots.md) | An incident names the project directories its run imported from, such as `src`, as the recorder saw them, and every replay puts them on the import path | 2026-12-28 |
 | [0041](0041-hostile-fixtures.md) | A synthetic hostile project runs end to end in `tests/security`: a scripted model obeys its injected instructions, every forbidden request is refused, no canary reaches anything shown or published, and the verifier refuses the decoy | 2026-12-23 |
 | [0044](0044-guest-output-expires.md) | What a guest printed is kept beside its receipt, outside the digest the ledger commits, so `ow purge` can remove it once its replay settled a week ago (by the ledger's clock) and the job still replays; backups leave it out | 2026-12-23 |
 | [0045](0045-guest-image-inventory-and-scan.md) | Every recipe image has a CycloneDX inventory read from inside it, tied to its recipe's pins; a dated OSV scan informs an image's approval and never blocks it | 2026-12-23 |

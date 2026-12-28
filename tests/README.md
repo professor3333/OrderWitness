@@ -23,7 +23,8 @@ uv run pytest -m "not live and not vm and not slow" # CI's selection
 
 - [`fixtures/projects/`](fixtures/projects/): small projects of our own, never third-party code. `env_polluter`
   leaks an environment variable, `attr_polluter` changes a module dict bound under a second name, `two_channels`
-  fails only when two channels are both set, and `hostile` tries to give orders to an agent.
+  fails only when two channels are both set, `src_layout` keeps its package under `src/`, and `hostile` tries to
+  give orders to an agent.
 - [`guests/`](guests/): hash-locked test environments. Python 3.8 with pytest 6.2 and with pytest 4.6 show that the
   recorder runs under an old interpreter (set `OW_GUEST_PYTHON` to one); Python 3.12 with pytest 9.2 is the guest
   image the container tests build.
