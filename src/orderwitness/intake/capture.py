@@ -145,6 +145,7 @@ def capture_incident(raw: bytes, *, repository: str, revision: str) -> Capture:
                 python_version=start.python,
                 pytest_version=start.pytest,
                 hash_seed=start.hash_seed,
+                source_roots=start.source_roots,
             ),
             order=tuple(run.nodeid for run in executions[: first + 1]),
             victim=victim.nodeid,

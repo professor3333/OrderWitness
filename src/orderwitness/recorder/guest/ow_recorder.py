@@ -70,6 +70,14 @@ _CREDENTIAL_HINTS = (
 """The controller's credential hints (``models/incident.py``); a unit test keeps them equal."""
 _TYPE_DICT = type.__dict__["__dict__"]
 
+_STARTING_PATH = tuple(os.path.abspath(entry) for entry in sys.path)
+"""The import path as this module loads, before pytest adds test directories to it.
+
+``-p`` plugins load before conftest files and the ``pythonpath`` setting, so these are the
+directories the interpreter started with: its working directory, ``PYTHONPATH`` and the paths
+of editable installs.
+"""
+
 OW_SHAM_PLACEBO = {}  # type: Dict[str, Any]
 """The sham arm's inert attribute: nothing in a project uses it, so restoring it changes nothing."""
 
@@ -130,8 +138,10 @@ class Recorder:
         spec = self._intervention
         if spec is not None and spec["mode"] in ("restore", "capture") and spec["kind"] == "env":
             self._snapshot = _env_state(spec["name"])
+        roots = _source_roots(self._root)
         self._emit(
             "session_start",
+            **({"source_roots": roots} if roots else {}),
             recorder_version=RECORDER_VERSION,
             python=platform.python_version(),
             pytest=pytest.__version__,
@@ -686,6 +696,35 @@ def _project_root(config: "pytest.Config") -> str:
     if root is None:
         root = getattr(config, "rootdir")  # noqa: B009 - only older pytest has this
     return os.path.realpath(str(root))
+
+
+def _source_roots(root: str) -> List[str]:
+    """Project directories, besides the root, that the interpreter started with on its path.
+
+    A replay does not install the project, so it needs these to import what the run imported.
+    The recorder's own directory and an interpreter or virtualenv kept inside the project are
+    not the project's source.
+    """
+    here = os.path.dirname(os.path.realpath(__file__))
+    prefixes = {os.path.realpath(prefix) for prefix in (sys.prefix, sys.base_prefix)}
+    skipped = [here] + [prefix for prefix in prefixes if _inside(prefix, root)]
+    found: List[str] = []
+    for entry in _STARTING_PATH:
+        path = os.path.realpath(entry)
+        if not os.path.isdir(path) or not _inside(path, root):
+            continue
+        if any(path == skip or _inside(path, skip) for skip in skipped):
+            continue
+        parts = os.path.relpath(path, root).split(os.sep)
+        name = "/".join(parts)
+        if name not in found and not any(part in _THIRD_PARTY_DIRS for part in parts):
+            found.append(name)
+    return found
+
+
+def _inside(path: str, directory: str) -> bool:
+    """Whether ``path`` is strictly below ``directory``; both are real paths."""
+    return path.startswith(directory.rstrip(os.sep) + os.sep)
 
 
 def _read_order(path: str) -> List[str]:

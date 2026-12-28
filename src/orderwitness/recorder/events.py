@@ -7,15 +7,17 @@ numbers must be contiguous from 1 with exactly one leading ``session_start``.
 
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import (
     Field,
     NonNegativeFloat,
     NonNegativeInt,
+    SerializerFunctionWrapHandler,
     TypeAdapter,
     ValidationError,
     field_validator,
+    model_serializer,
 )
 
 from orderwitness.models.base import StrictModel
@@ -64,6 +66,16 @@ class SessionStart(StrictModel):
     pytest: str
     hash_seed: str | None
     plugins: tuple[tuple[str, str], ...]
+    source_roots: tuple[str, ...] = ()
+    """Project directories the interpreter started with on its import path, besides the root."""
+
+    @model_serializer(mode="wrap")
+    def _omit_no_source_roots(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """Omit an empty list, as the recorder does, so earlier receipts keep their digests."""
+        data: dict[str, Any] = handler(self)
+        if not self.source_roots:
+            data.pop("source_roots", None)
+        return data
 
 
 class CollectionEvent(StrictModel):

@@ -6,7 +6,7 @@ import json
 import os
 import subprocess
 import textwrap
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -35,7 +35,13 @@ RunRecorded = Callable[..., RecordedRun]
 def run_recorded(tmp_path: Path, guest: GuestInterpreter) -> RunRecorded:
     """Write ``files`` into an isolated project and run pytest on it with the recorder."""
 
-    def run(files: dict[str, str], *args: str, record: bool = True) -> RecordedRun:
+    def run(
+        files: dict[str, str],
+        *args: str,
+        record: bool = True,
+        recorder: str = str(GUEST_PLUGIN_DIR),
+        starting_path: Sequence[str] = (),
+    ) -> RecordedRun:
         project = tmp_path / "project"
         project.mkdir(exist_ok=True)
         (project / "pytest.ini").write_text("[pytest]\n")
@@ -57,7 +63,10 @@ def run_recorded(tmp_path: Path, guest: GuestInterpreter) -> RunRecorded:
         if record:
             command.append(f"--ow-events={events_path}")
         env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
-        env |= {"PYTHONPATH": str(GUEST_PLUGIN_DIR), "PYTHONDONTWRITEBYTECODE": "1"}
+        env |= {
+            "PYTHONPATH": os.pathsep.join([recorder, *starting_path]),
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
         result = subprocess.run(
             [*command, *args],
             cwd=project,

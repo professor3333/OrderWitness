@@ -193,3 +193,13 @@ def test_parses_observation_events_into_attribute_handles() -> None:
 def test_rejects_malformed_or_value_bearing_observation_events(override: dict[str, Any]) -> None:
     with pytest.raises(EventStreamError, match="not a valid recorder event"):
         parse_events(stream(START, dict(OBSERVATION, **override)))
+
+
+def test_source_roots_are_optional_and_kept_out_of_receipts_when_empty() -> None:
+    (plain,) = parse_events(stream(START))
+    assert isinstance(plain, SessionStart)
+    assert plain.source_roots == ()
+    assert "source_roots" not in plain.model_dump(mode="json")
+    (rooted,) = parse_events(stream(dict(START, source_roots=["src"])))
+    assert isinstance(rooted, SessionStart)
+    assert rooted.model_dump(mode="json")["source_roots"] == ["src"]

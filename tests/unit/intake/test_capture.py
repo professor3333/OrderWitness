@@ -178,3 +178,15 @@ def test_tests_after_the_victim_never_enter_the_order() -> None:
     assert got.incident is not None
     assert got.incident.order == (A, V)
     assert json.loads(got.incident.model_dump_json())["provenance"] == "captured"
+
+
+def test_the_incident_keeps_the_runs_source_roots() -> None:
+    got = capture(run(passes(A), fails(V), start={**START, "source_roots": ["src"]}))
+    assert got.incident is not None
+    assert got.incident.runner.source_roots == ("src",)
+
+
+def test_an_unusable_source_root_gives_no_incident() -> None:
+    got = capture(run(passes(A), fails(V), start={**START, "source_roots": ["a:b"]}))
+    assert got.code is CaptureCode.INVALID_INCIDENT
+    assert "source_roots" in got.reason
