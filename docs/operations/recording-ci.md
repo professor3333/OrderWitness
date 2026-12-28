@@ -15,8 +15,8 @@ exactly the file that was reviewed:
       - name: Fetch the OrderWitness recorder
         run: |
           curl -fsSL -o "$RUNNER_TEMP/ow_recorder.py" \
-            https://raw.githubusercontent.com/professor3333/OrderWitness/v0.5.0/src/orderwitness/recorder/guest/ow_recorder.py
-          echo "ead73df49de2f25b2e18cfebae5ebefbf1aa46d843402ad610306b2012043095  $RUNNER_TEMP/ow_recorder.py" \
+            https://raw.githubusercontent.com/professor3333/OrderWitness/v0.13.0/src/orderwitness/recorder/guest/ow_recorder.py
+          echo "06059daf7fefc3810d21992cb841b8f5fce14db254e481e1d6315f1f1ddf29a4  $RUNNER_TEMP/ow_recorder.py" \
             | sha256sum --check -
 
       - name: Test
@@ -40,10 +40,10 @@ exactly the file that was reviewed:
 - **Install the project in editable mode** (`pip install -e .`) if its package lives under `src/`, or put `src` on
   `PYTHONPATH`. Replays do not install the project, so the recorder names the project directories the run imported from
   and the incident keeps them ([ADR 0050](../decisions/0050-source-roots.md)). A regular install imports a copy from
-  `site-packages`, which no replay has. This needs a recorder newer than 0.12.0.
+  `site-packages`, which no replay has. This needs the recorder of 0.13.0 or later.
 - **Tests that read `sys.argv` do not see the recorder.** It removes its own options before the project's code loads, and
   replays of the captured incident show such tests a bare command line
-  ([ADR 0051](../decisions/0051-command-line-tests-see.md)). This also needs a recorder newer than 0.12.0.
+  ([ADR 0051](../decisions/0051-command-line-tests-see.md)). This also needs the recorder of 0.13.0 or later.
 - **`PYTHONHASHSEED` is optional.** With a fixed seed the incident records it and replays use the same one. Without
   it, the incident records none, and a failure that depends on hash order may not replay.
 - **The stream holds node IDs, phases and failure signatures**, never test output or variable values. Failure

@@ -11,6 +11,8 @@ projects.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-28
+
 ### Added
 
 - Projects whose package lives under `src/` can be replayed ([ADR 0050](docs/decisions/0050-source-roots.md)). The guest
@@ -18,6 +20,10 @@ projects.
   directories its interpreter started with, from an editable install or `PYTHONPATH`; the captured incident keeps them,
   and every replay puts them on the import path. `ow collect`, `ow-curate draft` and `ow-curate control` take
   `--source-root`. Incidents without source roots keep their digests.
+
+### Changed
+
+- The guide to recording a CI run fetches the 0.13.0 recorder, which both changes here need. It fetched 0.5.0's.
 
 ### Fixed
 
@@ -840,7 +846,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.13.0
 [0.12.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.12.0
 [0.11.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.11.0
 [0.10.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.10.0
