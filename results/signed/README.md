@@ -1,6 +1,6 @@
 # Signed verdicts on real repositories
 
-[ACTUAL RESULT, 2026-12-05 to 2026-12-12] Each claim was frozen by the controller (`ow freeze`), then replayed and
+[ACTUAL RESULT, 2026-12-05 to 2026-12-28] Each claim was frozen by the controller (`ow freeze`), then replayed and
 signed by the independent verifier (`ow-verifier verify`). The verifier re-checked the source tree, drew its own
 schedule seed, and ran all five arms three times each in fresh containers built from the candidate's image. See
 [ADR 0005](../../docs/decisions/0005-independent-signing-verifier.md).
@@ -23,6 +23,8 @@ schedule seed, and ran all five arms three times each in fresh containers built 
 | crom @ `98bb6be` | `attr:cromulent.model:factory.auto_assign_id` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1433834626 |
 | clashogram @ `5b8cc18` | `env:LANG` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 938972176 |
 | clashogram @ `5b8cc18` | `env:LANGUAGE` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 305069623 |
+| ColonyScanalyser @ `38034b7` | `attr:colonyscanalyser.base:Unique.id_count` | claim | **mechanism supported** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 2093585889 |
+| ColonyScanalyser @ `38034b7` | `attr:colonyscanalyser.base:Unique._id` | near-miss control | order witness only | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 | 1047560363 |
 
 Each arm shows how many trials gave the expected result: pass for alone and restore, the target failure for pair,
 sham and transfer. For each control, the pair still reproduces, but restoring or transferring the wrong key changes
@@ -61,6 +63,14 @@ environment variable. The polluter sets `LANG` to `fa` and never restores it; th
 locale `LANG` names. The control is `LANGUAGE`, which the test class's `setUp` changes for every test, the polluter
 included, so every control trial saw it change. It still explains nothing: the victim sets `LANGUAGE` again itself
 before reading it, so restoring it leaves the failure and transferring it reproduces nothing.
+
+The ColonyScanalyser rows (2026-12-28) are the first signed pair on a project whose package lives only under `src/`
+([ADR 0050](../../docs/decisions/0050-source-roots.md)), declared in
+[`declared-colonyscanalyser.md`](declared-colonyscanalyser.md). `Unique` numbers its instances from a counter on the
+class, `id_count`, and the victim expects to get number 1. The polluter creates an object of a subclass, which takes
+that number. The control is `Unique._id`, the attribute the victim's assertion reads through the `id` property. Each instance
+holds its own and the class never has one, so no control trial saw it change. The claim was expected to hold: the same
+handle had already been signed on the screening image ([`source-roots`](../source-roots/README.md)).
 
 ## Files
 

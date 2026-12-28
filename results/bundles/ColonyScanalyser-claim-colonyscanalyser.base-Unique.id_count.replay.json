@@ -1,0 +1,382 @@
+{
+  "bundle": "ColonyScanalyser-claim-colonyscanalyser.base-Unique.id_count",
+  "candidate_digest": "4955d7dbad14698cebf45db2d031f845a00f5a0d2a2ef29c8266000264a99494",
+  "signed_verdict": "mechanism_supported",
+  "status": "reproduced",
+  "project_tree": "c7b83fe04113591e53b240af39f140b30fa482aacf4ffafd14b36259a451b513",
+  "replayed_verdict": "mechanism_supported",
+  "seed": 2093585889,
+  "images": [
+    "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2"
+  ],
+  "same_image": true,
+  "arms": [
+    {
+      "arm": "alone",
+      "expected": "pass",
+      "signed": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "replayed": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    {
+      "arm": "pair",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    },
+    {
+      "arm": "restore",
+      "expected": "pass",
+      "signed": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "replayed": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    {
+      "arm": "sham",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    },
+    {
+      "arm": "transfer",
+      "expected": "target_fail",
+      "signed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ],
+      "replayed": [
+        "target_fail",
+        "target_fail",
+        "target_fail"
+      ]
+    }
+  ],
+  "report": {
+    "polluter": "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+    "victim": "tests/unit/test_base.py::TestUnique::test_init",
+    "target": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/unit/test_base.py:182",
+      "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+    },
+    "handle": {
+      "kind": "attr",
+      "name": "colonyscanalyser.base:Unique.id_count"
+    },
+    "seed": 2093585889,
+    "trials_per_arm": 3,
+    "trials": [
+      {
+        "index": 0,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 530,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": null
+      },
+      {
+        "index": 1,
+        "recipe": "transfer",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1763,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": true
+      },
+      {
+        "index": 2,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1046,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": null
+      },
+      {
+        "index": 3,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1055,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": null
+      },
+      {
+        "index": 4,
+        "recipe": "pair",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 956,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": null
+      },
+      {
+        "index": 5,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1023,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": false
+      },
+      {
+        "index": 6,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1067,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": false
+      },
+      {
+        "index": 7,
+        "recipe": "transfer",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1283,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": true
+      },
+      {
+        "index": 8,
+        "recipe": "restore",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 984,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": true
+      },
+      {
+        "index": 9,
+        "recipe": "restore",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1019,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": true
+      },
+      {
+        "index": 10,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 297,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": null
+      },
+      {
+        "index": 11,
+        "recipe": "sham",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 969,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": false
+      },
+      {
+        "index": 12,
+        "recipe": "alone",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 349,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": null
+      },
+      {
+        "index": 13,
+        "recipe": "restore",
+        "observation": {
+          "result": "pass",
+          "reason": null,
+          "victim_signature": null
+        },
+        "actual_order": [
+          "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1020,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": true
+      },
+      {
+        "index": 14,
+        "recipe": "transfer",
+        "observation": {
+          "result": "target_fail",
+          "reason": null,
+          "victim_signature": {
+            "phase": "call",
+            "exception_type": "builtins.AssertionError",
+            "location": "tests/unit/test_base.py:182",
+            "message_fingerprint": "b5f889a90e848dd45bedb1e05b27af1bf954652d2e76995efc74e78a90de2174"
+          }
+        },
+        "actual_order": [
+          "tests/unit/test_base.py::TestUnique::test_init"
+        ],
+        "wall_ms": 1351,
+        "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+        "intervention_changed": true
+      }
+    ]
+  }
+}

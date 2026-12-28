@@ -45,12 +45,16 @@ The independent verifier replayed the claim in 15 fresh containers with its own 
 | sham | target failure |
 | transfer `Unique.id_count` | target failure |
 
-An exported bundle replayed offline to the same verdict. It is not among the published bundles, because no recipe
-rebuilds the image yet.
+## Then as a published bundle
+
+Later the same day a [recipe](../../recipes/ColonyScanalyser/README.md) was added, and the incident confirmed again on
+the image it builds. The claim was signed again there, beside a near-miss control declared first, `Unique._id`, which
+ended as order witness only ([declaration](../signed/declared-colonyscanalyser.md), [verdicts](../signed/README.md)).
+Both ship as [evidence bundles](../bundles/README.md), so `make reproduce` now replays a `src/` project too.
 
 ## Limits
 
-- One project and one signed claim, with no near-miss control. This shows that source roots work on a real `src/`
+- One project and one mechanism. This shows that source roots work on a real `src/`
   project, not how often they would.
 - The verifier ran under the controller's own operating-system account
   ([#74](https://github.com/professor3333/OrderWitness/issues/74)).

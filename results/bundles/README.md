@@ -1,6 +1,6 @@
 # Evidence bundles for the signed verdicts
 
-[ACTUAL RESULT, 2026-12-05 to 2026-12-12] Each signed verdict in [`../signed/`](../signed/) was packaged with
+[ACTUAL RESULT, 2026-12-05 to 2026-12-28] Each signed verdict in [`../signed/`](../signed/) was packaged with
 `ow export` and then replayed offline with `ow replay` against its repository's exported source tree, in the
 verifier's image and with the verifier's seed. See [ADR 0006](../../docs/decisions/0006-evidence-bundles.md).
 
@@ -22,6 +22,8 @@ verifier's image and with the verifier's seed. See [ADR 0006](../../docs/decisio
 | [`crom-control-cromulent.model-factory.auto_assign_id`](crom-control-cromulent.model-factory.auto_assign_id/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 | [`clashogram-claim-LANG`](clashogram-claim-LANG/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
 | [`clashogram-control-LANGUAGE`](clashogram-control-LANGUAGE/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
+| [`ColonyScanalyser-claim-colonyscanalyser.base-Unique.id_count`](ColonyScanalyser-claim-colonyscanalyser.base-Unique.id_count/report.md) | mechanism supported | **reproduced** | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 |
+| [`ColonyScanalyser-control-colonyscanalyser.base-Unique._id`](ColonyScanalyser-control-colonyscanalyser.base-Unique._id/report.md) | order witness only | **reproduced** | 3/3 · 3/3 · 0/3 · 3/3 · 0/3 |
 
 Each bundle's `report.md` is the reviewer's report. `<bundle>.replay.json` is the full, unsigned replay report,
 with every trial. Each bundled `verdict.json` is byte-identical to the one in `results/signed/`, and the test suite

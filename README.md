@@ -93,7 +93,7 @@ enough on its own. Either way, only the ordered pair is reported
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers-dark.svg">
-  <img alt="Headline numbers, read from the committed records: 71 of 154 recorded pairs reproduce in their full repositories; 12 repositories with a mechanism the verifier signed; 0 of 8 near-miss controls accepted as a cause; 16 of 16 bundles reproduced on a clean GitHub runner; 19 of 19 container boundaries hold, probed from inside." src="docs/assets/numbers-light.svg" width="100%">
+  <img alt="Headline numbers, read from the committed records: 71 of 154 recorded pairs reproduce in their full repositories; 12 repositories with a mechanism the verifier signed; 0 of 9 near-miss controls accepted as a cause; 16 of 16 bundles reproduced on a clean GitHub runner; 19 of 19 container boundaries hold, probed from inside." src="docs/assets/numbers-light.svg" width="100%">
 </picture>
 
 Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo.6176417) dataset, replayed in their
@@ -105,7 +105,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | Repositories with a mechanism the independent verifier signed | **12** repositories ([evidence explorer](https://professor3333.github.io/OrderWitness/)) |
 | Polluter found by the job loop's search, with no model call | **32 of 32** development incidents ([policy 4](results/job-loop-policy4/README.md)) |
 | Failures explained by a verified mechanism, job loop | **9 of 32** development incidents (policy 4); held out and declared before the run, **2 of 5** ([policy 4](results/job-loop-policy4-heldout/README.md)) and **1 of 19** (policy 3) |
-| Near-miss controls accepted as mechanisms | **0 of 8** ([signed](results/signed/README.md)) |
+| Near-miss controls accepted as mechanisms | **0 of 9** ([signed](results/signed/README.md)) |
 | Job claims the verifier refused | **1 of 12** in policy 4's two runs (ljson: the transfer could not be tested) |
 | Published bundles reproduced on a fresh GitHub-hosted runner | **16 of 16**, in the 18th published clean-machine run, at the 0.13.0 release ([record](results/reproduction/2026-12-28-github-hosted.json)) |
 | Container boundaries that hold, probed from inside the guest | **19 of 19**; 16 of them fail without isolation (negative control) |
@@ -119,7 +119,7 @@ what is not measured yet: above all, the paired comparison against strong determ
 behind them is listed in the [evidence explorer](https://professor3333.github.io/OrderWitness/).</sub>
 
 <details>
-<summary><b>Eight signed mechanisms, each beside a near-miss control</b></summary>
+<summary><b>Nine signed mechanisms, each beside a near-miss control</b></summary>
 
 <br>
 
@@ -137,6 +137,7 @@ witness only*.
 | [`ganehag/pyMeterBus`](results/bundles/pyMeterBus-claim-meterbus.globals-g.debug/report.md) @ `bc853aa` | a class flag (held out) | an untouched attribute on the same class |
 | [`thegetty/crom`](results/bundles/crom-claim-cromulent.model-factory.auto_id_type/report.md) @ `98bb6be` | a setting on a module-level factory (held out) | a setting the polluter resets to its own value |
 | [`mehdisadeghi/clashogram`](results/bundles/clashogram-claim-LANG/report.md) @ `5b8cc18` | `env:LANG` (held out) | `env:LANGUAGE`, which the victim sets again itself |
+| [`Erik-White/ColonyScanalyser`](results/bundles/ColonyScanalyser-claim-colonyscanalyser.base-Unique.id_count/report.md) @ `38034b7` | a counter on a class, in a `src/` project | the per-instance number the victim's assertion reads |
 
 The [verdicts and public key](results/signed/) are published, and each verdict ships as an
 [evidence bundle](results/bundles/) with a reviewer's report. The test suite checks every verdict and bundle on each
@@ -302,7 +303,7 @@ verified **from inside the guest** by a probe that tries to break it ([all 19 pr
 Three more checks stand behind the boundary:
 
 - **What is in each image.** Every recipe image has a CycloneDX inventory, read from inside it under the same
-  boundary. The first OSV scan of all 86 found advisories in every image, in locked packages and in the base images'
+  boundary. The first OSV scan, of the 86 there were then, found advisories in every image, in locked packages and in the base images'
   own `pip`, `setuptools` and `wheel`. They inform an image's approval and do not block it: the images reproduce
   historical snapshots, and the boundary above protects the host
   ([ADR 0045](docs/decisions/0045-guest-image-inventory-and-scan.md), [scan](results/image-scan/README.md)).
@@ -438,7 +439,7 @@ The rehearsal from `b079779` back to 0.5.0 went back in under 3 seconds and stil
   shortest.
 - **Instrumentation can alter a failure.** Every observing and restoring arm is checked against the plain pair, but
   that is a check, not a proof.
-- **Small samples.** 0 of 8 accepted controls still allows a false-acceptance rate up to 31% at 95% confidence.
+- **Small samples.** 0 of 9 accepted controls still allows a false-acceptance rate up to 28% at 95% confidence.
 - **Contamination is high.** Every incident is a public iPFlakies pair, and a model's training data is unknown.
 - **The trust model is reviewed repositories.** It is not safe for untrusted pull requests, and a container shares
   the host kernel.

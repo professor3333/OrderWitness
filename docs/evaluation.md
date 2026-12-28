@@ -31,11 +31,11 @@ deterministic baselines, which is the gate that would support any claim that the
 No known-negative control is accepted.
 
 **Measured:**
-- Each of the 28 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it
+- Each of the 30 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it
   drew itself.
-- 8 declared near-miss controls were all refused as `order_witness_only`: 0 of 8 accepted.
+- 9 declared near-miss controls were all refused as `order_witness_only`: 0 of 9 accepted.
 
-**Status: met for what is published.** With 0 of 8, the one-sided 95% upper bound on false acceptance is still 31%.
+**Status: met for what is published.** With 0 of 9, the one-sided 95% upper bound on false acceptance is still 28%.
 The design asks for 12 labelled negatives in a locked set.
 
 ### Capability
@@ -241,10 +241,12 @@ seed it draws, and signs the verdict.
 
 | Where | Supported | Order witness only |
 |:--|:--:|:--:|
-| [Declared claims and near-miss controls](../results/signed/README.md), 8 repositories | 8 | 8 |
+| [Declared claims and near-miss controls](../results/signed/README.md), 9 repositories | 9 | 9 |
 | Job-loop claims (7 runs) | 20 | 2 |
+| [A `src/` project's first claim](../results/source-roots/README.md) | 1 | 0 |
+| [A case study's claim](../results/case-studies/README.md) | 0 | 1 |
 
-The 16 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
+The 18 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
 replay recipe. All 16 reproduced on a fresh hosted runner, most recently at the commit tagged `v0.13.0`
 ([run 52228640744](https://github.com/professor3333/OrderWitness/actions/runs/52228640744),
 [record](../results/reproduction/2026-12-28-github-hosted.json)), where `ow doctor` also checked the replay boundary

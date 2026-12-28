@@ -1,0 +1,162 @@
+{
+  "format": "orderwitness-bundle",
+  "schema_version": 1,
+  "name": "ColonyScanalyser-claim-colonyscanalyser.base-Unique.id_count",
+  "created_by": "orderwitness 0.13.0",
+  "verdict": "mechanism_supported",
+  "candidate_digest": "4955d7dbad14698cebf45db2d031f845a00f5a0d2a2ef29c8266000264a99494",
+  "verifier_key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+  "files": [
+    {
+      "path": "verdict.json",
+      "sha256": "a795269b9e35e352b7ee0e14a2e44d294f5835fd405d164184a3c51eb2ee899f",
+      "size": 14445
+    },
+    {
+      "path": "candidate.json",
+      "sha256": "92d925251633ba47c7e1cdd72fa84a044dd8dfd0664a2b94512c649753b57d69",
+      "size": 2394
+    },
+    {
+      "path": "verifier.pub",
+      "sha256": "a6b232edf47cee6069970bd81162ac8fc4275e1a30fcdc3b72f9f5268fc9fec6",
+      "size": 113
+    },
+    {
+      "path": "report.md",
+      "sha256": "a25edfea918563ddc3a8b97f0d4bd2b0650e8e4c6c5950be815b09d61a32239f",
+      "size": 3015
+    }
+  ],
+  "replay": {
+    "repository": "https://github.com/Erik-White/ColonyScanalyser",
+    "revision": "38034b7d62a7c4f72a9f6981d0218c23f22cc7c8",
+    "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+    "project_tree": "c7b83fe04113591e53b240af39f140b30fa482aacf4ffafd14b36259a451b513",
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy",
+      "source_roots": [
+        "src"
+      ]
+    },
+    "seed": 2093585889,
+    "trials_per_arm": 3,
+    "schedule": [
+      "alone",
+      "transfer",
+      "pair",
+      "pair",
+      "pair",
+      "sham",
+      "sham",
+      "transfer",
+      "restore",
+      "restore",
+      "alone",
+      "sham",
+      "alone",
+      "restore",
+      "transfer"
+    ],
+    "arms": [
+      {
+        "arm": "alone",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/unit/test_base.py::TestUnique::test_init"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "pair",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+              "tests/unit/test_base.py::TestUnique::test_init"
+            ],
+            "intervention": null,
+            "handle": null,
+            "at": null
+          }
+        ]
+      },
+      {
+        "arm": "restore",
+        "expected": "pass",
+        "runs": [
+          {
+            "order": [
+              "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+              "tests/unit/test_base.py::TestUnique::test_init"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "colonyscanalyser.base:Unique.id_count"
+            },
+            "at": "tests/unit/test_base.py::TestUnique::test_init"
+          }
+        ]
+      },
+      {
+        "arm": "sham",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]",
+              "tests/unit/test_base.py::TestUnique::test_init"
+            ],
+            "intervention": "restore",
+            "handle": {
+              "kind": "attr",
+              "name": "ow_recorder:OW_SHAM_PLACEBO"
+            },
+            "at": "tests/unit/test_base.py::TestUnique::test_init"
+          }
+        ]
+      },
+      {
+        "arm": "transfer",
+        "expected": "target_fail",
+        "runs": [
+          {
+            "order": [
+              "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]"
+            ],
+            "intervention": "capture",
+            "handle": {
+              "kind": "attr",
+              "name": "colonyscanalyser.base:Unique.id_count"
+            },
+            "at": "tests/unit/test_image_file.py::TestImageFile::TestProperties::test_image[timestamp_image2-False]"
+          },
+          {
+            "order": [
+              "tests/unit/test_base.py::TestUnique::test_init"
+            ],
+            "intervention": "transfer",
+            "handle": {
+              "kind": "attr",
+              "name": "colonyscanalyser.base:Unique.id_count"
+            },
+            "at": "tests/unit/test_base.py::TestUnique::test_init"
+          }
+        ]
+      }
+    ]
+  }
+}

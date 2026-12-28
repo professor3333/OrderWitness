@@ -11,6 +11,17 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- A recipe for ColonyScanalyser, whose package lives only under `src/`, and two evidence bundles from it: a counter on a
+  class, signed as mechanism supported, and a near-miss control declared beforehand, signed as order witness only. 18
+  bundles are published, and `make reproduce` now replays a `src/` project
+  ([verdicts](results/signed/README.md)).
+
+### Fixed
+
+- The evaluation page's count of signed verdicts left out the case study's and the `src/` project's first claim.
+
 ### Results
 
 - An eighteenth published hosted run reproduced all 16 bundles with `ow 0.13.0` at the commit tagged `v0.13.0`, and its
