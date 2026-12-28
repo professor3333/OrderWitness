@@ -107,6 +107,8 @@ class ContainerRunner:
     """Run in a writable copy of the source inside the scratch tmpfs; the mount stays read-only."""
     source_roots: tuple[str, ...] = ()
     """Project directories put on the import path, after the recorder."""
+    bare_command_line: bool = False
+    """Hide the runner's options from tests that read ``sys.argv``."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
@@ -123,6 +125,7 @@ class ContainerRunner:
             project_environment=config.environment,
             scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
             source_roots=config.source_roots,
+            bare_command_line=config.bare_command_line,
         )
 
     def run(
@@ -361,6 +364,7 @@ class ContainerRunner:
             paths=collection_paths(requested) if requested is not None else paths,
             disabled_plugins=self.disabled_plugins,
             collect_only=requested is None,
+            bare_command_line=self.bare_command_line,
             intervention_path=f"{INPUT_DIR}/intervention.json" if intervention else None,
             observe_path=f"{INPUT_DIR}/observe.json" if observe else None,
         )

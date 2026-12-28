@@ -49,21 +49,27 @@ def test_the_cli_builds_runners_in_the_incidents_workspace(
     assert runner.scratch_copy is (workspace is Workspace.SCRATCH_COPY)
 
 
-def test_every_runner_gets_the_incidents_source_roots(keys: Keys, tmp_path: Path) -> None:
+def test_every_runner_gets_the_incidents_source_roots_and_command_line(
+    keys: Keys, tmp_path: Path
+) -> None:
     (tmp_path / "src").mkdir()
     c = candidate()
-    config = c.incident.runner.model_copy(update={"source_roots": ("src",)})
+    settings = {"source_roots": ("src",), "bare_command_line": True}
+    config = c.incident.runner.model_copy(update=settings)
     rooted = c.model_copy(update={"incident": c.incident.model_copy(update={"runner": config})})
-    assert container_runner(rooted).source_roots == ("src",)
     recipe = replay_recipe(statement(keys[1]))
     assert recipe is not None
     recipe = recipe.model_copy(update={"runner": config})
-    assert replay_runner(recipe, recipe.image).source_roots == ("src",)
     image = "guest@sha256:" + "a" * 64
     chosen = {"project": tmp_path, "container": image, "unsandboxed_local": False, "python": None}
-    assert _runner(argparse.Namespace(**chosen), config).source_roots == ("src",)
     local = {**chosen, "container": None, "unsandboxed_local": True, "python": sys.executable}
-    assert _runner(argparse.Namespace(**local), config).source_roots == ("src",)
+    for runner in (
+        container_runner(rooted),
+        replay_runner(recipe, recipe.image),
+        _runner(argparse.Namespace(**chosen), config),
+        _runner(argparse.Namespace(**local), config),
+    ):
+        assert (runner.source_roots, runner.bare_command_line) == (("src",), True)
 
 
 def test_an_incidents_missing_source_root_is_an_input_error(tmp_path: Path) -> None:

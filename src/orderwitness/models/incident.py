@@ -160,6 +160,9 @@ class RunnerConfig(StrictModel):
     source_roots: SourceRoots = ()
     """Project directories on the import path besides the root, in order, such as ``src``."""
 
+    bare_command_line: bool = False
+    """Whether tests see a bare ``pytest`` in ``sys.argv``, or the runner's options (ADR 0051)."""
+
     @model_serializer(mode="wrap")
     def _omit_later_defaults(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
         """Omit later fields left at their defaults, so earlier manifests keep their digests."""
@@ -168,6 +171,8 @@ class RunnerConfig(StrictModel):
             data.pop("workspace", None)
         if not self.source_roots:
             data.pop("source_roots", None)
+        if not self.bare_command_line:
+            data.pop("bare_command_line", None)
         return data
 
 

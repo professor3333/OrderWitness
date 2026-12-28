@@ -58,6 +58,8 @@ class LocalRunner:
     """Run in a writable copy of the project inside the run's temporary directory."""
     source_roots: tuple[str, ...] = ()
     """Project directories put on the import path, after the recorder."""
+    bare_command_line: bool = False
+    """Hide the runner's options from tests that read ``sys.argv``."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
@@ -73,6 +75,7 @@ class LocalRunner:
             project_environment=config.environment,
             scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
             source_roots=config.source_roots,
+            bare_command_line=config.bare_command_line,
         )
 
     def run(
@@ -145,6 +148,7 @@ class LocalRunner:
                 paths=collection_paths(requested) if requested is not None else paths,
                 disabled_plugins=self.disabled_plugins,
                 collect_only=requested is None,
+                bare_command_line=self.bare_command_line,
                 intervention_path=None if intervention is None else str(spec_path),
                 observe_path=None if observe is None else str(observe_path),
             )

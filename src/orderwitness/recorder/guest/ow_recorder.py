@@ -113,6 +113,28 @@ def pytest_addoption(parser: "pytest.Parser") -> None:
         help="Report which project attributes changed before the node named in the JSON at PATH.",
     )
 
+    group.addoption(
+        "--ow-bare-argv",
+        dest="ow_bare_argv",
+        action="store_true",
+        default=False,
+        help="Show tests a bare pytest command line, as a replay's own options are not the run's.",
+    )
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_load_initial_conftests(early_config: "pytest.Config") -> None:
+    """Hide the recorder's part of the command line before any project code can read it.
+
+    pytest took its own copy of the arguments before this, so it is not affected. A replay
+    without ``--ow-bare-argv`` leaves the command line alone, so older incidents replay as before.
+    """
+    options = early_config.known_args_namespace
+    if options.ow_bare_argv:
+        sys.argv[1:] = []
+    elif options.ow_events and not options.ow_order and not options.collectonly:
+        sys.argv[1:] = _without_own_options(sys.argv[1:])
+
 
 def pytest_configure(config: "pytest.Config") -> None:
     path = config.getoption("ow_events")
@@ -696,6 +718,23 @@ def _project_root(config: "pytest.Config") -> str:
     if root is None:
         root = getattr(config, "rootdir")  # noqa: B009 - only older pytest has this
     return os.path.realpath(str(root))
+
+
+def _without_own_options(argv: List[str]) -> List[str]:
+    """``argv`` without ``-p ow_recorder`` and the ``--ow-`` options, each as one word or two."""
+    kept: List[str] = []
+    words = iter(argv)
+    for word in words:
+        if word == "-p":
+            name = next(words, None)
+            if name != __name__:
+                kept.extend([word] if name is None else [word, name])
+        elif word.startswith("--ow-"):
+            if "=" not in word:
+                next(words, None)
+        elif word != "-p" + __name__:
+            kept.append(word)
+    return kept
 
 
 def _source_roots(root: str) -> List[str]:

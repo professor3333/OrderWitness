@@ -15,6 +15,13 @@ def test_no_source_roots_are_never_serialized_so_earlier_digests_stay_valid() ->
     assert "source_roots" not in json.loads(config().model_dump_json())
 
 
+def test_a_bare_command_line_is_serialized_only_when_asked_for() -> None:
+    assert "bare_command_line" not in config().model_dump(mode="json")
+    bare = config().model_copy(update={"bare_command_line": True})
+    assert json.loads(bare.model_dump_json())["bare_command_line"] is True
+    assert RunnerConfig.model_validate_json(bare.model_dump_json()) == bare
+
+
 def test_source_roots_keep_their_order_and_round_trip() -> None:
     declared = config("src", "libs/core")
     assert json.loads(declared.model_dump_json())["source_roots"] == ["src", "libs/core"]

@@ -74,6 +74,7 @@ def pytest_argv(
     collect_only: bool = False,
     intervention_path: str | None = None,
     observe_path: str | None = None,
+    bare_command_line: bool = False,
 ) -> list[str]:
     """pytest invocation honouring the recorder's single-token option contract.
 
@@ -91,6 +92,8 @@ def pytest_argv(
         argv.append(f"--ow-intervention={intervention_path}")
     if observe_path is not None:
         argv.append(f"--ow-observe={observe_path}")
+    if bare_command_line:
+        argv.append("--ow-bare-argv")
     if collect_only:
         argv.append("--collect-only")
     argv.append("-q")

@@ -1305,7 +1305,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 def _run_collect(args: argparse.Namespace) -> int:
     runner = replace(
-        _runner(args), source_roots=existing_source_roots(args.project, args.source_root)
+        _runner(args),
+        source_roots=existing_source_roots(args.project, args.source_root),
+        bare_command_line=True,
     )
     try:
         result = runner.collect(args.project, args.paths)

@@ -184,6 +184,7 @@ def test_the_incident_keeps_the_runs_source_roots() -> None:
     got = capture(run(passes(A), fails(V), start={**START, "source_roots": ["src"]}))
     assert got.incident is not None
     assert got.incident.runner.source_roots == ("src",)
+    assert got.incident.runner.bare_command_line is True
 
 
 def test_an_unusable_source_root_gives_no_incident() -> None:
