@@ -1,6 +1,7 @@
 """Every runner built from an incident's configuration must honour its workspace."""
 
 import argparse
+import sys
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,7 @@ import pytest
 from orderwitness.bundle.recipe import replay_recipe
 from orderwitness.bundle.replay import replay_runner
 from orderwitness.cli import _runner
+from orderwitness.console import InputError
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.incident import Workspace
 from orderwitness.verifier.service import container_runner
@@ -45,3 +47,29 @@ def test_the_cli_builds_runners_in_the_incidents_workspace(
     )
     runner = _runner(args, with_workspace(workspace).incident.runner)
     assert runner.scratch_copy is (workspace is Workspace.SCRATCH_COPY)
+
+
+def test_every_runner_gets_the_incidents_source_roots(keys: Keys, tmp_path: Path) -> None:
+    (tmp_path / "src").mkdir()
+    c = candidate()
+    config = c.incident.runner.model_copy(update={"source_roots": ("src",)})
+    rooted = c.model_copy(update={"incident": c.incident.model_copy(update={"runner": config})})
+    assert container_runner(rooted).source_roots == ("src",)
+    recipe = replay_recipe(statement(keys[1]))
+    assert recipe is not None
+    recipe = recipe.model_copy(update={"runner": config})
+    assert replay_runner(recipe, recipe.image).source_roots == ("src",)
+    image = "guest@sha256:" + "a" * 64
+    chosen = {"project": tmp_path, "container": image, "unsandboxed_local": False, "python": None}
+    assert _runner(argparse.Namespace(**chosen), config).source_roots == ("src",)
+    local = {**chosen, "container": None, "unsandboxed_local": True, "python": sys.executable}
+    assert _runner(argparse.Namespace(**local), config).source_roots == ("src",)
+
+
+def test_an_incidents_missing_source_root_is_an_input_error(tmp_path: Path) -> None:
+    config = candidate().incident.runner.model_copy(update={"source_roots": ("src",)})
+    args = argparse.Namespace(
+        container="guest", unsandboxed_local=False, project=tmp_path, python=None
+    )
+    with pytest.raises(InputError, match="source root not found in the project: src"):
+        _runner(args, config)

@@ -19,11 +19,17 @@ from pathlib import Path
 from typing import Self
 
 from orderwitness.models.handle import StateHandle
-from orderwitness.models.incident import RunnerConfig, Workspace, check_environment
+from orderwitness.models.incident import (
+    RunnerConfig,
+    Workspace,
+    check_environment,
+    check_source_roots,
+)
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox.command import (
     GuestSession,
     collection_paths,
+    import_path,
     observe_spec_text,
     order_file_text,
     pytest_argv,
@@ -50,9 +56,12 @@ class LocalRunner:
     project_environment: Mapping[str, str] = field(default_factory=dict)
     scratch_copy: bool = False
     """Run in a writable copy of the project inside the run's temporary directory."""
+    source_roots: tuple[str, ...] = ()
+    """Project directories put on the import path, after the recorder."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
+        check_source_roots(self.source_roots)
 
     @classmethod
     def for_config(cls, python: Path, config: RunnerConfig) -> Self:
@@ -63,6 +72,7 @@ class LocalRunner:
             disabled_plugins=config.disabled_plugins,
             project_environment=config.environment,
             scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
+            source_roots=config.source_roots,
         )
 
     def run(
@@ -138,7 +148,7 @@ class LocalRunner:
                 intervention_path=None if intervention is None else str(spec_path),
                 observe_path=None if observe is None else str(observe_path),
             )
-            env = self._env(plugin_dir, home)
+            env = self._env(plugin_dir, home, project)
             result = execute(argv, cwd=project, env=env, timeout_s=self.timeout_s)
             events, stream_error = read_events(events_path)
             captured = None
@@ -146,7 +156,7 @@ class LocalRunner:
                 captured = HandleState.read(state_path)
         return GuestSession(result, events, stream_error, captured=captured)
 
-    def _env(self, plugin_dir: Path, home: Path) -> dict[str, str]:
+    def _env(self, plugin_dir: Path, home: Path, project: Path) -> dict[str, str]:
         """A fixed environment: nothing is inherited from the host process."""
         return {
             "PATH": SAFE_PATH,
@@ -155,7 +165,7 @@ class LocalRunner:
             "PYTHONHASHSEED": self.hash_seed,
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONNOUSERSITE": "1",
-            "PYTHONPATH": str(plugin_dir),
+            "PYTHONPATH": import_path(str(plugin_dir), str(project), self.source_roots),
             **self.project_environment,
         }
 

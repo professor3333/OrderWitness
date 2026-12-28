@@ -253,6 +253,7 @@ def runner_config(
     disabled_plugins: Sequence[str] = (),
     environment: Mapping[str, str] | None = None,
     workspace: Workspace = Workspace.READ_ONLY,
+    source_roots: Sequence[str] = (),
 ) -> RunnerConfig:
     return RunnerConfig(
         python_version=python_version,
@@ -261,4 +262,5 @@ def runner_config(
         disabled_plugins=tuple(disabled_plugins),
         environment=dict(environment or {}),
         workspace=workspace,
+        source_roots=tuple(source_roots),
     )

@@ -29,6 +29,8 @@ _MAX_NODE_ID_LENGTH = 1024
 _ENV_NAME = re.compile(r"[A-Z_][A-Z0-9_]{0,63}")
 _MAX_ENV_VARS = 32
 _MAX_ENV_VALUE = 1024
+_MAX_SOURCE_ROOTS = 8
+_MAX_SOURCE_ROOT_LENGTH = 255
 # Names that look like credentials are denied by default; a project's test
 # configuration should never need them. PASS covers PASSWORD, PASSWD, PASSPHRASE and
 # names like DB_PASS; PWD covers DB_PWD and the shell's own PWD, which no project sets.
@@ -98,6 +100,21 @@ def check_environment(environment: Mapping[str, str]) -> dict[str, str]:
     return dict(environment)
 
 
+def check_source_roots(roots: tuple[str, ...]) -> tuple[str, ...]:
+    """Validate directories inside the project, each one plain ``PYTHONPATH`` entry."""
+    if len(roots) > _MAX_SOURCE_ROOTS:
+        raise ValueError(f"at most {_MAX_SOURCE_ROOTS} source roots may be declared")
+    if len(set(roots)) != len(roots):
+        raise ValueError("source roots must not repeat")
+    for root in roots:
+        plain = all(part not in ("", ".", "..") for part in root.split("/"))
+        if not plain or ":" in root or not root.isprintable():
+            raise ValueError(f"source root must be a plain path inside the project: {root!r}")
+        if len(root) > _MAX_SOURCE_ROOT_LENGTH:
+            raise ValueError(f"source root is longer than {_MAX_SOURCE_ROOT_LENGTH} characters")
+    return roots
+
+
 NodeId = Annotated[str, AfterValidator(_check_node_id)]
 GitSha = Annotated[str, _pattern(_GIT_SHA, "a full 40-character lowercase git SHA")]
 ImageDigest = Annotated[str, _pattern(_IMAGE_DIGEST, "an OCI digest 'sha256:<64 hex>'")]
@@ -106,6 +123,7 @@ PluginName = Annotated[str, _pattern(_PLUGIN_NAME, "a pytest plugin name")]
 RepositoryUrl = Annotated[str, _pattern(_REPOSITORY, "an https URL like https://host/owner/repo")]
 HashSeed = Annotated[str, AfterValidator(_check_hash_seed)]
 ProjectEnvironment = Annotated[dict[str, str], AfterValidator(check_environment)]
+SourceRoots = Annotated[tuple[str, ...], AfterValidator(check_source_roots)]
 
 
 class Provenance(StrEnum):
@@ -139,13 +157,17 @@ class RunnerConfig(StrictModel):
     environment: ProjectEnvironment = Field(default_factory=dict)
     """Non-secret variables the project's tests need, as its own CI set them."""
     workspace: Workspace = Workspace.READ_ONLY
+    source_roots: SourceRoots = ()
+    """Project directories on the import path besides the root, in order, such as ``src``."""
 
     @model_serializer(mode="wrap")
-    def _omit_default_workspace(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
-        """Omit the default workspace, so earlier manifests and their digests are unchanged."""
+    def _omit_later_defaults(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """Omit later fields left at their defaults, so earlier manifests keep their digests."""
         data: dict[str, Any] = handler(self)
         if self.workspace is Workspace.READ_ONLY:
             data.pop("workspace", None)
+        if not self.source_roots:
+            data.pop("source_roots", None)
         return data
 
 

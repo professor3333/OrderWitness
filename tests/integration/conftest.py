@@ -46,6 +46,12 @@ def attr_polluter(tmp_path: Path) -> Iterator[Path]:
 
 
 @pytest.fixture
+def src_layout(tmp_path: Path) -> Iterator[Path]:
+    """A read-only copy of the src_layout fixture project."""
+    yield from _read_only_copy("src_layout", tmp_path)
+
+
+@pytest.fixture
 def runner(guest: GuestInterpreter) -> LocalRunner:
     return LocalRunner(python=guest.python)
 

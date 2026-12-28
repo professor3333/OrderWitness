@@ -54,6 +54,11 @@ def collection_paths(requested: Sequence[str]) -> tuple[str, ...]:
     return tuple(dict.fromkeys(nodeid.split("::", 1)[0] for nodeid in requested))
 
 
+def import_path(first: str, project: str, source_roots: Sequence[str]) -> str:
+    """``PYTHONPATH`` for a replay: ``first``, which nothing may shadow, then the source roots."""
+    return ":".join([first, *(f"{project}/{root}" for root in source_roots)])
+
+
 def order_file_text(requested: Sequence[str]) -> str:
     return "".join(f"{nodeid}\n" for nodeid in requested)
 

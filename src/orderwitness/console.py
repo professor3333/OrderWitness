@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+import argparse
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
 
 from pydantic import ValidationError
 
+from orderwitness.models.incident import check_source_roots
 from orderwitness.telemetry.export import TraceFileError, tracing
 
 EXIT_OK = 0
@@ -20,6 +22,29 @@ EXIT_INTERRUPTED = 130
 
 class InputError(Exception):
     """The command line or its inputs were rejected; the message says why."""
+
+
+def add_source_root_option(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--source-root",
+        action="append",
+        default=[],
+        metavar="DIR",
+        help="a project directory to put on the import path, such as src for a package kept "
+        "there; repeat for more",
+    )
+
+
+def existing_source_roots(project: Path, roots: Sequence[str]) -> tuple[str, ...]:
+    """``roots`` as given, once each is a plain path to a directory in ``project``."""
+    try:
+        checked = check_source_roots(tuple(roots))
+    except ValueError as error:
+        raise InputError(str(error)) from error
+    for root in checked:
+        if not (project / root).is_dir():
+            raise InputError(f"source root not found in the project: {root}")
+    return checked
 
 
 @contextmanager

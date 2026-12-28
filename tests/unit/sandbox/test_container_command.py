@@ -179,3 +179,20 @@ def test_the_default_runs_in_the_read_only_mount() -> None:
     argv = command()
     assert "/bin/sh" not in argv
     assert "--rootdir=/workspace/project" in argv
+
+
+@pytest.mark.parametrize(
+    ("scratch_copy", "root"),
+    [(False, "/workspace/project"), (True, "/tmp/project")],  # noqa: S108 - a container path
+)
+def test_source_roots_follow_the_recorder_on_the_import_path(scratch_copy: bool, root: str) -> None:
+    runner = ContainerRunner(
+        image="guest@sha256:" + "a" * 64, scratch_copy=scratch_copy, source_roots=("src", "lib")
+    )
+    path = f"--env=PYTHONPATH=/ow/in/plugin:{root}/src:{root}/lib"
+    assert path in engine_flags(command(runner))
+
+
+def test_a_source_root_outside_the_project_is_refused() -> None:
+    with pytest.raises(ValueError, match="plain path inside the project"):
+        ContainerRunner(image="guest", source_roots=("../elsewhere",))

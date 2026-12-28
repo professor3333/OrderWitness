@@ -18,3 +18,9 @@ TWO_VICTIM_LOCATION = "test_channels.py:14"
 ATTR_POLLUTER = "test_shared.py::test_switches_to_strict_mode"
 ATTR_VICTIM = "test_shared.py::test_expects_default_mode"
 ATTR_VICTIM_LOCATION = "test_shared.py:13"
+
+# src_layout: the package lives under src/, so nothing collects unless src is on the import path.
+SRC_POLLUTER = "tests/test_greeter.py::test_the_loud_style"
+SRC_UNRELATED = "tests/test_greeter.py::test_an_unrelated_name"
+SRC_VICTIM = "tests/test_greeter.py::test_the_default_style"
+SRC_VICTIM_LOCATION = "tests/test_greeter.py:18"

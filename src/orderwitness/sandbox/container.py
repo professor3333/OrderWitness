@@ -33,12 +33,18 @@ from pathlib import Path
 from typing import Self
 
 from orderwitness.models.handle import StateHandle
-from orderwitness.models.incident import RunnerConfig, Workspace, check_environment
+from orderwitness.models.incident import (
+    RunnerConfig,
+    Workspace,
+    check_environment,
+    check_source_roots,
+)
 from orderwitness.recorder import GUEST_PLUGIN_DIR, PLUGIN_MODULE
 from orderwitness.sandbox import seccomp
 from orderwitness.sandbox.command import (
     GuestSession,
     collection_paths,
+    import_path,
     observe_spec_text,
     order_file_text,
     pytest_argv,
@@ -99,9 +105,12 @@ class ContainerRunner:
     project_environment: Mapping[str, str] = field(default_factory=dict)
     scratch_copy: bool = False
     """Run in a writable copy of the source inside the scratch tmpfs; the mount stays read-only."""
+    source_roots: tuple[str, ...] = ()
+    """Project directories put on the import path, after the recorder."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
+        check_source_roots(self.source_roots)
 
     @classmethod
     def for_config(cls, image: str, config: RunnerConfig, *, python: str = "python") -> Self:
@@ -113,6 +122,7 @@ class ContainerRunner:
             python=python,
             project_environment=config.environment,
             scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
+            source_roots=config.source_roots,
         )
 
     def run(
@@ -165,10 +175,10 @@ class ContainerRunner:
         options = ["-p", "no:cacheprovider"]
         for plugin in self.disabled_plugins:
             options += ["-p", f"no:{plugin}"]
-        options.append(f"--rootdir={SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR}")
+        options.append(f"--rootdir={self._root}")
         environment = {
             **self.environment(),
-            "PYTHONPATH": INPUT_DIR,
+            "PYTHONPATH": import_path(INPUT_DIR, self._root, self.source_roots),
             "PYTHONUNBUFFERED": "1",
             "PYTEST_ADDOPTS": shlex.join(options),
         }
@@ -345,7 +355,7 @@ class ContainerRunner:
             argv += ["/bin/sh", "-c", SCRATCH_PROLOGUE, "ow-scratch"]
         argv += pytest_argv(
             self.python,
-            rootdir=SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR,
+            rootdir=self._root,
             events_path=f"{OUTPUT_DIR}/{EVENTS_FILE}",
             order_path=None if requested is None else f"{INPUT_DIR}/order.txt",
             paths=collection_paths(requested) if requested is not None else paths,
@@ -397,6 +407,11 @@ class ContainerRunner:
         argv.append(self.image)
         return argv
 
+    @property
+    def _root(self) -> str:
+        """Where the tests run inside the container: the source mount, or its scratch copy."""
+        return SCRATCH_PROJECT if self.scratch_copy else PROJECT_DIR
+
     def environment(self) -> dict[str, str]:
         """The complete environment set inside the container, on top of the image's own."""
         return {
@@ -405,7 +420,7 @@ class ContainerRunner:
             "PYTHONHASHSEED": self.hash_seed,
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONNOUSERSITE": "1",
-            "PYTHONPATH": f"{INPUT_DIR}/plugin",
+            "PYTHONPATH": import_path(f"{INPUT_DIR}/plugin", self._root, self.source_roots),
             **self.project_environment,
         }
 
