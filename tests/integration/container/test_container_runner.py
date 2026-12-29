@@ -151,3 +151,19 @@ def test_an_observed_pair_names_the_changed_attributes_inside_containers(
     observation = receipt.observation
     assert observation is not None
     assert observation.changed == ("shared:OTHER", "shared:SETTINGS", "test_shared:SETTINGS")
+
+
+@pytest.mark.parametrize(("declared", "exit_code"), [(("ow-greeter==1.4",), 0), ((), 1)])
+def test_a_declared_package_is_seen_as_installed_in_the_container(
+    guest_image: str, tmp_path: Path, declared: tuple[str, ...], exit_code: int
+) -> None:
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "pytest.ini").write_text("[pytest]\n")
+    (project / "test_itself.py").write_text(
+        "from importlib.metadata import version\n\n\n"
+        'def test_version():\n    assert version("ow-greeter") == "1.4"\n'
+    )
+    runner = ContainerRunner(image=guest_image, distributions=declared)
+    receipt = runner.run(project, ["test_itself.py::test_version"])
+    assert receipt.exit_code == exit_code, receipt.output_tail

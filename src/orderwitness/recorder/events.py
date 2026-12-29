@@ -68,13 +68,17 @@ class SessionStart(StrictModel):
     plugins: tuple[tuple[str, str], ...]
     source_roots: tuple[str, ...] = ()
     """Project directories the interpreter started with on its import path, besides the root."""
+    distributions: tuple[str, ...] = ()
+    """The project's own packages, each ``NAME==VERSION``, as installed for the run."""
 
     @model_serializer(mode="wrap")
-    def _omit_no_source_roots(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
-        """Omit an empty list, as the recorder does, so earlier receipts keep their digests."""
+    def _omit_empty_lists(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """Omit empty lists, as the recorder does, so earlier receipts keep their digests."""
         data: dict[str, Any] = handler(self)
         if not self.source_roots:
             data.pop("source_roots", None)
+        if not self.distributions:
+            data.pop("distributions", None)
         return data
 
 

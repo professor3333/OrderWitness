@@ -11,6 +11,13 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- Projects that look up their own installed version can be replayed
+  ([ADR 0054](docs/decisions/0054-the-projects-own-metadata.md)). The recorder names the project's own installed
+  packages, the incident keeps them, and every replay shows them as installed, by name and version only.
+  `ow collect`, `ow-curate draft` and `ow-curate control` take `--installed NAME==VERSION`.
+
 ### Results
 
 - A twentieth published hosted run reproduced all 18 bundles with `ow 0.14.0` at the commit tagged `v0.14.0`

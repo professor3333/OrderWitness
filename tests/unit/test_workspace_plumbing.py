@@ -49,12 +49,14 @@ def test_the_cli_builds_runners_in_the_incidents_workspace(
     assert runner.scratch_copy is (workspace is Workspace.SCRATCH_COPY)
 
 
-def test_every_runner_gets_the_incidents_source_roots_and_command_line(
-    keys: Keys, tmp_path: Path
-) -> None:
+def test_every_runner_gets_what_the_incident_says_the_run_saw(keys: Keys, tmp_path: Path) -> None:
     (tmp_path / "src").mkdir()
     c = candidate()
-    settings = {"source_roots": ("src",), "bare_command_line": True}
+    settings = {
+        "source_roots": ("src",),
+        "distributions": ("greeter==1.0",),
+        "bare_command_line": True,
+    }
     config = c.incident.runner.model_copy(update=settings)
     rooted = c.model_copy(update={"incident": c.incident.model_copy(update={"runner": config})})
     recipe = replay_recipe(statement(keys[1]))
@@ -70,6 +72,7 @@ def test_every_runner_gets_the_incidents_source_roots_and_command_line(
         _runner(argparse.Namespace(**local), config),
     ):
         assert (runner.source_roots, runner.bare_command_line) == (("src",), True)
+        assert runner.distributions == ("greeter==1.0",)
 
 
 def test_an_incidents_missing_source_root_is_an_input_error(tmp_path: Path) -> None:

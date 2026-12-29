@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from pydantic import TypeAdapter
 
-from orderwitness.models.incident import NodeId
+from orderwitness.models.incident import NodeId, split_distribution
 from orderwitness.recorder import PLUGIN_MODULE
 from orderwitness.recorder.events import EventStreamError, RecorderEvent, parse_events
 from orderwitness.sandbox.intervention import HandleState
@@ -57,6 +58,21 @@ def collection_paths(requested: Sequence[str]) -> tuple[str, ...]:
 def import_path(first: str, project: str, source_roots: Sequence[str]) -> str:
     """``PYTHONPATH`` for a replay: ``first``, which nothing may shadow, then the source roots."""
     return ":".join([first, *(f"{project}/{root}" for root in source_roots)])
+
+
+def write_distributions(directory: Path, distributions: Sequence[str]) -> None:
+    """Metadata that says the project is installed, in a directory on the import path.
+
+    Name and version only: no files, requirements or entry points, so nothing is imported or
+    run because of it. The folder is named as an installer names it.
+    """
+    for distribution in distributions:
+        name, version = split_distribution(distribution)
+        folder = f"{re.sub(r'[-_.]+', '_', name)}-{version.replace('-', '_')}.dist-info"
+        (directory / folder).mkdir()
+        (directory / folder / "METADATA").write_text(
+            f"Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n", encoding="utf-8"
+        )
 
 
 def order_file_text(requested: Sequence[str]) -> str:

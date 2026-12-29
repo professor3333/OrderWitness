@@ -33,9 +33,11 @@ from orderwitness.console import (
     EXIT_OK,
     EXIT_USAGE,
     InputError,
+    add_installed_option,
     add_source_root_option,
     describe,
     existing_source_roots,
+    installed_distributions,
     traced,
 )
 from orderwitness.context.rank import TIER_LABELS, RankedTest, rank_predecessors, victim_names
@@ -281,6 +283,7 @@ def _add_collect_parser(commands: argparse._SubParsersAction[argparse.ArgumentPa
     )
     _add_isolation_args(collect)
     add_source_root_option(collect)
+    add_installed_option(collect)
     collect.add_argument("paths", nargs="*", help="project-relative paths to collect")
 
 
@@ -1307,6 +1310,7 @@ def _run_collect(args: argparse.Namespace) -> int:
     runner = replace(
         _runner(args),
         source_roots=existing_source_roots(args.project, args.source_root),
+        distributions=installed_distributions(args.installed),
         bare_command_line=True,
     )
     try:

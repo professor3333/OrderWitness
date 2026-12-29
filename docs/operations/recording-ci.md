@@ -41,6 +41,10 @@ reviewed:
   `PYTHONPATH`. Replays do not install the project, so the recorder names the project directories the run imported from
   and the incident keeps them ([ADR 0050](../decisions/0050-source-roots.md)). A regular install imports a copy from
   `site-packages`, which no replay has. This needs the recorder of 0.13.0 or later.
+- **A project that looks up its own installed version** also needs `pip install .` or `pip install -e .` in the job. The
+  recorder notes the name and version, and replays show the package as installed
+  ([ADR 0054](../decisions/0054-the-projects-own-metadata.md)). This needs a recorder newer than 0.14.0's. A pytest
+  plugin the project registers through its own entry point is not loaded in a replay.
 - **Tests that read `sys.argv` do not see the recorder.** It removes its own options before the project's code loads, and
   replays of the captured incident show such tests a bare command line
   ([ADR 0051](../decisions/0051-command-line-tests-see.md)). This also needs the recorder of 0.13.0 or later.

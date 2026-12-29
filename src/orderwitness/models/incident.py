@@ -31,6 +31,11 @@ _MAX_ENV_VARS = 32
 _MAX_ENV_VALUE = 1024
 _MAX_SOURCE_ROOTS = 8
 _MAX_SOURCE_ROOT_LENGTH = 255
+_DISTRIBUTION = re.compile(
+    r"(?P<name>[A-Za-z0-9](?:[A-Za-z0-9._-]{0,126}[A-Za-z0-9])?)"
+    r"==(?P<version>[A-Za-z0-9][A-Za-z0-9.!+_-]{0,63})"
+)
+_MAX_DISTRIBUTIONS = 64
 # Names that look like credentials are denied by default; a project's test
 # configuration should never need them. PASS covers PASSWORD, PASSWD, PASSPHRASE and
 # names like DB_PASS; PWD covers DB_PWD and the shell's own PWD, which no project sets.
@@ -100,6 +105,24 @@ def check_environment(environment: Mapping[str, str]) -> dict[str, str]:
     return dict(environment)
 
 
+def split_distribution(distribution: str) -> tuple[str, str]:
+    """The name and version of ``NAME==VERSION``."""
+    match = _DISTRIBUTION.fullmatch(distribution)
+    if match is None:
+        raise ValueError(f"an installed distribution must be NAME==VERSION: {distribution!r}")
+    return match["name"], match["version"]
+
+
+def check_distributions(distributions: tuple[str, ...]) -> tuple[str, ...]:
+    """Validate the project's own distributions: one version each, by normalized name."""
+    if len(distributions) > _MAX_DISTRIBUTIONS:
+        raise ValueError(f"at most {_MAX_DISTRIBUTIONS} installed distributions may be declared")
+    names = [re.sub(r"[-_.]+", "-", split_distribution(d)[0]).lower() for d in distributions]
+    if len(set(names)) != len(names):
+        raise ValueError("installed distributions must not repeat a name")
+    return distributions
+
+
 def check_source_roots(roots: tuple[str, ...]) -> tuple[str, ...]:
     """Validate directories inside the project, each one plain ``PYTHONPATH`` entry."""
     if len(roots) > _MAX_SOURCE_ROOTS:
@@ -124,6 +147,7 @@ RepositoryUrl = Annotated[str, _pattern(_REPOSITORY, "an https URL like https://
 HashSeed = Annotated[str, AfterValidator(_check_hash_seed)]
 ProjectEnvironment = Annotated[dict[str, str], AfterValidator(check_environment)]
 SourceRoots = Annotated[tuple[str, ...], AfterValidator(check_source_roots)]
+Distributions = Annotated[tuple[str, ...], AfterValidator(check_distributions)]
 
 
 class Provenance(StrEnum):
@@ -160,6 +184,9 @@ class RunnerConfig(StrictModel):
     source_roots: SourceRoots = ()
     """Project directories on the import path besides the root, in order, such as ``src``."""
 
+    distributions: Distributions = ()
+    """The project's own packages as installed in the run, each ``NAME==VERSION`` (ADR 0054)."""
+
     bare_command_line: bool = False
     """Whether tests see a bare ``pytest`` in ``sys.argv``, or the runner's options (ADR 0051)."""
 
@@ -171,6 +198,8 @@ class RunnerConfig(StrictModel):
             data.pop("workspace", None)
         if not self.source_roots:
             data.pop("source_roots", None)
+        if not self.distributions:
+            data.pop("distributions", None)
         if not self.bare_command_line:
             data.pop("bare_command_line", None)
         return data

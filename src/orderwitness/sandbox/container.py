@@ -36,6 +36,7 @@ from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import (
     RunnerConfig,
     Workspace,
+    check_distributions,
     check_environment,
     check_source_roots,
 )
@@ -51,6 +52,7 @@ from orderwitness.sandbox.command import (
     read_events,
     validate_order,
     validate_paths,
+    write_distributions,
 )
 from orderwitness.sandbox.intervention import HandleState, Intervention
 from orderwitness.sandbox.process import Execution, execute
@@ -107,12 +109,15 @@ class ContainerRunner:
     """Run in a writable copy of the source inside the scratch tmpfs; the mount stays read-only."""
     source_roots: tuple[str, ...] = ()
     """Project directories put on the import path, after the recorder."""
+    distributions: tuple[str, ...] = ()
+    """The project's own packages, each ``NAME==VERSION``, that tests see as installed."""
     bare_command_line: bool = False
     """Hide the runner's options from tests that read ``sys.argv``."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
         check_source_roots(self.source_roots)
+        check_distributions(self.distributions)
 
     @classmethod
     def for_config(cls, image: str, config: RunnerConfig, *, python: str = "python") -> Self:
@@ -125,6 +130,7 @@ class ContainerRunner:
             project_environment=config.environment,
             scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
             source_roots=config.source_roots,
+            distributions=config.distributions,
             bare_command_line=config.bare_command_line,
         )
 
@@ -192,6 +198,7 @@ class ContainerRunner:
             outputs = guest_outputs(scratch, ())
             for filename, content in files.items():
                 (inputs / filename).write_bytes(content)
+            write_distributions(inputs, self.distributions)
             command = self._isolated(name, project, inputs, outputs, environment)
             if self.scratch_copy:
                 command += ["/bin/sh", "-c", SCRATCH_PROLOGUE, "ow-scratch"]
@@ -277,6 +284,7 @@ class ContainerRunner:
             inputs = scratch / "in"
             (inputs / "plugin").mkdir(parents=True)
             shutil.copy2(GUEST_PLUGIN_DIR / f"{PLUGIN_MODULE}.py", inputs / "plugin")
+            write_distributions(inputs / "plugin", self.distributions)
             if requested is not None:
                 (inputs / "order.txt").write_text(order_file_text(requested), encoding="utf-8")
             capture = intervention is not None and intervention.mode == "capture"

@@ -12,6 +12,8 @@ lands.
 - [x] Polluter search: order-preserving delta debugging, and opt-in ranked search from a static reading
 - [x] Projects that keep their package under `src/`: a recorded run names the directories it imported from, and replays
   use them ([ADR 0050](decisions/0050-source-roots.md))
+- [x] Projects that look up their own installed version: a recorded run names their packages, and replays show them as
+  installed ([ADR 0054](decisions/0054-the-projects-own-metadata.md))
 - [x] Five-arm mechanism verification, for environment variables and module attributes holding plain data
 - [x] Independent signing verifier, and offline-replayable evidence bundles with a review log
 - [x] Pre-registered screening of the iPFlakies dataset: 154 repositories screened, 71 reproduced, every outcome

@@ -32,6 +32,7 @@ import time
 import traceback
 from types import ModuleType, TracebackType
 from typing import IO, TYPE_CHECKING, Any, Dict, Generator, List, Optional, Set, Tuple
+from urllib.parse import unquote, urlsplit
 
 import pytest
 
@@ -46,6 +47,10 @@ _ENV_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,127}")
 _DOTTED = r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*"
 _ATTR_NAME = re.compile(_DOTTED + ":" + _DOTTED)
 _MAX_ATTR_NAME = 256
+_DISTRIBUTION = re.compile(
+    r"[A-Za-z0-9](?:[A-Za-z0-9._-]{0,126}[A-Za-z0-9])?==[A-Za-z0-9][A-Za-z0-9.!+_-]{0,63}"
+)
+"""The controller's form of an installed distribution (``models/incident.py``)."""
 _MAX_VALUE_BYTES = 64 * 1024
 _MAX_DEPTH = 32
 _MAX_NODES = 32 * 1024
@@ -175,9 +180,11 @@ class Recorder:
         if spec is not None and spec["mode"] in ("restore", "capture") and spec["kind"] == "env":
             self._snapshot = _env_state(spec["name"])
         roots = _source_roots(self._root)
+        installed = _own_distributions(self._root)
         self._emit(
             "session_start",
             **({"source_roots": roots} if roots else {}),
+            **({"distributions": installed} if installed else {}),
             recorder_version=RECORDER_VERSION,
             python=platform.python_version(),
             pytest=pytest.__version__,
@@ -809,6 +816,63 @@ def _source_roots(root: str) -> List[str]:
         if name not in found and not any(part in _THIRD_PARTY_DIRS for part in parts):
             found.append(name)
     return found
+
+
+def _own_distributions(root: str) -> List[str]:
+    """The project's own packages that the run saw as installed, each ``NAME==VERSION``.
+
+    An installer notes in ``direct_url.json`` the directory it installed from. An older editable
+    install leaves an ``.egg-info`` folder in the checkout instead. As for the interpreter, the
+    first one on the path wins.
+    """
+    found: Dict[str, str] = {}
+    for entry in _STARTING_PATH:
+        path = os.path.realpath(entry)
+        try:
+            names = sorted(os.listdir(path))
+        except OSError:
+            continue
+        own = path == root or _inside(path, root)
+        for name in names:
+            folder = os.path.join(path, name)
+            if name.endswith(".dist-info") and _installed_from(folder, root):
+                stated = _name_and_version(os.path.join(folder, "METADATA"))
+            elif own and name.endswith(".egg-info"):
+                stated = _name_and_version(os.path.join(folder, "PKG-INFO"))
+            else:
+                continue
+            if stated is not None:
+                found.setdefault(re.sub(r"[-_.]+", "-", stated.split("==")[0]).lower(), stated)
+    return list(found.values())
+
+
+def _installed_from(dist_info: str, root: str) -> bool:
+    """Whether an installer built this distribution from a directory of the project."""
+    try:
+        with open(os.path.join(dist_info, "direct_url.json"), encoding="utf-8") as handle:
+            url = urlsplit(json.load(handle)["url"])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+    if url.scheme != "file":
+        return False
+    path = os.path.realpath(unquote(url.path))
+    return path == root or _inside(path, root)
+
+
+def _name_and_version(path: str) -> Optional[str]:
+    """``NAME==VERSION`` from a metadata file's headers; nothing when it does not state both."""
+    fields: Dict[str, str] = {}
+    try:
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if not line.strip():
+                    break
+                key, _, value = line.partition(":")
+                fields.setdefault(key.lower(), value.strip())
+    except OSError:
+        return None
+    stated = "{}=={}".format(fields.get("name", ""), fields.get("version", ""))
+    return stated if _DISTRIBUTION.fullmatch(stated) else None
 
 
 def _inside(path: str, directory: str) -> bool:

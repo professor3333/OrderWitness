@@ -191,3 +191,9 @@ def test_an_unusable_source_root_gives_no_incident() -> None:
     got = capture(run(passes(A), fails(V), start={**START, "source_roots": ["a:b"]}))
     assert got.code is CaptureCode.INVALID_INCIDENT
     assert "source_roots" in got.reason
+
+
+def test_the_incident_keeps_the_projects_own_installed_packages() -> None:
+    got = capture(run(passes(A), fails(V), start={**START, "distributions": ["greeter==1.0"]}))
+    assert got.incident is not None
+    assert got.incident.runner.distributions == ("greeter==1.0",)

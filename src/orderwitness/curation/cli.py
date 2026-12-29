@@ -21,9 +21,11 @@ from orderwitness.console import (
     EXIT_OK,
     EXIT_USAGE,
     InputError,
+    add_installed_option,
     add_source_root_option,
     describe,
     existing_source_roots,
+    installed_distributions,
 )
 from orderwitness.curation.controls import ControlKind, ControlReport, draft_control
 from orderwitness.curation.incident import DEFAULT_UNRELATED, DraftStatus, draft_incident
@@ -205,6 +207,7 @@ def _add_drafting_arguments(parser: argparse.ArgumentParser) -> None:
         help="run the tests in a writable copy of the source; recorded in the incident",
     )
     add_source_root_option(parser)
+    add_installed_option(parser)
     parser.add_argument(
         "--timeout",
         type=float,
@@ -292,6 +295,7 @@ def _drafting_config(args: argparse.Namespace) -> RunnerConfig:
         environment=environment,
         workspace=Workspace.SCRATCH_COPY if args.scratch_copy else Workspace.READ_ONLY,
         source_roots=existing_source_roots(args.project, args.source_root),
+        distributions=installed_distributions(args.installed),
     )
 
 

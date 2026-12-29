@@ -121,7 +121,8 @@ run time. Killed and removed on timeout, and the image ID is recorded on every r
 writable scratch copy of the source in the run's bounded tmpfs, so tests that write into their working directory work
 while the source stays read-only. An incident also names its source roots, such as `src`, which go on the import path
 after the recorder, because the guest never installs the project
-([ADR 0050](decisions/0050-source-roots.md)).
+([ADR 0050](decisions/0050-source-roots.md)). For the same reason it can name the project's own packages, which tests
+then see as installed, by name and version only ([ADR 0054](decisions/0054-the-projects-own-metadata.md)).
 
 **Local runner.** The same protocol in a fresh local process with a fixed environment, for trusted projects.
 

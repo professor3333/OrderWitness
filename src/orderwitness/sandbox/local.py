@@ -22,6 +22,7 @@ from orderwitness.models.handle import StateHandle
 from orderwitness.models.incident import (
     RunnerConfig,
     Workspace,
+    check_distributions,
     check_environment,
     check_source_roots,
 )
@@ -36,6 +37,7 @@ from orderwitness.sandbox.command import (
     read_events,
     validate_order,
     validate_paths,
+    write_distributions,
 )
 from orderwitness.sandbox.intervention import HandleState, Intervention
 from orderwitness.sandbox.process import execute
@@ -58,12 +60,15 @@ class LocalRunner:
     """Run in a writable copy of the project inside the run's temporary directory."""
     source_roots: tuple[str, ...] = ()
     """Project directories put on the import path, after the recorder."""
+    distributions: tuple[str, ...] = ()
+    """The project's own packages, each ``NAME==VERSION``, that tests see as installed."""
     bare_command_line: bool = False
     """Hide the runner's options from tests that read ``sys.argv``."""
 
     def __post_init__(self) -> None:
         check_environment(self.project_environment)
         check_source_roots(self.source_roots)
+        check_distributions(self.distributions)
 
     @classmethod
     def for_config(cls, python: Path, config: RunnerConfig) -> Self:
@@ -75,6 +80,7 @@ class LocalRunner:
             project_environment=config.environment,
             scratch_copy=config.workspace is Workspace.SCRATCH_COPY,
             source_roots=config.source_roots,
+            distributions=config.distributions,
             bare_command_line=config.bare_command_line,
         )
 
@@ -118,6 +124,7 @@ class LocalRunner:
             plugin_dir = scratch / "plugin"
             plugin_dir.mkdir()
             shutil.copy2(GUEST_PLUGIN_DIR / f"{PLUGIN_MODULE}.py", plugin_dir)
+            write_distributions(plugin_dir, self.distributions)
             home = scratch / "home"
             home.mkdir()
             events_path = scratch / "events.jsonl"

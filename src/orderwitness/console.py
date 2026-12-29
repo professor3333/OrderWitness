@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from orderwitness.models.incident import check_source_roots
+from orderwitness.models.incident import check_distributions, check_source_roots
 from orderwitness.telemetry.export import TraceFileError, tracing
 
 EXIT_OK = 0
@@ -33,6 +33,25 @@ def add_source_root_option(parser: argparse.ArgumentParser) -> None:
         help="a project directory to put on the import path, such as src for a package kept "
         "there; repeat for more",
     )
+
+
+def add_installed_option(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--installed",
+        action="append",
+        default=[],
+        metavar="NAME==VERSION",
+        help="let tests see the project's own package as installed, by name and version only, "
+        "for code that looks itself up; repeat for more",
+    )
+
+
+def installed_distributions(distributions: Sequence[str]) -> tuple[str, ...]:
+    """``distributions`` as given, once each is one ``NAME==VERSION``."""
+    try:
+        return check_distributions(tuple(distributions))
+    except ValueError as error:
+        raise InputError(str(error)) from error
 
 
 def existing_source_roots(project: Path, roots: Sequence[str]) -> tuple[str, ...]:
