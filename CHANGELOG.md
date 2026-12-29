@@ -18,8 +18,12 @@ projects.
   bundles are published, and `make reproduce` now replays a `src/` project
   ([verdicts](results/signed/README.md)).
 
+- Projects with a pytest older than 3.5 can run: the recorder adds the `--rootdir` option that such a version lacks. CI
+  now tests the recorder with pytest 3.0.3 too ([ADR 0052](docs/decisions/0052-pytest-before-rootdir.md)).
+
 ### Fixed
 
+- Under pytest before 3.9, a run the recorder refuses ends with status 4, as documented, not with an internal error.
 - The evaluation page's count of signed verdicts left out the case study's and the `src/` project's first claim.
 
 ### Results

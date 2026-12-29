@@ -6,8 +6,8 @@ incident ([ADR 0033](../decisions/0033-captured-incidents.md)). This guide is fo
 
 ## 1. Run the job's tests with the recorder
 
-The recorder is one file with no dependencies, written for Python 3.6 and later. CI tests it with pytest 4.6 and 6.2,
-and it has run with pytest as old as 3.5. It runs under the project's own interpreter, so nothing else from
+The recorder is one file with no dependencies, written for Python 3.6 and later. The release pinned
+below has run with pytest as old as 3.5. It runs under the project's own interpreter, so nothing else from
 OrderWitness is installed into the job. Fetch the copy from a release tag and check its SHA-256, so the job runs
 exactly the file that was reviewed:
 

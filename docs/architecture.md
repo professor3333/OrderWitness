@@ -75,7 +75,7 @@ Grouped in the order an incident meets them:
 
 **Recorder.** A dependency-free pytest plugin that runs inside the guest. It records the actual order, every phase
 outcome and a normalized failure signature, and enforces an exact order or refuses to run. Messages are hashed, never
-exported. Tested in CI under Python 3.8 (pytest 4.6 and 6.2) and 3.12 (pytest 9), and run unchanged on Python 3.6
+exported. Tested in CI under Python 3.8 (pytest 3.0, 4.6 and 6.2) and 3.12 (pytest 9), and run unchanged on Python 3.6
 (pytest 5.2) in a real project.
 
 **Capture.** `ow capture` turns the recorder's stream from a project's own whole serial run, such as a red CI job,
