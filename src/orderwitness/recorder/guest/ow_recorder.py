@@ -10,7 +10,7 @@ interpreter, which can be much older than the controller's. It must stay
 standard-library only, keep Python 3.6-compatible syntax (no
 ``from __future__ import annotations``, no walrus operator, no builtin generics
 or ``X | Y`` in annotations, string annotations for pytest types) and rely only
-on hooks available since pytest 4.6. It must never import ``orderwitness``.
+on hooks available since pytest 3.0. It must never import ``orderwitness``.
 
 Invocation contract: pass options as ``--ow-events=PATH``, ``--ow-order=PATH``,
 ``--ow-intervention=PATH`` and ``--ow-observe=PATH`` (one token each) together
@@ -31,9 +31,12 @@ import sys
 import time
 import traceback
 from types import ModuleType, TracebackType
-from typing import IO, Any, Dict, Generator, List, Optional, Set, Tuple
+from typing import IO, TYPE_CHECKING, Any, Dict, Generator, List, Optional, Set, Tuple
 
 import pytest
+
+if TYPE_CHECKING:
+    from typing import NoReturn  # not in Python 3.6.0 and 3.6.1
 
 RECORDER_VERSION = 1
 MAX_MESSAGE_CHARS = 4096
@@ -120,16 +123,27 @@ def pytest_addoption(parser: "pytest.Parser") -> None:
         default=False,
         help="Show tests a bare pytest command line, as a replay's own options are not the run's.",
     )
+    if _pytest_before(3, 5):
+        group.addoption(
+            "--rootdir",
+            dest="rootdir",
+            default=None,
+            metavar="PATH",
+            help="The root directory, as pytest 3.5 and later take it.",
+        )
 
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_load_initial_conftests(early_config: "pytest.Config") -> None:
-    """Hide the recorder's part of the command line before any project code can read it.
+    """Settle the root directory and the command line before any project code can read them.
 
-    pytest took its own copy of the arguments before this, so it is not affected. A replay
-    without ``--ow-bare-argv`` leaves the command line alone, so older incidents replay as before.
+    Hiding the recorder's part of the command line does not affect pytest, which took its own copy
+    of the arguments before this. A replay without ``--ow-bare-argv`` leaves the command line
+    alone, so older incidents replay as before.
     """
     options = early_config.known_args_namespace
+    if _pytest_before(3, 5) and options.rootdir:
+        _set_rootdir(early_config, options.rootdir)
     if options.ow_bare_argv:
         sys.argv[1:] = []
     elif options.ow_events and not options.ow_order and not options.collectonly:
@@ -270,7 +284,8 @@ class Recorder:
         if missing or duplicates or not requested:
             items[:] = []
             self._emit_collection(collected, requested, items, missing, duplicates)
-            pytest.exit("ow-recorder: requested order cannot be run exactly", returncode=4)
+            session.exitstatus = 4  # what pytest before 3.9 reports to pytest_sessionfinish
+            _refuse("requested order cannot be run exactly")
 
         wanted = set(requested)
         deselected = [item for item in items if item.nodeid not in wanted]
@@ -328,7 +343,7 @@ def _read_intervention(path: Optional[str]) -> Optional[Dict[str, Any]]:
     with open(path, encoding="utf-8") as handle:
         spec = json.load(handle)
     if not isinstance(spec, dict):
-        pytest.exit("ow-recorder: invalid intervention spec", returncode=4)
+        _refuse("invalid intervention spec")
     mode, name, kind = spec.get("mode"), spec.get("name"), spec.get("kind")
     valid = (
         mode in _MODES
@@ -345,7 +360,7 @@ def _read_intervention(path: Optional[str]) -> Optional[Dict[str, Any]]:
         and (mode == "restore" or isinstance(spec.get("state_path"), str))
     )
     if not valid:
-        pytest.exit("ow-recorder: invalid intervention spec", returncode=4)
+        _refuse("invalid intervention spec")
     return spec
 
 
@@ -357,7 +372,7 @@ def _read_observe(path: Optional[str]) -> Optional[str]:
         spec = json.load(handle)
     node = spec.get("node") if isinstance(spec, dict) else None
     if not isinstance(node, str) or not node or set(spec) != {"node"}:
-        pytest.exit("ow-recorder: invalid observe spec", returncode=4)
+        _refuse("invalid observe spec")
     return node
 
 
@@ -711,6 +726,26 @@ def _read_state(path: str) -> Dict[str, Any]:
     if not isinstance(state, dict) or not isinstance(state.get("present"), bool):
         raise ValueError("ow-recorder: invalid state file")
     return state
+
+
+def _pytest_before(major: int, minor: int) -> bool:
+    """3.5 brought ``--rootdir``, and 3.9 the ``returncode`` of ``pytest.exit``."""
+    first, second = pytest.__version__.split(".")[:2]
+    return (int(first), int(second)) < (major, minor)
+
+
+def _refuse(message: str) -> "NoReturn":
+    """End the run before any test, with pytest's usage-error status, 4."""
+    if _pytest_before(3, 9):
+        raise pytest.UsageError("ow-recorder: " + message)
+    pytest.exit("ow-recorder: " + message, returncode=4)
+
+
+def _set_rootdir(config: Any, path: str) -> None:
+    """Do what pytest 3.5 does with ``--rootdir``: keep the ini file it found, replace the root."""
+    if not os.path.isdir(path):
+        raise pytest.UsageError("--rootdir is not a directory: " + path)
+    config.rootdir = type(config.rootdir)(path)
 
 
 def _project_root(config: "pytest.Config") -> str:
