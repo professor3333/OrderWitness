@@ -11,15 +11,23 @@ projects.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-29
+
 ### Added
 
 - A recipe for ColonyScanalyser, whose package lives only under `src/`, and two evidence bundles from it: a counter on a
   class, signed as mechanism supported, and a near-miss control declared beforehand, signed as order witness only. 18
   bundles are published, and `make reproduce` now replays a `src/` project
   ([verdicts](results/signed/README.md)).
-
 - Projects with a pytest older than 3.5 can run: the recorder adds the `--rootdir` option that such a version lacks. CI
   now tests the recorder with pytest 3.0.3 too ([ADR 0052](docs/decisions/0052-pytest-before-rootdir.md)).
+
+### Changed
+
+- An incident captured by an earlier release, under a pytest older than 4.0 and with tests in plain classes, has to be
+  captured again: it holds the older test names, so its replays now stop before any test runs
+  ([ADR 0053](docs/decisions/0053-one-form-of-node-id.md)).
+- The guide to recording a CI run fetches the 0.14.0 recorder.
 
 ### Fixed
 
@@ -880,7 +888,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.14.0
 [0.13.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.13.0
 [0.12.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.12.0
 [0.11.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.11.0

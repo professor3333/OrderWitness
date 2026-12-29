@@ -6,17 +6,17 @@ incident ([ADR 0033](../decisions/0033-captured-incidents.md)). This guide is fo
 
 ## 1. Run the job's tests with the recorder
 
-The recorder is one file with no dependencies, written for Python 3.6 and later. The release pinned
-below has run with pytest as old as 3.5. It runs under the project's own interpreter, so nothing else from
-OrderWitness is installed into the job. Fetch the copy from a release tag and check its SHA-256, so the job runs
-exactly the file that was reviewed:
+The recorder is one file with no dependencies, written for Python 3.6 and later. CI tests it with pytest 3.0, 4.6 and
+6.2, and with a current one. It runs under the project's own interpreter, so nothing else from OrderWitness is installed
+into the job. Fetch the copy from a release tag and check its SHA-256, so the job runs exactly the file that was
+reviewed:
 
 ```yaml
       - name: Fetch the OrderWitness recorder
         run: |
           curl -fsSL -o "$RUNNER_TEMP/ow_recorder.py" \
-            https://raw.githubusercontent.com/professor3333/OrderWitness/v0.13.0/src/orderwitness/recorder/guest/ow_recorder.py
-          echo "06059daf7fefc3810d21992cb841b8f5fce14db254e481e1d6315f1f1ddf29a4  $RUNNER_TEMP/ow_recorder.py" \
+            https://raw.githubusercontent.com/professor3333/OrderWitness/v0.14.0/src/orderwitness/recorder/guest/ow_recorder.py
+          echo "12c177984ea8eeaea6dcb4915b3ba8029f958f16daea04342d24243dc301f9f2  $RUNNER_TEMP/ow_recorder.py" \
             | sha256sum --check -
 
       - name: Test
