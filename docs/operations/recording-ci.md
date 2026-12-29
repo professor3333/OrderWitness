@@ -15,8 +15,8 @@ reviewed:
       - name: Fetch the OrderWitness recorder
         run: |
           curl -fsSL -o "$RUNNER_TEMP/ow_recorder.py" \
-            https://raw.githubusercontent.com/professor3333/OrderWitness/v0.14.0/src/orderwitness/recorder/guest/ow_recorder.py
-          echo "12c177984ea8eeaea6dcb4915b3ba8029f958f16daea04342d24243dc301f9f2  $RUNNER_TEMP/ow_recorder.py" \
+            https://raw.githubusercontent.com/professor3333/OrderWitness/v0.15.0/src/orderwitness/recorder/guest/ow_recorder.py
+          echo "260a5879c3d56dd56ddd56a02e5820ba0a5ae35c0bf2cf95520a2df853a7aa75  $RUNNER_TEMP/ow_recorder.py" \
             | sha256sum --check -
 
       - name: Test
@@ -43,7 +43,7 @@ reviewed:
   `site-packages`, which no replay has. This needs the recorder of 0.13.0 or later.
 - **A project that looks up its own installed version** also needs `pip install .` or `pip install -e .` in the job. The
   recorder notes the name and version, and replays show the package as installed
-  ([ADR 0054](../decisions/0054-the-projects-own-metadata.md)). This needs a recorder newer than 0.14.0's. A pytest
+  ([ADR 0054](../decisions/0054-the-projects-own-metadata.md)). This needs the recorder of 0.15.0 or later. A pytest
   plugin the project registers through its own entry point is not loaded in a replay.
 - **Tests that read `sys.argv` do not see the recorder.** It removes its own options before the project's code loads, and
   replays of the captured incident show such tests a bare command line

@@ -30,7 +30,7 @@ folder in the checkout. `ow capture` copies the list into the incident. Every ot
   project's own requirements, files or console scripts work. Entry points name code that a replay would then run, and
   no screened project was blocked by this, so it needs its own decision.
 - An incident without such packages is written as before, so every published digest stays valid.
-- Capturing this needs the recorder of the release after 0.14.0. Screening outcomes stay as recorded.
+- Capturing this needs the recorder of 0.15.0 or later. Screening outcomes stay as recorded.
   The [repeated attempts](../../results/own-metadata/README.md) are a secondary analysis.
 
 ## Alternatives considered

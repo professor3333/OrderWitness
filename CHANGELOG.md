@@ -11,6 +11,8 @@ projects.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-29
+
 ### Added
 
 - Projects that look up their own installed version can be replayed
@@ -910,7 +912,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.15.0
 [0.14.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.14.0
 [0.13.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.13.0
 [0.12.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.12.0
