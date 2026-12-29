@@ -429,7 +429,9 @@ added to ADR 0008 before the drafts.
   ([ADR 0052](../../docs/decisions/0052-pytest-before-rootdir.md)), and these outcomes stay as recorded. Tried again,
   [three of the six confirm](../old-pytest/README.md);
 - a longer replay limit for suites whose orders take 15 seconds or more (#32, #33);
-- mapping old pytest node IDs (#48, #107);
+- mapping old pytest node IDs (#48, #107). The recorder now uses one form
+  ([ADR 0053](../../docs/decisions/0053-one-form-of-node-id.md)), and these outcomes stay as recorded. Tried again,
+  [#107 confirms](../old-node-ids/README.md);
 - installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only
   under `src/` (#102). The second now has source roots
   ([ADR 0050](../../docs/decisions/0050-source-roots.md)), and #102's outcome stays as recorded;

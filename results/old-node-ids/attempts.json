@@ -1,0 +1,72 @@
+{
+  "commit": "effd4dd",
+  "ran_at": "2026-12-29T04:05:31Z",
+  "attempts": [
+    {
+      "position": 48,
+      "url": "https://github.com/willvousden/ptemcee",
+      "revision": "a411be2e29e39585212c92acea1893f955aa9be8",
+      "pytest_version": "3.8.0",
+      "image": "sha256:f9289a151daf33624690cb439240a344c62ca06bbcaff8dfcc6acc9b206fa09d",
+      "pairs": [
+        {
+          "victim": "ptemcee/tests.py::Tests::test_inf_logprob",
+          "polluter": "ptemcee/tests.py::Tests::test_inf_nan_params",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "ptemcee/tests.py::Tests::test_inf_logprob",
+          "polluter": "ptemcee/tests.py::Tests::test_prior_support",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        }
+      ]
+    },
+    {
+      "position": 107,
+      "url": "https://github.com/ljvmiranda921/pyswarms",
+      "revision": "08756526f39699eef28e515cac2ead17cef55710",
+      "pytest_version": "3.7.1",
+      "image": "sha256:859e41a67c24254993379ad086e6845fb45013b051e736e92ad3a7e2ee3b3106",
+      "pairs": [
+        {
+          "victim": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[GeneralOptimizerPSO]",
+          "polluter": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[GlobalBestPSO]",
+          "polluter": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]",
+          "polluter": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "position": 135,
+      "url": "https://github.com/michaelpb/stowage",
+      "revision": "7c619be755b9b73fd202367bcf9014472f318834",
+      "pytest_version": "3.1.2",
+      "image": "sha256:e82650eaea586ac11a508c7dce8784ead4b20f3e474ec5f3c6d6e23d212e81d1",
+      "pairs": [
+        {
+          "victim": "test/test_stowage.py::TestPathGenerators::test_directory_walk",
+          "polluter": "test/test_stowage.py::TestPathGenerators::test_partially_needed_symlink_walk",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "test/test_stowage.py::TestPathGenerators::test_needed_symlink_walk",
+          "polluter": "test/test_stowage.py::TestPathGenerators::test_partially_needed_symlink_walk",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        }
+      ]
+    }
+  ]
+}

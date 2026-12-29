@@ -46,6 +46,7 @@ filters, and checks each verdict's signature when it is built.
 | [`case-studies/`](case-studies/README.md) | Verdicts signed to illustrate the case studies, such as wcraas_common's partial verdict |
 | [`source-roots/`](source-roots/README.md) | A `src/` project that could not collect in screening, confirmed and signed once incidents could name source roots |
 | [`old-pytest/`](old-pytest/README.md) | Six projects whose pytest predates `--rootdir`, tried again once the recorder could add it: three confirmed, one mechanism signed |
+| [`old-node-ids/`](old-node-ids/README.md) | Three projects whose pytest names tests `Class::()::method`, tried again once the recorder used one form: one confirmed |
 
 ## The job loop
 

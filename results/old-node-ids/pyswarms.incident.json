@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/ljvmiranda921/pyswarms",
+  "revision": "08756526f39699eef28e515cac2ead17cef55710",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "3.7.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/backend/topology/test_star.py::TestStarTopology::test_compute_velocity_return_values[None-True]",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer3]",
+    "tests/utils/functions/test_singleobj_dims.py::test_matyas_dim_fail",
+    "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+    "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_delannoy_numbers[2-1]",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_train_history[optimizer_history2-cost_history-expected_shape0]",
+    "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_neighbor_idx[True]",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_ftol_iter_effect[optimizer1]",
+    "tests/backend/topology/test_random.py::TestRandomTopology::test_input_swarm[2-swarm1-True]",
+    "tests/optimizers/test_global_best.py::TestGlobalBestOptimizer::test_reset_default_values",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer1]",
+    "tests/backend/topology/test_random.py::TestRandomTopology::test_compute_gbest_return_values[2-1-True]",
+    "tests/backend/test_operators.py::TestComputeVelocity::test_missing_kwargs[invert-options0]",
+    "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[GeneralOptimizerPSO]"
+  ],
+  "victim": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[GeneralOptimizerPSO]",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "pyswarms/base/base_single.py:107",
+    "message_fingerprint": "524663ddba5ff20f094e09efeca87713ae49b3e120a7c92ba382c08c24c078c8"
+  },
+  "provenance": "reconstructed"
+}

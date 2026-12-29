@@ -1476,6 +1476,30 @@ def test_the_old_pytest_claims_got_one_mechanism_and_one_untested_transfer() -> 
     assert transfers == ["donor_invalid"] * 3
 
 
+OLD_NODE_IDS = REPO / "results" / "old-node-ids"
+
+
+def test_one_of_the_three_projects_with_old_node_ids_confirms_with_a_pair_only() -> None:
+    attempts = json.loads((OLD_NODE_IDS / "attempts.json").read_text())["attempts"]
+    confirmed = {a["position"]: [p["confirmed"] for p in a["pairs"]] for a in attempts}
+    assert confirmed == {48: [False] * 2, 107: [True] * 3, 135: [False] * 2}
+    assert {p["draft"] for a in attempts for p in a["pairs"] if not p["confirmed"]} == {
+        "order_does_not_fail"
+    }
+    reports = sorted((OLD_NODE_IDS / "confirmations").glob("*.json"))
+    assert len(reports) == 3
+    for path in reports:
+        assert ConfirmationReport.model_validate_json(path.read_bytes()).confirmed, path.name
+    incident = IncidentManifest.model_validate_json(
+        (OLD_NODE_IDS / "pyswarms.incident.json").read_bytes()
+    )
+    assert not any("::()" in node for node in incident.order)
+    job = JobReport.model_validate_json((OLD_NODE_IDS / "pyswarms.job.json").read_bytes())
+    assert job.submission is not None
+    assert job.submission.handle is None
+    assert (job.probes_paid, job.decisions_paid) == (9, 0)
+
+
 PULL_INTAKE = REPO / "results" / "pull-intake"
 
 

@@ -1,0 +1,174 @@
+{
+  "incident_digest": "b97ff084c998aa9915195e17828703f95422afcdc2079adfb22284a28f69c3e7",
+  "victim": "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]",
+  "order": [
+    "tests/backend/topology/test_star.py::TestStarTopology::test_compute_velocity_return_values[None-True]",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer3]",
+    "tests/utils/functions/test_singleobj_dims.py::test_matyas_dim_fail",
+    "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+    "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_delannoy_numbers[2-1]",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_train_history[optimizer_history2-cost_history-expected_shape0]",
+    "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_neighbor_idx[True]",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_ftol_iter_effect[optimizer1]",
+    "tests/backend/topology/test_random.py::TestRandomTopology::test_input_swarm[2-swarm1-True]",
+    "tests/optimizers/test_global_best.py::TestGlobalBestOptimizer::test_reset_default_values",
+    "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer1]",
+    "tests/backend/topology/test_random.py::TestRandomTopology::test_compute_gbest_return_values[2-1-True]",
+    "tests/backend/test_operators.py::TestComputeVelocity::test_missing_kwargs[invert-options0]",
+    "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "pyswarms/base/base_single.py:107",
+    "message_fingerprint": "524663ddba5ff20f094e09efeca87713ae49b3e120a7c92ba382c08c24c078c8"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]"
+      ],
+      "wall_ms": 1242,
+      "image": "sha256:859e41a67c24254993379ad086e6845fb45013b051e736e92ad3a7e2ee3b3106",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]"
+      ],
+      "wall_ms": 1310,
+      "image": "sha256:859e41a67c24254993379ad086e6845fb45013b051e736e92ad3a7e2ee3b3106",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]"
+      ],
+      "wall_ms": 1273,
+      "image": "sha256:859e41a67c24254993379ad086e6845fb45013b051e736e92ad3a7e2ee3b3106",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "pyswarms/base/base_single.py:107",
+          "message_fingerprint": "524663ddba5ff20f094e09efeca87713ae49b3e120a7c92ba382c08c24c078c8"
+        }
+      },
+      "actual_order": [
+        "tests/backend/topology/test_star.py::TestStarTopology::test_compute_velocity_return_values[None-True]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer3]",
+        "tests/utils/functions/test_singleobj_dims.py::test_matyas_dim_fail",
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+        "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_delannoy_numbers[2-1]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_train_history[optimizer_history2-cost_history-expected_shape0]",
+        "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_neighbor_idx[True]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_ftol_iter_effect[optimizer1]",
+        "tests/backend/topology/test_random.py::TestRandomTopology::test_input_swarm[2-swarm1-True]",
+        "tests/optimizers/test_global_best.py::TestGlobalBestOptimizer::test_reset_default_values",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer1]",
+        "tests/backend/topology/test_random.py::TestRandomTopology::test_compute_gbest_return_values[2-1-True]",
+        "tests/backend/test_operators.py::TestComputeVelocity::test_missing_kwargs[invert-options0]",
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]"
+      ],
+      "wall_ms": 1562,
+      "image": "sha256:859e41a67c24254993379ad086e6845fb45013b051e736e92ad3a7e2ee3b3106",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "pyswarms/base/base_single.py:107",
+          "message_fingerprint": "524663ddba5ff20f094e09efeca87713ae49b3e120a7c92ba382c08c24c078c8"
+        }
+      },
+      "actual_order": [
+        "tests/backend/topology/test_star.py::TestStarTopology::test_compute_velocity_return_values[None-True]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer3]",
+        "tests/utils/functions/test_singleobj_dims.py::test_matyas_dim_fail",
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+        "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_delannoy_numbers[2-1]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_train_history[optimizer_history2-cost_history-expected_shape0]",
+        "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_neighbor_idx[True]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_ftol_iter_effect[optimizer1]",
+        "tests/backend/topology/test_random.py::TestRandomTopology::test_input_swarm[2-swarm1-True]",
+        "tests/optimizers/test_global_best.py::TestGlobalBestOptimizer::test_reset_default_values",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer1]",
+        "tests/backend/topology/test_random.py::TestRandomTopology::test_compute_gbest_return_values[2-1-True]",
+        "tests/backend/test_operators.py::TestComputeVelocity::test_missing_kwargs[invert-options0]",
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]"
+      ],
+      "wall_ms": 1651,
+      "image": "sha256:859e41a67c24254993379ad086e6845fb45013b051e736e92ad3a7e2ee3b3106",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "pyswarms/base/base_single.py:107",
+          "message_fingerprint": "524663ddba5ff20f094e09efeca87713ae49b3e120a7c92ba382c08c24c078c8"
+        }
+      },
+      "actual_order": [
+        "tests/backend/topology/test_star.py::TestStarTopology::test_compute_velocity_return_values[None-True]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer3]",
+        "tests/utils/functions/test_singleobj_dims.py::test_matyas_dim_fail",
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_iter_assertion[GlobalBestPSO]",
+        "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_delannoy_numbers[2-1]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_train_history[optimizer_history2-cost_history-expected_shape0]",
+        "tests/backend/topology/test_von_neumann.py::TestVonNeumannTopology::test_neighbor_idx[True]",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_ftol_iter_effect[optimizer1]",
+        "tests/backend/topology/test_random.py::TestRandomTopology::test_input_swarm[2-swarm1-True]",
+        "tests/optimizers/test_global_best.py::TestGlobalBestOptimizer::test_reset_default_values",
+        "tests/optimizers/test_general_optimizer.py::TestGeneralOptimizer::test_obj_missing_kwargs[optimizer1]",
+        "tests/backend/topology/test_random.py::TestRandomTopology::test_compute_gbest_return_values[2-1-True]",
+        "tests/backend/test_operators.py::TestComputeVelocity::test_missing_kwargs[invert-options0]",
+        "tests/optimizers/test_tolerance.py::TestToleranceOptions::test_ftol_effect[LocalBestPSO]"
+      ],
+      "wall_ms": 1675,
+      "image": "sha256:859e41a67c24254993379ad086e6845fb45013b051e736e92ad3a7e2ee3b3106",
+      "intervention_changed": null
+    }
+  ]
+}

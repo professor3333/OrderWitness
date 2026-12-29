@@ -30,6 +30,9 @@ projects.
 
 ### Results
 
+- Three projects whose tests an old pytest names `Class::()::method`, tried again: pyswarms confirms for all three
+  victims, and on the other two the pairs reproduce but longer orders pass. The yield stays 71 of 154
+  ([results](results/old-node-ids/README.md)).
 - Six projects that screening could not collect because of an old pytest, tried again: three confirm, and the verifier
   signed a mechanism on one, debinterface. This is a secondary analysis, and the yield stays 71 of 154
   ([results](results/old-pytest/README.md)).

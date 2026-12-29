@@ -26,6 +26,9 @@ scratch copy. Position 5 was screened without one, before scratch copies existed
 Each confirmation is 3 passes of the victim alone and 3 target failures after a reconstructed order, at the first
 attempt. They are in [`confirmations/`](confirmations/), and every pair's outcome is in [`attempts.json`](attempts.json).
 
+stowage ran later the same day, once the recorder used one form of name. Its pairs reproduce, but the longer orders pass
+([results](../old-node-ids/README.md)).
+
 ## One incident of each as a job
 
 With the fixed policy and no model. Each job's polluter is one the dataset records for that victim.

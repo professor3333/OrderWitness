@@ -28,7 +28,8 @@ Two tests cannot get the same name this way: `()` stands for the one instance be
   search. Under pytest 4.0 and later nothing is rewritten.
 - An incident that someone captured with an earlier release, under such a pytest and with tests in plain classes, holds
   the older form. Its replays now stop as drifted, before any test runs. Capture the failure again.
-- Screening outcomes stay as recorded. Repeated attempts are a secondary analysis.
+- Screening outcomes stay as recorded. The [repeated attempts](../../results/old-node-ids/README.md) are a
+  secondary analysis.
 
 ## Alternatives considered
 
