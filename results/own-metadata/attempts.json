@@ -1,0 +1,56 @@
+{
+  "commit": "6c45876",
+  "ran_at": "2026-12-29T12:41:48Z",
+  "attempts": [
+    {
+      "position": 72,
+      "url": "https://github.com/clapeyre/h5nav",
+      "revision": "595040c2f9b65196ceaf18d1c2c58d848466a22c",
+      "pytest_version": "7.0.1",
+      "installed": [
+        "h5nav==0.1.6"
+      ],
+      "image": "sha256:42824982c1470644e66cc590d5266894ab08180d56b2d769772c26b5412ca478",
+      "pairs": [
+        {
+          "victim": "tests/test_cli.py::test_cat_star",
+          "polluter": "tests/test_cli.py::test_rm_dataset",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/test_cli.py::test_cd_group",
+          "polluter": "tests/test_cli.py::test_rm_group",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/test_cli.py::test_dump",
+          "polluter": "tests/test_cli.py::test_rm_group",
+          "confirmed": false,
+          "draft": "unclean_order"
+        }
+      ]
+    },
+    {
+      "position": 127,
+      "url": "https://github.com/levi-rs/instabrade",
+      "revision": "73d027ce2e3b0141c7f1c83567151b5638905355",
+      "pytest_version": "7.0.1",
+      "installed": [
+        "instabrade==0.0.7"
+      ],
+      "image": "sha256:b0712e51e9147cec799debfc02be863e3d2e8395f0c23dc098921694687d6013",
+      "pairs": [
+        {
+          "victim": "tests/test_instagram.py::test_app_store_center_popup_displayed",
+          "polluter": "tests/test_instagram.py::test_close_popups",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/test_instagram.py::test_app_store_footer_popup_displayed",
+          "polluter": "tests/test_instagram.py::test_close_popups",
+          "confirmed": true
+        }
+      ]
+    }
+  ]
+}

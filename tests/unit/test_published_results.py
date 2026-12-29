@@ -1500,6 +1500,28 @@ def test_one_of_the_three_projects_with_old_node_ids_confirms_with_a_pair_only()
     assert (job.probes_paid, job.decisions_paid) == (9, 0)
 
 
+OWN_METADATA = REPO / "results" / "own-metadata"
+
+
+def test_both_projects_that_look_themselves_up_confirm_with_a_pair_only() -> None:
+    attempts = json.loads((OWN_METADATA / "attempts.json").read_text())["attempts"]
+    confirmed = {a["position"]: [p["confirmed"] for p in a["pairs"]] for a in attempts}
+    assert confirmed == {72: [True, True, False], 127: [True, True]}
+    reports = sorted((OWN_METADATA / "confirmations").glob("*.json"))
+    assert len(reports) == 4
+    for path in reports:
+        assert ConfirmationReport.model_validate_json(path.read_bytes()).confirmed, path.name
+    for attempt, name, replays in zip(attempts, ("h5nav", "instabrade"), (8, 9), strict=True):
+        incident = IncidentManifest.model_validate_json(
+            (OWN_METADATA / f"{name}.incident.json").read_bytes()
+        )
+        assert list(incident.runner.distributions) == attempt["installed"]
+        job = JobReport.model_validate_json((OWN_METADATA / f"{name}.job.json").read_bytes())
+        assert job.submission is not None
+        assert job.submission.handle is None
+        assert (job.probes_paid, job.decisions_paid) == (replays, 0)
+
+
 PULL_INTAKE = REPO / "results" / "pull-intake"
 
 

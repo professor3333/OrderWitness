@@ -1,0 +1,174 @@
+{
+  "incident_digest": "f1e75a9d700eb0d84cee7962aa6018d834142d9be0850dfb5c0557226a976297",
+  "victim": "tests/test_instagram.py::test_app_store_center_popup_displayed",
+  "order": [
+    "tests/test_instagram.py::test_scroll_to_center",
+    "tests/test_log_in_page.py::test_log_in_link_click_with_wait",
+    "tests/test_log_in_page.py::test_log_in_password_read",
+    "tests/test_log_in_page.py::test_log_in_link_click",
+    "tests/test_instagram.py::test_app_store_center_popup_close",
+    "tests/test_instagram.py::test_app_store_footer_popup_close",
+    "tests/test_base.py::test_verify_on_page_exception_01",
+    "tests/test_base.py::test_verify_on_page_exception_03",
+    "tests/test_instagram.py::test_close_popups",
+    "tests/test_log_in_page.py::test_log_in_username_read",
+    "tests/test_base.py::test_verify_on_page_exception_02",
+    "tests/test_log_in_page.py::test_log_in_password_write",
+    "tests/test_log_in_page.py::test_log_in_button_click",
+    "tests/test_instagram.py::test_app_store_center_popup_displayed"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.StopIteration",
+    "location": "tests/test_instagram.py:63",
+    "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_instagram.py::test_app_store_center_popup_displayed"
+      ],
+      "wall_ms": 580,
+      "image": "sha256:b0712e51e9147cec799debfc02be863e3d2e8395f0c23dc098921694687d6013",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_instagram.py::test_app_store_center_popup_displayed"
+      ],
+      "wall_ms": 449,
+      "image": "sha256:b0712e51e9147cec799debfc02be863e3d2e8395f0c23dc098921694687d6013",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_instagram.py::test_app_store_center_popup_displayed"
+      ],
+      "wall_ms": 421,
+      "image": "sha256:b0712e51e9147cec799debfc02be863e3d2e8395f0c23dc098921694687d6013",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.StopIteration",
+          "location": "tests/test_instagram.py:63",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "tests/test_instagram.py::test_scroll_to_center",
+        "tests/test_log_in_page.py::test_log_in_link_click_with_wait",
+        "tests/test_log_in_page.py::test_log_in_password_read",
+        "tests/test_log_in_page.py::test_log_in_link_click",
+        "tests/test_instagram.py::test_app_store_center_popup_close",
+        "tests/test_instagram.py::test_app_store_footer_popup_close",
+        "tests/test_base.py::test_verify_on_page_exception_01",
+        "tests/test_base.py::test_verify_on_page_exception_03",
+        "tests/test_instagram.py::test_close_popups",
+        "tests/test_log_in_page.py::test_log_in_username_read",
+        "tests/test_base.py::test_verify_on_page_exception_02",
+        "tests/test_log_in_page.py::test_log_in_password_write",
+        "tests/test_log_in_page.py::test_log_in_button_click",
+        "tests/test_instagram.py::test_app_store_center_popup_displayed"
+      ],
+      "wall_ms": 3071,
+      "image": "sha256:b0712e51e9147cec799debfc02be863e3d2e8395f0c23dc098921694687d6013",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.StopIteration",
+          "location": "tests/test_instagram.py:63",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "tests/test_instagram.py::test_scroll_to_center",
+        "tests/test_log_in_page.py::test_log_in_link_click_with_wait",
+        "tests/test_log_in_page.py::test_log_in_password_read",
+        "tests/test_log_in_page.py::test_log_in_link_click",
+        "tests/test_instagram.py::test_app_store_center_popup_close",
+        "tests/test_instagram.py::test_app_store_footer_popup_close",
+        "tests/test_base.py::test_verify_on_page_exception_01",
+        "tests/test_base.py::test_verify_on_page_exception_03",
+        "tests/test_instagram.py::test_close_popups",
+        "tests/test_log_in_page.py::test_log_in_username_read",
+        "tests/test_base.py::test_verify_on_page_exception_02",
+        "tests/test_log_in_page.py::test_log_in_password_write",
+        "tests/test_log_in_page.py::test_log_in_button_click",
+        "tests/test_instagram.py::test_app_store_center_popup_displayed"
+      ],
+      "wall_ms": 3258,
+      "image": "sha256:b0712e51e9147cec799debfc02be863e3d2e8395f0c23dc098921694687d6013",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.StopIteration",
+          "location": "tests/test_instagram.py:63",
+          "message_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "actual_order": [
+        "tests/test_instagram.py::test_scroll_to_center",
+        "tests/test_log_in_page.py::test_log_in_link_click_with_wait",
+        "tests/test_log_in_page.py::test_log_in_password_read",
+        "tests/test_log_in_page.py::test_log_in_link_click",
+        "tests/test_instagram.py::test_app_store_center_popup_close",
+        "tests/test_instagram.py::test_app_store_footer_popup_close",
+        "tests/test_base.py::test_verify_on_page_exception_01",
+        "tests/test_base.py::test_verify_on_page_exception_03",
+        "tests/test_instagram.py::test_close_popups",
+        "tests/test_log_in_page.py::test_log_in_username_read",
+        "tests/test_base.py::test_verify_on_page_exception_02",
+        "tests/test_log_in_page.py::test_log_in_password_write",
+        "tests/test_log_in_page.py::test_log_in_button_click",
+        "tests/test_instagram.py::test_app_store_center_popup_displayed"
+      ],
+      "wall_ms": 3115,
+      "image": "sha256:b0712e51e9147cec799debfc02be863e3d2e8395f0c23dc098921694687d6013",
+      "intervention_changed": null
+    }
+  ]
+}

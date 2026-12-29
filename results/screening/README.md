@@ -433,8 +433,10 @@ added to ADR 0008 before the drafts.
   ([ADR 0053](../../docs/decisions/0053-one-form-of-node-id.md)), and these outcomes stay as recorded. Tried again,
   [#107 confirms](../old-node-ids/README.md);
 - installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only
-  under `src/` (#102). The second now has source roots
-  ([ADR 0050](../../docs/decisions/0050-source-roots.md)), and #102's outcome stays as recorded;
+  under `src/` (#102). Replays can now show the first as installed
+  ([ADR 0054](../../docs/decisions/0054-the-projects-own-metadata.md)) and give the second its source roots
+  ([ADR 0050](../../docs/decisions/0050-source-roots.md)). These outcomes stay as recorded. Tried again,
+  [#72 and #127 confirm](../own-metadata/README.md), and so does [#102](../source-roots/README.md);
 - system programs such as `git` in the guest image (#101);
 - passing the recorder's options other than on the command line, which a test's own argument parser reads (#103).
   Captured incidents now hide those options ([ADR 0051](../../docs/decisions/0051-command-line-tests-see.md)); screened

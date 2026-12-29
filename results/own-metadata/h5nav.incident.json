@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/clapeyre/h5nav",
+  "revision": "595040c2f9b65196ceaf18d1c2c58d848466a22c",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy",
+    "distributions": [
+      "h5nav==0.1.6"
+    ]
+  },
+  "order": [
+    "tests/test_cli.py::test_cd_dotdot",
+    "tests/test_cli.py::test_dump",
+    "tests/test_cli.py::test_cd_root",
+    "tests/test_cli.py::test_cd_2args",
+    "tests/test_cli.py::test_txt_dump",
+    "tests/test_cli.py::test_ls_unknown_label",
+    "tests/test_cli.py::test_cd_group",
+    "tests/test_cli.py::test_rm_dataset",
+    "tests/test_cli.py::test_get_whitespace_fail",
+    "tests/test_cli.py::test_helps_work",
+    "tests/test_cli.py::test_cd_unknown_label",
+    "tests/test_cli.py::test_cd_dataset",
+    "tests/test_cli.py::test_exit",
+    "tests/test_cli.py::test_cat_star"
+  ],
+  "victim": "tests/test_cli.py::test_cat_star",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_cli.py:110",
+    "message_fingerprint": "db40efae9737548fb3bfcd1577648972676a5527e1bf8830aef582029aa408a7"
+  },
+  "provenance": "reconstructed"
+}

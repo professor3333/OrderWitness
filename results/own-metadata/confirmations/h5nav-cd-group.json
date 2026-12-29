@@ -1,0 +1,170 @@
+{
+  "incident_digest": "3f35b457788813e0a9ecfa7dcc872be59860928b3fda136d987bdb9557382615",
+  "victim": "tests/test_cli.py::test_cd_group",
+  "order": [
+    "tests/test_cli.py::test_cd_2args",
+    "tests/test_cli.py::test_rm_group",
+    "tests/test_cli.py::test_cd_unknown_label",
+    "tests/test_cli.py::test_pdf",
+    "tests/test_cli.py::test_rm_dataset",
+    "tests/test_cli.py::test_cd_root",
+    "tests/test_cli.py::test_helps_work",
+    "tests/test_cli.py::test_cd_dotdot",
+    "tests/test_cli.py::test_ls_unknown_label",
+    "tests/test_cli.py::test_get_whitespace_fail",
+    "tests/test_cli.py::test_cd_dataset",
+    "tests/test_cli.py::test_exit",
+    "tests/test_cli.py::test_cd_group"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_cli.py:61",
+    "message_fingerprint": "784a76d1510b76a8bb9dac81e3cf067ba97b3ccc63056ba822018975a6c66bee"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli.py::test_cd_group"
+      ],
+      "wall_ms": 1415,
+      "image": "sha256:42824982c1470644e66cc590d5266894ab08180d56b2d769772c26b5412ca478",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli.py::test_cd_group"
+      ],
+      "wall_ms": 1494,
+      "image": "sha256:42824982c1470644e66cc590d5266894ab08180d56b2d769772c26b5412ca478",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_cli.py::test_cd_group"
+      ],
+      "wall_ms": 1372,
+      "image": "sha256:42824982c1470644e66cc590d5266894ab08180d56b2d769772c26b5412ca478",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli.py:61",
+          "message_fingerprint": "784a76d1510b76a8bb9dac81e3cf067ba97b3ccc63056ba822018975a6c66bee"
+        }
+      },
+      "actual_order": [
+        "tests/test_cli.py::test_cd_2args",
+        "tests/test_cli.py::test_rm_group",
+        "tests/test_cli.py::test_cd_unknown_label",
+        "tests/test_cli.py::test_pdf",
+        "tests/test_cli.py::test_rm_dataset",
+        "tests/test_cli.py::test_cd_root",
+        "tests/test_cli.py::test_helps_work",
+        "tests/test_cli.py::test_cd_dotdot",
+        "tests/test_cli.py::test_ls_unknown_label",
+        "tests/test_cli.py::test_get_whitespace_fail",
+        "tests/test_cli.py::test_cd_dataset",
+        "tests/test_cli.py::test_exit",
+        "tests/test_cli.py::test_cd_group"
+      ],
+      "wall_ms": 1553,
+      "image": "sha256:42824982c1470644e66cc590d5266894ab08180d56b2d769772c26b5412ca478",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli.py:61",
+          "message_fingerprint": "784a76d1510b76a8bb9dac81e3cf067ba97b3ccc63056ba822018975a6c66bee"
+        }
+      },
+      "actual_order": [
+        "tests/test_cli.py::test_cd_2args",
+        "tests/test_cli.py::test_rm_group",
+        "tests/test_cli.py::test_cd_unknown_label",
+        "tests/test_cli.py::test_pdf",
+        "tests/test_cli.py::test_rm_dataset",
+        "tests/test_cli.py::test_cd_root",
+        "tests/test_cli.py::test_helps_work",
+        "tests/test_cli.py::test_cd_dotdot",
+        "tests/test_cli.py::test_ls_unknown_label",
+        "tests/test_cli.py::test_get_whitespace_fail",
+        "tests/test_cli.py::test_cd_dataset",
+        "tests/test_cli.py::test_exit",
+        "tests/test_cli.py::test_cd_group"
+      ],
+      "wall_ms": 1736,
+      "image": "sha256:42824982c1470644e66cc590d5266894ab08180d56b2d769772c26b5412ca478",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "tests/test_cli.py:61",
+          "message_fingerprint": "784a76d1510b76a8bb9dac81e3cf067ba97b3ccc63056ba822018975a6c66bee"
+        }
+      },
+      "actual_order": [
+        "tests/test_cli.py::test_cd_2args",
+        "tests/test_cli.py::test_rm_group",
+        "tests/test_cli.py::test_cd_unknown_label",
+        "tests/test_cli.py::test_pdf",
+        "tests/test_cli.py::test_rm_dataset",
+        "tests/test_cli.py::test_cd_root",
+        "tests/test_cli.py::test_helps_work",
+        "tests/test_cli.py::test_cd_dotdot",
+        "tests/test_cli.py::test_ls_unknown_label",
+        "tests/test_cli.py::test_get_whitespace_fail",
+        "tests/test_cli.py::test_cd_dataset",
+        "tests/test_cli.py::test_exit",
+        "tests/test_cli.py::test_cd_group"
+      ],
+      "wall_ms": 1381,
+      "image": "sha256:42824982c1470644e66cc590d5266894ab08180d56b2d769772c26b5412ca478",
+      "intervention_changed": null
+    }
+  ]
+}
