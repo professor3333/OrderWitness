@@ -26,7 +26,7 @@ for trusted projects only.
   [`approve-check`](#ow-approve-check) · [`publish-check`](#ow-publish-check)
 - [Check a machine and compare](#check-a-machine-and-compare): [`doctor`](#ow-doctor) · [`sweep`](#ow-sweep) ·
   [`model-smoke`](#ow-model-smoke) · [`compare`](#ow-compare) · [`existing-tool`](#ow-existing-tool)
-- [Curate the benchmark](#curate-the-benchmark): `ow-curate` `sample` · `survey` · `draft` · `control` · `record` ·
+- [Curate the benchmark](#curate-the-benchmark): `ow-curate` `sample` · `survey` · `system-lock` · `draft` · `control` · `record` ·
   `summary` · `inventory` · `scan`
 
 ## Investigate an incident
@@ -364,6 +364,7 @@ Curators bring up new benchmark incidents with `ow-curate`, following the pre-re
 |:--|:--|
 | `ow-curate sample` | Draws a seeded screening order from the iPFlakies `Minimized.csv`, after checking the file's digest |
 | `ow-curate survey` | Gathers a fetched project's recipe facts as JSON, reading its files as data |
+| `ow-curate system-lock` | Locks the Debian packages a guest image needs, such as `git`, by archive and SHA-256 for both architectures ([ADR 0055](decisions/0055-system-packages-in-guest-images.md)) |
 | `ow-curate draft` | Drafts an incident from a recorded pair, in a container: an order that keeps the pair and plausible unrelated tests, replayed to check it fails |
 | `ow-curate control` | Drafts a negative control of a declared kind and checks it by replay ([ADR 0023](decisions/0023-locked-evaluation-set.md)) |
 | `ow-curate record` | Appends the next repository's screening outcome to the ledger, in order, with its reason |
@@ -374,6 +375,7 @@ Curators bring up new benchmark incidents with `ow-curate`, following the pre-re
 ```bash
 uv run ow-curate sample --seed 20261206 --out sample.json   # verified CSV, seeded order
 uv run ow-curate survey workspaces/<project>                 # recipe facts, read as data
+uv run ow-curate system-lock git --base <image@sha256:...> --snapshot 20230801T000000Z --out system.lock
 uv run ow-curate draft --project workspaces/<project> --container <image> ... --out incident.json
 uv run ow confirm --project workspaces/<project> --incident incident.json --container <image>
 uv run ow-curate control --kind fails_alone --project workspaces/<project> --container <image> ... --out control.json

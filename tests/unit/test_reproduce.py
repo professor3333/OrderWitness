@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import shutil
+import subprocess
 import tarfile
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from orderwitness.reproduce import (
     Outcome,
     Recipe,
     ReproduceError,
+    build_image,
     fetch_source,
     hosted_run,
     load_recipes,
@@ -163,3 +165,29 @@ def test_the_table_keeps_long_bundle_names_apart_from_the_verdicts() -> None:
     row = table([Outcome(name, "mechanism_supported", "mechanism_supported", "reproduced", True)])
     line = next(line for line in row.splitlines() if line.startswith(name))
     assert line[len(name) :].startswith("  mechanism_supported")
+
+
+def test_system_packages_go_under_the_unchanged_guest_build(
+    recipe: Recipe, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[list[str]] = []
+
+    def run(argv: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+        calls.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    monkeypatch.setattr(subprocess, "run", run)
+    containerfile = REPO / "images" / "guest" / "Containerfile"
+    build_image(recipe, containerfile)
+    build_image(dataclasses.replace(recipe, system=True), containerfile)
+    plain, system, guest = calls
+    assert f"--build-arg=BASE_IMAGE={recipe.base_image}" in plain
+    assert f"--file={containerfile.with_name('System.Containerfile')}" in system
+    assert containerfile.with_name("System.Containerfile").is_file()
+    assert f"--build-arg=BASE_IMAGE={recipe.base_image}" in system
+    assert "--build-arg=SYSTEM_LOCK=system.lock" in system
+    assert f"--tag={recipe.tag}-system" in system
+    base = f"--build-arg=BASE_IMAGE={recipe.base_image}"
+    assert guest == [
+        arg.replace(base, f"--build-arg=BASE_IMAGE={recipe.tag}-system") for arg in plain
+    ]

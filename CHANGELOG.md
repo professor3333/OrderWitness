@@ -17,6 +17,10 @@ projects.
   ([ADR 0054](docs/decisions/0054-the-projects-own-metadata.md)). The recorder names the project's own installed
   packages, the incident keeps them, and every replay shows them as installed, by name and version only.
   `ow collect`, `ow-curate draft` and `ow-curate control` take `--installed NAME==VERSION`.
+- A guest image can hold system programs such as `git`
+  ([ADR 0055](docs/decisions/0055-system-packages-in-guest-images.md)). `ow-curate system-lock` locks Debian packages by
+  archive and SHA-256, and the build installs exactly those files under the Python environment. Existing recipes build
+  as before.
 
 ### Results
 

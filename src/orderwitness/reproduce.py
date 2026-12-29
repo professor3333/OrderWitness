@@ -30,6 +30,7 @@ from pathlib import Path
 from orderwitness import __version__
 from orderwitness.bundle.manifest import MANIFEST_FILE, BundleError, load_bundle
 from orderwitness.bundle.replay import ReplayStatus, replay_bundle, replay_runner
+from orderwitness.curation.system_lock import LOCK_NAME
 from orderwitness.sandbox import ContainerRunnerError, engine_version
 from orderwitness.tree import tree_digest
 from orderwitness.verifier.signing import load_public_key
@@ -55,6 +56,8 @@ class Recipe:
     base_image: str
     tag: str
     platform: str | None
+    system: bool = False
+    """Whether the recipe adds Debian packages under its Python environment (ADR 0055)."""
 
     @classmethod
     def load(cls, directory: Path) -> Recipe:
@@ -72,6 +75,7 @@ class Recipe:
             base_image=image["base"],
             tag=image["tag"],
             platform=image.get("platform"),
+            system="system" in image,
         )
 
 
@@ -147,14 +151,27 @@ def _check_tree(recipe: Recipe, project: Path) -> None:
 
 
 def build_image(recipe: Recipe, containerfile: Path, docker: str = "docker") -> None:
+    """Build the recipe's image; its system packages, if any, go in a layer under it."""
+    base = recipe.base_image
+    if recipe.system:
+        system = f"{recipe.tag}-system"
+        layer = containerfile.with_name("System.Containerfile")
+        _build(recipe, docker, layer, base, f"SYSTEM_LOCK={LOCK_NAME}", system)
+        base = system
+    _build(recipe, docker, containerfile, base, "LOCK=requirements.txt", recipe.tag)
+
+
+def _build(
+    recipe: Recipe, docker: str, containerfile: Path, base: str, lock: str, tag: str
+) -> None:
     argv = [docker, "build", "--quiet"]
     if recipe.platform:
         argv.append(f"--platform={recipe.platform}")
     argv += [
         f"--file={containerfile}",
-        f"--build-arg=BASE_IMAGE={recipe.base_image}",
-        "--build-arg=LOCK=requirements.txt",
-        f"--tag={recipe.tag}",
+        f"--build-arg=BASE_IMAGE={base}",
+        f"--build-arg={lock}",
+        f"--tag={tag}",
         str(recipe.directory),
     ]
     result = subprocess.run(  # noqa: S603 - fixed engine arguments

@@ -5,6 +5,7 @@ What every guest image is built from. No image is committed or published: each i
 | File | What it is |
 |:--|:--|
 | [`guest/Containerfile`](guest/Containerfile) | The one Containerfile every guest image is built from: a Python base pinned by digest, a hash-locked test environment installed with `--require-hashes --no-deps`, so nothing is resolved at build time, and an unprivileged user, uid 10001. An image is built once with network access; every replay then runs from it with networking disabled. |
+| [`guest/System.Containerfile`](guest/System.Containerfile) | An optional layer under it, for a recipe whose project needs programs such as `git`: the Debian archives its `system.lock` names, each checked against its SHA-256 ([ADR 0055](../docs/decisions/0055-system-packages-in-guest-images.md)). |
 | [`seccomp/moby-default-docker-v29.8.2.json`](seccomp/moby-default-docker-v29.8.2.json) | The container engine's default seccomp profile, verbatim from `moby/moby` at tag `docker-v29.8.2` (Apache-2.0), SHA-256 `536529b6…`. The guests' own profile is derived from it. |
 
 ## Who builds from the Containerfile

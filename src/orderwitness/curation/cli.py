@@ -48,6 +48,7 @@ from orderwitness.curation.screening import (
     summary,
 )
 from orderwitness.curation.survey import survey
+from orderwitness.curation.system_lock import SystemLockError, lock_packages
 from orderwitness.inventory.document import (
     INVENTORY_NAME,
     ImageRecipe,
@@ -97,6 +98,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     look = commands.add_parser("survey", help="gather a fetched project's recipe facts as JSON")
     look.add_argument("project", type=Path)
+
+    system = commands.add_parser(
+        "system-lock",
+        help="lock the Debian packages a guest image needs, such as git",
+        description=(
+            "Resolve the packages and what they need beyond the base image, from one dated "
+            "snapshot of Debian's archive, and write every archive's path and SHA-256 for amd64 "
+            "and arm64. Resolving runs apt in the base image, with network access."
+        ),
+    )
+    system.add_argument("packages", nargs="+", metavar="PACKAGE")
+    system.add_argument("--base", required=True, metavar="IMAGE", help="pinned by digest")
+    system.add_argument("--snapshot", required=True, metavar="YYYYMMDDTHHMMSSZ")
+    system.add_argument("--out", type=Path, required=True)
 
     draft = commands.add_parser(
         "draft",
@@ -224,6 +239,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     handlers: dict[str, Callable[[argparse.Namespace], int]] = {
         "sample": _run_sample,
         "survey": _run_survey,
+        "system-lock": _run_system_lock,
         "draft": _run_draft,
         "control": _run_control,
         "record": _run_record,
@@ -237,7 +253,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return EXIT_OK
     try:
         return handler(args)
-    except (InputError, DatasetError, LedgerError, InventoryError) as error:
+    except (InputError, DatasetError, LedgerError, InventoryError, SystemLockError) as error:
         print(f"ow-curate {args.command}: {error}", file=sys.stderr)
         return EXIT_USAGE
     except ValidationError as error:
@@ -453,6 +469,14 @@ def _read_inventory(root: Path, recipe: ImageRecipe) -> tuple[ImageRecipe, str |
     except ValidationError as error:
         return recipe, f"the image's reading is not an inventory: {describe(error)}"
     return recipe, inventory_document(recipe, root, reading)
+
+
+def _run_system_lock(args: argparse.Namespace) -> int:
+    text = lock_packages(args.base, args.snapshot, args.packages)
+    args.out.write_text(text)
+    archives = sum(not line.startswith("#") for line in text.splitlines())
+    print(f"wrote {args.out}: {archives} archives for amd64 and arm64")
+    return EXIT_OK
 
 
 def _run_inventory(args: argparse.Namespace) -> int:

@@ -34,6 +34,8 @@ class ImageRecipe:
     lock: str
     containerfile: str
     platform: str | None
+    system: dict[str, str] | None = None
+    """The Debian lock and its Containerfile, for a recipe that has them (ADR 0055)."""
 
     @classmethod
     def load(cls, directory: Path) -> ImageRecipe:
@@ -45,10 +47,16 @@ class ImageRecipe:
             lock=image["lock"],
             containerfile=image["containerfile"],
             platform=image.get("platform"),
+            system=image.get("system"),
         )
 
     def pins(self, root: Path) -> dict[str, str]:
         """The recipe's image inputs, with the SHA-256 of each file, as recorded properties."""
+        system = {}
+        if self.system is not None:
+            for name in ("lock", "containerfile"):
+                system[f"system-{name}"] = self.system[name]
+                system[f"system-{name}-sha256"] = _sha256(root / self.system[name])
         return {
             "recipe": self.name,
             "base": self.base,
@@ -56,6 +64,7 @@ class ImageRecipe:
             "lock-sha256": _sha256(root / self.lock),
             "containerfile": self.containerfile,
             "containerfile-sha256": _sha256(root / self.containerfile),
+            **system,
         }
 
 
@@ -166,6 +175,7 @@ def stale_pins(document: dict[str, Any], recipe: ImageRecipe, root: Path) -> lis
     recorded = properties(document["metadata"])
     current = recipe.pins(root)
     changed = [name for name, value in current.items() if recorded.get(name) != value]
+    changed += [name for name in recorded if name.startswith("system-") and name not in current]
     if document["metadata"]["component"]["name"] != recipe.tag:
         changed.append("tag")
     return changed

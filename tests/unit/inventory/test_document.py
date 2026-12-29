@@ -152,3 +152,23 @@ def test_osv_is_asked_about_debian_source_packages_once_and_pypi_names_as_pep_50
 )
 def test_pypi_names_are_normalized_as_pep_503_says(name: str, normalized: str) -> None:
     assert pypi_name(name) == normalized
+
+
+def test_a_system_lock_is_pinned_and_leaves_other_recipes_pins_as_they_were(root: Path) -> None:
+    before = recipe(root)
+    document = inventory_document(before, root, READING)
+    assert not any(name.startswith("system-") for name in before.pins(root))
+    lock = root / "recipes" / "demo" / "system.lock"
+    lock.write_text("# one\n")
+    (root / "images" / "guest" / "System.Containerfile").write_text("FROM ${BASE_IMAGE}\n")
+    system = {
+        "lock": "recipes/demo/system.lock",
+        "containerfile": "images/guest/System.Containerfile",
+    }
+    added = dataclasses.replace(before, system=system)
+    assert "system-lock" in stale_pins(document, added, root)
+    document = inventory_document(added, root, READING)
+    assert stale_pins(document, added, root) == []
+    lock.write_text("# two\n")
+    assert stale_pins(document, added, root) == ["system-lock-sha256"]
+    assert "system-lock" in stale_pins(document, before, root)

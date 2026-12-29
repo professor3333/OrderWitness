@@ -11,6 +11,7 @@ project's source, check it, and build the image its tests run in. No recipe hold
 | `source.json` | The repository, revision and license; the archive to fetch and the digest of its unpacked tree, which is the check that matters; the guest image's base by digest, its lock, tag and, when needed, platform; and each requirement left out, with the reason. |
 | `requirements.in` | The requirements the lock resolves: what the project's CI installed at that revision, with the changes its README gives. |
 | `requirements.txt` | Its hash-locked resolution for the guest's Python on Linux. |
+| `system.lock` | Only where the project needs system programs: the Debian archives added under the Python environment, by path and SHA-256 ([ADR 0055](../docs/decisions/0055-system-packages-in-guest-images.md)). |
 | `inventory.cdx.json` | The packages in the built image, as a CycloneDX 1.5 document ([ADR 0045](../docs/decisions/0045-guest-image-inventory-and-scan.md)). |
 | `README.md` | How the recipe was made: fetching and checking the source, building the image, the test environment the project's CI set, and what was left out and why. |
 
@@ -24,7 +25,8 @@ docker build -f images/guest/Containerfile \
   -t <tag from source.json> recipes/<name>
 ```
 
-A recipe with a `platform` adds `--platform linux/amd64`; its README says which dependency needed it.
+A recipe with a `system.lock` first builds [that layer](../images/guest/System.Containerfile), and passes its tag as
+`BASE_IMAGE`. A recipe with a `platform` adds `--platform linux/amd64`; its README says which dependency needed it.
 `make reproduce` fetches each source a published bundle needs, checks its tree digest, builds its image and replays
 the bundle ([guide](../docs/operations/second-machine.md)). `ow-curate inventory NAME` reads a built image's packages
 again, and a test fails while a recipe's lock, base, Containerfile or tag differs from those its inventory was read
