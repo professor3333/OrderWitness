@@ -23,6 +23,8 @@ projects.
 
 ### Fixed
 
+- Under pytest before 4.0, tests in plain classes are named `Class::method`, as every later pytest names them, not
+  `Class::()::method` ([ADR 0053](docs/decisions/0053-one-form-of-node-id.md)).
 - Under pytest before 3.9, a run the recorder refuses ends with status 4, as documented, not with an internal error.
 - The evaluation page's count of signed verdicts left out the case study's and the `src/` project's first claim.
 

@@ -35,6 +35,7 @@ versions stopped with an internal error, status 3. No test ran then either, but 
   of 154. The [repeated attempts](../../results/old-pytest/README.md) are a secondary analysis.
 - **Old node IDs keep their form.** pytest before 4.0 names a method of a plain class `Class::()::method`. The dataset
   has `Class::method`, so such a pair is still not collected (positions 48 and 107).
+  [ADR 0053](0053-one-form-of-node-id.md) changed this later the same day.
 - `ow existing-tool` does not use the recorder, so it still needs pytest 3.5.
 
 ## Alternatives considered

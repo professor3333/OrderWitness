@@ -196,12 +196,16 @@ class Recorder:
     @pytest.hookimpl(tryfirst=True)
     def pytest_runtest_setup(self, item: "pytest.Item") -> None:
         """Observe, then apply a boundary intervention, immediately before the victim's setup."""
-        if self._observation is not None and item.nodeid == self._observe_node:
+        if self._observation is not None and _node_id(item.nodeid) == self._observe_node:
             # Observed before any intervention, so a restore at the same node cannot hide a change.
-            self._emit("observation", node=item.nodeid, **self._observation.compare())
+            self._emit("observation", node=_node_id(item.nodeid), **self._observation.compare())
             self._observation = None
         spec = self._intervention
-        if spec is None or spec["mode"] not in _BOUNDARY_MODES or item.nodeid != spec["node"]:
+        if (
+            spec is None
+            or spec["mode"] not in _BOUNDARY_MODES
+            or _node_id(item.nodeid) != spec["node"]
+        ):
             return
         name = spec["name"]
         state = self._snapshot if spec["mode"] == "restore" else _read_state(spec["state_path"])
@@ -229,7 +233,7 @@ class Recorder:
             mode=spec["mode"],
             kind=spec["kind"],
             name=name,
-            node=item.nodeid,
+            node=_node_id(item.nodeid),
             changed=changed,
         )
 
@@ -238,7 +242,7 @@ class Recorder:
         spec = self._intervention
         if spec is None or spec["mode"] != "capture":
             return
-        if report.nodeid != spec["node"] or report.when != "teardown":
+        if _node_id(report.nodeid) != spec["node"] or report.when != "teardown":
             return
         name = spec["name"]
         state = _env_state(name) if spec["kind"] == "env" else _attr_state(name)
@@ -250,7 +254,7 @@ class Recorder:
             mode="capture",
             kind=spec["kind"],
             name=spec["name"],
-            node=report.nodeid,
+            node=_node_id(report.nodeid),
             changed=state != self._snapshot,
         )
 
@@ -265,7 +269,7 @@ class Recorder:
 
     def pytest_collectreport(self, report: "pytest.CollectReport") -> None:
         if report.failed:
-            self._emit("collect_error", nodeid=report.nodeid)
+            self._emit("collect_error", nodeid=_node_id(report.nodeid))
 
     @pytest.hookimpl(trylast=True)
     def pytest_collection_modifyitems(
@@ -278,7 +282,7 @@ class Recorder:
             return
 
         requested = _read_order(order_path)
-        by_id = {item.nodeid: item for item in items}
+        by_id = {_node_id(item.nodeid): item for item in items}
         missing = [nodeid for nodeid in requested if nodeid not in by_id]
         duplicates = sorted({nodeid for nodeid in requested if requested.count(nodeid) > 1})
         if missing or duplicates or not requested:
@@ -288,7 +292,7 @@ class Recorder:
             _refuse("requested order cannot be run exactly")
 
         wanted = set(requested)
-        deselected = [item for item in items if item.nodeid not in wanted]
+        deselected = [item for item in items if _node_id(item.nodeid) not in wanted]
         if deselected:
             config.hook.pytest_deselected(items=deselected)
         items[:] = [by_id[nodeid] for nodeid in requested]
@@ -306,7 +310,7 @@ class Recorder:
             "collection",
             collected=collected,
             requested=requested,
-            selected=[item.nodeid for item in items],
+            selected=[_node_id(item.nodeid) for item in items],
             missing=missing,
             duplicates=duplicates,
         )
@@ -322,7 +326,7 @@ class Recorder:
             signature = _signature(call.excinfo, report.when, self._root)
         self._emit(
             "phase",
-            nodeid=report.nodeid,
+            nodeid=_node_id(report.nodeid),
             when=report.when,
             outcome=_outcome(report),
             duration=round(float(report.duration), 6),
@@ -729,7 +733,7 @@ def _read_state(path: str) -> Dict[str, Any]:
 
 
 def _pytest_before(major: int, minor: int) -> bool:
-    """3.5 brought ``--rootdir``, and 3.9 the ``returncode`` of ``pytest.exit``."""
+    """3.5 brought ``--rootdir``, 3.9 ``pytest.exit``'s ``returncode`` and 4.0 today's node IDs."""
     first, second = pytest.__version__.split(".")[:2]
     return (int(first), int(second)) < (major, minor)
 
@@ -739,6 +743,17 @@ def _refuse(message: str) -> "NoReturn":
     if _pytest_before(3, 9):
         raise pytest.UsageError("ow-recorder: " + message)
     pytest.exit("ow-recorder: " + message, returncode=4)
+
+
+def _node_id(nodeid: str) -> str:
+    """The name pytest 4.0 and later give a test: older ones put ``::()`` after each class.
+
+    Older versions accept this name on their command line too. Parameters are left as they are.
+    """
+    if not _pytest_before(4, 0):
+        return nodeid
+    test, bracket, parameters = nodeid.partition("[")
+    return test.replace("::()", "") + bracket + parameters
 
 
 def _set_rootdir(config: Any, path: str) -> None:
