@@ -51,7 +51,7 @@ jobs:
       # spawn fixture projects with old guests to prove it, not just assert it.
       - name: Prepare old guest interpreters
         run: |
-          for guest in py38-pytest6.2 py38-pytest4.6; do
+          for guest in py38-pytest6.2 py38-pytest4.6 py38-pytest3.0; do
             uv venv --python 3.8 "$RUNNER_TEMP/$guest"
             uv pip install --python "$RUNNER_TEMP/$guest/bin/python" \
               --require-hashes -r "tests/guests/$guest.txt"
@@ -65,4 +65,9 @@ jobs:
       - name: Test with a Python 3.8 / pytest 4.6 guest
         env:
           OW_GUEST_PYTHON: ${{ runner.temp }}/py38-pytest4.6/bin/python
+        run: uv run pytest tests/integration -m "not live and not vm and not slow and not container"
+
+      - name: Test with a Python 3.8 / pytest 3.0 guest
+        env:
+          OW_GUEST_PYTHON: ${{ runner.temp }}/py38-pytest3.0/bin/python
         run: uv run pytest tests/integration -m "not live and not vm and not slow and not container"

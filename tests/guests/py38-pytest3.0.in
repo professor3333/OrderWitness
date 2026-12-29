@@ -1,0 +1,4 @@
+# Guest environment for compatibility tests: Python 3.8 with pytest 3.0.3, the oldest that a screened
+# project pins. That pytest imports pkg_resources, which newer setuptools releases dropped.
+pytest==3.0.3
+setuptools==58.0.4
