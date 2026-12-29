@@ -26,6 +26,7 @@ const RUN_TEXT = {
   "case-studies": "case studies",
   "source-roots": "source roots, after screening",
   "old-pytest": "old pytest, after screening",
+  "system-compilers": "locked compiler, after screening",
 };
 const ARM_TEXT = {
   "fixed": "fixed policy",

@@ -1,0 +1,174 @@
+{
+  "incident_digest": "138906fbe87d760a2a1fa6489a107e04684e0c7ca232e5790c88127469f494f8",
+  "victim": "tests/lib/test_converters.py::test_convert_activity_xml_1",
+  "order": [
+    "tests/lib/test_common.py::test_validation_release_or_record_package[record-package-schema.json-records_non_unique_no_ocid.json--validation_error_jsons_expected7]",
+    "tests/lib/test_tools.py::test_get_file_type_xlsx_string[basic.xlsx]",
+    "tests/lib/test_tools.py::test_get_file_type_csv_string[test.CSV]",
+    "tests/lib/test_converters.py::test_convert_org_xml_1",
+    "tests/lib/test_common.py::test_fields_present_generator_data_root_is_list",
+    "tests/lib/test_common.py::test_get_additional_fields_info",
+    "tests/lib/test_common.py::test_fields_present_7",
+    "tests/lib/test_tools.py::test_get_file_type_json_string[test.json]",
+    "tests/lib/test_converters.py::test_convert_csv_1",
+    "tests/lib/test_common.py::test_fields_present_8",
+    "tests/lib/test_common.py::test_fields_present_3",
+    "tests/lib/test_common.py::test_validation_release_or_record_package[release-package-schema.json-releases_unique.json--validation_error_jsons_expected8]",
+    "tests/lib/test_common.py::test_fields_present_generator_tenders_releases_2_releases",
+    "tests/lib/test_converters.py::test_convert_activity_xml_1"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.KeyError",
+    "location": "tests/lib/test_converters.py:81",
+    "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/lib/test_converters.py::test_convert_activity_xml_1"
+      ],
+      "wall_ms": 506,
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/lib/test_converters.py::test_convert_activity_xml_1"
+      ],
+      "wall_ms": 503,
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/lib/test_converters.py::test_convert_activity_xml_1"
+      ],
+      "wall_ms": 621,
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.KeyError",
+          "location": "tests/lib/test_converters.py:81",
+          "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+        }
+      },
+      "actual_order": [
+        "tests/lib/test_common.py::test_validation_release_or_record_package[record-package-schema.json-records_non_unique_no_ocid.json--validation_error_jsons_expected7]",
+        "tests/lib/test_tools.py::test_get_file_type_xlsx_string[basic.xlsx]",
+        "tests/lib/test_tools.py::test_get_file_type_csv_string[test.CSV]",
+        "tests/lib/test_converters.py::test_convert_org_xml_1",
+        "tests/lib/test_common.py::test_fields_present_generator_data_root_is_list",
+        "tests/lib/test_common.py::test_get_additional_fields_info",
+        "tests/lib/test_common.py::test_fields_present_7",
+        "tests/lib/test_tools.py::test_get_file_type_json_string[test.json]",
+        "tests/lib/test_converters.py::test_convert_csv_1",
+        "tests/lib/test_common.py::test_fields_present_8",
+        "tests/lib/test_common.py::test_fields_present_3",
+        "tests/lib/test_common.py::test_validation_release_or_record_package[release-package-schema.json-releases_unique.json--validation_error_jsons_expected8]",
+        "tests/lib/test_common.py::test_fields_present_generator_tenders_releases_2_releases",
+        "tests/lib/test_converters.py::test_convert_activity_xml_1"
+      ],
+      "wall_ms": 670,
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.KeyError",
+          "location": "tests/lib/test_converters.py:81",
+          "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+        }
+      },
+      "actual_order": [
+        "tests/lib/test_common.py::test_validation_release_or_record_package[record-package-schema.json-records_non_unique_no_ocid.json--validation_error_jsons_expected7]",
+        "tests/lib/test_tools.py::test_get_file_type_xlsx_string[basic.xlsx]",
+        "tests/lib/test_tools.py::test_get_file_type_csv_string[test.CSV]",
+        "tests/lib/test_converters.py::test_convert_org_xml_1",
+        "tests/lib/test_common.py::test_fields_present_generator_data_root_is_list",
+        "tests/lib/test_common.py::test_get_additional_fields_info",
+        "tests/lib/test_common.py::test_fields_present_7",
+        "tests/lib/test_tools.py::test_get_file_type_json_string[test.json]",
+        "tests/lib/test_converters.py::test_convert_csv_1",
+        "tests/lib/test_common.py::test_fields_present_8",
+        "tests/lib/test_common.py::test_fields_present_3",
+        "tests/lib/test_common.py::test_validation_release_or_record_package[release-package-schema.json-releases_unique.json--validation_error_jsons_expected8]",
+        "tests/lib/test_common.py::test_fields_present_generator_tenders_releases_2_releases",
+        "tests/lib/test_converters.py::test_convert_activity_xml_1"
+      ],
+      "wall_ms": 639,
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.KeyError",
+          "location": "tests/lib/test_converters.py:81",
+          "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+        }
+      },
+      "actual_order": [
+        "tests/lib/test_common.py::test_validation_release_or_record_package[record-package-schema.json-records_non_unique_no_ocid.json--validation_error_jsons_expected7]",
+        "tests/lib/test_tools.py::test_get_file_type_xlsx_string[basic.xlsx]",
+        "tests/lib/test_tools.py::test_get_file_type_csv_string[test.CSV]",
+        "tests/lib/test_converters.py::test_convert_org_xml_1",
+        "tests/lib/test_common.py::test_fields_present_generator_data_root_is_list",
+        "tests/lib/test_common.py::test_get_additional_fields_info",
+        "tests/lib/test_common.py::test_fields_present_7",
+        "tests/lib/test_tools.py::test_get_file_type_json_string[test.json]",
+        "tests/lib/test_converters.py::test_convert_csv_1",
+        "tests/lib/test_common.py::test_fields_present_8",
+        "tests/lib/test_common.py::test_fields_present_3",
+        "tests/lib/test_common.py::test_validation_release_or_record_package[release-package-schema.json-releases_unique.json--validation_error_jsons_expected8]",
+        "tests/lib/test_common.py::test_fields_present_generator_tenders_releases_2_releases",
+        "tests/lib/test_converters.py::test_convert_activity_xml_1"
+      ],
+      "wall_ms": 599,
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+      "intervention_changed": null
+    }
+  ]
+}

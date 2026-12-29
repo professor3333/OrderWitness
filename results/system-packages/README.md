@@ -42,5 +42,5 @@ expects it to have no commit yet. The polluter commits to it. That is a change o
 
 - One project, chosen by the limit that blocked it.
 - On amd64 only the confirmation was repeated, under emulation.
-- Four screened projects had no image because a dependency needs a compiler (#42, #57, #66 and #131). A system lock could
-  supply one. That has not been tried.
+- Four screened projects had no image because a dependency needs a compiler (#42, #57, #66 and #131). A system lock
+  can supply one: [the repeated attempts](../system-compilers/README.md).

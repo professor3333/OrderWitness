@@ -13,6 +13,10 @@ projects.
 
 ### Results
 
+- Four screened projects that had no image, because a dependency needs a compiler, all build with a locked one, and three
+  confirm: sdklib, pydeploy and lib-cove ([results](results/system-compilers/README.md)). lib-cove's shared default
+  configuration is a signed mechanism, the 14th repository with one. This is a secondary analysis: the yield stays 71 of
+  154.
 - A twenty-first published hosted run reproduced all 18 bundles with `ow 0.15.0` at the commit tagged `v0.15.0`
   ([record](results/reproduction/2026-12-29-github-hosted-2.json),
   [doctor](results/reproduction/doctor/2026-12-29-github-hosted-2.json)).

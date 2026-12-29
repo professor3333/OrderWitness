@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/ivanprjcts/sdklib",
+  "revision": "5384b1c7f05abd6350151c08ad6a4a8b5855f8f0",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.6",
+    "pytest_version": "3.0.5",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_plain_text_render.py::TestPlainTextRender::test_encode_plain_data_files",
+    "tests/test_structures.py::TestStructures::test_to_key_val_list_none",
+    "tests/test_sdk_base.py::TestSdkBase::test_set_default_proxy_without_scheme",
+    "tests/test_session.py::TestSession::test_as_cookie_header_value",
+    "tests/test_response.py::TestResponse::test_api11paths_response_null_data_error",
+    "tests/test_urls.py::TestUrls::test_ensure_url_path_starts_with_slash_empty_string",
+    "tests/test_http_context.py::TestHttpContext::test_http_context_clear_by_arg",
+    "tests/test_urls.py::TestUrls::test_generate_url_path_extra_param",
+    "tests/test_http_context.py::TestHttpContext::test_http_context_singleton_fields_to_clear",
+    "tests/test_structures.py::TestStructures::test_to_key_val_list_exception",
+    "tests/test_json_render.py::TestJSONRender::test_encode_json_data_array_of_dictionaries",
+    "tests/test_form_render.py::TestFormRender::test_encode_form_data_none",
+    "tests/test_http_context.py::TestHttpContext::test_http_context_headers_none",
+    "tests/test_http_context.py::TestHttpContext::test_http_context_singleton_clear"
+  ],
+  "victim": "tests/test_http_context.py::TestHttpContext::test_http_context_singleton_clear",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "tests/test_http_context.py:28",
+    "message_fingerprint": "8aa44c98f95acf26e0935fe40def7d9328c2dd956eda41709298cc129dd1473c"
+  },
+  "provenance": "reconstructed"
+}

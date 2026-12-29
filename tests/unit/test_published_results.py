@@ -1743,3 +1743,59 @@ def test_a_recipe_s_system_lock_covers_both_architectures_from_its_own_base() ->
         24,
         4,
     ]
+
+
+SYSTEM_COMPILERS = REPO / "results" / "system-compilers"
+
+
+def test_three_of_the_four_projects_that_needed_a_compiler_confirm() -> None:
+    attempts = json.loads((SYSTEM_COMPILERS / "attempts.json").read_text())["attempts"]
+    lines = (REPO / "results" / "screening" / "records.jsonl").read_text().splitlines()
+    screened = {r["position"]: r for r in map(json.loads, lines)}
+    for attempt in attempts:
+        record = screened[attempt["position"]]
+        assert record["status"] == "build_failed"  # the recorded outcome is not rewritten
+        assert attempt["revision"] == record["revision"]
+    confirmed = {a["position"]: [p["confirmed"] for p in a["pairs"]] for a in attempts}
+    assert confirmed == {42: [False] * 4, 57: [True], 66: [True] * 3, 131: [True] * 3}
+    reports = sorted((SYSTEM_COMPILERS / "confirmations").glob("*.json"))
+    assert len(reports) == 7
+    for path in reports:
+        assert ConfirmationReport.model_validate_json(path.read_bytes()).confirmed, path.name
+    locks = sorted((SYSTEM_COMPILERS / "locks").glob("*.lock"))
+    assert len(locks) == 4
+    for path in locks:
+        archives = [archive.path.rsplit("/", 1)[1] for archive in parse_lock(path.read_text())]
+        assert {a.rsplit("_", 1)[1] for a in archives if a.startswith("gcc_")} == {
+            "amd64.deb",
+            "arm64.deb",
+        }
+
+
+def test_the_compiler_projects_got_one_mechanism_and_one_untested_transfer() -> None:
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    verdicts = {}
+    replays = {"lib-cove": 10, "pydeploy": 8, "sdklib": 9}
+    for name, paid in replays.items():
+        incident = IncidentManifest.model_validate_json(
+            (SYSTEM_COMPILERS / "incidents" / f"{name}.incident.json").read_bytes()
+        )
+        job = JobReport.model_validate_json(
+            (SYSTEM_COMPILERS / "jobs" / f"{name}.job.json").read_bytes()
+        )
+        assert job.submission is not None
+        assert (job.probes_paid, job.decisions_paid) == (paid, 0)
+        if name == "sdklib":
+            assert job.submission.handle is None
+            continue
+        signed = SYSTEM_COMPILERS / "signed"
+        candidate = Candidate.model_validate_json((signed / f"{name}.candidate.json").read_bytes())
+        assert (candidate.incident, candidate.handle) == (incident, job.submission.handle)
+        verdict = (signed / f"{name}.verdict.json").read_text()
+        verdicts[name] = check_verdict(verdict, public, candidate=candidate).statement
+    assert verdicts["lib-cove"].verdict is Verdict.MECHANISM_SUPPORTED
+    assert verdicts["pydeploy"].verdict is Verdict.ORDER_WITNESS_ONLY
+    report = verdicts["pydeploy"].report
+    assert report is not None
+    transfers = [t.observation.reason for t in report.trials if t.recipe is Recipe.TRANSFER]
+    assert transfers == ["donor_invalid"] * 3

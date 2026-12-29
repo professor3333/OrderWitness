@@ -26,13 +26,14 @@ the base changes.
 each SHA-256 and installs exactly those files, with no package lists to resolve anything else from. The unchanged
 Containerfile then builds on that layer. The recipe's inventory records the lock and this Containerfile.
 
-**Only what the project's CI had goes in:** what its configuration installs, and a program its tests call that the CI
-machine provided.
+**Only what the project's CI had goes in:** what its configuration installs, and a program the CI
+machine provided that its tests call or its dependencies need to build.
 
 ## Consequences
 
 - Recipes without a lock build as before, and their images' inputs and inventories stay valid.
-- The system layer comes first, so it could also supply a compiler for the Python dependencies. That is not tried yet.
+- The system layer comes first, so it can supply a compiler for the Python dependencies. The compiler
+  then stays in the image. With one, [all four build](../../results/system-compilers/README.md).
 - More programs in a guest are more for a hostile test to use. The replay boundary does not depend on their absence:
   the user, network, seccomp and resource limits are the same.
 - Building such an image depends on snapshot.debian.org. A changed file is refused; an unreachable one fails the build.

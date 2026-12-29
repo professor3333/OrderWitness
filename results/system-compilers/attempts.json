@@ -1,0 +1,124 @@
+{
+  "commit": "5149f3f",
+  "ran_at": "2026-12-29T17:11:12Z",
+  "attempts": [
+    {
+      "position": 42,
+      "url": "https://github.com/mrob95/Breathe",
+      "revision": "4600818e24f4156cd7bb8cc0f43886b27323968e",
+      "python_version": "3.7",
+      "pytest_version": "7.0.1",
+      "system_packages": [
+        "gcc",
+        "libc6-dev"
+      ],
+      "image": "sha256:eb6b2eb03dd5908f2f12236c65bb982dc89742fe0277f03e8ba9a7eec13bb592",
+      "pairs": [
+        {
+          "victim": "tests/test_loading.py::test_loading_failure",
+          "polluter": "tests/test_merger.py::test_core_commands",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "tests/test_loading.py::test_loading_failure",
+          "polluter": "tests/test_merger.py::test_kaldi_weight_passthrough",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "tests/test_loading.py::test_loading_failure",
+          "polluter": "tests/test_top_level.py::test_top_level_command",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "tests/test_merger.py::test_core_commands",
+          "polluter": "tests/test_command_context.py::test_manual_context",
+          "confirmed": false,
+          "draft": "unclean_order"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "url": "https://github.com/ivanprjcts/sdklib",
+      "revision": "5384b1c7f05abd6350151c08ad6a4a8b5855f8f0",
+      "python_version": "3.6",
+      "pytest_version": "3.0.5",
+      "system_packages": [
+        "gcc",
+        "libc6-dev",
+        "libxml2-dev",
+        "libxslt1-dev",
+        "zlib1g-dev"
+      ],
+      "image": "sha256:38c487708a266828a77bb869767fe01e5f31c4eb9ab3a867874c3d3959bfe645",
+      "pairs": [
+        {
+          "victim": "tests/test_http_context.py::TestHttpContext::test_http_context_singleton_clear",
+          "polluter": "tests/test_http_context.py::TestHttpContext::test_http_context_singleton_fields_to_clear",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "url": "https://github.com/yukinotenshi/pydeploy",
+      "revision": "e3ddf907b293c9da28503b3d72414a303c5dfbed",
+      "python_version": "3.6",
+      "pytest_version": "7.0.1",
+      "system_packages": [
+        "gcc",
+        "libc6-dev"
+      ],
+      "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728",
+      "pairs": [
+        {
+          "victim": "pydeploy/tests/test_command_chain.py::TestCommandChain::test_all",
+          "polluter": "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+          "confirmed": true
+        },
+        {
+          "victim": "pydeploy/tests/test_command_chain.py::TestCommandChain::test_notifier_loaded",
+          "polluter": "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+          "confirmed": true
+        },
+        {
+          "victim": "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only",
+          "polluter": "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "position": 131,
+      "url": "https://github.com/OpenDataServices/lib-cove",
+      "revision": "74ba874ec6882969894797ee0dbc5c70a16019e5",
+      "python_version": "3.8",
+      "pytest_version": "7.0.1",
+      "system_packages": [
+        "gcc",
+        "libc6-dev"
+      ],
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+      "pairs": [
+        {
+          "victim": "tests/lib/test_converters.py::test_convert_activity_xml_1",
+          "polluter": "tests/lib/test_converters.py::test_convert_csv_1",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/lib/test_converters.py::test_convert_json_1",
+          "polluter": "tests/lib/test_converters.py::test_convert_csv_1",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/lib/test_converters.py::test_convert_org_xml_1",
+          "polluter": "tests/lib/test_converters.py::test_convert_csv_1",
+          "confirmed": true
+        }
+      ]
+    }
+  ]
+}

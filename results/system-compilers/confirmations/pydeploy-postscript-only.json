@@ -1,0 +1,146 @@
+{
+  "incident_digest": "3fcc9058041e7cd2649734e9774fed34142bb8847f3a99566967aa62290fa940",
+  "victim": "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only",
+  "order": [
+    "pydeploy/tests/test_notifier.py::TestNotifier::test_must_fail_silently",
+    "pydeploy/tests/test_notifier.py::TestNotifier::test_receiver_must_equal",
+    "pydeploy/tests/test_command_chain.py::TestCommandChain::test_empty",
+    "pydeploy/tests/test_command_chain.py::TestCommandChain::test_all",
+    "pydeploy/tests/test_command.py::TestCommand::test_command",
+    "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+    "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.IndexError",
+    "location": "pydeploy/tests/test_command_chain.py:70",
+    "message_fingerprint": "f6b287406351f81a2a8c959bba6392243f74f2a3017d6e0c85b2bb74e6a9c284"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only"
+      ],
+      "wall_ms": 532,
+      "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only"
+      ],
+      "wall_ms": 344,
+      "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only"
+      ],
+      "wall_ms": 330,
+      "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.IndexError",
+          "location": "pydeploy/tests/test_command_chain.py:70",
+          "message_fingerprint": "f6b287406351f81a2a8c959bba6392243f74f2a3017d6e0c85b2bb74e6a9c284"
+        }
+      },
+      "actual_order": [
+        "pydeploy/tests/test_notifier.py::TestNotifier::test_must_fail_silently",
+        "pydeploy/tests/test_notifier.py::TestNotifier::test_receiver_must_equal",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_empty",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_all",
+        "pydeploy/tests/test_command.py::TestCommand::test_command",
+        "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only"
+      ],
+      "wall_ms": 335,
+      "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.IndexError",
+          "location": "pydeploy/tests/test_command_chain.py:70",
+          "message_fingerprint": "f6b287406351f81a2a8c959bba6392243f74f2a3017d6e0c85b2bb74e6a9c284"
+        }
+      },
+      "actual_order": [
+        "pydeploy/tests/test_notifier.py::TestNotifier::test_must_fail_silently",
+        "pydeploy/tests/test_notifier.py::TestNotifier::test_receiver_must_equal",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_empty",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_all",
+        "pydeploy/tests/test_command.py::TestCommand::test_command",
+        "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only"
+      ],
+      "wall_ms": 346,
+      "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.IndexError",
+          "location": "pydeploy/tests/test_command_chain.py:70",
+          "message_fingerprint": "f6b287406351f81a2a8c959bba6392243f74f2a3017d6e0c85b2bb74e6a9c284"
+        }
+      },
+      "actual_order": [
+        "pydeploy/tests/test_notifier.py::TestNotifier::test_must_fail_silently",
+        "pydeploy/tests/test_notifier.py::TestNotifier::test_receiver_must_equal",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_empty",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_all",
+        "pydeploy/tests/test_command.py::TestCommand::test_command",
+        "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+        "pydeploy/tests/test_command_chain.py::TestCommandChain::test_postscript_only"
+      ],
+      "wall_ms": 336,
+      "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728",
+      "intervention_changed": null
+    }
+  ]
+}

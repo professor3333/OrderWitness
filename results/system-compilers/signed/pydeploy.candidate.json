@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/yukinotenshi/pydeploy",
+    "revision": "e3ddf907b293c9da28503b3d72414a303c5dfbed",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.6",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "pydeploy/tests/test_notifier.py::TestNotifier::test_must_fail_silently",
+      "pydeploy/tests/test_notifier.py::TestNotifier::test_receiver_must_equal",
+      "pydeploy/tests/test_command_chain.py::TestCommandChain::test_notifier_loaded",
+      "pydeploy/tests/test_command_chain.py::TestCommandChain::test_empty",
+      "pydeploy/tests/test_command.py::TestCommand::test_command",
+      "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+      "pydeploy/tests/test_command_chain.py::TestCommandChain::test_all"
+    ],
+    "victim": "pydeploy/tests/test_command_chain.py::TestCommandChain::test_all",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.IndexError",
+      "location": "pydeploy/tests/test_command_chain.py:96",
+      "message_fingerprint": "f6b287406351f81a2a8c959bba6392243f74f2a3017d6e0c85b2bb74e6a9c284"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "pydeploy/tests/test_webhook.py::TestWebhook::test_webhook",
+  "handle": {
+    "kind": "attr",
+    "name": "pydeploy.command_chain:CommandChain.instance"
+  },
+  "project_tree": "409f9033a6c19f9659a1d67c4a0e534beb3da57cf86a967cab1f24d36d08bf45",
+  "image": "sha256:8ad2250648ec0be9854133cc41107e75bc9bc80d52180f81e8e7d562e30f1728"
+}

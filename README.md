@@ -93,7 +93,7 @@ enough on its own. Either way, only the ordered pair is reported
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/numbers-dark.svg">
-  <img alt="Headline numbers, read from the committed records: 71 of 154 recorded pairs reproduce in their full repositories; 13 repositories with a mechanism the verifier signed; 0 of 9 near-miss controls accepted as a cause; 18 of 18 bundles reproduced on a clean GitHub runner; 19 of 19 container boundaries hold, probed from inside." src="docs/assets/numbers-light.svg" width="100%">
+  <img alt="Headline numbers, read from the committed records: 71 of 154 recorded pairs reproduce in their full repositories; 14 repositories with a mechanism the verifier signed; 0 of 9 near-miss controls accepted as a cause; 18 of 18 bundles reproduced on a clean GitHub runner; 19 of 19 container boundaries hold, probed from inside." src="docs/assets/numbers-light.svg" width="100%">
 </picture>
 
 Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo.6176417) dataset, replayed in their
@@ -102,7 +102,7 @@ Order-dependent pairs recorded by the [iPFlakies](https://doi.org/10.5281/zenodo
 | What | Measured |
 |:--|:--|
 | Recorded pairs that reproduce as real incidents, in a [pre-registered screening order](results/screening/) | **71 of 154** repositories |
-| Repositories with a mechanism the independent verifier signed | **13** repositories ([evidence explorer](https://professor3333.github.io/OrderWitness/)) |
+| Repositories with a mechanism the independent verifier signed | **14** repositories ([evidence explorer](https://professor3333.github.io/OrderWitness/)) |
 | Polluter found by the job loop's search, with no model call | **32 of 32** development incidents ([policy 4](results/job-loop-policy4/README.md)) |
 | Failures explained by a verified mechanism, job loop | **9 of 32** development incidents (policy 4); held out and declared before the run, **2 of 5** ([policy 4](results/job-loop-policy4-heldout/README.md)) and **1 of 19** (policy 3) |
 | Near-miss controls accepted as mechanisms | **0 of 9** ([signed](results/signed/README.md)) |
@@ -321,7 +321,7 @@ Three more checks stand behind the boundary:
 | | Milestone | Goal | Where it stands |
 |:--:|:--|:--|:--|
 | ✅ | **0 · Validate** | Reproduce real pairs in full repositories | 71 of 154 screened repositories reproduce; maintainer interviews not done |
-| 🚧 | **1 · Vertical slice** | Record, replay and verify a mechanism end to end | signed mechanisms on 13 repositories; the verifier's own OS account remains ([#74](https://github.com/professor3333/OrderWitness/issues/74)) |
+| 🚧 | **1 · Vertical slice** | Record, replay and verify a mechanism end to end | signed mechanisms on 14 repositories; the verifier's own OS account remains ([#74](https://github.com/professor3333/OrderWitness/issues/74)) |
 | ✅ | **2 · Runtime and retrieval** | Job ledger, budgets, crash recovery, code index | ledger, typed tools, provider contract, code index and its tools |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search, hypothesis-driven probes | ranked search, attribute handles, observed changes; the 7B reading code is still to be measured ([#174](https://github.com/professor3333/OrderWitness/issues/174)) |
 | 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | boundary probed from inside, a hostile project end to end, seccomp, image inventories; VM isolation remains |

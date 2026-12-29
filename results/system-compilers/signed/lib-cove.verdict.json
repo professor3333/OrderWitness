@@ -1,0 +1,362 @@
+{
+  "statement": {
+    "schema_version": 1,
+    "candidate": {
+      "schema_version": 1,
+      "incident": {
+        "schema_version": 1,
+        "repository": "https://github.com/OpenDataServices/lib-cove",
+        "revision": "74ba874ec6882969894797ee0dbc5c70a16019e5",
+        "image_digest": null,
+        "runner": {
+          "python_version": "3.8",
+          "pytest_version": "7.0.1",
+          "disabled_plugins": [],
+          "hash_seed": "0",
+          "environment": {},
+          "workspace": "scratch_copy"
+        },
+        "order": [
+          "tests/lib/test_common.py::test_validation_release_or_record_package[record-package-schema.json-records_non_unique_no_ocid.json--validation_error_jsons_expected7]",
+          "tests/lib/test_tools.py::test_get_file_type_xlsx_string[basic.xlsx]",
+          "tests/lib/test_tools.py::test_get_file_type_csv_string[test.CSV]",
+          "tests/lib/test_converters.py::test_convert_org_xml_1",
+          "tests/lib/test_common.py::test_fields_present_generator_data_root_is_list",
+          "tests/lib/test_common.py::test_get_additional_fields_info",
+          "tests/lib/test_common.py::test_fields_present_7",
+          "tests/lib/test_tools.py::test_get_file_type_json_string[test.json]",
+          "tests/lib/test_converters.py::test_convert_csv_1",
+          "tests/lib/test_common.py::test_fields_present_8",
+          "tests/lib/test_common.py::test_fields_present_3",
+          "tests/lib/test_common.py::test_validation_release_or_record_package[release-package-schema.json-releases_unique.json--validation_error_jsons_expected8]",
+          "tests/lib/test_common.py::test_fields_present_generator_tenders_releases_2_releases",
+          "tests/lib/test_converters.py::test_convert_activity_xml_1"
+        ],
+        "victim": "tests/lib/test_converters.py::test_convert_activity_xml_1",
+        "signature": {
+          "phase": "call",
+          "exception_type": "builtins.KeyError",
+          "location": "tests/lib/test_converters.py:81",
+          "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+        },
+        "provenance": "reconstructed"
+      },
+      "polluter": "tests/lib/test_converters.py::test_convert_csv_1",
+      "handle": {
+        "kind": "attr",
+        "name": "libcove.config:LIB_COVE_CONFIG_DEFAULT"
+      },
+      "project_tree": "2818b61c563ab7004e14c10331836120a86e01801d887bcf972c6d75ada967d7",
+      "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8"
+    },
+    "candidate_digest": "3a7bd3c434b90a7a79cedf52411116603379d6dc35fdc9723c6d52aba83b3ff3",
+    "verdict": "mechanism_supported",
+    "stale_reasons": [],
+    "project_tree_before": "2818b61c563ab7004e14c10331836120a86e01801d887bcf972c6d75ada967d7",
+    "project_tree_after": "2818b61c563ab7004e14c10331836120a86e01801d887bcf972c6d75ada967d7",
+    "report": {
+      "polluter": "tests/lib/test_converters.py::test_convert_csv_1",
+      "victim": "tests/lib/test_converters.py::test_convert_activity_xml_1",
+      "target": {
+        "phase": "call",
+        "exception_type": "builtins.KeyError",
+        "location": "tests/lib/test_converters.py:81",
+        "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+      },
+      "handle": {
+        "kind": "attr",
+        "name": "libcove.config:LIB_COVE_CONFIG_DEFAULT"
+      },
+      "seed": 552240251,
+      "trials_per_arm": 3,
+      "trials": [
+        {
+          "index": 0,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 508,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": true
+        },
+        {
+          "index": 1,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 495,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": false
+        },
+        {
+          "index": 2,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 482,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": null
+        },
+        {
+          "index": 3,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 476,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": null
+        },
+        {
+          "index": 4,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 915,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": true
+        },
+        {
+          "index": 5,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 446,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": true
+        },
+        {
+          "index": 6,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 457,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": false
+        },
+        {
+          "index": 7,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 458,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": null
+        },
+        {
+          "index": 8,
+          "recipe": "sham",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 463,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": false
+        },
+        {
+          "index": 9,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 966,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": true
+        },
+        {
+          "index": 10,
+          "recipe": "restore",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 447,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": true
+        },
+        {
+          "index": 11,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 447,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": null
+        },
+        {
+          "index": 12,
+          "recipe": "pair",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_csv_1",
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 481,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": null
+        },
+        {
+          "index": 13,
+          "recipe": "transfer",
+          "observation": {
+            "result": "target_fail",
+            "reason": null,
+            "victim_signature": {
+              "phase": "call",
+              "exception_type": "builtins.KeyError",
+              "location": "tests/lib/test_converters.py:81",
+              "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+            }
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 901,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": true
+        },
+        {
+          "index": 14,
+          "recipe": "alone",
+          "observation": {
+            "result": "pass",
+            "reason": null,
+            "victim_signature": null
+          },
+          "actual_order": [
+            "tests/lib/test_converters.py::test_convert_activity_xml_1"
+          ],
+          "wall_ms": 453,
+          "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8",
+          "intervention_changed": null
+        }
+      ]
+    },
+    "verifier": {
+      "key_id": "4f921ebf728ca7702aebff90a7dec1dcc9dcae15e3d5b4f26b7f19b27760928b",
+      "software": "orderwitness 0.15.0",
+      "os_uid": 501
+    },
+    "issued_at": "2026-12-29T17:13:47Z"
+  },
+  "signature": "kejH6TP67mrWqIxyGVpCO6zmVrybzawRKHTM1iP2lrgHN+C74911dbQezasIZIrwZhjQUQnFBEffZcBb/4djCw=="
+}

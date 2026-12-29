@@ -100,9 +100,9 @@ The milestones follow the blueprint's eight, from validation to release.
 
 *Record, replay and verify one environment-variable mechanism end to end.*
 
-- Mechanisms signed on 13 repositories. The pre-registered screening reproduced nine of them. Two more collected only
-  after a runner limit was lifted: [source roots](../results/source-roots/README.md) and
-  [an old pytest](../results/old-pytest/README.md).
+- Mechanisms signed on 14 repositories. The pre-registered screening reproduced nine of them. Three more ran only
+  after a limit was lifted: [source roots](../results/source-roots/README.md),
+  [an old pytest](../results/old-pytest/README.md) and [a missing compiler](../results/system-compilers/README.md).
 - The job loop runs incidents end to end.
 - A dedicated OS account for the verifier remains.
 

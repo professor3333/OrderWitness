@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/OpenDataServices/lib-cove",
+    "revision": "74ba874ec6882969894797ee0dbc5c70a16019e5",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "7.0.1",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "tests/lib/test_common.py::test_validation_release_or_record_package[record-package-schema.json-records_non_unique_no_ocid.json--validation_error_jsons_expected7]",
+      "tests/lib/test_tools.py::test_get_file_type_xlsx_string[basic.xlsx]",
+      "tests/lib/test_tools.py::test_get_file_type_csv_string[test.CSV]",
+      "tests/lib/test_converters.py::test_convert_org_xml_1",
+      "tests/lib/test_common.py::test_fields_present_generator_data_root_is_list",
+      "tests/lib/test_common.py::test_get_additional_fields_info",
+      "tests/lib/test_common.py::test_fields_present_7",
+      "tests/lib/test_tools.py::test_get_file_type_json_string[test.json]",
+      "tests/lib/test_converters.py::test_convert_csv_1",
+      "tests/lib/test_common.py::test_fields_present_8",
+      "tests/lib/test_common.py::test_fields_present_3",
+      "tests/lib/test_common.py::test_validation_release_or_record_package[release-package-schema.json-releases_unique.json--validation_error_jsons_expected8]",
+      "tests/lib/test_common.py::test_fields_present_generator_tenders_releases_2_releases",
+      "tests/lib/test_converters.py::test_convert_activity_xml_1"
+    ],
+    "victim": "tests/lib/test_converters.py::test_convert_activity_xml_1",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.KeyError",
+      "location": "tests/lib/test_converters.py:81",
+      "message_fingerprint": "c48e8dc639c8d8eaf77d669b8c69c339e55e89b057700ef6c02aed9940db08f4"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "tests/lib/test_converters.py::test_convert_csv_1",
+  "handle": {
+    "kind": "attr",
+    "name": "libcove.config:LIB_COVE_CONFIG_DEFAULT"
+  },
+  "project_tree": "2818b61c563ab7004e14c10331836120a86e01801d887bcf972c6d75ada967d7",
+  "image": "sha256:259c43747d0bf79e060db62f07bde857b33983b547ae8caccb7e04a7990ac7c8"
+}

@@ -245,6 +245,7 @@ seed it draws, and signs the verdict.
 | Job-loop claims (7 runs) | 20 | 2 |
 | [A `src/` project's first claim](../results/source-roots/README.md) | 1 | 0 |
 | [Two projects with an old pytest](../results/old-pytest/README.md) | 1 | 1 |
+| [Two projects that needed a compiler](../results/system-compilers/README.md) | 1 | 1 |
 | [A case study's claim](../results/case-studies/README.md) | 0 | 1 |
 
 The 18 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a

@@ -465,7 +465,9 @@ That was not tried, because the rules fix the environment. At #52 the polluter f
 another test fills.
 
 **Build tools (4).** A compiler in the build image would change these: a dependency is published only as source that
-needs one (#42, #57, #66, #131).
+needs one (#42, #57, #66, #131). A recipe can now lock one
+([ADR 0055](../../docs/decisions/0055-system-packages-in-guest-images.md)), and these outcomes stay as recorded. Tried
+again, all four build, and [#57, #66 and #131 confirm](../system-compilers/README.md).
 
 **Secondary observation, defined after the first batch:** a recorded pair reproduced in isolation (the victim passed
 alone and failed right after the polluter) in 5 of the first ten repositories, 8 of the second ten, 6 of the third ten,
