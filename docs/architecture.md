@@ -334,7 +334,7 @@ src/orderwitness/
 ├── release.py       the release checks: tag, notes from the changelog, manifest
 ├── reproduce.py     make reproduce: fetch and check each upstream source, build its image, replay every bundle
 └── tree.py          source-tree digests, identical to the recipes' shell pipeline
-images/              generic guest Containerfile and the engine's default seccomp profile, verbatim
+images/              generic guest Containerfile, the optional system-package layer under it, and the engine's default seccomp profile, verbatim
 recipes/             reviewed, hash-locked environments for real projects
 benchmark/public/    publishable incident manifests
 examples/            a runnable incident for the bundled fixture project
