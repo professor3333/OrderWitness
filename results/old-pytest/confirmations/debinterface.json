@@ -1,0 +1,174 @@
+{
+  "incident_digest": "f27271a99575830bcb2cc21c1d9a1f2c45909ed950b869429b55781c82a0aaf9",
+  "victim": "test/test_hostapd.py::TestHostapd::test_read",
+  "order": [
+    "test/test_interfacesReader.py::TestInterfacesReader::test_dnsnameservers_not_unknown",
+    "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces2",
+    "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_no_comments",
+    "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces1",
+    "test/test_hostapd.py::TestHostapd::test_restore",
+    "test/test_hostapd.py::TestHostapd::test_write",
+    "test/test_dnsmasqRange.py::TestDnsmasqRange::test_restore",
+    "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_space",
+    "test/test_hostapd.py::TestHostapd::test_validate_valid",
+    "test/test_dnsmasqRange.py::TestDnsmasqRange::test_set",
+    "test/test_dnsmasqRange.py::TestDnsmasqRange::test_read",
+    "test/test_interfacesReader.py::TestInterfacesReader::test_dnssearch_not_unknown",
+    "test/test_hostapd.py::TestHostapd::test_backup",
+    "test/test_hostapd.py::TestHostapd::test_read"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test/test_hostapd.py:79",
+    "message_fingerprint": "d8bf99f453363a747e0a955ed6d52360a96305e398aa0789b24adbd5ea7f2d8d"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_hostapd.py::TestHostapd::test_read"
+      ],
+      "wall_ms": 240,
+      "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_hostapd.py::TestHostapd::test_read"
+      ],
+      "wall_ms": 235,
+      "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test/test_hostapd.py::TestHostapd::test_read"
+      ],
+      "wall_ms": 233,
+      "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_hostapd.py:79",
+          "message_fingerprint": "d8bf99f453363a747e0a955ed6d52360a96305e398aa0789b24adbd5ea7f2d8d"
+        }
+      },
+      "actual_order": [
+        "test/test_interfacesReader.py::TestInterfacesReader::test_dnsnameservers_not_unknown",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces2",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_no_comments",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces1",
+        "test/test_hostapd.py::TestHostapd::test_restore",
+        "test/test_hostapd.py::TestHostapd::test_write",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_restore",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_space",
+        "test/test_hostapd.py::TestHostapd::test_validate_valid",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_set",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_read",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_dnssearch_not_unknown",
+        "test/test_hostapd.py::TestHostapd::test_backup",
+        "test/test_hostapd.py::TestHostapd::test_read"
+      ],
+      "wall_ms": 254,
+      "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_hostapd.py:79",
+          "message_fingerprint": "d8bf99f453363a747e0a955ed6d52360a96305e398aa0789b24adbd5ea7f2d8d"
+        }
+      },
+      "actual_order": [
+        "test/test_interfacesReader.py::TestInterfacesReader::test_dnsnameservers_not_unknown",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces2",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_no_comments",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces1",
+        "test/test_hostapd.py::TestHostapd::test_restore",
+        "test/test_hostapd.py::TestHostapd::test_write",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_restore",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_space",
+        "test/test_hostapd.py::TestHostapd::test_validate_valid",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_set",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_read",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_dnssearch_not_unknown",
+        "test/test_hostapd.py::TestHostapd::test_backup",
+        "test/test_hostapd.py::TestHostapd::test_read"
+      ],
+      "wall_ms": 261,
+      "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test/test_hostapd.py:79",
+          "message_fingerprint": "d8bf99f453363a747e0a955ed6d52360a96305e398aa0789b24adbd5ea7f2d8d"
+        }
+      },
+      "actual_order": [
+        "test/test_interfacesReader.py::TestInterfacesReader::test_dnsnameservers_not_unknown",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces2",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_no_comments",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces1",
+        "test/test_hostapd.py::TestHostapd::test_restore",
+        "test/test_hostapd.py::TestHostapd::test_write",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_restore",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_space",
+        "test/test_hostapd.py::TestHostapd::test_validate_valid",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_set",
+        "test/test_dnsmasqRange.py::TestDnsmasqRange::test_read",
+        "test/test_interfacesReader.py::TestInterfacesReader::test_dnssearch_not_unknown",
+        "test/test_hostapd.py::TestHostapd::test_backup",
+        "test/test_hostapd.py::TestHostapd::test_read"
+      ],
+      "wall_ms": 267,
+      "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c",
+      "intervention_changed": null
+    }
+  ]
+}

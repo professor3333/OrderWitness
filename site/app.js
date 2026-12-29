@@ -25,6 +25,7 @@ const RUN_TEXT = {
   "job-loop-plain": "job loop, plain search check",
   "case-studies": "case studies",
   "source-roots": "source roots, after screening",
+  "old-pytest": "old pytest, after screening",
 };
 const ARM_TEXT = {
   "fixed": "fixed policy",

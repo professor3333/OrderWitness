@@ -1,0 +1,174 @@
+{
+  "incident_digest": "34193814c4d5cb568b71f0eee86849cd0f4232955914fbf4ff96c9c7fc421703",
+  "victim": "tests/test_uberdict.py::test_pickle_dumpsloads_dotted",
+  "order": [
+    "tests/test_uberdict.py::test_fromkeys_dotted_keys",
+    "tests/test_uberdict.py::test_update",
+    "tests/test_uberdict.py::test_subclass_missing_delitem_fail",
+    "tests/test_uberdict.py::test_contains_plain_present",
+    "tests/test_uberdict.py::test_delitem_second_level_first_exists_fail",
+    "tests/test_uberdict.py::test_pop_missing_second_level_no_default",
+    "tests/test_uberdict.py::test_udict_is_mapping_subclass",
+    "tests/test_uberdict.py::test_delitem_dotted_key",
+    "tests/test_uberdict.py::test_iteritems[version_info0]",
+    "tests/test_uberdict.py::test_subclass_missing_getitem_success",
+    "tests/test_uberdict.py::test_init_dict_arg_dotted_key_and_nested",
+    "tests/test_uberdict.py::test_init_kwargs",
+    "tests/test_uberdict.py::test_setdefault_value_dotted_key_not_present",
+    "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "_pickle.PicklingError",
+    "location": "tests/test_uberdict.py:917",
+    "message_fingerprint": "0fb253f71d871c79b3f37094ba62f3dab95f117ac896a675e77059893b55117f"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+      ],
+      "wall_ms": 1125,
+      "image": "sha256:4e0bdb4440b45e3b84a2e135e2b2d5a49f53b27022d556f12f0319d23bd7aa6c",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+      ],
+      "wall_ms": 1103,
+      "image": "sha256:4e0bdb4440b45e3b84a2e135e2b2d5a49f53b27022d556f12f0319d23bd7aa6c",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+      ],
+      "wall_ms": 1099,
+      "image": "sha256:4e0bdb4440b45e3b84a2e135e2b2d5a49f53b27022d556f12f0319d23bd7aa6c",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_pickle.PicklingError",
+          "location": "tests/test_uberdict.py:917",
+          "message_fingerprint": "0fb253f71d871c79b3f37094ba62f3dab95f117ac896a675e77059893b55117f"
+        }
+      },
+      "actual_order": [
+        "tests/test_uberdict.py::test_fromkeys_dotted_keys",
+        "tests/test_uberdict.py::test_update",
+        "tests/test_uberdict.py::test_subclass_missing_delitem_fail",
+        "tests/test_uberdict.py::test_contains_plain_present",
+        "tests/test_uberdict.py::test_delitem_second_level_first_exists_fail",
+        "tests/test_uberdict.py::test_pop_missing_second_level_no_default",
+        "tests/test_uberdict.py::test_udict_is_mapping_subclass",
+        "tests/test_uberdict.py::test_delitem_dotted_key",
+        "tests/test_uberdict.py::test_iteritems[version_info0]",
+        "tests/test_uberdict.py::test_subclass_missing_getitem_success",
+        "tests/test_uberdict.py::test_init_dict_arg_dotted_key_and_nested",
+        "tests/test_uberdict.py::test_init_kwargs",
+        "tests/test_uberdict.py::test_setdefault_value_dotted_key_not_present",
+        "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+      ],
+      "wall_ms": 1305,
+      "image": "sha256:4e0bdb4440b45e3b84a2e135e2b2d5a49f53b27022d556f12f0319d23bd7aa6c",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_pickle.PicklingError",
+          "location": "tests/test_uberdict.py:917",
+          "message_fingerprint": "0fb253f71d871c79b3f37094ba62f3dab95f117ac896a675e77059893b55117f"
+        }
+      },
+      "actual_order": [
+        "tests/test_uberdict.py::test_fromkeys_dotted_keys",
+        "tests/test_uberdict.py::test_update",
+        "tests/test_uberdict.py::test_subclass_missing_delitem_fail",
+        "tests/test_uberdict.py::test_contains_plain_present",
+        "tests/test_uberdict.py::test_delitem_second_level_first_exists_fail",
+        "tests/test_uberdict.py::test_pop_missing_second_level_no_default",
+        "tests/test_uberdict.py::test_udict_is_mapping_subclass",
+        "tests/test_uberdict.py::test_delitem_dotted_key",
+        "tests/test_uberdict.py::test_iteritems[version_info0]",
+        "tests/test_uberdict.py::test_subclass_missing_getitem_success",
+        "tests/test_uberdict.py::test_init_dict_arg_dotted_key_and_nested",
+        "tests/test_uberdict.py::test_init_kwargs",
+        "tests/test_uberdict.py::test_setdefault_value_dotted_key_not_present",
+        "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+      ],
+      "wall_ms": 1309,
+      "image": "sha256:4e0bdb4440b45e3b84a2e135e2b2d5a49f53b27022d556f12f0319d23bd7aa6c",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "_pickle.PicklingError",
+          "location": "tests/test_uberdict.py:917",
+          "message_fingerprint": "0fb253f71d871c79b3f37094ba62f3dab95f117ac896a675e77059893b55117f"
+        }
+      },
+      "actual_order": [
+        "tests/test_uberdict.py::test_fromkeys_dotted_keys",
+        "tests/test_uberdict.py::test_update",
+        "tests/test_uberdict.py::test_subclass_missing_delitem_fail",
+        "tests/test_uberdict.py::test_contains_plain_present",
+        "tests/test_uberdict.py::test_delitem_second_level_first_exists_fail",
+        "tests/test_uberdict.py::test_pop_missing_second_level_no_default",
+        "tests/test_uberdict.py::test_udict_is_mapping_subclass",
+        "tests/test_uberdict.py::test_delitem_dotted_key",
+        "tests/test_uberdict.py::test_iteritems[version_info0]",
+        "tests/test_uberdict.py::test_subclass_missing_getitem_success",
+        "tests/test_uberdict.py::test_init_dict_arg_dotted_key_and_nested",
+        "tests/test_uberdict.py::test_init_kwargs",
+        "tests/test_uberdict.py::test_setdefault_value_dotted_key_not_present",
+        "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+      ],
+      "wall_ms": 1318,
+      "image": "sha256:4e0bdb4440b45e3b84a2e135e2b2d5a49f53b27022d556f12f0319d23bd7aa6c",
+      "intervention_changed": null
+    }
+  ]
+}

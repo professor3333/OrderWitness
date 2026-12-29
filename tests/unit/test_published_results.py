@@ -1432,6 +1432,50 @@ def test_the_src_project_confirms_and_its_mechanism_is_signed_with_the_source_ro
     assert job.submission.polluter in recorded
 
 
+OLD_PYTEST = REPO / "results" / "old-pytest"
+
+
+def test_three_of_the_six_projects_with_an_old_pytest_confirm() -> None:
+    attempts = json.loads((OLD_PYTEST / "attempts.json").read_text())["attempts"]
+    records = [
+        json.loads(line)
+        for line in (REPO / "results" / "screening" / "records.jsonl").read_text().splitlines()
+    ]
+    screened = {r["position"]: r for r in records}
+    assert [a["position"] for a in attempts] == [5, 63, 77, 93, 135, 152]
+    for attempt in attempts:
+        record = screened[attempt["position"]]
+        assert record["status"] == "collection_failed"  # the recorded outcome is not rewritten
+        assert (attempt["image"], attempt["revision"]) == (record["image"], record["revision"])
+    confirmed = {a["position"]: sum(p["confirmed"] for p in a["pairs"]) for a in attempts}
+    assert confirmed == {5: 0, 63: 3, 77: 1, 93: 0, 135: 0, 152: 1}
+    reports = sorted((OLD_PYTEST / "confirmations").glob("*.json"))
+    assert len(reports) == 5
+    for path in reports:
+        assert ConfirmationReport.model_validate_json(path.read_bytes()).confirmed, path.name
+
+
+def test_the_old_pytest_claims_got_one_mechanism_and_one_untested_transfer() -> None:
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    verdicts = {}
+    for name in ("debinterface", "pook"):
+        signed = OLD_PYTEST / "signed"
+        candidate = Candidate.model_validate_json((signed / f"{name}.candidate.json").read_bytes())
+        incident = (OLD_PYTEST / "incidents" / f"{name}.incident.json").read_bytes()
+        assert candidate.incident == IncidentManifest.model_validate_json(incident)
+        job = JobReport.model_validate_json((OLD_PYTEST / "jobs" / f"{name}.job.json").read_bytes())
+        assert job.submission is not None
+        assert (job.submission.handle, job.decisions_paid) == (candidate.handle, 0)
+        verdict = (signed / f"{name}.verdict.json").read_text()
+        verdicts[name] = check_verdict(verdict, public, candidate=candidate).statement
+    assert verdicts["debinterface"].verdict is Verdict.MECHANISM_SUPPORTED
+    assert verdicts["pook"].verdict is Verdict.ORDER_WITNESS_ONLY
+    report = verdicts["pook"].report
+    assert report is not None
+    transfers = [t.observation.reason for t in report.trials if t.recipe is Recipe.TRANSFER]
+    assert transfers == ["donor_invalid"] * 3
+
+
 PULL_INTAKE = REPO / "results" / "pull-intake"
 
 

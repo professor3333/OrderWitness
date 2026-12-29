@@ -28,6 +28,9 @@ projects.
 
 ### Results
 
+- Six projects that screening could not collect because of an old pytest, tried again: three confirm, and the verifier
+  signed a mechanism on one, debinterface. This is a secondary analysis, and the yield stays 71 of 154
+  ([results](results/old-pytest/README.md)).
 - A nineteenth published hosted run reproduced all 18 bundles, ColonyScanalyser's two included
   ([record](results/reproduction/2026-12-28-github-hosted-2.json), [doctor](results/reproduction/doctor/2026-12-28-github-hosted-2.json)).
 - An eighteenth published hosted run reproduced all 16 bundles with `ow 0.13.0` at the commit tagged `v0.13.0`, and its

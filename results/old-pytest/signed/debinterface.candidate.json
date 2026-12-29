@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/nMustaki/debinterface",
+    "revision": "abd30a55dcbadc30fd66143adc196034b663054f",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.6",
+      "pytest_version": "3.0.3",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "test/test_interfacesReader.py::TestInterfacesReader::test_dnsnameservers_not_unknown",
+      "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces2",
+      "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_no_comments",
+      "test/test_interfacesReader.py::TestInterfacesReader::test_parse_interfaces1",
+      "test/test_hostapd.py::TestHostapd::test_restore",
+      "test/test_hostapd.py::TestHostapd::test_write",
+      "test/test_dnsmasqRange.py::TestDnsmasqRange::test_restore",
+      "test/test_interfacesReader.py::TestInterfacesReader::test_read_comments_space",
+      "test/test_hostapd.py::TestHostapd::test_validate_valid",
+      "test/test_dnsmasqRange.py::TestDnsmasqRange::test_set",
+      "test/test_dnsmasqRange.py::TestDnsmasqRange::test_read",
+      "test/test_interfacesReader.py::TestInterfacesReader::test_dnssearch_not_unknown",
+      "test/test_hostapd.py::TestHostapd::test_backup",
+      "test/test_hostapd.py::TestHostapd::test_read"
+    ],
+    "victim": "test/test_hostapd.py::TestHostapd::test_read",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "test/test_hostapd.py:79",
+      "message_fingerprint": "d8bf99f453363a747e0a955ed6d52360a96305e398aa0789b24adbd5ea7f2d8d"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "test/test_hostapd.py::TestHostapd::test_write",
+  "handle": {
+    "kind": "attr",
+    "name": "project.test.test_hostapd:DEFAULT_CONFIG"
+  },
+  "project_tree": "39e235adc2269e6442ad85ebd2a23ac4367c59acd59f73c0da90e2aeecd5835b",
+  "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c"
+}

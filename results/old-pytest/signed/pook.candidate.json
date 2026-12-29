@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "schema_version": 1,
+    "repository": "https://github.com/h2non/pook",
+    "revision": "2071da27701c82ce02b015e01e2aa6fd203e7bb5",
+    "image_digest": null,
+    "runner": {
+      "python_version": "3.8",
+      "pytest_version": "3.0.7",
+      "disabled_plugins": [],
+      "hash_seed": "0",
+      "environment": {},
+      "workspace": "scratch_copy"
+    },
+    "order": [
+      "tests/unit/mock_engine_test.py::test_mock_engine_interceptors",
+      "tests/unit/interceptors/urllib3_test.py::test_chunked_response_str",
+      "tests/unit/matchers/base_test.py::test_base_matcher_compare",
+      "tests/integration/pook_requests_test.py::test_requests_get",
+      "tests/unit/mock_test.py::test_new_response",
+      "tests/unit/regex_test.py::test_isregex",
+      "tests/unit/mock_test.py::test_mock_url",
+      "tests/unit/matchers/url_test.py::test_url_matcher_urlparse",
+      "tests/unit/engine_test.py::test_engine_use_network_filter",
+      "tests/unit/interceptors/urllib3_test.py::test_chunked_response_byte",
+      "tests/unit/interceptors/urllib3_test.py::test_chunked_response_list",
+      "tests/unit/engine_test.py::test_engine_enable_network",
+      "tests/unit/api_test.py::test_engine",
+      "tests/unit/api_test.py::test_mock_contructors"
+    ],
+    "victim": "tests/unit/api_test.py::test_mock_contructors",
+    "signature": {
+      "phase": "call",
+      "exception_type": "builtins.AssertionError",
+      "location": "tests/unit/api_test.py:46",
+      "message_fingerprint": "e1567d73928cd603ca09bc07df980cfefe2d3d3086ced7081d44e160fd1b5358"
+    },
+    "provenance": "reconstructed"
+  },
+  "polluter": "tests/unit/interceptors/urllib3_test.py::test_chunked_response_str",
+  "handle": {
+    "kind": "attr",
+    "name": "pook.api:_engine.mocks"
+  },
+  "project_tree": "508af97f812079355b0acf46e9869bd35364a800f1973e9e8b4268640d9e1455",
+  "image": "sha256:b86c38ca4e0b2ee800fd6a490eb189a1f0de9a2902aad9fb2a0d3a5736e9d271"
+}

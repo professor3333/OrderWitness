@@ -32,7 +32,7 @@ versions stopped with an internal error, status 3. No test ran then either, but 
 - Nothing changes under pytest 3.5 and later, except the status of a refusal from 3.5 to 3.8. Published incidents and
   verdicts replay as before.
 - **Screening outcomes stay as recorded.** The six projects failed with the runner of their time, and the yield stays 71
-  of 154. A repeated attempt is a secondary analysis.
+  of 154. The [repeated attempts](../../results/old-pytest/README.md) are a secondary analysis.
 - **Old node IDs keep their form.** pytest before 4.0 names a method of a plain class `Class::()::method`. The dataset
   has `Class::method`, so such a pair is still not collected (positions 48 and 107).
 - `ow existing-tool` does not use the recorder, so it still needs pytest 3.5.

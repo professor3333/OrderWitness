@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/eukaryote/uberdict",
+  "revision": "852b9d8b80ab032ce7eb5c439ea8084336b69d04",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "3.1.3",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "tests/test_uberdict.py::test_fromkeys_dotted_keys",
+    "tests/test_uberdict.py::test_update",
+    "tests/test_uberdict.py::test_subclass_missing_delitem_fail",
+    "tests/test_uberdict.py::test_contains_plain_present",
+    "tests/test_uberdict.py::test_delitem_second_level_first_exists_fail",
+    "tests/test_uberdict.py::test_pop_missing_second_level_no_default",
+    "tests/test_uberdict.py::test_udict_is_mapping_subclass",
+    "tests/test_uberdict.py::test_delitem_dotted_key",
+    "tests/test_uberdict.py::test_iteritems[version_info0]",
+    "tests/test_uberdict.py::test_subclass_missing_getitem_success",
+    "tests/test_uberdict.py::test_init_dict_arg_dotted_key_and_nested",
+    "tests/test_uberdict.py::test_init_kwargs",
+    "tests/test_uberdict.py::test_setdefault_value_dotted_key_not_present",
+    "tests/test_uberdict.py::test_pickle_dumpsloads_dotted"
+  ],
+  "victim": "tests/test_uberdict.py::test_pickle_dumpsloads_dotted",
+  "signature": {
+    "phase": "call",
+    "exception_type": "_pickle.PicklingError",
+    "location": "tests/test_uberdict.py:917",
+    "message_fingerprint": "0fb253f71d871c79b3f37094ba62f3dab95f117ac896a675e77059893b55117f"
+  },
+  "provenance": "reconstructed"
+}

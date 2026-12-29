@@ -425,7 +425,9 @@ added to ADR 0008 before the drafts.
 
 - a writable scratch copy of the source (#1, now built, see below);
 - recorder support for Python 3.5 and older (#3, #18, #19, #22, #28, #46, #49, #53, #79, #87, #90, #95, #121, #130);
-- dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135, #152);
+- dropping `--rootdir` for old pytest (#5, #63, #77, #93, #135, #152). The recorder now adds the option
+  ([ADR 0052](../../docs/decisions/0052-pytest-before-rootdir.md)), and these outcomes stay as recorded. Tried again,
+  [three of the six confirm](../old-pytest/README.md);
 - a longer replay limit for suites whose orders take 15 seconds or more (#32, #33);
 - mapping old pytest node IDs (#48, #107);
 - installing the project in the guest, for a package that reads its own installed metadata (#72, #127) or lives only

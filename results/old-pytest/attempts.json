@@ -1,0 +1,133 @@
+{
+  "commit": "e598716",
+  "ran_at": "2026-12-29T03:28:37Z",
+  "attempts": [
+    {
+      "position": 5,
+      "url": "https://github.com/mtik00/yamicache",
+      "revision": "1109d08b18be94bdee55e113309f7be29f25d840",
+      "pytest_version": "3.2.1",
+      "image": "sha256:58904024c4fe07114d4eae325a06ba2c806df39208c9d3b976b61896fbe3cccf",
+      "pairs": [
+        {
+          "victim": "tests/test_class.py::test_cached",
+          "polluter": "tests/test_class.py::test_prefix",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "tests/test_class.py::test_cached",
+          "polluter": "tests/test_class.py::test_timeout",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "tests/test_class.py::test_keyed_cached",
+          "polluter": "tests/test_class.py::test_prefix",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        },
+        {
+          "victim": "tests/test_class.py::test_utility",
+          "polluter": "tests/test_class.py::test_prefix",
+          "confirmed": false,
+          "draft": "order_does_not_fail"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "url": "https://github.com/eukaryote/uberdict",
+      "revision": "852b9d8b80ab032ce7eb5c439ea8084336b69d04",
+      "pytest_version": "3.1.3",
+      "image": "sha256:4e0bdb4440b45e3b84a2e135e2b2d5a49f53b27022d556f12f0319d23bd7aa6c",
+      "pairs": [
+        {
+          "victim": "tests/test_uberdict.py::test_pickle_dumpsloads_dotted",
+          "polluter": "tests/test_uberdict.py::test_iteritems[version_info0]",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/test_uberdict.py::test_pickle_dumpsloads_nested",
+          "polluter": "tests/test_uberdict.py::test_iteritems[version_info0]",
+          "confirmed": true
+        },
+        {
+          "victim": "tests/test_uberdict.py::test_pickle_dumpsloads_nested_dotted",
+          "polluter": "tests/test_uberdict.py::test_iteritems[version_info0]",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "url": "https://github.com/nMustaki/debinterface",
+      "revision": "abd30a55dcbadc30fd66143adc196034b663054f",
+      "pytest_version": "3.0.3",
+      "image": "sha256:82e3579efbdc8da6334413f2fcdd6186c483206b1861ffff90d936371f959c7c",
+      "pairs": [
+        {
+          "victim": "test/test_hostapd.py::TestHostapd::test_read",
+          "polluter": "test/test_hostapd.py::TestHostapd::test_validate_valid",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "url": "https://github.com/dmarkey/aiopylimit",
+      "revision": "b4075a8ac30dbbef59a2243f618a35a2f54b590c",
+      "pytest_version": "3.4.2",
+      "image": "sha256:5397667bd5ad4d9ffe65d1d3ca45bdcc621b0e5e7ca5dfd154bfcefb82d1322c",
+      "pairs": [
+        {
+          "victim": "aiopylimit/tests/test_aiopylimit.py::TestPyLimit::test_exception",
+          "polluter": "aiopylimit/tests/test_aiopylimit.py::TestPyLimit::test_peek",
+          "confirmed": false,
+          "draft": "invalid_run"
+        },
+        {
+          "victim": "aiopylimit/tests/test_aiopylimit.py::TestPyLimit::test_exception",
+          "polluter": "aiopylimit/tests/test_aiopylimit.py::TestPyLimit::test_throttle",
+          "confirmed": false,
+          "draft": "invalid_run"
+        }
+      ]
+    },
+    {
+      "position": 135,
+      "url": "https://github.com/michaelpb/stowage",
+      "revision": "7c619be755b9b73fd202367bcf9014472f318834",
+      "pytest_version": "3.1.2",
+      "image": "sha256:e82650eaea586ac11a508c7dce8784ead4b20f3e474ec5f3c6d6e23d212e81d1",
+      "pairs": [
+        {
+          "victim": "test/test_stowage.py::TestPathGenerators::test_directory_walk",
+          "polluter": "test/test_stowage.py::TestPathGenerators::test_partially_needed_symlink_walk",
+          "confirmed": false,
+          "draft": "pair_not_collected"
+        },
+        {
+          "victim": "test/test_stowage.py::TestPathGenerators::test_needed_symlink_walk",
+          "polluter": "test/test_stowage.py::TestPathGenerators::test_partially_needed_symlink_walk",
+          "confirmed": false,
+          "draft": "pair_not_collected"
+        }
+      ]
+    },
+    {
+      "position": 152,
+      "url": "https://github.com/h2non/pook",
+      "revision": "2071da27701c82ce02b015e01e2aa6fd203e7bb5",
+      "pytest_version": "3.0.7",
+      "image": "sha256:b86c38ca4e0b2ee800fd6a490eb189a1f0de9a2902aad9fb2a0d3a5736e9d271",
+      "pairs": [
+        {
+          "victim": "tests/unit/api_test.py::test_mock_contructors",
+          "polluter": "tests/integration/pook_requests_test.py::test_requests_get",
+          "confirmed": true
+        }
+      ]
+    }
+  ]
+}

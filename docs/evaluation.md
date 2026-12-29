@@ -31,7 +31,7 @@ deterministic baselines, which is the gate that would support any claim that the
 No known-negative control is accepted.
 
 **Measured:**
-- Each of the 30 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it
+- Each of the 31 published `mechanism_supported` verdicts has all 15 outcomes, signed by the verifier with a seed it
   drew itself.
 - 9 declared near-miss controls were all refused as `order_witness_only`: 0 of 9 accepted.
 
@@ -244,6 +244,7 @@ seed it draws, and signs the verdict.
 | [Declared claims and near-miss controls](../results/signed/README.md), 9 repositories | 9 | 9 |
 | Job-loop claims (7 runs) | 20 | 2 |
 | [A `src/` project's first claim](../results/source-roots/README.md) | 1 | 0 |
+| [Two projects with an old pytest](../results/old-pytest/README.md) | 1 | 1 |
 | [A case study's claim](../results/case-studies/README.md) | 0 | 1 |
 
 The 18 declared verdicts also ship as [evidence bundles](../results/bundles/), each with a reviewer's report and a
