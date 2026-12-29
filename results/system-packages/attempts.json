@@ -1,0 +1,30 @@
+{
+  "commit": "de0d95c",
+  "ran_at": "2026-12-29T16:01:53Z",
+  "attempts": [
+    {
+      "position": 101,
+      "url": "https://github.com/oskar456/dzonegit",
+      "revision": "8f952086aa41aee4ebb7432926ed8c6a9211ac9f",
+      "pytest_version": "7.0.1",
+      "system_packages": [
+        "bind9utils",
+        "git"
+      ],
+      "image": "sha256:e6fda809dc8ab94accc030cb82c595397a1101bcc408a63e64ccfd454e50f5a4",
+      "pairs": [
+        {
+          "victim": "test_dzonegit.py::test_get_head",
+          "polluter": "test_dzonegit.py::test_check_updated_zones",
+          "confirmed": false,
+          "draft": "invalid_run"
+        },
+        {
+          "victim": "test_dzonegit.py::test_get_head",
+          "polluter": "test_dzonegit.py::test_check_whitespace_errors",
+          "confirmed": true
+        }
+      ]
+    }
+  ]
+}

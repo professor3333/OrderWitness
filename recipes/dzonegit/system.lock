@@ -1,0 +1,56 @@
+# Debian packages: bind9utils git
+# Base: python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+# Snapshot: 20230919T000000Z
+# Written by ow-curate system-lock. Paths are under https://snapshot.debian.org/archive/.
+23d260434471592d67036c6b0c1e9769fa6fb2dd0a9676533cc9cc546bbc954f  debian-security/20230919T000000Z/pool/updates/main/c/curl/libcurl3-gnutls_7.88.1-10%2bdeb12u1_amd64.deb
+1955f9945d6160d8e97f62b0e534313c3e06995b692d063ef14fce68883da28e  debian-security/20230919T000000Z/pool/updates/main/c/curl/libcurl3-gnutls_7.88.1-10%2bdeb12u1_arm64.deb
+83f7595804dcd08ebd1cbd0a8f4b7fb62469703488ec0a4c59a678072af723cf  debian/20230919T000000Z/pool/main/b/bind9/bind9-libs_9.18.16-1%7edeb12u1_amd64.deb
+4912a3f6cc7a720454e6e8c0fc4a7d2c1593173465e331e679004a4c8c3e5b5c  debian/20230919T000000Z/pool/main/b/bind9/bind9-libs_9.18.16-1%7edeb12u1_arm64.deb
+afc254ab35a9204dd74d9b939902b2093085fa5cef97d563fc66847acd299ed4  debian/20230919T000000Z/pool/main/b/bind9/bind9-utils_9.18.16-1%7edeb12u1_amd64.deb
+218b366b03ab282c6c66b7f04f7ce0fad8b536ac42d73745ca0c02c48813941c  debian/20230919T000000Z/pool/main/b/bind9/bind9-utils_9.18.16-1%7edeb12u1_arm64.deb
+2f4d660592861c43f824c7b8f59395d9c5ad5377dbc053ebef45f29379b8111d  debian/20230919T000000Z/pool/main/b/bind9/bind9utils_9.18.16-1%7edeb12u1_all.deb
+563b4caec1aa5e876bd3355b36e7a38e1484baf5a293b48d1e8bd22db786e4d7  debian/20230919T000000Z/pool/main/b/brotli/libbrotli1_1.0.9-2%2bb6_amd64.deb
+3137de7f71952e710ee9f0df05026b3c6f463be9369a502d57c7696732f1ed22  debian/20230919T000000Z/pool/main/b/brotli/libbrotli1_1.0.9-2%2bb6_arm64.deb
+11ee190ad39f8d7af441d2c8347388b9449434c73acc67b4b372445ac4152efa  debian/20230919T000000Z/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28%2bdfsg-10_amd64.deb
+61dcbb6560e2eb20bff256f1b445ac9af13aa61c6a6ae115ad8cb96c9c50ea38  debian/20230919T000000Z/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28%2bdfsg-10_arm64.deb
+3ac4fd6cbe3b3b06e68d24b931bf3eb9385b42f15604a37ed25310e948ca0ee6  debian/20230919T000000Z/pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.28%2bdfsg-10_amd64.deb
+56d9c35ac6729b02f78900175557dd36bef26611dab89584f29da15631628869  debian/20230919T000000Z/pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.28%2bdfsg-10_arm64.deb
+ea7226a3d435b98d79696952c69b06bd0bf503b4c7a7e3f77f971ce1d0f8a799  debian/20230919T000000Z/pool/main/f/fstrm/libfstrm0_0.6.1-1_amd64.deb
+816f3bb884f75c7e4d39a233fac647c61c2505f894ec914c8470aad61e83f576  debian/20230919T000000Z/pool/main/f/fstrm/libfstrm0_0.6.1-1_arm64.deb
+4af36a590b68d415a78d9238b932b6a4579f515ec8a8016597498acff5b515a4  debian/20230919T000000Z/pool/main/g/gdbm/libgdbm-compat4_1.23-3_amd64.deb
+acc13a12acbf3b17dbacc77e3c22c6c273a552150cd50fdc9bd70cdb5169af73  debian/20230919T000000Z/pool/main/g/gdbm/libgdbm-compat4_1.23-3_arm64.deb
+34097adaf793f92cc93c8f07059d34766a6a8f2b1d0b1b74b9bb530516402642  debian/20230919T000000Z/pool/main/g/git/git-man_2.39.2-1.1_all.deb
+fa5cd07754d9a4f93e2a6f54a5b1fa160230e312121d62c0c609b6701f9b93a3  debian/20230919T000000Z/pool/main/g/git/git_2.39.2-1.1_amd64.deb
+224762406ed910f1ad091972502a28c4e0e74f1aade4a1bd5d4438569e499589  debian/20230919T000000Z/pool/main/g/git/git_2.39.2-1.1_arm64.deb
+e239c1c9f52bee0ff627f291552d63691b765ec7c5cdf6de7c7ae4dec0275857  debian/20230919T000000Z/pool/main/i/icu/libicu72_72.1-3_amd64.deb
+fa1b61e24b45d07c9ec15dbd1750aeea26eef6044270629ef58138fc09ca238f  debian/20230919T000000Z/pool/main/i/icu/libicu72_72.1-3_arm64.deb
+a4117c23c5c8acf6c9678a6cb086f000b79476369da7efe8a78a70826956ad3d  debian/20230919T000000Z/pool/main/j/jemalloc/libjemalloc2_5.3.0-1_amd64.deb
+866eba7688ec5cbb98200a05540c4909df6320557371b634b5d394cd32b9f252  debian/20230919T000000Z/pool/main/j/jemalloc/libjemalloc2_5.3.0-1_arm64.deb
+d0e1ed8637d1c26b9720f6057d6355f18378bba5cc2553e459d1632783c00d70  debian/20230919T000000Z/pool/main/j/json-c/libjson-c5_0.16-2_amd64.deb
+5a35fd9ca1482bb39207aaf43730e12d63ba3311b5fb3d9832243e560ca67ab5  debian/20230919T000000Z/pool/main/j/json-c/libjson-c5_0.16-2_arm64.deb
+126d5d9d645dbe4e60c63c55160f3db31372bc7f6351d8b4480a51b40c551ff6  debian/20230919T000000Z/pool/main/l/lmdb/liblmdb0_0.9.24-1_amd64.deb
+c76f9f67a0e0b2fc0010a1d4ff980e0ec5bb224f14fb6df63fdff74d5811226d  debian/20230919T000000Z/pool/main/l/lmdb/liblmdb0_0.9.24-1_arm64.deb
+5a466348531b9c38c8e5ccb18c231f27a98b9fdab61b37ea22592553de5d2ced  debian/20230919T000000Z/pool/main/libe/liberror-perl/liberror-perl_0.17029-2_all.deb
+78f4bf04567160dc2f8704a0a766bbda9241b5cf8b3d557c9442c51dac803707  debian/20230919T000000Z/pool/main/libm/libmaxminddb/libmaxminddb0_1.7.1-1_amd64.deb
+9ddcd71a4630053074a0a099e5001b9ef63d48da25c9f29b7c9b39a89cf1b85b  debian/20230919T000000Z/pool/main/libm/libmaxminddb/libmaxminddb0_1.7.1-1_arm64.deb
+4f0d35610204e4e754b057748719744114621f2f6f4202d846c314860a981afb  debian/20230919T000000Z/pool/main/libp/libpsl/libpsl5_0.21.2-1_amd64.deb
+90a68e4a6d9eb95abee32595762dbf67974f13c158e4ce4a05c7c2b54440db73  debian/20230919T000000Z/pool/main/libp/libpsl/libpsl5_0.21.2-1_arm64.deb
+d20a3ee34fa84ad8bd381e8be6e9c2c2ea32347cff5e1169c10e978d43f54f24  debian/20230919T000000Z/pool/main/libs/libssh2/libssh2-1_1.10.0-3%2bb1_amd64.deb
+390538001122ff03bdabe3689f5b13dafbf2012dd55e3e1e26bd7a6109717250  debian/20230919T000000Z/pool/main/libs/libssh2/libssh2-1_1.10.0-3%2bb1_arm64.deb
+4391b57f95340bf268de82416f06969c9c302ba9e03b7e9eae3878f71d01e159  debian/20230919T000000Z/pool/main/libu/libuv1/libuv1_1.44.2-1_amd64.deb
+dd5cb7017eabfbcf40a448456fb348c2e1eadd96f801b232a2b6f3530107f2c8  debian/20230919T000000Z/pool/main/libu/libuv1/libuv1_1.44.2-1_arm64.deb
+35b76cb7038fc1c940204a4f05f33ffb79d027353ce469397d9adcf8f9b3e1a7  debian/20230919T000000Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3%7edeb12u1_amd64.deb
+9147f4b4c0ec4c2a4cbe8f1fd2e38746c28f80fcc59c9febfd2aa0a22c6cbfe0  debian/20230919T000000Z/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3%7edeb12u1_arm64.deb
+faf52ab52cc91e5ca1fec230a51b2b25634409d8fbcbff5c9c8d128bea755b2d  debian/20230919T000000Z/pool/main/n/nghttp2/libnghttp2-14_1.52.0-1_amd64.deb
+2f34bbfd541269742a7464113ae0f84f5bfbed4992981f223f4b76ed52d5f6a6  debian/20230919T000000Z/pool/main/n/nghttp2/libnghttp2-14_1.52.0-1_arm64.deb
+4b6c30f6554149c594628d945edc6003f0eea8d0cc1341638c0e71375db147ed  debian/20230919T000000Z/pool/main/o/openldap/libldap-2.5-0_2.5.13%2bdfsg-5_amd64.deb
+71e6ae4291a20db999c62cd0a4f30a92a799c46b99205d5e787d4acd7c343b91  debian/20230919T000000Z/pool/main/o/openldap/libldap-2.5-0_2.5.13%2bdfsg-5_arm64.deb
+a72013f5b2f08153478c941b0eaf7ff247872981b48f8de586ab65cc8f123105  debian/20230919T000000Z/pool/main/p/perl/libperl5.36_5.36.0-7_amd64.deb
+e45b93283fe984c046c3f70585eb4422545aace788c084d8f3205d334a0cae8f  debian/20230919T000000Z/pool/main/p/perl/libperl5.36_5.36.0-7_arm64.deb
+20c7527742e561d618e0916a03e28ea785c3c0bc59c6dbe0b320d2dd35d028d8  debian/20230919T000000Z/pool/main/p/perl/perl-modules-5.36_5.36.0-7_all.deb
+31c6bb8e5e428e472b067ebad4be9620fd19b24f7948c64274af087ee65119ad  debian/20230919T000000Z/pool/main/p/perl/perl_5.36.0-7_amd64.deb
+9d0397a45b71695b9b403051ee618be666288a3272c023eb87cd035975ebeb1e  debian/20230919T000000Z/pool/main/p/perl/perl_5.36.0-7_arm64.deb
+e99b3091938bfbd55b24e95587b868ba735e38e4adbcb9942c6993f2de3ba1bf  debian/20230919T000000Z/pool/main/p/protobuf-c/libprotobuf-c1_1.4.1-1%2bb1_amd64.deb
+0a09168a0e9a23a79d4f6089d3c6d2bbb6fd9b61c7b42a0774c7773b1c6995ff  debian/20230919T000000Z/pool/main/p/protobuf-c/libprotobuf-c1_1.4.1-1%2bb1_arm64.deb
+e1f69020dc2c466e421ec6a58406b643be8b5c382abf0f8989011c1d3df91c87  debian/20230919T000000Z/pool/main/r/rtmpdump/librtmp1_2.4%2b20151223.gitfa8646d.1-2%2bb2_amd64.deb
+a3a1a6e4b02bcd3254e932b1972ed744082fd7dd5cc1545eec3dd3d539ce6c93  debian/20230919T000000Z/pool/main/r/rtmpdump/librtmp1_2.4%2b20151223.gitfa8646d.1-2%2bb2_arm64.deb

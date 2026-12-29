@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/oskar456/dzonegit",
+  "revision": "8f952086aa41aee4ebb7432926ed8c6a9211ac9f",
+  "license": "MIT",
+  "redistributed": false,
+  "archive": {
+    "url": "https://codeload.github.com/oskar456/dzonegit/tar.gz/8f952086aa41aee4ebb7432926ed8c6a9211ac9f",
+    "sha256": "85d04bb402d732d0a6cb94c21f62e63c2ff7ce8370b2c07a207c41894aadab40"
+  },
+  "tree": {
+    "files": 9,
+    "sha256": "61345045fee89255c00a6a0c6866c3f72782265dc67ce0ea6bde298ab6ced82b",
+    "command": "find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256"
+  },
+  "dataset": {
+    "name": "ipflakies_dataset",
+    "doi": "10.5281/zenodo.6176417",
+    "license": "CC-BY-4.0",
+    "pairs": 1
+  },
+  "image": {
+    "containerfile": "images/guest/Containerfile",
+    "base": "python:3.7-slim@sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b",
+    "lock": "recipes/dzonegit/requirements.txt",
+    "tag": "orderwitness-guest:dzonegit-8f95208",
+    "system": {
+      "containerfile": "images/guest/System.Containerfile",
+      "lock": "recipes/dzonegit/system.lock"
+    }
+  },
+  "workspace": "scratch_copy",
+  "excluded_requirements": [],
+  "screening": {
+    "sample": "results/screening/sample.json",
+    "ledger": "results/screening/records.jsonl"
+  }
+}

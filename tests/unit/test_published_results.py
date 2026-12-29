@@ -16,6 +16,7 @@ from orderwitness.bundle.review import Decision, disposition, read_reviews
 from orderwitness.controller.job import JobReport, LoopStop, job_policy
 from orderwitness.curation.ipflakies import ScreeningSample
 from orderwitness.curation.screening import ScreeningStatus, read_records, summary
+from orderwitness.curation.system_lock import parse_lock
 from orderwitness.doctor import Diagnosis, Outcome
 from orderwitness.evaluation import paired
 from orderwitness.existing_tool import ToolOutcome, ToolReport
@@ -1708,3 +1709,37 @@ def test_the_development_comparisons_say_what_the_runs_reported() -> None:
     assert small.difference == pytest.approx(-3 / 8)
     assert small.interval.upper < 0
     assert small.arms[0].replays_per_success is None
+
+
+SYSTEM_PACKAGES = REPO / "results" / "system-packages"
+
+
+def test_the_project_that_runs_git_confirms_with_a_pair_only() -> None:
+    [attempt] = json.loads((SYSTEM_PACKAGES / "attempts.json").read_text())["attempts"]
+    assert [pair["confirmed"] for pair in attempt["pairs"]] == [False, True]
+    reports = sorted((SYSTEM_PACKAGES / "confirmations").glob("*.json"))
+    assert len(reports) == 2
+    for path in reports:
+        assert ConfirmationReport.model_validate_json(path.read_bytes()).confirmed, path.name
+    incident = IncidentManifest.model_validate_json(
+        (SYSTEM_PACKAGES / "dzonegit.incident.json").read_bytes()
+    )
+    job = JobReport.model_validate_json((SYSTEM_PACKAGES / "dzonegit.job.json").read_bytes())
+    assert job.submission is not None
+    assert job.submission.victim == incident.victim == attempt["pairs"][1]["victim"]
+    assert job.submission.polluter == attempt["pairs"][1]["polluter"]
+    assert job.submission.handle is None
+    assert (job.probes_paid, job.decisions_paid) == (9, 0)
+
+
+def test_a_recipe_s_system_lock_covers_both_architectures_from_its_own_base() -> None:
+    [lock] = (REPO / "recipes").glob("*/system.lock")
+    image = json.loads((lock.parent / "source.json").read_text())["image"]
+    text = lock.read_text()
+    assert f"# Base: {image['base']}" in text.splitlines()
+    paths = [archive.path for archive in parse_lock(text)]
+    assert [sum(p.endswith(f"_{a}.deb") for p in paths) for a in ("amd64", "arm64", "all")] == [
+        24,
+        24,
+        4,
+    ]

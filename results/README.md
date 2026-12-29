@@ -48,6 +48,7 @@ filters, and checks each verdict's signature when it is built.
 | [`old-pytest/`](old-pytest/README.md) | Six projects whose pytest predates `--rootdir`, tried again once the recorder could add it: three confirmed, one mechanism signed |
 | [`old-node-ids/`](old-node-ids/README.md) | Three projects whose pytest names tests `Class::()::method`, tried again once the recorder used one form: one confirmed |
 | [`own-metadata/`](own-metadata/README.md) | Two projects that look up their own installed version, tried again once replays could show it: both confirmed |
+| [`system-packages/`](system-packages/README.md) | A project whose tests run `git`, tried again once its image could hold it: confirmed |
 
 ## The job loop
 

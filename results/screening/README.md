@@ -437,7 +437,9 @@ added to ADR 0008 before the drafts.
   ([ADR 0054](../../docs/decisions/0054-the-projects-own-metadata.md)) and give the second its source roots
   ([ADR 0050](../../docs/decisions/0050-source-roots.md)). These outcomes stay as recorded. Tried again,
   [#72 and #127 confirm](../own-metadata/README.md), and so does [#102](../source-roots/README.md);
-- system programs such as `git` in the guest image (#101);
+- system programs such as `git` in the guest image (#101). A recipe can now lock them
+  ([ADR 0055](../../docs/decisions/0055-system-packages-in-guest-images.md)), and this outcome stays as recorded. Tried
+  again, [#101 confirms](../system-packages/README.md);
 - passing the recorder's options other than on the command line, which a test's own argument parser reads (#103).
   Captured incidents now hide those options ([ADR 0051](../../docs/decisions/0051-command-line-tests-see.md)); screened
   ones, and #103's outcome, stay as recorded.

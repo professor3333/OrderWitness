@@ -26,6 +26,9 @@ projects.
 
 - Two screened projects that look up their own installed version, h5nav and instabrade, both confirm when tried again
   ([results](results/own-metadata/README.md)). This is a secondary analysis: the yield stays 71 of 154.
+- dzonegit, whose tests run `git`, confirms when tried again on an image that has it
+  ([results](results/system-packages/README.md)), also as a secondary analysis. It is the 88th recipe, and the first with
+  a system lock.
 - A twentieth published hosted run reproduced all 18 bundles with `ow 0.14.0` at the commit tagged `v0.14.0`
   ([record](results/reproduction/2026-12-29-github-hosted.json),
   [doctor](results/reproduction/doctor/2026-12-29-github-hosted.json)).

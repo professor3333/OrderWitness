@@ -32,11 +32,12 @@ machine provided.
 ## Consequences
 
 - Recipes without a lock build as before, and their images' inputs and inventories stay valid.
-- Python dependencies can be compiled against the system layer, since it comes first.
+- The system layer comes first, so it could also supply a compiler for the Python dependencies. That is not tried yet.
 - More programs in a guest are more for a hostile test to use. The replay boundary does not depend on their absence:
   the user, network, seccomp and resource limits are the same.
 - Building such an image depends on snapshot.debian.org. A changed file is refused; an unreachable one fails the build.
-- Screening outcomes stay as recorded, and any repeated attempt is a secondary analysis.
+- Screening outcomes stay as recorded, and the
+  [repeated attempt](../../results/system-packages/README.md) is a secondary analysis.
 
 ## Alternatives considered
 

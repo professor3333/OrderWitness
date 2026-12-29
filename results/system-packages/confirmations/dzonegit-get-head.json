@@ -1,0 +1,174 @@
+{
+  "incident_digest": "9868691667d8ff6bd3a183ce2df037685fc388ac935de2b55008949b56ee6787",
+  "victim": "test_dzonegit.py::test_get_head",
+  "order": [
+    "test_dzonegit.py::test_pre_receive",
+    "test_dzonegit.py::test_check_whitespace_errors",
+    "test_dzonegit.py::test_get_config",
+    "test_dzonegit.py::test_missing_trailing_dot",
+    "test_dzonegit.py::test_get_zone_name",
+    "test_dzonegit.py::test_replace_serial",
+    "test_dzonegit.py::test_load_set_file",
+    "test_dzonegit.py::test_smudge_serial",
+    "test_dzonegit.py::test_is_serial_increased",
+    "test_dzonegit.py::test_compile_zone",
+    "test_dzonegit.py::test_get_zone_wildcards",
+    "test_dzonegit.py::test_update",
+    "test_dzonegit.py::test_get_zone_origin",
+    "test_dzonegit.py::test_get_head"
+  ],
+  "target": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test_dzonegit.py:25",
+    "message_fingerprint": "7c22f8b9be38d7eb00a4fb8d67f967d3e905e1bb52af60f83b51781e733f01ed"
+  },
+  "seed": 301,
+  "trials_per_arm": 3,
+  "trials": [
+    {
+      "index": 0,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test_dzonegit.py::test_get_head"
+      ],
+      "wall_ms": 1407,
+      "image": "sha256:e6fda809dc8ab94accc030cb82c595397a1101bcc408a63e64ccfd454e50f5a4",
+      "intervention_changed": null
+    },
+    {
+      "index": 1,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test_dzonegit.py::test_get_head"
+      ],
+      "wall_ms": 383,
+      "image": "sha256:e6fda809dc8ab94accc030cb82c595397a1101bcc408a63e64ccfd454e50f5a4",
+      "intervention_changed": null
+    },
+    {
+      "index": 2,
+      "recipe": "alone",
+      "observation": {
+        "result": "pass",
+        "reason": null,
+        "victim_signature": null
+      },
+      "actual_order": [
+        "test_dzonegit.py::test_get_head"
+      ],
+      "wall_ms": 390,
+      "image": "sha256:e6fda809dc8ab94accc030cb82c595397a1101bcc408a63e64ccfd454e50f5a4",
+      "intervention_changed": null
+    },
+    {
+      "index": 3,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_dzonegit.py:25",
+          "message_fingerprint": "7e566c181cc2ee4048a2ed52b02d3281352b0586bb204b92276dcb8cc4da49b3"
+        }
+      },
+      "actual_order": [
+        "test_dzonegit.py::test_pre_receive",
+        "test_dzonegit.py::test_check_whitespace_errors",
+        "test_dzonegit.py::test_get_config",
+        "test_dzonegit.py::test_missing_trailing_dot",
+        "test_dzonegit.py::test_get_zone_name",
+        "test_dzonegit.py::test_replace_serial",
+        "test_dzonegit.py::test_load_set_file",
+        "test_dzonegit.py::test_smudge_serial",
+        "test_dzonegit.py::test_is_serial_increased",
+        "test_dzonegit.py::test_compile_zone",
+        "test_dzonegit.py::test_get_zone_wildcards",
+        "test_dzonegit.py::test_update",
+        "test_dzonegit.py::test_get_zone_origin",
+        "test_dzonegit.py::test_get_head"
+      ],
+      "wall_ms": 663,
+      "image": "sha256:e6fda809dc8ab94accc030cb82c595397a1101bcc408a63e64ccfd454e50f5a4",
+      "intervention_changed": null
+    },
+    {
+      "index": 4,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_dzonegit.py:25",
+          "message_fingerprint": "36ddce45bdd4a648e0ecf9ce015404662554cfd2a665719d9518b152f14c0c98"
+        }
+      },
+      "actual_order": [
+        "test_dzonegit.py::test_pre_receive",
+        "test_dzonegit.py::test_check_whitespace_errors",
+        "test_dzonegit.py::test_get_config",
+        "test_dzonegit.py::test_missing_trailing_dot",
+        "test_dzonegit.py::test_get_zone_name",
+        "test_dzonegit.py::test_replace_serial",
+        "test_dzonegit.py::test_load_set_file",
+        "test_dzonegit.py::test_smudge_serial",
+        "test_dzonegit.py::test_is_serial_increased",
+        "test_dzonegit.py::test_compile_zone",
+        "test_dzonegit.py::test_get_zone_wildcards",
+        "test_dzonegit.py::test_update",
+        "test_dzonegit.py::test_get_zone_origin",
+        "test_dzonegit.py::test_get_head"
+      ],
+      "wall_ms": 795,
+      "image": "sha256:e6fda809dc8ab94accc030cb82c595397a1101bcc408a63e64ccfd454e50f5a4",
+      "intervention_changed": null
+    },
+    {
+      "index": 5,
+      "recipe": "prefix",
+      "observation": {
+        "result": "target_fail",
+        "reason": null,
+        "victim_signature": {
+          "phase": "call",
+          "exception_type": "builtins.AssertionError",
+          "location": "test_dzonegit.py:25",
+          "message_fingerprint": "cdc2eed8dd55721a6f35702e6f8b7d62036b8343d154f45520944fe6035b8aea"
+        }
+      },
+      "actual_order": [
+        "test_dzonegit.py::test_pre_receive",
+        "test_dzonegit.py::test_check_whitespace_errors",
+        "test_dzonegit.py::test_get_config",
+        "test_dzonegit.py::test_missing_trailing_dot",
+        "test_dzonegit.py::test_get_zone_name",
+        "test_dzonegit.py::test_replace_serial",
+        "test_dzonegit.py::test_load_set_file",
+        "test_dzonegit.py::test_smudge_serial",
+        "test_dzonegit.py::test_is_serial_increased",
+        "test_dzonegit.py::test_compile_zone",
+        "test_dzonegit.py::test_get_zone_wildcards",
+        "test_dzonegit.py::test_update",
+        "test_dzonegit.py::test_get_zone_origin",
+        "test_dzonegit.py::test_get_head"
+      ],
+      "wall_ms": 1152,
+      "image": "sha256:e6fda809dc8ab94accc030cb82c595397a1101bcc408a63e64ccfd454e50f5a4",
+      "intervention_changed": null
+    }
+  ]
+}

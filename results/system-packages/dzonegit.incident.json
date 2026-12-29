@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/oskar456/dzonegit",
+  "revision": "8f952086aa41aee4ebb7432926ed8c6a9211ac9f",
+  "image_digest": null,
+  "runner": {
+    "python_version": "3.7",
+    "pytest_version": "7.0.1",
+    "disabled_plugins": [],
+    "hash_seed": "0",
+    "environment": {},
+    "workspace": "scratch_copy"
+  },
+  "order": [
+    "test_dzonegit.py::test_pre_receive",
+    "test_dzonegit.py::test_check_whitespace_errors",
+    "test_dzonegit.py::test_get_config",
+    "test_dzonegit.py::test_missing_trailing_dot",
+    "test_dzonegit.py::test_get_zone_name",
+    "test_dzonegit.py::test_replace_serial",
+    "test_dzonegit.py::test_load_set_file",
+    "test_dzonegit.py::test_smudge_serial",
+    "test_dzonegit.py::test_is_serial_increased",
+    "test_dzonegit.py::test_compile_zone",
+    "test_dzonegit.py::test_get_zone_wildcards",
+    "test_dzonegit.py::test_update",
+    "test_dzonegit.py::test_get_zone_origin",
+    "test_dzonegit.py::test_get_head"
+  ],
+  "victim": "test_dzonegit.py::test_get_head",
+  "signature": {
+    "phase": "call",
+    "exception_type": "builtins.AssertionError",
+    "location": "test_dzonegit.py:25",
+    "message_fingerprint": "7c22f8b9be38d7eb00a4fb8d67f967d3e905e1bb52af60f83b51781e733f01ed"
+  },
+  "provenance": "reconstructed"
+}
