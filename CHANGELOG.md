@@ -13,6 +13,9 @@ projects.
 
 ### Results
 
+- The 18 published claims are declared and packed for a verifier under its own account
+  ([plan](results/separate-verifier/DECLARED.md)). They have not run there yet. The account guide now says to copy the
+  images, because a candidate names its image by ID and rebuilding one changes it.
 - Four screened projects that had no image, because a dependency needs a compiler, all build with a locked one, and three
   confirm: sdklib, pydeploy and lib-cove ([results](results/system-compilers/README.md)). lib-cove's shared default
   configuration is a signed mechanism, the 14th repository with one. This is a secondary analysis: the yield stays 71 of

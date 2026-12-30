@@ -44,7 +44,15 @@ so it does not separate the verifier from the machine's owner.
 
    Every line must be `ok`. The check fails if the verifier runs as the same account as the controller, if the key
    or its directory is readable by anyone else, or if the engine does not answer.
-6. **Use it.** From your account, freeze a candidate as usual and copy it, with the project tree, somewhere the
+6. **Copy the images.** A candidate names its image by ID, and a new account's engine starts empty. Building the recipe
+   again gives another ID, so copy the image itself. In your account:
+
+   ```bash
+   docker save -o /Users/Shared/orderwitness/images.tar orderwitness-guest:TAG
+   ```
+
+   Then, as `owverifier`, run `docker load -i /Users/Shared/orderwitness/images.tar`.
+7. **Use it.** From your account, freeze a candidate as usual and copy it, with the project tree, somewhere the
    verifier can read, for example `/Users/Shared/orderwitness/`. The verifier refuses a tree that differs from the
    candidate, so a shared copy is safe. Then, as `owverifier`:
 
@@ -72,6 +80,9 @@ never exists on the controller's machine. It can be the same machine used for
 ## What changes for published results
 
 Verdicts signed by a new key are new verdicts: the published ones stay signed by the development machine's key
-`4f921ebf…`. Once a separated verifier exists, the published candidates can be verified again and its verdicts
-published beside the originals, with its public key. Two independent verifiers that agree are stronger evidence than
-one.
+`4f921ebf…`. The published claims can be verified again and those verdicts published beside the originals, with the new
+public key. A candidate whose image no longer exists has to be frozen again first, against an image built from the same
+recipe.
+
+[`results/separate-verifier/`](../../results/separate-verifier/README.md) has the 18 published claims ready for this,
+with a script that does steps 3 to 7 in one go. Two verifiers that agree are stronger evidence than one.

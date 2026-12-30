@@ -1799,3 +1799,13 @@ def test_the_compiler_projects_got_one_mechanism_and_one_untested_transfer() -> 
     assert report is not None
     transfers = [t.observation.reason for t in report.trials if t.recipe is Recipe.TRANSFER]
     assert transfers == ["donor_invalid"] * 3
+
+
+def test_the_claims_for_a_separate_verifier_change_only_the_image() -> None:
+    folder = REPO / "results" / "separate-verifier" / "candidates"
+    names = {path.name for path in folder.glob("*.candidate.json")}
+    assert names == {path.name for path in SIGNED.glob("*.candidate.json")}
+    for name in names:
+        frozen = Candidate.model_validate_json((folder / name).read_bytes())
+        published = Candidate.model_validate_json((SIGNED / name).read_bytes())
+        assert frozen.model_copy(update={"image": published.image}) == published, name

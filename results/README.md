@@ -16,6 +16,7 @@ filters, and checks each verdict's signature when it is built.
 | Folder | What it holds |
 |:--|:--|
 | [`signed/`](signed/README.md) | Nine mechanism claims chosen by a curator, each beside a near-miss control, every one replayed and signed by the independent verifier, with its public key |
+| [`separate-verifier/`](separate-verifier/README.md) | The same 18 claims, declared and ready for a verifier under its own account; not run yet |
 | [`bundles/`](bundles/README.md) | Each of those 18 verdicts packaged for a maintainer, with a report and a recipe, and replayed offline |
 | [`reproduction/`](reproduction/README.md) | Every bundle reproduced on fresh GitHub-hosted runners: one record per published run, after a first rehearsal on the development machine |
 | [`screening/`](screening/README.md) | The pre-registered screening of the iPFlakies dataset: 71 of 154 repositories reproduced, every outcome recorded |
