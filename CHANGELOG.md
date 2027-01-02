@@ -11,6 +11,8 @@ projects.
 
 ## [Unreleased]
 
+## [0.16.0] - 2027-01-02
+
 ### Added
 
 - `ow vm-run` gives a command a disposable virtual machine as its container engine, and deletes it afterwards
@@ -948,7 +950,8 @@ The first release: everything from the first commit to the searching job loop (p
   - The searching fixed policy made thirteen claims. Three are mechanisms, all signed.
   - The 1.5B model lost one of those mechanisms ([#66]).
 
-[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/professor3333/OrderWitness/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.16.0
 [0.15.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.15.0
 [0.14.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.14.0
 [0.13.0]: https://github.com/professor3333/OrderWitness/releases/tag/v0.13.0
