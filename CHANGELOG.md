@@ -11,6 +11,14 @@ projects.
 
 ## [Unreleased]
 
+### Added
+
+- `ow vm-run` gives a command a disposable virtual machine as its container engine, and deletes it afterwards
+  ([ADR 0056](docs/decisions/0056-a-disposable-vm-for-each-run.md), [guide](docs/operations/disposable-vm.md)). The
+  engine inside is rootless, and the VM is sealed from every network and from `sudo` before project code runs.
+  `ow vm-build` builds the pinned base it clones, with Lima. Both are optional: every command still runs on the engine
+  you have.
+
 ### Results
 
 - The 18 published claims are declared and packed for a verifier under its own account

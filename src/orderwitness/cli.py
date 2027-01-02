@@ -123,6 +123,7 @@ from orderwitness.ledger.resume import ReceiptLookup, any_receipt
 from orderwitness.ledger.store import Ledger, wall_clock_ms
 from orderwitness.model_smoke import describe as describe_smoke
 from orderwitness.model_smoke import smoke_local_model
+from orderwitness.models.base import StrictModel
 from orderwitness.models.candidate import Candidate
 from orderwitness.models.enums import ProbeResult, Verdict
 from orderwitness.models.handle import StateHandle
@@ -157,6 +158,9 @@ from orderwitness.sandbox import ContainerRunner, ContainerRunnerError, LocalRun
 from orderwitness.sandbox.sweep import MIN_AGE_S as SWEEP_MIN_AGE_S
 from orderwitness.sandbox.sweep import SHORTEST_AGE_S as SWEEP_SHORTEST_AGE_S
 from orderwitness.sandbox.sweep import labelled, left_over, remove
+from orderwitness.sandbox.vm import DEFAULT_HOME as VM_HOME
+from orderwitness.sandbox.vm import DEFAULT_LIMIT_S as VM_LIMIT_S
+from orderwitness.sandbox.vm import Machines, checked_shares
 from orderwitness.telemetry.export import CONTROLLER
 from orderwitness.telemetry.summary import render, summarize_trace
 from orderwitness.tree import tree_digest
@@ -224,6 +228,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_publish_check_parser(commands)
     _add_doctor_parser(commands)
     _add_sweep_parser(commands)
+    _add_vm_parsers(commands)
     _add_model_smoke_parser(commands)
     _add_compare_parser(commands)
     _add_existing_tool_parser(commands)
@@ -1074,6 +1079,70 @@ def _add_sweep_parser(commands: argparse._SubParsersAction[argparse.ArgumentPars
     sweep.add_argument("--docker", default="docker", help=argparse.SUPPRESS)
 
 
+def _add_vm_parsers(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    building = commands.add_parser(
+        "vm-build",
+        help="build the base virtual machine that vm-run clones",
+        description=(
+            "Builds a pinned Linux VM with a rootless container engine, using Lima, and stops it "
+            "(ADR 0056). It takes a few minutes and a network connection, once per version of the "
+            "VM's template. Exit status 0 means the base is ready. " + _EXIT_HELP
+        ),
+    )
+    running = commands.add_parser(
+        "vm-run",
+        help="run a command with a disposable virtual machine as its container engine",
+        description=(
+            "Clones the base VM, seals the clone from the network and from sudo, loads the image "
+            "archives, and runs COMMAND on this machine with the clone's engine in place of yours. "
+            "The clone is deleted when COMMAND ends, or at the limit. Put -- before COMMAND. Exit "
+            "status is COMMAND's own, or 3 if the VM failed or the limit was reached; 2 means the "
+            "input was rejected."
+        ),
+    )
+    running.add_argument(
+        "--share",
+        type=Path,
+        action="append",
+        default=[],
+        metavar="DIR",
+        help="a directory COMMAND's replays mount, such as the project; shared read-only, and "
+        "nothing else of this machine is; repeat for more",
+    )
+    running.add_argument(
+        "--images",
+        type=Path,
+        action="append",
+        default=[],
+        metavar="FILE",
+        help="an archive made with docker save, loaded before COMMAND starts; the VM cannot "
+        "download or build an image; repeat for more",
+    )
+    running.add_argument(
+        "--limit",
+        type=int,
+        default=VM_LIMIT_S,
+        metavar="SECONDS",
+        help="stop COMMAND and delete the VM after this long (default: %(default)s)",
+    )
+    running.add_argument("--json", type=Path, help="also write what the VM was and how it ended")
+    running.add_argument(
+        "argv", nargs=argparse.REMAINDER, metavar="-- COMMAND", help="the command and its arguments"
+    )
+    for parser in (building, running):
+        parser.add_argument(
+            "--home",
+            type=Path,
+            default=VM_HOME,
+            metavar="DIR",
+            help="where the VMs are kept (default: ~/.cache/orderwitness/vm)",
+        )
+        parser.add_argument(
+            "--limactl", default="limactl", metavar="PATH", help="the Lima program to use"
+        )
+        parser.add_argument("--docker", default="docker", help=argparse.SUPPRESS)
+
+
 def _add_purge_parser(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     purging = commands.add_parser(
         "purge",
@@ -1286,6 +1355,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "review": _run_review,
         "model-smoke": _run_model_smoke,
         "sweep": _run_sweep,
+        "vm-build": _run_vm_build,
+        "vm-run": _run_vm_run,
         "purge": _run_purge,
         "traces": _run_traces,
     }
@@ -2269,6 +2340,46 @@ def _run_sweep(args: argparse.Namespace) -> int:
     return EXIT_NEGATIVE if failed else EXIT_OK
 
 
+def _run_vm_build(args: argparse.Namespace) -> int:
+    machines = Machines(home=args.home, limactl=args.limactl, docker=args.docker)
+    if machines.base() is None:
+        print("building the base VM; this takes a few minutes", file=sys.stderr)
+    base = machines.build()
+    print(f"base: {base.name}, built with Lima {base.lima}")
+    print(f"engine: {base.engine}, rootless, kernel {base.kernel}")
+    print("next: put this in front of any command that runs replays")
+    print("  ow vm-run --share PROJECT --images IMAGES.tar -- COMMAND")
+    return EXIT_OK
+
+
+def _run_vm_run(args: argparse.Namespace) -> int:
+    command = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
+    if not command:
+        raise InputError("no command given; put it after --")
+    if args.limit < 1:
+        raise InputError("--limit must be at least 1 second")
+    try:
+        shares = checked_shares(args.share)
+    except ValueError as error:
+        raise InputError(f"--share: {error}") from error
+    for archive in args.images:
+        if not archive.is_file():
+            raise InputError(f"--images: not a file: {archive}")
+    machines = Machines(home=args.home, limactl=args.limactl, docker=args.docker)
+    ran = machines.execute(
+        command,
+        shares=shares,
+        images=args.images,
+        limit_s=args.limit,
+        say=lambda line: print(f"ow vm-run: {line}", file=sys.stderr),
+    )
+    _write_report(args.json, ran)
+    if ran.exit_status is None:
+        print(f"ow vm-run: stopped at the limit of {args.limit} s", file=sys.stderr)
+        return EXIT_INFRASTRUCTURE
+    return ran.exit_status if ran.exit_status >= 0 else 128 - ran.exit_status
+
+
 def _run_purge(args: argparse.Namespace) -> int:
     if args.days < 0:
         raise InputError("--days cannot be negative")
@@ -2607,18 +2718,7 @@ def _run_model_smoke(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
-def _write_report(
-    path: Path | None,
-    report: WitnessReport
-    | ConfirmationReport
-    | MechanismReport
-    | SearchReport
-    | ReplayReport
-    | ToolReport
-    | ledger_report.Report
-    | doctor.Diagnosis
-    | paired.Comparison,
-) -> None:
+def _write_report(path: Path | None, report: StrictModel) -> None:
     if path is not None:
         path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
 

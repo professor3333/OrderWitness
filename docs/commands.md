@@ -25,7 +25,8 @@ for trusted projects only.
   [`serve`](#ow-serve) · [`pull`](#ow-pull) · [`fetch`](#ow-fetch) · [`snapshot`](#ow-snapshot) · [`work`](#ow-work) ·
   [`approve-check`](#ow-approve-check) · [`publish-check`](#ow-publish-check)
 - [Check a machine and compare](#check-a-machine-and-compare): [`doctor`](#ow-doctor) · [`sweep`](#ow-sweep) ·
-  [`model-smoke`](#ow-model-smoke) · [`compare`](#ow-compare) · [`existing-tool`](#ow-existing-tool)
+  [`vm-build`](#ow-vm-build) · [`vm-run`](#ow-vm-run) · [`model-smoke`](#ow-model-smoke) ·
+  [`compare`](#ow-compare) · [`existing-tool`](#ow-existing-tool)
 - [Curate the benchmark](#curate-the-benchmark): `ow-curate` `sample` · `survey` · `system-lock` · `draft` · `control` · `record` ·
   `summary` · `inventory` · `scan`
 
@@ -322,6 +323,28 @@ Lists the labelled containers left by a run that was killed outright, old enough
 - `--remove` removes them.
 
 **Exit status:** `0` none left · `1` some listed, or a removal refused
+
+### `ow vm-build`
+
+Builds the base virtual machine that `ow vm-run` clones: a pinned Debian with a rootless container engine, made with
+[Lima](https://lima-vm.io) and then stopped. It is needed once per version of the VM's template
+([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md), [guide](operations/disposable-vm.md)).
+
+**Exit status:** `0` the base is ready
+
+### `ow vm-run`
+
+Runs a command on this machine with a fresh clone of the base as its container engine, and deletes the clone
+afterwards: `ow vm-run --share PROJECT --images IMAGES.tar -- ow confirm …`. Before anything of a project's is in it,
+the clone is sealed from the network and from `sudo`, and set to power itself off.
+
+- `--share DIR` shares a directory with the VM, read-only. Nothing else is shared but a scratch directory of the run's
+  own.
+- `--images FILE` loads an archive made with `docker save`. Image IDs stay the same.
+- `--limit SECONDS` stops the command and deletes the VM, after 30 minutes unless it says otherwise.
+- `--json FILE` records what the VM was, the seal's checks and how long each step took.
+
+**Exit status:** the command's own · `3` the VM failed, or the limit was reached
 
 ### `ow model-smoke`
 

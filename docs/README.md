@@ -31,6 +31,7 @@ measured evidence is in [`results/`](../results/README.md).
   - [Running the verifier under its own account](operations/verifier-account.md)
   - [Receiving webhook deliveries from a GitHub App](operations/github-app.md)
   - [Recording a project's CI run](operations/recording-ci.md)
+  - [Running replays in a disposable VM](operations/disposable-vm.md)
   - [Tracing a job](operations/tracing.md)
   - [The daily operating report](operations/daily-report.md)
   - [Rolling back a release](operations/rollback.md)
