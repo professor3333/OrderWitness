@@ -38,6 +38,7 @@ How other people's test code is contained, and how that is checked.
 | [0045](0045-guest-image-inventory-and-scan.md) | Every recipe image has a CycloneDX inventory read from inside it, tied to its recipe's pins; a dated OSV scan informs an image's approval and never blocks it | 2026-12-23 |
 | [0046](0046-guest-seccomp-profile.md) | Guests run under the engine's default seccomp profile less fourteen syscalls (process inspection, native AIO and four others), derived in code from the pinned upstream file | 2026-12-23 |
 | [0048](0048-doctor.md) | `ow doctor` checks the engine, the shipped seccomp profile, a pinned model and, from inside an image, the replay boundary a guest gets, before a machine runs jobs | 2026-12-23 |
+| [0056](0056-a-disposable-vm-for-each-run.md) | `ow vm-run` gives a command a fresh clone of a pinned VM as its container engine: rootless, sealed from the network and from `sudo` before project code runs, powered off at a limit, and deleted afterwards | 2027-01-02 |
 
 ## Search and the job loop
 
