@@ -1,0 +1,148 @@
+# The base virtual machine behind `ow vm-build` and `ow vm-run` (ADR 0056), as a Lima template.
+#
+# Everything it installs is pinned: the cloud image by digest, the Debian packages by a snapshot
+# date, the engine's static archives by SHA-256. The base's name carries this file's digest, so
+# changing a byte here makes a new base. Project code never runs in the base: `ow vm-run` clones
+# it, and seals the clone with /usr/local/sbin/ow-seal before it loads an image or runs anything.
+
+minimumLimaVersion: 2.3.0
+
+images:
+- location: "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.qcow2"
+  arch: "aarch64"
+  digest: "sha512:d9edec26f04bb196caa6d49e351be5b2b1e34db01cfb954b4a70da605b4c64e2128b7520c8ca25e226da2c504ca56c35df186c3ee62368aa62b5a615c283135c"
+- location: "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-amd64-20261217-2695.qcow2"
+  arch: "x86_64"
+  digest: "sha512:95353a3ba8480eb3560ccbb6cff82738d9d0fb066cc30fff9ce8d6978468f8cb82d5b935b8f150d3f481f33dba62be6b2236e7a79111e33569762269867a2e42"
+
+# One replay may use 2 CPUs and 1.5 GiB; the rest is for the engine.
+cpus: 2
+memory: "3GiB"
+disk: "20GiB"
+
+# Nothing of the host is shared with the base. A clone gets its run's directories and no others.
+mounts: []
+mountTypesUnsupported: [9p]
+ssh:
+  loadDotSSHPubKeys: false
+  forwardAgent: false
+propagateProxyEnv: false
+networkOpts:
+  hostLoopback: false
+portForwards:
+- guestSocket: "/run/user/{{.UID}}/docker.sock"
+  hostSocket: "{{.Dir}}/sock/docker.sock"
+- guestIP: "0.0.0.0"
+  ignore: true
+
+# The host account's name and full name stay out of the guest.
+user:
+  name: "guest"
+  comment: "OrderWitness guest"
+  home: "/home/guest"
+timezone: "Etc/UTC"
+
+containerd:
+  system: false
+  user: false
+upgradePackages: false
+
+provision:
+# Lima runs these on every boot. The marker makes them do their work once, in the base.
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eux -o pipefail
+    [ -e /etc/ow-provisioned ] && exit 0
+    export DEBIAN_FRONTEND=noninteractive
+
+    # Packages come from one day of the Debian archive, checked against the archive's own keys.
+    rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*
+    cat > /etc/apt/sources.list.d/snapshot.sources <<'SOURCES'
+    Types: deb
+    URIs: http://snapshot.debian.org/archive/debian/20261217T000000Z
+    Suites: trixie
+    Components: main
+    Check-Valid-Until: no
+    Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+    SOURCES
+    systemctl disable --now apt-daily.timer apt-daily-upgrade.timer
+    apt-get update
+    apt-get install -y --no-install-recommends \
+      ca-certificates curl dbus-user-session iptables nftables slirp4netns uidmap
+
+    # The engine, from Docker's static archives.
+    version=29.10.2
+    case "$(uname -m)" in
+      aarch64)
+        engine=99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f
+        extras=9cdadfde2a77c27308ed06d0b610e9ddaf8b21449cb38f99f674020de91fc932 ;;
+      x86_64)
+        engine=6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9
+        extras=6d5c1ca19b94d47a7fe07af0156fb1a228728880d2a45baaa013afa39bf2d200 ;;
+    esac
+    work=$(mktemp -d)
+    site="https://download.docker.com/linux/static/stable/$(uname -m)"
+    curl -fsSL --retry 3 -o "$work/engine.tgz" "$site/docker-$version.tgz"
+    curl -fsSL --retry 3 -o "$work/extras.tgz" "$site/docker-rootless-extras-$version.tgz"
+    printf '%s  %s\n' "$engine" "$work/engine.tgz" "$extras" "$work/extras.tgz" | sha256sum -c -
+    tar -xzf "$work/engine.tgz" -C /usr/local/bin --strip-components=1 --no-same-owner
+    tar -xzf "$work/extras.tgz" -C /usr/local/bin --strip-components=1 --no-same-owner
+    rm -r "$work"
+
+    # A rootless engine can limit CPUs only if its user's slice may.
+    mkdir -p /etc/systemd/system/user@.service.d
+    printf '[Service]\nDelegate=cpu cpuset io memory pids\n' \
+      > /etc/systemd/system/user@.service.d/delegate.conf
+    systemctl daemon-reload
+
+    # The seal. SSH is how Lima reaches a VM that has no vsock; replies to it are all that leaves.
+    cat > /etc/ow-sealed.nft <<'RULES'
+    flush ruleset
+    table inet sealed {
+      chain input {
+        type filter hook input priority 0; policy drop;
+        iifname "lo" accept
+        tcp dport 22 accept
+        udp sport 67 udp dport 68 accept
+      }
+      chain forward {
+        type filter hook forward priority 0; policy drop;
+      }
+      chain output {
+        type filter hook output priority 0; policy drop;
+        oifname "lo" accept
+        tcp sport 22 ct direction reply ct state established accept
+        udp sport 68 udp dport 67 accept
+        reject with icmpx admin-prohibited
+      }
+    }
+    RULES
+    cat > /usr/local/sbin/ow-seal <<'SEAL'
+    #!/bin/bash
+    # Usage: ow-seal SECONDS. Cut the network off, power off in SECONDS, and give up sudo.
+    set -eu
+    [[ "${1:-}" =~ ^[1-9][0-9]*$ ]] || { echo "ow-seal: a number of seconds is required" >&2; exit 2; }
+    nft -f /etc/ow-sealed.nft
+    systemd-run --quiet --unit=ow-deadline --on-active="${1}s" --timer-property=AccuracySec=1s \
+      /usr/bin/systemctl poweroff --force --force
+    find /etc/sudoers.d -type f ! -name README -delete
+    SEAL
+    cat > /usr/local/bin/ow-seal-check <<'CHECK'
+    #!/bin/bash
+    # What the seal left the calling user, one "name value" line each. The address is reserved for
+    # documentation: a sealed VM refuses it at once, and in an unsealed one the attempt hangs.
+    sudo -n true 2>/dev/null && echo "sudo allowed" || echo "sudo refused"
+    timeout 3 bash -c 'exec 3<>/dev/tcp/192.0.2.1/443' 2>/dev/null
+    case $? in 0 | 124) echo "egress open" ;; *) echo "egress refused" ;; esac
+    systemctl is-active --quiet ow-deadline.timer && echo "deadline active" || echo "deadline missing"
+    CHECK
+    chmod 0755 /usr/local/sbin/ow-seal /usr/local/bin/ow-seal-check
+    touch /etc/ow-provisioned
+- mode: user
+  script: |
+    #!/bin/bash
+    set -eux -o pipefail
+    [ -e ~/.config/systemd/user/docker.service ] && exit 0
+    systemctl --user start dbus
+    dockerd-rootless-setuptool.sh install
