@@ -22,8 +22,8 @@ projects.
 ### Results
 
 - The 18 published claims are declared and packed for a verifier under its own account
-  ([plan](results/separate-verifier/DECLARED.md)). They have not run there yet. The account guide now says to copy the
-  images, because a candidate names its image by ID and rebuilding one changes it.
+  ([plan](results/separate-verifier/DECLARED.md)). They have not run, and will not in this project (see Changed). The
+  account guide now says to copy the images, because a candidate names its image by ID and rebuilding one changes it.
 - Four screened projects that had no image, because a dependency needs a compiler, all build with a locked one, and three
   confirm: sdklib, pydeploy and lib-cove ([results](results/system-compilers/README.md)). lib-cove's shared default
   configuration is a signed mechanism, the 14th repository with one. This is a secondary analysis: the yield stays 71 of
@@ -31,6 +31,13 @@ projects.
 - A twenty-first published hosted run reproduced all 18 bundles with `ow 0.15.0` at the commit tagged `v0.15.0`
   ([record](results/reproduction/2026-12-29-github-hosted-2.json),
   [doctor](results/reproduction/doctor/2026-12-29-github-hosted-2.json)).
+
+### Changed
+
+- The verifier will not get an operating-system account of its own in this project. What separates it from the
+  controller, and what that does not stop, is recorded
+  ([ADR 0057](docs/decisions/0057-the-verifier-shares-the-developers-account.md)). The guide and the separation check
+  stay for anyone who wants one.
 
 ## [0.15.0] - 2026-12-29
 

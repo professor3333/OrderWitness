@@ -5,8 +5,8 @@ threat, and which test shows it. Each threat names a test that runs on every com
 runs on every push and pull request. Where nothing is built yet, the page says so.
 
 The trust model is **reviewed repositories**, not untrusted pull requests, and a container shares its engine's kernel.
-The verifier has its own signing key but runs under the developer's own OS account for now
-([#74](https://github.com/professor3333/OrderWitness/issues/74)).
+The verifier has its own signing key but shares the developer's OS account, so a program running as the developer could
+read the key and sign a false verdict ([ADR 0057](decisions/0057-the-verifier-shares-the-developers-account.md)).
 
 ## Prompt injection
 

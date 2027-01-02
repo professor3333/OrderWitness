@@ -55,7 +55,8 @@ lands.
     without the tools ([results](../results/job-loop-policy7/README.md)). The 7B is still to be measured
 - [x] VM-level isolation: `ow vm-run` gives a command a sealed, disposable VM with a rootless engine
   ([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md), [guide](operations/disposable-vm.md)). It is optional
-- [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74))
+- [ ] The verifier under its own OS account: left out, by decision
+  ([ADR 0057](decisions/0057-the-verifier-shares-the-developers-account.md))
 - [x] Backup and restore of a job ledger and its receipts ([ADR 0028](decisions/0028-ledger-backup-and-restore.md))
 - [x] GitHub check and webhook intake (milestone 6):
   - deliveries are verified, allowlisted and stored with their answer (`ow intake`,
@@ -97,7 +98,7 @@ The milestones follow the blueprint's eight, from validation to release.
 - Reproduction gate met on two repositories, both with a supported mechanism.
 - Maintainer interviews not done.
 
-### 🚧 1 · Vertical slice
+### ✅ 1 · Vertical slice
 
 *Record, replay and verify one environment-variable mechanism end to end.*
 
@@ -105,7 +106,8 @@ The milestones follow the blueprint's eight, from validation to release.
   after a limit was lifted: [source roots](../results/source-roots/README.md),
   [an old pytest](../results/old-pytest/README.md) and [a missing compiler](../results/system-compilers/README.md).
 - The job loop runs incidents end to end.
-- A dedicated OS account for the verifier remains.
+- The verifier is a separate program with its own key. An OS account of its own was left out
+  ([ADR 0057](decisions/0057-the-verifier-shares-the-developers-account.md)).
 
 ### ✅ 2 · Runtime and retrieval
 
@@ -126,7 +128,7 @@ The milestones follow the blueprint's eight, from validation to release.
 - Jobs observe changed attributes and reached all four signed attribute mechanisms on their own, plus a fifth
   ([ADR 0020](decisions/0020-observed-attribute-handles.md), development cases).
 
-### 🚧 4 · Reliability and security
+### ✅ 4 · Reliability and security
 
 *Isolation, offline execution, redaction, signed manifests.*
 
@@ -135,6 +137,8 @@ The milestones follow the blueprint's eight, from validation to release.
 - Bounded guest writes.
 - Every recipe image inventoried and scanned ([ADR 0045](decisions/0045-guest-image-inventory-and-scan.md)).
 - A seccomp profile narrowed from the engine default ([ADR 0046](decisions/0046-guest-seccomp-profile.md)).
+- An optional disposable VM with a rootless engine around each command
+  ([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md)).
 
 ### 🚧 5 · Controlled evaluation
 

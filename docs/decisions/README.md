@@ -18,6 +18,7 @@ What a claim must survive, and who may accept it.
 | [0006](0006-evidence-bundles.md) | Evidence bundles derive everything from the signed verdict and replay offline | 2026-12-05 |
 | [0011](0011-module-attribute-handles.md) | Module-attribute state handles with JSON values, restored in place | 2026-12-07 |
 | [0020](0020-observed-attribute-handles.md) | Observe which project attributes the polluter changed, by name only, and issue them to jobs as policy 4 | 2026-12-15 |
+| [0057](0057-the-verifier-shares-the-developers-account.md) | The verifier shares the developer's operating-system account: what separates it today, and what that does not stop | 2027-01-02 |
 
 ## Isolation and security
 

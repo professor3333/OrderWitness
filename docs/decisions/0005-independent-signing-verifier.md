@@ -60,8 +60,10 @@ import the controller's CLI. Checking a verdict needs only the public half.
 - **Not yet guaranteed:**
   - **Operating-system separation is a deployment step.** The verdict records the uid that signed it, and
     `ow check` says when that is the checker's own uid. On the development machine both programs still run as the
-    same user, so only the key's file permissions and the import boundary separate them today. A dedicated account (for example a `_owverifier` service user with its own home
-    directory and Docker access) is how the separation becomes real.
+    same user, so only the key's file permissions and the import boundary separate them today. A
+    dedicated account (for example a `_owverifier` service user with its own home directory and Docker access) is how
+    the separation becomes real. *(Decided against for the published verdicts on 2027-01-02:
+    [ADR 0057](0057-the-verifier-shares-the-developers-account.md).)*
   - **The verifier ships in the same Python distribution** under its own entry point, rather than as a separate
     package and image. The import-boundary test keeps that split possible.
   - **Verdicts have no expiry or revocation yet.** Rotating a key means publishing a new public key and treating

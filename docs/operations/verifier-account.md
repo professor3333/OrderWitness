@@ -5,6 +5,10 @@ The controller (`ow`) proposes claims; the independent verifier (`ow-verifier`) 
 key's file permissions and the code's import boundary separated them, and `ow check` says so on every verdict. This
 guide makes the separation real.
 
+The project's own published verdicts stay as they are: its maintainer decided against a second account on the one
+machine they use ([ADR 0057](../decisions/0057-the-verifier-shares-the-developers-account.md)). The guide is for
+anyone who wants the separation.
+
 There are two ways. A second machine is the stronger one.
 
 ## Option A: a dedicated account on this Mac
