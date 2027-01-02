@@ -65,3 +65,13 @@ def test_the_hosted_reproduction_checks_the_boundary_in_images_it_builds() -> No
         repository = bundle.signed.statement.candidate.incident.repository.rstrip("/")
         built.add(recipes[repository].tag)
     assert set(named) <= built
+
+
+def test_the_vm_workflow_shows_a_refusal_before_it_installs_what_makes_the_vm_work() -> None:
+    """Without the refusal, a seal that accepts every host would pass the rest (ADR 0056)."""
+    text = (REPO / ".github" / "workflows" / "vm.yml").read_text()
+    steps = re.findall(r"^      - name: (.+)$", text, re.MULTILINE)
+    refusal = steps.index("Refuse a host that does not keep its shares read-only")
+    assert refusal < steps.index("Install a pinned virtiofsd")
+    assert refusal < steps.index("Run the container tests in the VM")
+    assert "shares is writable, not read-only" in text

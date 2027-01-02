@@ -19,6 +19,10 @@ uv run pytest -m "not live and not vm and not slow" # CI's selection
 | [`integration/container/`](integration/container/) | The same in containers on the guest image: every isolation boundary probed from inside, the verifier, a job from a recorded delivery, and each outcome end to end. |
 | [`security/`](security/) | A project whose source and output give orders, and a model scripted to obey them: every forbidden step is refused, and no canary reaches anything kept or shown ([ADR 0041](../docs/decisions/0041-hostile-fixtures.md)). |
 
+The `vm` workflow runs the last two inside the disposable VM of `ow vm-run`, on a hosted Linux machine with KVM, when the
+sandbox changes and once a week. The VM has no network to build an image with, so `OW_GUEST_IMAGE` names one that is
+already there.
+
 ## What they run on
 
 - [`fixtures/projects/`](fixtures/projects/): small projects of our own, never third-party code. `env_polluter`

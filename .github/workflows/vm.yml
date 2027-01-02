@@ -30,6 +30,8 @@ defaults:
 
 env:
   IMAGE: orderwitness-guest:py312-pytest9.2
+  # How an engine keeps its images decides their IDs.
+  STORE: "{{.ServerVersion}}, {{.Driver}}, {{json .DriverStatus}}"
 
 jobs:
   vm:
@@ -71,6 +73,7 @@ jobs:
           docker build -q -f images/guest/Containerfile --build-arg LOCK=py312-pytest9.2.txt -t "$IMAGE" tests/guests
           docker save -o "$RUNNER_TEMP/guest.tar" "$IMAGE"
           docker image inspect --format 'image ID here: {{.Id}}' "$IMAGE"
+          docker info --format "engine here: $STORE"
           uv run ow vm-build
 
       # Ubuntu's virtiofsd is 1.10, which leaves "read-only" to the guest: the seal must notice.
@@ -101,7 +104,8 @@ jobs:
         run: |
           mkdir -p vm
           uv run ow vm-run --images "$RUNNER_TEMP/guest.tar" -- \
-            docker image inspect --format 'image ID in the VM: {{.Id}}' "$IMAGE"
+            bash -c 'docker image inspect --format "image ID in the VM: {{.Id}}" "$IMAGE" &&
+              docker info --format "engine in the VM: $STORE"'
           uv run ow vm-run --images "$RUNNER_TEMP/guest.tar" --json vm/doctor-run.json -- \
             uv run ow doctor --image "$IMAGE" --json vm/doctor.json
 
@@ -112,6 +116,21 @@ jobs:
         run: |
           uv run ow vm-run --share "$PWD" --images "$RUNNER_TEMP/guest.tar" --json vm/tests-run.json -- \
             uv run pytest -p no:cacheprovider tests/integration/container tests/security
+
+      # An image's ID can differ between this engine and the VM's, but not between two VMs. The key is
+      # made for this run and discarded with it.
+      - name: Freeze a claim in one VM and verify it in another
+        env:
+          PROJECT: tests/fixtures/projects/env_polluter
+        run: |
+          uv run ow vm-run --images "$RUNNER_TEMP/guest.tar" -- \
+            uv run ow freeze --project "$PROJECT" --incident examples/env_polluter.incident.json \
+              --polluter test_settings.py::test_enables_feature_flag --handle env:OW_FEATURE_FLAG \
+              --container "$IMAGE" --out vm/candidate.json
+          uv run ow-verifier init --key-dir "$RUNNER_TEMP/throwaway-key"
+          uv run ow vm-run --share "$PROJECT" --images "$RUNNER_TEMP/guest.tar" -- \
+            uv run ow-verifier verify --key-dir "$RUNNER_TEMP/throwaway-key" \
+              --candidate vm/candidate.json --project "$PROJECT" --out vm/verdict.json
 
       - name: Leave no VM behind
         if: always()
