@@ -53,6 +53,8 @@ BOOT_TIMEOUT_S: Final = 240.0
 LOAD_TIMEOUT_S: Final = 900.0
 CLIENT_TIMEOUT_S: Final = 90.0
 STOP_GRACE_S: Final = 10.0
+LOG_LINES: Final = 20
+LOG_WIDTH: Final = 300
 
 SEALED: Final = {
     "shares": "read-only",
@@ -182,8 +184,8 @@ class Machines:
             self._delete(name)
             try:
                 minutes = f"{int(BUILD_TIMEOUT_S // 60)}m"
-                self._lima(
-                    "start",
+                self._start(
+                    name,
                     f"--name={name}",
                     f"--timeout={minutes}",
                     str(self.template),
@@ -260,7 +262,7 @@ class Machines:
         mounts.append(f"--mount-only={scratch}:w")
         self._lima("clone", base.name, name, *mounts, *HOST_SIDE, timeout_s=BOOT_TIMEOUT_S)
         clone_ms = clock.lap()
-        self._lima("start", name, timeout_s=BOOT_TIMEOUT_S)
+        self._start(name, name, timeout_s=BOOT_TIMEOUT_S)
         boot_ms = clock.lap()
         seal = self._seal(name, limit_s + DEADLINE_GRACE_S)
         engine, kernel = self._rootless_engine(name)
@@ -343,6 +345,17 @@ class Machines:
         if not rootless:
             raise VmError("the VM's engine does not run rootless")
         return version, kernel
+
+    def _start(self, name: str, *args: str, timeout_s: float) -> None:
+        """Start a VM. If it fails, quote Lima's own log, which is deleted with the VM."""
+        try:
+            self._lima("start", *args, timeout_s=timeout_s)
+        except VmError as error:
+            log = self.lima_home / name / "ha.stderr.log"
+            if not log.is_file():
+                raise
+            said = _messages(log.read_text(encoding="utf-8", errors="replace").splitlines())
+            raise VmError("\n  ".join([str(error), "Lima's log ends with:", *said])) from error
 
     def _shell(self, name: str, *command: str) -> str:
         return self._lima("shell", "--workdir=/", name, *command, timeout_s=CLIENT_TIMEOUT_S)
@@ -533,6 +546,18 @@ def _remove_tree(tree: Path) -> None:
             if not path.is_symlink():
                 path.chmod(0o700)
     shutil.rmtree(tree)
+
+
+def _messages(lines: Sequence[str]) -> list[str]:
+    """The messages of a Lima log's last lines, which are JSON objects."""
+    found = []
+    for line in lines[-LOG_LINES:]:
+        try:
+            entry = json.loads(line)
+            found.append(f"{entry['level']}: {entry['msg']}")
+        except (ValueError, KeyError, TypeError):
+            found.append(line)
+    return [text if len(text) <= LOG_WIDTH else f"{text[:LOG_WIDTH]}…" for text in found]
 
 
 def _name(argv: Sequence[str]) -> str:

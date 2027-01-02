@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -24,11 +25,13 @@ class Host:
         seal: str = SEALED,
         engine: str = ROOTLESS,
         fails: str | None = None,
+        log: str | None = None,
     ) -> None:
         self.shares = shares
         self.seal = seal
         self.engine = engine
         self.fails = fails
+        self.log = log
         self.calls: list[str] = []
         self.argvs: list[list[str]] = []
 
@@ -41,6 +44,11 @@ class Host:
         step = self._step(argv[0], words)
         self.calls.append(step)
         if step == self.fails:
+            if step == "start" and self.log is not None:
+                name = next((a.removeprefix("--name=") for a in argv if "--name=" in a), words[-1])
+                instance = Path(environment["LIMA_HOME"]) / name
+                instance.mkdir(exist_ok=True)
+                (instance / "ha.stderr.log").write_text(self.log)
             return 1, f"{step} went wrong"
         if argv[0] == "docker":
             assert environment["DOCKER_HOST"].startswith("unix://")
@@ -54,7 +62,7 @@ class Host:
         elif step == "clone":
             (lima / words[2]).mkdir()
         elif step == "delete":
-            (lima / words[1]).rmdir()
+            shutil.rmtree(lima / words[1])
         return 0, {"seal": self.shares, "check": self.seal}.get(step, "")
 
     @staticmethod

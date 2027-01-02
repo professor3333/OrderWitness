@@ -168,6 +168,23 @@ def test_whatever_fails_the_clone_is_deleted_and_the_command_never_runs(
     assert clones(home) == []
 
 
+def test_a_vm_that_does_not_start_says_why_before_its_log_is_deleted(tmp_path: Path) -> None:
+    home = built(tmp_path)
+    log = '{"level":"fatal","msg":"virtiofsd exited","time":"now"}\nnot an object\n["a list"]\n'
+    log += "x" * 400 + "\n"
+    with pytest.raises(VmError) as raised:
+        machines(tmp_path, Host(fails="start", log=log)).execute(python(""))
+    assert str(raised.value).splitlines() == [
+        "limactl start failed: start went wrong",
+        "  Lima's log ends with:",
+        "  fatal: virtiofsd exited",
+        "  not an object",
+        '  ["a list"]',
+        f"  {'x' * 300}…",
+    ]
+    assert clones(home) == []
+
+
 def test_an_engine_that_is_not_rootless_is_refused(tmp_path: Path) -> None:
     home = built(tmp_path)
     with pytest.raises(VmError, match="does not run rootless"):
