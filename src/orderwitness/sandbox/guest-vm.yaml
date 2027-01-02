@@ -22,6 +22,10 @@ disk: "20GiB"
 
 # Nothing of the host is shared with the base. A clone gets its run's directories and no others.
 mounts: []
+# Named, so that Lima never falls back to sshfs, through which a guest could reach host directories
+# nobody shared. On Linux the host needs virtiofsd 1.13 or later: an older one leaves "read-only" to
+# the guest, and the seal refuses that.
+mountType: "virtiofs"
 mountTypesUnsupported: [9p]
 ssh:
   loadDotSSHPubKeys: false
@@ -120,12 +124,28 @@ provision:
     RULES
     cat > /usr/local/sbin/ow-seal <<'SEAL'
     #!/bin/bash
-    # Usage: ow-seal SECONDS. Cut the network off, power off in SECONDS, and give up sudo.
+    # Usage: ow-seal SECONDS. Cut the network off, power off in SECONDS, prove that the host keeps
+    # its read-only shares read-only, and give up sudo.
     set -eu
     [[ "${1:-}" =~ ^[1-9][0-9]*$ ]] || { echo "ow-seal: a number of seconds is required" >&2; exit 2; }
     nft -f /etc/ow-sealed.nft
     systemd-run --quiet --unit=ow-deadline --on-active="${1}s" --timer-property=AccuracySec=1s \
       /usr/bin/systemctl poweroff --force --force
+    # Root can remount a share writable in here, so only the host's refusal counts: "Operation not
+    # permitted" from macOS, "Read-only file system" from virtiofsd. "Permission denied" comes from
+    # a directory's own mode and proves nothing.
+    shares=read-only
+    while read -r share; do
+      mount -o remount,rw "$share"
+      if answer=$(LC_ALL=C mkdir "$share/.ow-write-probe" 2>&1); then
+        rmdir "$share/.ow-write-probe"
+        shares=writable
+      elif [[ "$answer" != *"Operation not permitted" && "$answer" != *"Read-only file system" ]]; then
+        shares=unproven
+      fi
+      mount -o remount,ro "$share"
+    done < <(findmnt -n -l -t virtiofs -O ro -o TARGET)
+    echo "shares $shares"
     find /etc/sudoers.d -type f ! -name README -delete
     SEAL
     cat > /usr/local/bin/ow-seal-check <<'CHECK'

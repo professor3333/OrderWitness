@@ -9,8 +9,8 @@ It is optional. Every command works as before on the engine you already have. Th
 
 ## Once: install Lima and build the base
 
-You need [Lima](https://lima-vm.io) 2.3 or later, on a Mac or on Linux with KVM and QEMU, about 5 GiB of free disk, and
-a `docker` command line. No step needs administrator rights.
+You need [Lima](https://lima-vm.io) 2.3 or later, about 5 GiB of free disk, and a `docker` command line. On Linux you
+also need KVM, QEMU and `virtiofsd` 1.13 or later. On a Mac, no step needs administrator rights.
 
 ```bash
 brew install lima            # or unpack a release archive and pass --limactl PATH
@@ -54,7 +54,8 @@ It should say that the engine runs rootless, which is a warning on an ordinary e
 |:--|:--|
 | there is no base VM for this version yet | `uv run ow vm-build` |
 | `limactl` could not be run | Install Lima, or pass `--limactl PATH` |
-| the clone is not sealed | Nothing of the project ran. Delete the base's directory under `~/.cache/orderwitness/vm/lima` and build it again. If it repeats, [report it](../../SECURITY.md) |
+| the clone is not sealed: shares is writable | On Linux, `virtiofsd` is older than 1.13 and cannot keep a share read-only. Install a newer one |
+| the clone is not sealed, for another reason | Nothing of the project ran. Delete the base's directory under `~/.cache/orderwitness/vm/lima` and build it again. If it repeats, [report it](../../SECURITY.md) |
 | image … is not available locally | The archive is missing from `--images`, or holds another tag |
 | invalid mount config: bind source path does not exist | The command mounts a directory that `--share` does not name |
 | stopped at the limit | Give `--limit` more seconds. The command was interrupted, so a ledger it was using can be resumed |

@@ -10,6 +10,7 @@ from orderwitness.sandbox.vm import Machines
 
 ROOTLESS = '29.10.2\t6.12.0\t["name=seccomp,profile=builtin","name=rootless"]'
 ROOTFUL = '29.10.2\t6.12.0\t["name=seccomp,profile=builtin"]'
+SHARES = "shares read-only"
 SEALED = "sudo refused\negress refused\ndeadline active"
 
 
@@ -19,10 +20,12 @@ class Host:
     def __init__(
         self,
         *,
+        shares: str = SHARES,
         seal: str = SEALED,
         engine: str = ROOTLESS,
         fails: str | None = None,
     ) -> None:
+        self.shares = shares
         self.seal = seal
         self.engine = engine
         self.fails = fails
@@ -52,7 +55,7 @@ class Host:
             (lima / words[2]).mkdir()
         elif step == "delete":
             (lima / words[1]).rmdir()
-        return 0, self.seal if step == "check" else ""
+        return 0, {"seal": self.shares, "check": self.seal}.get(step, "")
 
     @staticmethod
     def _step(program: str, words: list[str]) -> str:

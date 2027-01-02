@@ -6,8 +6,8 @@ clone, loads the guest images into it, runs one command on the host with the clo
 behind ``DOCKER_HOST``, and deletes the clone.
 
 The seal comes before anything of a project's is in the VM: no network, no ``sudo``, and a
-timer that powers the VM off even if this process is gone. It is checked from the VM's own
-user, and a clone that fails the check never runs the command.
+timer that powers the VM off even if this process is gone. It is checked from inside, and a
+clone that fails the check never runs the command.
 
 Each run holds a lock on its clone while it lives. The next run deletes every clone whose
 lock nobody holds, so a run that was killed outright leaves nothing behind for long.
@@ -53,8 +53,14 @@ LOAD_TIMEOUT_S: Final = 900.0
 CLIENT_TIMEOUT_S: Final = 90.0
 STOP_GRACE_S: Final = 10.0
 
-SEALED: Final = {"sudo": "refused", "egress": "refused", "deadline": "active"}
-"""What ``ow-seal-check`` must report from inside a sealed clone."""
+SEALED: Final = {
+    "shares": "read-only",
+    "sudo": "refused",
+    "egress": "refused",
+    "deadline": "active",
+}
+"""What must be reported from inside a sealed clone: the first by root as it seals, the rest by
+``ow-seal-check`` as the VM's own user."""
 
 _UNSAFE = frozenset(",:\"'\\{}$`")
 """Characters Lima, its templates or a mount option would read as something else."""
@@ -293,9 +299,10 @@ class Machines:
 
     def _seal(self, name: str, deadline_s: int) -> dict[str, str]:
         """Seal the clone, then ask it, as its own user, what is left."""
-        self._shell(name, "sudo", "/usr/local/sbin/ow-seal", str(deadline_s))
+        sealing = self._shell(name, "sudo", "/usr/local/sbin/ow-seal", str(deadline_s))
+        checking = self._shell(name, "/usr/local/bin/ow-seal-check")
         found: dict[str, str] = {}
-        for line in self._shell(name, "/usr/local/bin/ow-seal-check").splitlines():
+        for line in [*sealing.splitlines(), *checking.splitlines()]:
             key, _, value = line.strip().partition(" ")
             if key in SEALED:
                 found[key] = value

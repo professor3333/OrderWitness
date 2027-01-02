@@ -112,7 +112,7 @@ def test_the_clone_is_sealed_before_it_holds_an_image_or_serves_the_command(
     assert "DOCKER_CONTEXT" not in environment
     assert "DOCKER_TLS_VERIFY" not in environment
 
-    assert ran.seal == {"sudo": "refused", "egress": "refused", "deadline": "active"}
+    assert ran.seal == vm.SEALED
     assert (ran.exit_status, ran.stopped_at_limit) == (0, False)
     assert (ran.shared_directories, ran.image_archives, ran.limit_s) == (1, 1, 600)
     assert str(tmp_path) not in ran.model_dump_json(), "the record names no path"
@@ -120,20 +120,21 @@ def test_the_clone_is_sealed_before_it_holds_an_image_or_serves_the_command(
 
 
 @pytest.mark.parametrize(
-    ("seal", "why"),
+    ("host", "why"),
     [
-        (SEALED.replace("sudo refused", "sudo allowed"), "sudo is allowed, not refused"),
-        (SEALED.replace("egress refused", "egress open"), "egress is open, not refused"),
-        (SEALED.replace("deadline active", "deadline missing"), "deadline is missing, not active"),
-        ("", "sudo is not reported, not refused; egress is not reported"),
+        (Host(seal=SEALED.replace("sudo refused", "sudo allowed")), "sudo is allowed, not refused"),
+        (Host(seal=SEALED.replace("egress refused", "egress open")), "egress is open, not refused"),
+        (Host(seal=SEALED.replace("active", "missing")), "deadline is missing, not active"),
+        (Host(shares="shares writable"), "shares is writable, not read-only"),
+        (Host(shares="shares unproven"), "shares is unproven, not read-only"),
+        (Host(shares="", seal=""), "shares is not reported, not read-only; sudo is not reported"),
     ],
 )
 def test_a_clone_that_is_not_sealed_never_runs_anything(
-    tmp_path: Path, seal: str, why: str
+    tmp_path: Path, host: Host, why: str
 ) -> None:
     home = built(tmp_path)
     ran = tmp_path / "ran"
-    host = Host(seal=seal)
     with pytest.raises(VmError, match=re.escape(why)):
         machines(tmp_path, host).execute(
             python(f"open({str(ran)!r}, 'w')"), images=[tmp_path / "images.tar"]
@@ -311,6 +312,7 @@ def test_the_template_pins_what_it_installs_and_shares_nothing() -> None:
     assert re.search(r"URIs: http://snapshot\.debian\.org/archive/debian/\d{8}T000000Z", text)
     for setting in (
         "\nmounts: []\n",
+        '\nmountType: "virtiofs"\n',
         "\n  hostLoopback: false\n",
         "\n  forwardAgent: false\n",
         "\n  loadDotSSHPubKeys: false\n",
@@ -334,8 +336,8 @@ def test_the_seal_drops_by_default_and_takes_sudo_away_last() -> None:
     assert rules.count("policy drop;") == 3
     assert rules.count("policy accept;") == 0
     seal = embedded(system, "SEAL")
-    steps = [seal.index(step) for step in ("nft -f", "systemd-run", "/etc/sudoers.d")]
+    steps = [seal.index(step) for step in ("nft -f", "systemd-run", "mkdir", "/etc/sudoers.d")]
     assert steps == sorted(steps)
     check = embedded(system, "CHECK")
     for name, value in vm.SEALED.items():
-        assert f"{name} {value}" in check
+        assert f"{name} {value}" in check or f"{name}={value}" in seal

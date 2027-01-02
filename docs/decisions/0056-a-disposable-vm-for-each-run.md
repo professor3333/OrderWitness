@@ -44,10 +44,17 @@ template is a different base. No project code ever runs in the base, and it is t
   the host's own SSH;
 - starts a timer that powers the VM off at the run's limit plus two minutes, whatever happened to the process that
   started it;
+- tries, as root, to write to each read-only share, and reports whether the host refused;
 - removes the user's `sudo` rights, which also puts the first two out of its reach.
 
 The seal is then checked from the VM's user: `sudo` refused, a connection refused at once by the VM itself, the timer
-active. A clone that fails the check is deleted and the run fails. Images are loaded, and COMMAND starts, only after it.
+active. A clone that fails any of the four checks is deleted and the run fails. Images are loaded, and COMMAND starts,
+only after it.
+
+**A read-only share has to be read-only on the host's side.** Root in the VM can remount a share writable, so the option
+alone proves nothing. macOS refuses the write itself. On Linux, `virtiofsd` does from version 1.13; an older one leaves
+it to the guest, and the seal then fails. The template names virtiofs as the only way to share, because Lima otherwise
+falls back to sshfs, whose own documentation warns that a compromised guest may reach host directories nobody shared.
 
 **What the clone shares with the host** is the directories named with `--share`, read-only, and one scratch directory
 made for the run, which is COMMAND's `TMPDIR`. The runner already writes its inputs and outputs under `TMPDIR`, so it
