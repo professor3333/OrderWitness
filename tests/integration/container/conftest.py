@@ -29,11 +29,16 @@ def _engine_available() -> bool:
 
 @pytest.fixture(scope="session")
 def guest_image() -> str:
-    """Build the generic guest image once. CI sets OW_REQUIRE_CONTAINER=1 so this never skips."""
+    """Build the generic guest image once. CI sets OW_REQUIRE_CONTAINER=1 so this never skips.
+
+    A sealed VM cannot build, so OW_GUEST_IMAGE names an image its engine was given (ADR 0056).
+    """
     if not _engine_available():
         if os.environ.get("OW_REQUIRE_CONTAINER") == "1":
             pytest.fail("a container engine is required but not available")
         pytest.skip("no container engine available")
+    if prebuilt := os.environ.get("OW_GUEST_IMAGE"):
+        return prebuilt
     build = subprocess.run(
         [
             DOCKER,

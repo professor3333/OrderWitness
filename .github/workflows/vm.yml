@@ -1,0 +1,128 @@
+name: vm
+
+# Runs the container tests inside the disposable VM of ow vm-run, on a Linux machine with KVM.
+#
+# The project code in those tests is this repository's own fixtures, so it runs on a push that
+# touches the VM, and weekly to catch a pinned download that disappears. See docs/decisions/0056.
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - ".github/workflows/vm.yml"
+      - "src/orderwitness/sandbox/**"
+      - "tests/integration/container/**"
+      - "images/guest/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "43 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vm-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  IMAGE: orderwitness-guest:py312-pytest9.2
+
+jobs:
+  vm:
+    name: vm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Install QEMU and a pinned Lima
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends ovmf qemu-system-x86 qemu-utils uidmap virtiofsd
+          # A rule, not a one-off change: udev puts the device's permissions back when it likes.
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm --settle
+          # virtiofsd confines itself to the shared directory with a user namespace.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          curl -fsSL -o "$RUNNER_TEMP/lima.tar.gz" \
+            https://github.com/lima-vm/lima/releases/download/v2.3.2/lima-2.3.2-Linux-x86_64.tar.gz
+          echo "3abeb717581deae347d8ef0ae3e27483ece12b21416000774f6865008dafe399  $RUNNER_TEMP/lima.tar.gz" \
+            | sha256sum -c -
+          mkdir "$RUNNER_TEMP/lima" && tar -xzf "$RUNNER_TEMP/lima.tar.gz" -C "$RUNNER_TEMP/lima"
+          echo "$RUNNER_TEMP/lima/bin" >> "$GITHUB_PATH"
+
+      - name: Build the guest image and the base VM
+        run: |
+          docker build -q -f images/guest/Containerfile --build-arg LOCK=py312-pytest9.2.txt -t "$IMAGE" tests/guests
+          docker save -o "$RUNNER_TEMP/guest.tar" "$IMAGE"
+          docker image inspect --format 'image ID here: {{.Id}}' "$IMAGE"
+          uv run ow vm-build
+
+      # Ubuntu's virtiofsd is 1.10, which leaves "read-only" to the guest: the seal must notice.
+      - name: Refuse a host that does not keep its shares read-only
+        run: |
+          virtiofsd=$(ls /usr/libexec/virtiofsd /usr/lib/qemu/virtiofsd 2>/dev/null | head -n 1)
+          "$virtiofsd" --version
+          status=0
+          uv run ow vm-run --share "$PWD" -- touch "$RUNNER_TEMP/ran" 2> "$RUNNER_TEMP/refused.txt" || status=$?
+          cat "$RUNNER_TEMP/refused.txt"
+          test "$status" -eq 3
+          test ! -e "$RUNNER_TEMP/ran"
+          grep -q "shares is writable, not read-only" "$RUNNER_TEMP/refused.txt"
+
+      - name: Install a pinned virtiofsd
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/virtiofsd.zip" \
+            https://gitlab.com/-/project/21523468/uploads/2da76a374dc47de1cf0186724845d5e1/virtiofsd-v1.13.3.zip
+          echo "c79055af8189dcd3d942a16e5c165aa336aabbc47ea8e015c3a6cf9980ff73ab  $RUNNER_TEMP/virtiofsd.zip" \
+            | sha256sum -c -
+          mkdir -p ~/.local/share/qemu/vhost-user
+          unzip -q -j "$RUNNER_TEMP/virtiofsd.zip" -d "$RUNNER_TEMP/virtiofsd"
+          chmod 0755 "$RUNNER_TEMP/virtiofsd/virtiofsd"
+          printf '{"description": "virtiofsd", "type": "fs", "binary": "%s"}\n' \
+            "$RUNNER_TEMP/virtiofsd/virtiofsd" > ~/.local/share/qemu/vhost-user/10-pinned.json
+
+      - name: Check the machine and the replay boundary in the VM
+        run: |
+          mkdir -p vm
+          uv run ow vm-run --images "$RUNNER_TEMP/guest.tar" -- \
+            docker image inspect --format 'image ID in the VM: {{.Id}}' "$IMAGE"
+          uv run ow vm-run --images "$RUNNER_TEMP/guest.tar" --json vm/doctor-run.json -- \
+            uv run ow doctor --image "$IMAGE" --json vm/doctor.json
+
+      - name: Run the container tests in the VM
+        env:
+          OW_REQUIRE_CONTAINER: "1"
+          OW_GUEST_IMAGE: ${{ env.IMAGE }}
+        run: |
+          uv run ow vm-run --share "$PWD" --images "$RUNNER_TEMP/guest.tar" --json vm/tests-run.json -- \
+            uv run pytest -p no:cacheprovider tests/integration/container tests/security
+
+      - name: Leave no VM behind
+        if: always()
+        run: |
+          ls ~/.cache/orderwitness/vm/lima ~/.cache/orderwitness/vm/scratch
+          test -z "$(ls ~/.cache/orderwitness/vm/lima | grep '^ow-run-')"
+
+      - name: Keep the records
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vm
+          path: vm
+          if-no-files-found: ignore
