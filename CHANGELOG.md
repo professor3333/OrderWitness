@@ -11,6 +11,12 @@ projects.
 
 ## [Unreleased]
 
+### Results
+
+- A twenty-second published hosted run reproduced all 18 bundles with `ow 0.16.0` at the commit tagged `v0.16.0`
+  ([record](results/reproduction/2027-01-02-github-hosted.json),
+  [doctor](results/reproduction/doctor/2027-01-02-github-hosted.json)).
+
 ## [0.16.0] - 2027-01-02
 
 ### Added
