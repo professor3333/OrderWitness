@@ -52,13 +52,21 @@ def test_a_build_that_does_not_finish_leaves_no_base(tmp_path: Path, host: Host)
     assert list((tmp_path / "vm" / "lima").iterdir()) == []
 
 
-def test_a_changed_template_needs_a_new_base(tmp_path: Path) -> None:
-    built(tmp_path)
+def test_a_changed_template_needs_a_new_base_which_replaces_the_old_one(tmp_path: Path) -> None:
+    home = built(tmp_path)
     changed = tmp_path / "changed.yaml"
     changed.write_bytes(vm.TEMPLATE.read_bytes() + b"# one more line\n")
     other = Machines(home=tmp_path / "vm", run=Host(), template=changed)
     assert other.base() is None
-    assert other.build().name != machines(tmp_path, Host()).base_name()
+    failing = Machines(home=home, run=Host(fails="start"), template=changed)
+    with pytest.raises(VmError):
+        failing.build()
+    assert machines(tmp_path, Host()).base() is not None, "a failed build deletes no other base"
+
+    name = other.build().name
+    assert name != machines(tmp_path, Host()).base_name()
+    assert [path.name for path in (home / "lima").iterdir()] == [name]
+    assert [path.name for path in (home / "bases").iterdir()] == [f"{name}.json"]
 
 
 def test_two_builds_do_not_run_at_once(tmp_path: Path) -> None:

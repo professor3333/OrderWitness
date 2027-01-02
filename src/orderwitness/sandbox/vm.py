@@ -161,7 +161,10 @@ class Machines:
             raise VmError(f"the base's record is unreadable; rebuild it: {error}") from error
 
     def build(self) -> Base:
-        """Build the base unless it exists. A build that does not finish leaves no base."""
+        """Build the base unless it exists, and delete the bases it replaces.
+
+        A build that does not finish leaves no base of its own and deletes no other.
+        """
         self._prepare()
         with self._lock("build") as held:
             if not held:
@@ -198,6 +201,10 @@ class Machines:
             partial = self._record(name).with_suffix(".partial")
             partial.write_text(text, encoding="utf-8")
             partial.replace(self._record(name))
+            for old in _entries(self.lima_home):
+                if old.name.startswith(BASE_PREFIX) and old.name != name:
+                    self._record(old.name).unlink(missing_ok=True)
+                    self._delete(old.name)
             return base
 
     def execute(

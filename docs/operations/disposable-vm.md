@@ -19,7 +19,7 @@ uv run ow vm-build
 
 The build downloads a Debian cloud image, a few packages and the container engine, each pinned, and takes a few
 minutes. Run it again after an update that changes the VM's template: `ow vm-run` says when there is no base for the
-version you have.
+version you have, and the new base replaces the old one.
 
 ## Each time: put `ow vm-run` in front
 
