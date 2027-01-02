@@ -295,9 +295,9 @@ verified **from inside the guest** by a probe that tries to break it ([all 19 pr
 | Cleanup | killed by name on timeout and removed by the run; what a run killed outright leaves is found by `ow sweep` | no container outlives a run that ends normally, timed out or not |
 
 > [!WARNING]
-> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
-> [ADR 0002](docs/decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and no VM per job. The [threat model](docs/threat-model.md) names the control and the test behind each threat, prompt
+> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares the kernel of the
+> machine its engine runs on. `ow vm-run` makes that machine a disposable VM with a rootless engine
+> ([guide](docs/operations/disposable-vm.md)); without it, replays share the engine you already have. The [threat model](docs/threat-model.md) names the control and the test behind each threat, prompt
 > injection included.
 
 Three more checks stand behind the boundary:
@@ -324,7 +324,7 @@ Three more checks stand behind the boundary:
 | 🚧 | **1 · Vertical slice** | Record, replay and verify a mechanism end to end | signed mechanisms on 14 repositories; the verifier's own OS account remains ([#74](https://github.com/professor3333/OrderWitness/issues/74)) |
 | ✅ | **2 · Runtime and retrieval** | Job ledger, budgets, crash recovery, code index | ledger, typed tools, provider contract, code index and its tools |
 | 🚧 | **3 · Diagnostic intelligence** | Ranked search, hypothesis-driven probes | ranked search, attribute handles, observed changes; the 7B reading code is still to be measured ([#174](https://github.com/professor3333/OrderWitness/issues/174)) |
-| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | boundary probed from inside, a hostile project end to end, seccomp, image inventories; VM isolation remains |
+| 🚧 | **4 · Reliability and security** | Isolation, offline execution, redaction, signed manifests | boundary probed from inside, a hostile project end to end, seccomp, image inventories, a disposable VM per run; the verifier's own account remains |
 | 🚧 | **5 · Controlled evaluation** | Paired comparison against strong baselines | the locked set and its analysis are fixed; the comparison itself is next ([#122](https://github.com/professor3333/OrderWitness/issues/122)) |
 | ✅ | **6 · Production integration** | GitHub check, webhook intake, backup and restore | shown end to end on an owned repository ([results](results/github-app-demonstration/README.md)) |
 | 🚧 | **7 · Release** | Clean-machine reproduction, documentation, demo | 21 published clean-machine runs, releases since v0.1.0, a recorded demo; v1.0.0 waits for milestone 5 |
@@ -441,8 +441,8 @@ The rehearsal from `b079779` back to 0.5.0 went back in under 3 seconds and stil
   that is a check, not a proof.
 - **Small samples.** 0 of 9 accepted controls still allows a false-acceptance rate up to 28% at 95% confidence.
 - **Contamination is high.** Every incident is a public iPFlakies pair, and a model's training data is unknown.
-- **The trust model is reviewed repositories.** It is not safe for untrusted pull requests, and a container shares
-  the host kernel.
+- **The trust model is reviewed repositories.** It is not safe for untrusted pull requests, with or without the
+  disposable VM, and a container shares its engine's kernel.
 - **Old projects may not build.** 14 of the 154 screened repositories declare only Python 3.5 or older.
 
 ## Data and attribution

@@ -20,13 +20,13 @@ assumes **reviewed repositories only**:
   separate identity, replays the evidence and signs the result.
 - Text from source files, test output and logs is treated as data, never as instructions.
 
-Running OrderWitness on untrusted pull requests is **out of scope**. A container shares its host's kernel, and
-sandbox evidence constrains a claim to one workload. It can't prove that an arbitrary hostile program behaved
-honestly.
+Running OrderWitness on untrusted pull requests is **out of scope**. A container shares its engine's kernel. `ow vm-run`
+puts a disposable VM around that kernel ([guide](docs/operations/disposable-vm.md)), but it is optional, and sandbox
+evidence constrains a claim to one workload. It can't prove that an arbitrary hostile program behaved honestly.
 
 ## Supported versions
 
-The project is in early development, and every 0.x release is a pre-release. Fixes land on `main` and ship in the
+The project is in early development, and a 0.x release may change any interface. Fixes land on `main` and ship in the
 next release; only the latest release and `main` are supported. A fix is never back-ported to an older release.
 
 | Version | Supported |

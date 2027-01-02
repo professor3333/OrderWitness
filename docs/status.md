@@ -53,8 +53,9 @@ lands.
   - policy 7 offers them to a model choosing restores (`ow investigate --reads-code`,
     [ADR 0030](decisions/0030-a-model-that-reads-code.md)). With the 1.5B it did not help: no verified mechanism, as
     without the tools ([results](../results/job-loop-policy7/README.md)). The 7B is still to be measured
-- [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74)), and
-  VM-level isolation
+- [x] VM-level isolation: `ow vm-run` gives a command a sealed, disposable VM with a rootless engine
+  ([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md), [guide](operations/disposable-vm.md)). It is optional
+- [ ] The verifier under its own OS account ([#74](https://github.com/professor3333/OrderWitness/issues/74))
 - [x] Backup and restore of a job ledger and its receipts ([ADR 0028](decisions/0028-ledger-backup-and-restore.md))
 - [x] GitHub check and webhook intake (milestone 6):
   - deliveries are verified, allowlisted and stored with their answer (`ow intake`,

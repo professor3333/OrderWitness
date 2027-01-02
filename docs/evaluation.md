@@ -87,7 +87,9 @@ source change.
 - 17 hostile model decisions are refused before dispatch.
 - Credential-like names are refused as handles.
 
-**Status: partly.** There is no VM layer yet, and the verifier has its own key but not yet its own OS account.
+**Status: partly.** A disposable VM with a rootless engine exists ([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md))
+but is optional, and the published results were measured without it. The verifier has its own key but not yet its own OS
+account.
 
 ### Efficiency
 

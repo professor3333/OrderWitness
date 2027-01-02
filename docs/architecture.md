@@ -55,9 +55,14 @@ The seccomp profile is the engine's default less fourteen syscalls, among them `
 engine default allows the read on any current kernel.
 
 > [!WARNING]
-> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares its host's kernel.
-> [ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps, such as a rootful engine
-> and no VM per job.
+> The trust model is **reviewed repositories**, not untrusted pull requests. A container shares the kernel of the
+> machine its engine runs on, and [ADR 0002](decisions/0002-container-isolation-for-replays.md) lists the known gaps.
+
+**A disposable VM around the engine** is optional. `ow vm-run` runs any command on the host with a fresh virtual machine
+as its container engine, and deletes the machine afterwards ([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md)).
+The engine inside is rootless. Before an image or any project code is in the VM, it is sealed and checked from inside:
+no network, no `sudo`, a timer that powers it off, and a host that refuses writes to its read-only shares. The runner
+and its flags are the same either way, so the table above holds in the VM too.
 
 ## Components
 
@@ -309,7 +314,7 @@ own protocol.
 src/orderwitness/
 ├── models/          strict schemas: failure signatures, verdicts, incidents
 ├── recorder/        in-guest pytest plugin and the controller-side event parser
-├── sandbox/         local and container runners, receipts, the guests' seccomp profile, the canary, ow sweep
+├── sandbox/         local and container runners, receipts, the guests' seccomp profile, the canary, ow sweep, the disposable VM
 ├── probe/           classifier, polluter search, order witness, confirmation, mechanism arms
 ├── verifier/        the independent verifier: signing key, signed verdicts, ow-verifier
 ├── bundle/          evidence bundles: replay recipe, review report, offline replay, review log

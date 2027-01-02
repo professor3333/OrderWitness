@@ -42,7 +42,9 @@ pin every flag of the `docker create` command line.
 - Container startup adds roughly a second to each trial, which counts against the verifier's time reserve.
 - Known gaps against the target design, to be closed before untrusted workloads or a published release:
   - The engine is rootful Docker inside a VM (OrbStack on macOS, the runner VM in CI), not rootless containers.
-  - The VM is shared across runs rather than disposable per job, and there is no VM-level kill timer yet.
+    *(Optional since 2027-01-02: `ow vm-run` uses a rootless engine; see the amendments.)*
+  - The VM is shared across runs rather than disposable per job, and there is no VM-level kill timer yet. *(Optional
+    since 2027-01-02, in the same way.)*
   - The writable output directory is a host bind mount without a disk quota. The tmpfs is limited, but a test could
     still write to the output directory until the host disk fills. *(Closed 2026-12-23; see the amendments.)*
   - The seccomp profile is the engine default, not a profile restricted to what pytest needs. *(Narrowed 2026-12-23
@@ -109,3 +111,7 @@ pin every flag of the `docker create` command line.
     allows it, and it fails without isolation, so 19 probes hold inside and 16 fail outside.
   - Every benchmark incident was confirmed again under the profile, and every published bundle reproduced under it on
     a hosted runner. No trial failed because of the profile ([results](../../results/guest-seccomp/README.md)).
+- **2027-01-02: a disposable VM with a rootless engine, for those who ask for it.** `ow vm-run` runs a command with a
+  fresh, sealed virtual machine as its container engine and deletes the machine afterwards
+  ([ADR 0056](0056-a-disposable-vm-for-each-run.md)). This runner is unchanged: it talks to whichever engine
+  `DOCKER_HOST` names. Without `ow vm-run`, the first two gaps above are as they were.

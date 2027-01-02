@@ -4,7 +4,7 @@ What can go wrong when OrderWitness runs other people's tests and lets a model c
 threat, and which test shows it. Each threat names a test that runs on every commit, or a container test that CI
 runs on every push and pull request. Where nothing is built yet, the page says so.
 
-The trust model is **reviewed repositories**, not untrusted pull requests, and a container shares its host's kernel.
+The trust model is **reviewed repositories**, not untrusted pull requests, and a container shares its engine's kernel.
 The verifier has its own signing key but runs under the developer's own OS account for now
 ([#74](https://github.com/professor3333/OrderWitness/issues/74)).
 
@@ -89,9 +89,25 @@ and outside a guest it fails too
 the probes: not the file size limit, the CPU limit, symlinks out of the project or the engine socket
 ([ADR 0048](decisions/0048-doctor.md)).
 
-**Not covered yet:** VM-level isolation and a rootless engine
-([ADR 0002](decisions/0002-container-isolation-for-replays.md)). The seccomp profile is a deny list on the engine's
-default, not an allowlist recorded from the guests ([ADR 0046](decisions/0046-guest-seccomp-profile.md)).
+**A process that escapes its container** lands on the engine's machine. By default that is the engine you already have,
+which may run as root and serve other containers. Under `ow vm-run` it is a disposable VM that holds one command's run
+([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md)):
+- the engine is rootless, so the process is an ordinary user there, and a clone whose engine is not is refused
+  (`tests/unit/sandbox/test_vm.py::test_an_engine_that_is_not_rootless_is_refused`);
+- the VM has no network and that user has no `sudo`; both are checked from inside before anything of the project's is
+  there, and a clone that fails never runs the command
+  (`tests/unit/sandbox/test_vm.py::test_a_clone_that_is_not_sealed_never_runs_anything`);
+- the host itself refuses writes to the project. Root in a VM can remount a share writable, so the seal tries it;
+- it can read the shared project and read or fill the run's scratch directory, and nothing else of the host;
+- the VM is deleted with the run, powers itself off if the run was killed, and is then deleted by the next one
+  (`tests/unit/sandbox/test_vm.py::test_the_next_run_deletes_what_a_killed_run_left_and_nothing_a_live_one_owns`).
+
+These unit tests stand in for the VM. The `vm` workflow runs the boundary probes and the hostile project inside a real
+one, on a Linux machine with KVM, whenever the sandbox changes and once a week.
+
+**Not covered yet:** the VM is optional, not the default, and holds a whole job rather than one trial. The seccomp
+profile is a deny list on the engine's default, not an allowlist recorded from the guests
+([ADR 0046](decisions/0046-guest-seccomp-profile.md)).
 
 ## Secrets and captured values
 
