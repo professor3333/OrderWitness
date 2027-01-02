@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import shlex
 import shutil
@@ -76,6 +77,8 @@ SCRATCH_PROLOGUE = (
 )
 """Copy the read-only source into the bounded tmpfs, make the copy writable, then run there."""
 _NEVER_STARTED = "0001-01-01T00:00:00Z"
+_FOREIGN_IMAGE = re.compile(r"\bexec \S+(?: failed)?: exec format error\b", re.IGNORECASE)
+"""How the container's init, or the engine, reports a program built for another processor."""
 _CLIENT_TIMEOUT_S = 60.0
 _REMOVAL_TIMEOUT_S = 30.0
 _REMOVAL_POLL_S = 0.1
@@ -217,8 +220,7 @@ class ContainerRunner:
             finally:
                 self._remove(name)
                 outputs.chmod(0o700)
-        if not started:
-            raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
+        check_ran(started, result)
         return result
 
     def run_script(self, script: bytes, *, timeout_s: float, max_bytes: int) -> bytes:
@@ -331,8 +333,8 @@ class ContainerRunner:
             events, stream_error = read_events(outputs / EVENTS_FILE)
             captured = HandleState.read(outputs / STATE_FILE) if capture else None
 
-        if not started and not events:
-            raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
+        if not events:
+            check_ran(started, result)
         return GuestSession(result, events, stream_error, image=image_id, captured=captured)
 
     def image_id(self) -> str:
@@ -499,6 +501,17 @@ def engine_version(docker: str = "docker", timeout_s: float = 20.0) -> str | Non
     except (OSError, subprocess.TimeoutExpired):
         return None
     return result.stdout.strip() or None
+
+
+def check_ran(started: bool, result: Execution) -> None:
+    """Refuse a run in which no program of the image ran: the machine failed, not the tests."""
+    if not started:
+        raise ContainerRunnerError(f"the container could not start:\n{result.output_tail}")
+    if _FOREIGN_IMAGE.search(result.output_tail):
+        raise ContainerRunnerError(
+            "this engine cannot run the image, which is built for another processor:\n"
+            f"{result.output_tail}"
+        )
 
 
 def guest_outputs(scratch: Path, names: Sequence[str]) -> Path:

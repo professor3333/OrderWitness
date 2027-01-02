@@ -31,10 +31,11 @@ class Engine:
         start_fails: bool = False,
         hangs: bool = False,
         exit_code: int = 1,
+        says: str = "",
         writes: dict[str, bytes] | None = None,
     ) -> None:
         self.create_fails, self.start_fails, self.hangs = create_fails, start_fails, hangs
-        self.exit_code = exit_code
+        self.exit_code, self.says = exit_code, says
         self.writes = writes or {}
         """What the guest writes to the files the runner made in its output directory."""
         self.states: dict[str, str] = {}
@@ -102,7 +103,7 @@ class Engine:
         for filename, content in self.writes.items():
             (outputs / filename).write_bytes(content)
         self.states[name] = "exited"
-        return Execution(self.exit_code, False, 5, "", False)
+        return Execution(self.exit_code, False, 5, self.says, False)
 
     @staticmethod
     def _done(
@@ -163,6 +164,34 @@ def test_a_container_that_never_starts_is_infrastructure_and_is_removed(
         use(monkeypatch, engine).run(project, ORDER)
     assert engine.calls == ["create", "start", "rm"]
     assert engine.states == {}
+
+
+FOREIGN = [
+    "[FATAL tini (7)] exec /bin/sh failed: Exec format error\n",
+    "exec /usr/local/bin/python: exec format error\n",
+]
+
+
+@pytest.mark.parametrize("says", FOREIGN)
+def test_an_image_for_another_processor_is_infrastructure_and_not_an_outcome(
+    monkeypatch: pytest.MonkeyPatch, project: Path, says: str
+) -> None:
+    """The container starts and its program does not, so the engine itself reports no failure."""
+    engine = Engine(says=says)
+    runner = use(monkeypatch, engine)
+    with pytest.raises(ContainerRunnerError, match="built for another processor"):
+        runner.run(project, ORDER)
+    with pytest.raises(ContainerRunnerError, match="built for another processor"):
+        runner.run_tool(project, {}, TOOL, timeout_s=5.0)
+    assert engine.states == {}
+
+
+def test_a_test_that_runs_a_foreign_program_is_still_an_outcome(
+    monkeypatch: pytest.MonkeyPatch, project: Path
+) -> None:
+    engine = Engine(says="OSError: [Errno 8] Exec format error: './tool'\n")
+    receipt = use(monkeypatch, engine).run(project, ORDER)
+    assert receipt.exit_code == 1
 
 
 TOOL = ["python", "-c", "import tool"]

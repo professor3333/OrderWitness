@@ -39,6 +39,11 @@ projects.
   ([ADR 0057](docs/decisions/0057-the-verifier-shares-the-developers-account.md)). The guide and the separation check
   stay for anyone who wants one.
 
+### Fixed
+
+- An image built for a processor the engine cannot run stops a replay with exit status 3, and the verifier signs nothing.
+  Before, each trial counted as invalid, and the verifier signed *inconclusive* without naming the reason.
+
 ## [0.15.0] - 2026-12-29
 
 ### Added

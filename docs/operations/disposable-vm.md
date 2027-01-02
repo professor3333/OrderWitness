@@ -73,7 +73,7 @@ It should say that the engine runs rootless, which is a warning on an ordinary e
 | image … is not available locally | The archive is missing from `--images`, or holds another tag. For a candidate, which names an ID: freeze it in the VM too, as above |
 | invalid mount config: bind source path does not exist | The command mounts a directory that `--share` does not name |
 | stopped at the limit | Give `--limit` more seconds. The command was interrupted, so a ledger it was using can be resumed |
-| exec format error | The image is built for another processor. The VM does not emulate one |
+| this engine cannot run the image, which is built for another processor | The VM does not emulate one. Run an amd64 image on your own engine, or on an x86-64 machine |
 
 If `ow vm-run` itself is killed, its VM powers off within two minutes of the limit, and the next `ow vm-run` deletes
 it. To remove everything, including the base, delete `~/.cache/orderwitness/vm` while no run is going.
