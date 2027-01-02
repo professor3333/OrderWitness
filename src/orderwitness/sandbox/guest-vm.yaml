@@ -31,8 +31,6 @@ ssh:
   loadDotSSHPubKeys: false
   forwardAgent: false
 propagateProxyEnv: false
-networkOpts:
-  hostLoopback: false
 portForwards:
 - guestSocket: "/run/user/{{.UID}}/docker.sock"
   hostSocket: "{{.Dir}}/sock/docker.sock"

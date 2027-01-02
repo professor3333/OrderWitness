@@ -59,7 +59,8 @@ falls back to sshfs, whose own documentation warns that a compromised guest may 
 **What the clone shares with the host** is the directories named with `--share`, read-only, and one scratch directory
 made for the run, which is COMMAND's `TMPDIR`. The runner already writes its inputs and outputs under `TMPDIR`, so it
 needs nothing else. The home directory, the SSH agent, the user's SSH keys and proxy settings are not shared, no port of
-the VM is forwarded, and the host's loopback services are not reachable from it.
+the VM is forwarded, and the host's loopback services are not reachable from it: the seal refuses them like any other
+address, and on macOS the host does too.
 
 **Two limits.** `--limit SECONDS`, 30 minutes by default, stops COMMAND and deletes the VM from the host. The timer
 inside is the one that still works when the host process was killed.

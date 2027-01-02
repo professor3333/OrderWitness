@@ -24,6 +24,7 @@ import secrets
 import shutil
 import signal
 import subprocess
+import sys
 import threading
 import time
 from collections.abc import Callable, Iterator, Mapping, Sequence
@@ -61,6 +62,10 @@ SEALED: Final = {
 }
 """What must be reported from inside a sealed clone: the first by root as it seals, the rest by
 ``ow-seal-check`` as the VM's own user."""
+
+HOST_SIDE: Final = ("--set=.networkOpts.hostLoopback = false",) if sys.platform == "darwin" else ()
+"""What the host itself can refuse a clone. Lima keeps its loopback services from a VM only with
+Apple's framework; with QEMU the seal's firewall is what refuses them."""
 
 _UNSAFE = frozenset(",:\"'\\{}$`")
 """Characters Lima, its templates or a mount option would read as something else."""
@@ -253,7 +258,7 @@ class Machines:
         clock = _Clock()
         mounts = [f"--mount-only={directory}" for directory in directories]
         mounts.append(f"--mount-only={scratch}:w")
-        self._lima("clone", base.name, name, *mounts, timeout_s=BOOT_TIMEOUT_S)
+        self._lima("clone", base.name, name, *mounts, *HOST_SIDE, timeout_s=BOOT_TIMEOUT_S)
         clone_ms = clock.lap()
         self._lima("start", name, timeout_s=BOOT_TIMEOUT_S)
         boot_ms = clock.lap()

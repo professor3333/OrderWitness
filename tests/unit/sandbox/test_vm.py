@@ -112,10 +112,12 @@ def test_the_clone_is_sealed_before_it_holds_an_image_or_serves_the_command(
         next(word for word in clone if word.endswith(":w")),
     ]
     scratch = next(word for word in clone if word.endswith(":w"))[len("--mount-only=") : -2]
+    assert set(vm.HOST_SIDE) <= set(clone)
     assert host.argvs[2][-1] == "720", "the VM outlives the limit by the grace period only"
 
+    name = next(word for word in clone if word.startswith("ow-run-"))
     environment = json.loads(seen.read_text())
-    assert environment["DOCKER_HOST"] == f"unix://{home}/lima/{clone[-3]}/sock/docker.sock"
+    assert environment["DOCKER_HOST"] == f"unix://{home}/lima/{name}/sock/docker.sock"
     assert environment["TMPDIR"] == scratch
     assert "DOCKER_CONTEXT" not in environment
     assert "DOCKER_TLS_VERIFY" not in environment
@@ -321,7 +323,6 @@ def test_the_template_pins_what_it_installs_and_shares_nothing() -> None:
     for setting in (
         "\nmounts: []\n",
         '\nmountType: "virtiofs"\n',
-        "\n  hostLoopback: false\n",
         "\n  forwardAgent: false\n",
         "\n  loadDotSSHPubKeys: false\n",
         "\npropagateProxyEnv: false\n",
