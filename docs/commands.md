@@ -340,7 +340,8 @@ the clone is sealed from the network and from `sudo`, and set to power itself of
 
 - `--share DIR` shares a directory with the VM, read-only. Nothing else is shared but a scratch directory of the run's
   own.
-- `--images FILE` loads an archive made with `docker save`. Image IDs stay the same.
+- `--images FILE` loads an archive made with `docker save`. An image's ID can change on loading, so freeze a claim in
+  the VM if it is to be verified there ([guide](operations/disposable-vm.md#each-time-put-ow-vm-run-in-front)).
 - `--limit SECONDS` stops the command and deletes the VM, after 30 minutes unless it says otherwise.
 - `--json FILE` records what the VM was, the seal's checks and how long each step took.
 

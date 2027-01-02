@@ -21,7 +21,7 @@ A trial on the development machine, an Apple M1, answered whether that is practi
 - a rootless Docker engine ran inside it, with the CPU, memory and process limits the runner sets in force;
 - all 13 items of `ow doctor`'s canary held;
 - nine guest images kept their content IDs when loaded from an archive, so a frozen candidate, which names its image by
-  ID, stays valid.
+  ID, stays valid. *(Only between engines that keep images the same way; see "Image IDs" below.)*
 
 It also showed that an ordinary Lima VM is no boundary on its own. Its user has `sudo` without a password, and it
 reaches the internet.
@@ -71,6 +71,12 @@ cannot be told that way, which is why `ow sweep` goes by age.
 
 **`--json FILE` records the run:** the template's digest, the versions of Lima, the engine and the kernel, each check of
 the seal, and how long each step took. It names no path.
+
+**Image IDs can change on loading.** The VM's engine uses the containerd image store, as the development machine's does,
+so the trial's IDs stayed the same. On a hosted Linux runner with an older engine, the same image had one ID outside the
+VM and another inside. A candidate frozen outside then names an image the VM does not have, and the verifier signs
+nothing. Freezing in the VM avoids it, because one archive gets one ID in every clone: the `vm` workflow freezes a claim
+in one clone and has it verified in another.
 
 ## What it does not do
 

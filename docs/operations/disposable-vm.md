@@ -37,8 +37,22 @@ uv run ow vm-run --share workspaces/parse_it --images parse_it.tar -- \
     --project workspaces/parse_it --container orderwitness-guest:parse_it-886d7de
 ```
 
-The command itself runs on your machine, with your files. Only its containers run in the VM. An image keeps its ID when
-it is loaded, so `ow-verifier verify` accepts a candidate that names one.
+The command itself runs on your machine, with your files. Only its containers run in the VM.
+
+**To sign a claim in the VM, freeze it in the VM too.** A candidate names its image by ID, and an image can get another
+ID when it is loaded, because engines keep images in one of two ways. The VM's engine uses the newer one, the containerd
+image store. Loaded from an engine that uses it too, an image keeps its ID; from an older engine it does not, and
+`ow-verifier verify` then stops with "image … is not available locally" and signs nothing. The same archive gets the same
+ID in every VM, so this works from either:
+
+```bash
+uv run ow vm-run --images parse_it.tar -- uv run ow freeze --project workspaces/parse_it \
+  --incident benchmark/public/parse_it-envvar.json \
+  --polluter test/test_prase_it.py::BaseTests::test_envvar_defined_false_upper_case \
+  --handle env:TEST_ENV --container orderwitness-guest:parse_it-886d7de --out candidate.json
+uv run ow vm-run --share workspaces/parse_it --images parse_it.tar -- \
+  uv run ow-verifier verify --candidate candidate.json --project workspaces/parse_it --out verdict.json
+```
 
 To see what a guest gets there, run the boundary check the same way:
 
@@ -56,7 +70,7 @@ It should say that the engine runs rootless, which is a warning on an ordinary e
 | `limactl` could not be run | Install Lima, or pass `--limactl PATH` |
 | the clone is not sealed: shares is writable | On Linux, `virtiofsd` is older than 1.13 and cannot keep a share read-only. Install a newer one |
 | the clone is not sealed, for another reason | Nothing of the project ran. Delete the base's directory under `~/.cache/orderwitness/vm/lima` and build it again. If it repeats, [report it](../../SECURITY.md) |
-| image … is not available locally | The archive is missing from `--images`, or holds another tag |
+| image … is not available locally | The archive is missing from `--images`, or holds another tag. For a candidate, which names an ID: freeze it in the VM too, as above |
 | invalid mount config: bind source path does not exist | The command mounts a directory that `--share` does not name |
 | stopped at the limit | Give `--limit` more seconds. The command was interrupted, so a ledger it was using can be resumed |
 | exec format error | The image is built for another processor. The VM does not emulate one |

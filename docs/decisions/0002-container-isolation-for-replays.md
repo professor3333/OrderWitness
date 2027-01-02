@@ -55,7 +55,8 @@ pin every flag of the `docker create` command line.
 ## Alternatives considered
 
 - **Firecracker microVM per replay.** The strongest isolation and the long-term target on Linux hosts, but it needs
-  KVM, which is not available on the macOS development machine or standard CI runners.
+  KVM, which is not available on the macOS development machine or standard CI runners. *(Hosted Linux runners have it:
+  the `vm` workflow has used it since 2027-01-02.)*
 - **gVisor or another user-space kernel runtime.** Compatible with this design as an engine option; deferred until a
   Linux host is part of the setup.
 - **Rootless Podman.** Drop-in through the `docker`-compatible CLI. Deferred, not rejected.
