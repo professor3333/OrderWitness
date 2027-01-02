@@ -97,4 +97,5 @@ development incidents, and some on held-out ones declared before the run.
 | Folder | What it holds |
 |:--|:--|
 | [`guest-seccomp/`](guest-seccomp/README.md) | Every incident confirmed and every bundle replayed under the guests' narrowed seccomp profile |
+| [`disposable-vm/`](disposable-vm/README.md) | The published claims and the container tests inside the disposable VM of `ow vm-run`, against the published verdicts |
 | [`image-scan/`](image-scan/README.md) | Scans of every recipe image's inventory against the OSV database |

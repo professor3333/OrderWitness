@@ -78,6 +78,9 @@ VM and another inside. A candidate frozen outside then names an image the VM doe
 nothing. Freezing in the VM avoids it, because one archive gets one ID in every clone: the `vm` workflow freezes a claim
 in one clone and has it verified in another.
 
+**Measured** in [`results/disposable-vm/`](../../results/disposable-vm/README.md): the container and security tests inside
+the VM on hosted Linux, and the published claims inside it on the development machine.
+
 ## What it does not do
 
 - **Make unreviewed code safe.** The trust model stays reviewed repositories. An escape now lands as an unprivileged

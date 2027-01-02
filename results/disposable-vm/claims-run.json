@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "template_sha256": "bdead1d772c60b07beeeaefafd630ecbde550e6fc36966ffb954fd218fa0b662",
+  "lima": "2.3.2",
+  "engine": "29.10.2",
+  "kernel": "6.12.122+deb13-cloud-arm64",
+  "seal": {
+    "shares": "read-only",
+    "sudo": "refused",
+    "egress": "refused",
+    "deadline": "active"
+  },
+  "shared_directories": 1,
+  "image_archives": 1,
+  "limit_s": 1800,
+  "clone_ms": 299,
+  "boot_ms": 7870,
+  "seal_ms": 1585,
+  "load_ms": 11021,
+  "command_ms": 222001,
+  "exit_status": 0,
+  "stopped_at_limit": false
+}

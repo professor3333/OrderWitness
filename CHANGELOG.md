@@ -21,6 +21,9 @@ projects.
 
 ### Results
 
+- Inside the disposable VM, 16 of the 18 published claims gave the published verdict, with the same outcomes in every arm.
+  The other two need an amd64 machine. All 90 container and security tests passed in it on hosted Linux
+  ([results](results/disposable-vm/README.md)).
 - The 18 published claims are declared and packed for a verifier under its own account
   ([plan](results/separate-verifier/DECLARED.md)). They have not run, and will not in this project (see Changed). The
   account guide now says to copy the images, because a candidate names its image by ID and rebuilding one changes it.

@@ -1,0 +1,488 @@
+[
+  {
+    "claim": "clashogram-claim-LANG",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 1074628748,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 954,
+    "image": "sha256:96f53e8b37e36268cf86b36b56604f1f659486b80682e2270edab99d6f583655",
+    "project_tree": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4"
+  },
+  {
+    "claim": "clashogram-control-LANGUAGE",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 649429043,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 741,
+    "image": "sha256:96f53e8b37e36268cf86b36b56604f1f659486b80682e2270edab99d6f583655",
+    "project_tree": "9605b232ab6591b2b594b5c3a01c4ce80742e827275744bd75ea64781d8e47f4"
+  },
+  {
+    "claim": "ColonyScanalyser-claim-colonyscanalyser.base-Unique.id_count",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 355924177,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 4141,
+    "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+    "project_tree": "c7b83fe04113591e53b240af39f140b30fa482aacf4ffafd14b36259a451b513"
+  },
+  {
+    "claim": "ColonyScanalyser-control-colonyscanalyser.base-Unique._id",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 369231443,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 2338,
+    "image": "sha256:c44bf69a3e58defb81710db561346cd9100cd9bc368b3e567f323eb262094ea2",
+    "project_tree": "c7b83fe04113591e53b240af39f140b30fa482aacf4ffafd14b36259a451b513"
+  },
+  {
+    "claim": "config-better-claim-XDG_CACHE_HOME",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 1809376053,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 1549,
+    "image": "sha256:2da43d4bc252b0e9027e6fa26342703805b75959a0d143605052ea5f71e1ed1d",
+    "project_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65"
+  },
+  {
+    "claim": "config-better-control-XDG_CONFIG_HOME",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 2088704217,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 654,
+    "image": "sha256:2da43d4bc252b0e9027e6fa26342703805b75959a0d143605052ea5f71e1ed1d",
+    "project_tree": "0dff75be20fe56f5db04e69a727afbcf6d8c8370b909100057c4e8390c1b0a65"
+  },
+  {
+    "claim": "crom-claim-cromulent.model-factory.auto_id_type",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 1344488602,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 802,
+    "image": "sha256:f22500ed7cfadb8e025cb29c059d7f48474c1a5dff5bc066c8e1fcbf35aea039",
+    "project_tree": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104"
+  },
+  {
+    "claim": "crom-control-cromulent.model-factory.auto_assign_id",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 1883415198,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 637,
+    "image": "sha256:f22500ed7cfadb8e025cb29c059d7f48474c1a5dff5bc066c8e1fcbf35aea039",
+    "project_tree": "4bef2b13fe7c276a370e5f193336644c79dfd24f14b717524cfc4fdc0ef0a104"
+  },
+  {
+    "claim": "django-hug-claim-djhug.settings-Settings._Settings__shared_state",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 1421780581,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 1038,
+    "image": "sha256:c3ddc74cb5ef28151f474b1ec72d9351f42bda6b30a73057f94a1c2f4a6aa0cb",
+    "project_tree": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a"
+  },
+  {
+    "claim": "django-hug-control-djhug.settings-Settings.camelcased_response_data",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 1908693759,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 942,
+    "image": "sha256:c3ddc74cb5ef28151f474b1ec72d9351f42bda6b30a73057f94a1c2f4a6aa0cb",
+    "project_tree": "1964bbbdc3c9a668ce7bb288a9db83af2a461d488dc9aa6d542fe675ebd3401a"
+  },
+  {
+    "claim": "identixone-python-claim-IDENTIXONE_VERSION",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 1934027596,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 628,
+    "image": "sha256:dc5d2c4984ba4e4cf612227cd815847646b19299dac085d783112612207f97b8",
+    "project_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1"
+  },
+  {
+    "claim": "identixone-python-control-VERSION",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 405129580,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 739,
+    "image": "sha256:dc5d2c4984ba4e4cf612227cd815847646b19299dac085d783112612207f97b8",
+    "project_tree": "d61c75cd877c22c23e78750ff7a4d11e0ea237bea149038f38b35f765201a7c1"
+  },
+  {
+    "claim": "parse_it-claim-TEST_ENV",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 1780809768,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 919,
+    "image": "sha256:5e6c59205f1bd05c514c0f88577b6a046daf28e3f32307d90eb1e14e55626bb8",
+    "project_tree": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec"
+  },
+  {
+    "claim": "parse_it-control-test_env",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 636346207,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 685,
+    "image": "sha256:5e6c59205f1bd05c514c0f88577b6a046daf28e3f32307d90eb1e14e55626bb8",
+    "project_tree": "1197c93e6f7e2842a2db89000e6f412caaafe9853b1a0ea07c3098d6ea122dec"
+  },
+  {
+    "claim": "pyMeterBus-claim-meterbus.globals-g.debug",
+    "published": "mechanism_supported",
+    "in_the_vm": "inconclusive",
+    "seed": 1558492929,
+    "arms": {
+      "alone": {
+        "stream_error": 3
+      },
+      "pair": {
+        "stream_error": 3
+      },
+      "restore": {
+        "stream_error": 3
+      },
+      "sham": {
+        "stream_error": 3
+      },
+      "transfer": {
+        "donor_invalid": 3
+      }
+    },
+    "same_arms_as_published": false,
+    "slowest_trial_ms": 194,
+    "image": "sha256:78f7219a27583d486090e02e97d33d23b175bfb39925affffcd9fad1d721034d",
+    "project_tree": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71"
+  },
+  {
+    "claim": "pyMeterBus-control-meterbus.globals-g._field_defaults",
+    "published": "order_witness_only",
+    "in_the_vm": "inconclusive",
+    "seed": 2047534346,
+    "arms": {
+      "alone": {
+        "stream_error": 3
+      },
+      "pair": {
+        "stream_error": 3
+      },
+      "restore": {
+        "stream_error": 3
+      },
+      "sham": {
+        "stream_error": 3
+      },
+      "transfer": {
+        "donor_invalid": 3
+      }
+    },
+    "same_arms_as_published": false,
+    "slowest_trial_ms": 135,
+    "image": "sha256:78f7219a27583d486090e02e97d33d23b175bfb39925affffcd9fad1d721034d",
+    "project_tree": "898b46b20ec29e8236d3a1486d40bfec5a6b0374343a7c691c61a731a53c5a71"
+  },
+  {
+    "claim": "terrascan-claim-terrascan.terrascan-jsonOutput",
+    "published": "mechanism_supported",
+    "in_the_vm": "mechanism_supported",
+    "seed": 1131317835,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "pass": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "target_fail": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 1081,
+    "image": "sha256:5fd00f3f8d7b1d26b7fe6034f8c946e7e277fcc4c1eaa0e0e2671281604c2386",
+    "project_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39"
+  },
+  {
+    "claim": "terrascan-control-terrascan.terrascan-Rules.rules",
+    "published": "order_witness_only",
+    "in_the_vm": "order_witness_only",
+    "seed": 1081599836,
+    "arms": {
+      "alone": {
+        "pass": 3
+      },
+      "pair": {
+        "target_fail": 3
+      },
+      "restore": {
+        "target_fail": 3
+      },
+      "sham": {
+        "target_fail": 3
+      },
+      "transfer": {
+        "pass": 3
+      }
+    },
+    "same_arms_as_published": true,
+    "slowest_trial_ms": 1148,
+    "image": "sha256:5fd00f3f8d7b1d26b7fe6034f8c946e7e277fcc4c1eaa0e0e2671281604c2386",
+    "project_tree": "bb83548f7f389f07cb34b694cbfe21cf0d529773b6c78c753078a7945a945c39"
+  }
+]

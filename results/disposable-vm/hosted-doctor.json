@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "version": "0.15.0",
+  "checks": [
+    {
+      "name": "engine",
+      "outcome": "ok",
+      "detail": "server 29.10.2"
+    },
+    {
+      "name": "engine seccomp",
+      "outcome": "ok",
+      "detail": "the engine applies seccomp"
+    },
+    {
+      "name": "engine rootless",
+      "outcome": "ok",
+      "detail": "the engine runs rootless"
+    },
+    {
+      "name": "seccomp profile",
+      "outcome": "ok",
+      "detail": "guest-seccomp.json, 8d5819f2cd3a as pinned"
+    },
+    {
+      "name": "boundary in orderwitness-guest:py312-pytest9.2",
+      "outcome": "ok",
+      "detail": "Python 3.12.16: all 13 items as the runner sets them"
+    },
+    {
+      "name": "memory",
+      "outcome": "warn",
+      "detail": "15.6 GiB; the blueprint's minimum is 16 GiB"
+    },
+    {
+      "name": "free disk",
+      "outcome": "ok",
+      "detail": "81.9 GiB under the home directory; the minimum is 25 GiB"
+    }
+  ]
+}

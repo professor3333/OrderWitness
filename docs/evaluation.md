@@ -88,8 +88,9 @@ source change.
 - Credential-like names are refused as handles.
 
 **Status: partly.** A disposable VM with a rootless engine exists ([ADR 0056](decisions/0056-a-disposable-vm-for-each-run.md))
-but is optional, and the published results were measured without it. The verifier has its own key but
-shares the developer's OS account, by decision
+but is optional. In it, 16 of the 18 published claims gave the same verdict, and the other two need an amd64 machine
+([results](../results/disposable-vm/README.md)); every other result was measured without it. The verifier has its own
+key but shares the developer's OS account, by decision
 ([ADR 0057](decisions/0057-the-verifier-shares-the-developers-account.md)).
 
 ### Efficiency

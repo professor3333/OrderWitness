@@ -34,6 +34,7 @@ from orderwitness.probe.witness import Recipe, WitnessReport
 from orderwitness.prompts import READING_SYSTEM, READING_TASK, SYSTEM, TASK, load
 from orderwitness.providers.pins import PINS
 from orderwitness.publish.check import load_check
+from orderwitness.sandbox.vm import SEALED, VmRun
 from orderwitness.tools.actions import StopReason
 from orderwitness.verifier.manifest import check_verdict
 from orderwitness.verifier.signing import load_public_key
@@ -1809,3 +1810,34 @@ def test_the_claims_for_a_separate_verifier_change_only_the_image() -> None:
         frozen = Candidate.model_validate_json((folder / name).read_bytes())
         published = Candidate.model_validate_json((SIGNED / name).read_bytes())
         assert frozen.model_copy(update={"image": published.image}) == published, name
+
+
+def test_the_published_claims_get_their_verdicts_in_the_vm_wherever_the_image_can_run() -> None:
+    folder = REPO / "results" / "disposable-vm"
+    rows = json.loads((folder / "claims.json").read_text())
+    assert {row["claim"] for row in rows} == {
+        path.name.removesuffix(".candidate.json") for path in SIGNED.glob("*.candidate.json")
+    }
+    public = load_public_key((SIGNED / "verifier.pub").read_bytes())
+    ran = []
+    for row in rows:
+        published = check_verdict((SIGNED / f"{row['claim']}.verdict.json").read_text(), public)
+        verdict = published.statement.verdict.value
+        assert row["published"] == verdict
+        recipe = json.loads((REPO / "recipes" / _project(row["claim"]) / "source.json").read_text())
+        if recipe["image"].get("platform") == "linux/amd64":
+            assert row["in_the_vm"] == Verdict.INCONCLUSIVE.value
+            continue
+        ran.append(row["claim"])
+        assert row["in_the_vm"] == verdict
+        assert row["same_arms_as_published"]
+        assert all(sum(outcomes.values()) == 3 for outcomes in row["arms"].values())
+    assert len(ran) == 16
+    for record in ("claims-run.json", "hosted-tests-run.json"):
+        run = VmRun.model_validate_json((folder / record).read_bytes())
+        assert (run.seal, run.exit_status) == (dict(SEALED), 0)
+    assert not Diagnosis.model_validate_json((folder / "hosted-doctor.json").read_bytes()).failed
+
+
+def _project(claim: str) -> str:
+    return re.split(r"-(?:claim|control)-", claim)[0]
